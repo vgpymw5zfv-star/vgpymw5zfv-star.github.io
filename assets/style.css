@@ -38,6 +38,7 @@
 
   /* 레이아웃 */
   --container: 1040px;
+  --gutter: 24px;
   --header-h: 64px;
   --gap: 20px;
   --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
@@ -176,7 +177,7 @@ button:disabled {
   width: 100%;
   max-width: var(--container);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--gutter);
 }
 
 main {
@@ -243,7 +244,7 @@ main {
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   margin-left: auto;
 }
 
@@ -251,18 +252,25 @@ main {
 .nav-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  height: 38px;
-  padding: 0 13px;
+  gap: 3px;
+  height: 34px;
+  padding: 0 11px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 9px;
   background: none;
   color: var(--sub);
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
   white-space: nowrap;
   transition: background 0.16s ease, color 0.16s ease;
+}
+
+/* 로고가 홈 링크를 겸하므로 '홈' 텍스트는 좁은 화면 메뉴 안에서만 보여 준다 */
+@media (min-width: 901px) {
+  .nav-home {
+    display: none;
+  }
 }
 
 .nav-home:hover,
@@ -517,16 +525,17 @@ main {
 .nav-search {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 38px;
-  margin-left: 6px;
-  padding: 0 9px 0 11px;
+  gap: 5px;
+  height: 34px;
+  margin-left: 8px;
+  padding: 0 9px 0 10px;
   border: 1px solid var(--line-strong);
-  border-radius: 10px;
+  border-radius: 9px;
   background: var(--surface);
   color: var(--sub);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
+  letter-spacing: -0.01em;
   transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 
@@ -538,8 +547,8 @@ main {
 }
 
 .nav-search svg {
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
   color: var(--muted);
 }
 
@@ -3632,13 +3641,20 @@ body.embed-mode .embed-footer a {
 
 @media (max-width: 1000px) {
   .site-nav {
-    gap: 0;
+    gap: 2px;
   }
 
   .nav-home,
   .nav-toggle {
-    padding: 0 9px;
-    font-size: 14px;
+    height: 32px;
+    padding: 0 8px;
+    font-size: 13.5px;
+  }
+
+  .nav-search {
+    height: 32px;
+    margin-left: 6px;
+    padding: 0 8px;
   }
 
   .nav-item--mega .nav-panel {
@@ -3783,8 +3799,8 @@ body.embed-mode .embed-footer a {
 }
 
 @media (max-width: 720px) {
-  .container {
-    padding: 0 18px;
+  :root {
+    --gutter: 18px;
   }
 
   .brand__full {
@@ -4134,8 +4150,8 @@ body.embed-mode .embed-footer a {
 }
 
 @media (max-width: 380px) {
-  .container {
-    padding: 0 14px;
+  :root {
+    --gutter: 14px;
   }
 
   .calc-card--row h3 {
@@ -4560,7 +4576,7 @@ html.is-modal-open body {
   .site-header__inner {
     flex-wrap: nowrap;
     gap: 12px;
-    padding: 0;
+    padding: 0 var(--gutter);
     height: var(--header-h);
   }
 
@@ -4581,7 +4597,7 @@ html.is-modal-open body {
     display: block;
     width: 100%;
     margin: 0;
-    padding: 8px 18px 26px;
+    padding: 8px var(--gutter) 26px;
     max-height: calc(100dvh - var(--header-h) - 8px);
     overflow-y: auto;
     background: var(--surface);
