@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>경력기간 계산기 · 총 경력·수습 제외 인정 기간 (이직·이력서) | 도토리 툴즈</title>
-<meta name="description" content="회사별 입사일·퇴사일만 넣으면 경력별 기간과 총 경력(년·월)이 바로 나옵니다. 겹친 기간 중복 제거, 재직 중 기준일까지, 수습 제외 인정 경력, 이력서용 요약 복사까지.">
+<title>경력 계산기 · 재직기간 계산기 (총 경력·수습 제외) | 도토리 툴즈</title>
+<meta name="description" content="경력 계산기·재직기간 계산기. 회사별 입사일·퇴사일만 넣으면 총 경력(년·월)과 회사별 재직기간이 바로 나옵니다. 겹친 경력 중복 제거, 재직 중 기준일까지, 수습 제외 인정 경력, 경력 산정 기준과 이력서용 요약 복사까지.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#F9FAFB">
 <meta name="google-site-verification" content="_dxc0C2kiFi1gcrJOmOw2CYSbvuWM6zPb_HV6ua8Irc">
@@ -15,14 +15,14 @@
 <meta property="og:site_name" content="도토리 툴즈">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="경력 3년? 내 총 경력을 개월 단위로 정확하게">
-<meta property="og:description" content="회사별 입사일·퇴사일만 넣으면 경력별 기간과 총 경력(년·월)이 바로 나옵니다. 겹친 기간 중복 제거, 재직 중 기준일까지, 수습 제외 인정 경력, 이력서용 요약 복사까지.">
+<meta property="og:description" content="경력 계산기·재직기간 계산기. 회사별 입사일·퇴사일만 넣으면 총 경력(년·월)과 회사별 재직기간이 바로 나옵니다. 겹친 경력 중복 제거, 재직 중 기준일까지, 수습 제외 인정 경력, 경력 산정 기준과 이력서용 요약 복사까지.">
 <meta property="og:url" content="https://vgpymw5zfv-star.github.io/career/">
 <meta property="og:image" content="https://vgpymw5zfv-star.github.io/assets/og-dotori.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="경력 3년? 내 총 경력을 개월 단위로 정확하게">
-<meta name="twitter:description" content="회사별 입사일·퇴사일만 넣으면 경력별 기간과 총 경력(년·월)이 바로 나옵니다. 겹친 기간 중복 제거, 재직 중 기준일까지, 수습 제외 인정 경력, 이력서용 요약 복사까지.">
+<meta name="twitter:description" content="경력 계산기·재직기간 계산기. 회사별 입사일·퇴사일만 넣으면 총 경력(년·월)과 회사별 재직기간이 바로 나옵니다. 겹친 경력 중복 제거, 재직 중 기준일까지, 수습 제외 인정 경력, 경력 산정 기준과 이력서용 요약 복사까지.">
 <meta name="twitter:image" content="https://vgpymw5zfv-star.github.io/assets/og-dotori.png">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -35,9 +35,9 @@
   "@graph": [
     {
       "@type": "WebApplication",
-      "name": "경력기간 계산기",
+      "name": "경력 계산기 · 재직기간 계산기",
       "url": "https://vgpymw5zfv-star.github.io/career/",
-      "description": "회사별 입사일·퇴사일만 넣으면 경력별 기간과 총 경력(년·월)이 바로 나옵니다. 겹친 기간 중복 제거, 재직 중 기준일까지, 수습 제외 인정 경력, 이력서용 요약 복사까지.",
+      "description": "경력 계산기·재직기간 계산기. 회사별 입사일·퇴사일만 넣으면 총 경력(년·월)과 회사별 재직기간이 바로 나옵니다. 겹친 경력 중복 제거, 재직 중 기준일까지, 수습 제외 인정 경력, 경력 산정 기준과 이력서용 요약 복사까지.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "browserRequirements": "JavaScript 지원 브라우저",
@@ -128,6 +128,14 @@
         },
         {
           "@type": "Question",
+          "name": "경력 산정 기준은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "입사일부터 퇴사일까지 실제로 근무한 기간을 기준으로 세는 것이 원칙입니다. 근로계약서상 수습기간도 근무한 기간이라 원칙적으로 포함되지만, 채용 공고가 수습 제외를 요구하면 빼야 합니다. 겸직·프리랜서 경력은 겹치는 기간을 한 번만 셀지 회사별로 더할지 지원하는 곳의 기준을 먼저 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "입력한 회사명과 기간이 저장되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -172,7 +180,7 @@
     <div class="container">
       <section class="page-head">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">경력기간</span></nav>
-        <h1>경력기간 계산기 · 총 경력·이직 서류용 기간 산정</h1>
+        <h1>경력 계산기 · 재직기간 계산기 — 총 경력·이직 서류용 기간 산정</h1>
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 11월</span><span class="page-badge page-badge--src"><span class="page-badge__k">출처</span>인사 실무 관행(1개월=30일)</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
         <p class="lead">회사마다 입사일·퇴사일을 넣으면 <b>경력별 기간과 총 경력</b>이 바로 나옵니다. 다른 회사에 겹쳐 다닌 기간은 한 번만 세고, 재직 중인 회사는 기준일까지, 수습기간은 뺀 인정 경력까지 따로 보여 줍니다.</p>
       </section>
@@ -363,6 +371,10 @@
       <details>
         <summary>‘경력 3년 이상’ 요건은 어떻게 확인하나요?</summary>
         <p>개월 수로 환산해 비교하면 됩니다. 3년은 36개월이므로, 결과의 ‘총 경력 개월’이 36 이상이면 요건을 채운 것으로 볼 수 있습니다. 수습 제외나 겹친 기간 처리에 따라 달라지니 공고문 기준을 먼저 확인하세요.</p>
+      </details>
+      <details>
+        <summary>경력 산정 기준은 어떻게 되나요?</summary>
+        <p>입사일부터 퇴사일까지 실제로 근무한 기간을 기준으로 세는 것이 원칙입니다. 근로계약서상 수습기간도 근무한 기간이라 원칙적으로 포함되지만, 채용 공고가 수습 제외를 요구하면 빼야 합니다. 겸직·프리랜서 경력은 겹치는 기간을 한 번만 셀지 회사별로 더할지 지원하는 곳의 기준을 먼저 확인하세요.</p>
       </details>
       <details>
         <summary>입력한 회사명과 기간이 저장되나요?</summary>

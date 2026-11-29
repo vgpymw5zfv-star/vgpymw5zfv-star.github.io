@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>평수 계산기 · ㎡↔평 변환·전용면적·평당가 | 도토리 툴즈</title>
-<meta name="description" content="㎡와 평을 서로 바꾸고(1평=3.305785㎡), 전용률로 공급면적·주거공용면적과 평형을 추정합니다. 매매가·전세금으로 공급·전용 기준 평당 가격과 방 크기 감각까지 계산합니다.">
+<title>전용면적 평수 계산기 · ㎡↔평 변환·평당가 | 도토리 툴즈</title>
+<meta name="description" content="전용면적 평수 계산기. ㎡와 평을 서로 바꾸고(1평=3.305785㎡), 전용률로 공급면적·주거공용면적과 평형을 추정합니다. 매매가·전세금으로 공급·전용 기준 평당 가격과 방 크기 감각까지 계산합니다.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#F9FAFB">
 <meta name="google-site-verification" content="_dxc0C2kiFi1gcrJOmOw2CYSbvuWM6zPb_HV6ua8Irc">
@@ -15,14 +15,14 @@
 <meta property="og:site_name" content="도토리 툴즈">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="84㎡는 25평? 34평형? 평수·면적 한 번에">
-<meta property="og:description" content="㎡와 평을 서로 바꾸고(1평=3.305785㎡), 전용률로 공급면적·주거공용면적과 평형을 추정합니다. 매매가·전세금으로 공급·전용 기준 평당 가격과 방 크기 감각까지 계산합니다.">
+<meta property="og:description" content="전용면적 평수 계산기. ㎡와 평을 서로 바꾸고(1평=3.305785㎡), 전용률로 공급면적·주거공용면적과 평형을 추정합니다. 매매가·전세금으로 공급·전용 기준 평당 가격과 방 크기 감각까지 계산합니다.">
 <meta property="og:url" content="https://vgpymw5zfv-star.github.io/pyeong/">
 <meta property="og:image" content="https://vgpymw5zfv-star.github.io/assets/og-dotori.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="84㎡는 25평? 34평형? 평수·면적 한 번에">
-<meta name="twitter:description" content="㎡와 평을 서로 바꾸고(1평=3.305785㎡), 전용률로 공급면적·주거공용면적과 평형을 추정합니다. 매매가·전세금으로 공급·전용 기준 평당 가격과 방 크기 감각까지 계산합니다.">
+<meta name="twitter:description" content="전용면적 평수 계산기. ㎡와 평을 서로 바꾸고(1평=3.305785㎡), 전용률로 공급면적·주거공용면적과 평형을 추정합니다. 매매가·전세금으로 공급·전용 기준 평당 가격과 방 크기 감각까지 계산합니다.">
 <meta name="twitter:image" content="https://vgpymw5zfv-star.github.io/assets/og-dotori.png">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -35,9 +35,9 @@
   "@graph": [
     {
       "@type": "WebApplication",
-      "name": "평수 · 전용면적 ㎡ 변환 계산기",
+      "name": "전용면적 평수 계산기",
       "url": "https://vgpymw5zfv-star.github.io/pyeong/",
-      "description": "㎡와 평을 서로 바꾸고(1평=3.305785㎡), 전용률로 공급면적·주거공용면적과 평형을 추정합니다. 매매가·전세금으로 공급·전용 기준 평당 가격과 방 크기 감각까지 계산합니다.",
+      "description": "전용면적 평수 계산기. ㎡와 평을 서로 바꾸고(1평=3.305785㎡), 전용률로 공급면적·주거공용면적과 평형을 추정합니다. 매매가·전세금으로 공급·전용 기준 평당 가격과 방 크기 감각까지 계산합니다.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "browserRequirements": "JavaScript 지원 브라우저",
@@ -92,6 +92,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "1평 = 400/121 ㎡ = 3.305785㎡입니다. 반대로 1㎡는 0.3025평입니다. 암산할 때는 ㎡에 0.3을 곱하면 거의 맞습니다(84 × 0.3 = 25.2평, 실제 25.41평). 평은 2007년 7월부터 법정 계량단위가 아니어서 계약서·공고에는 ㎡로 적힙니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "전용면적 평수는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전용면적 ㎡를 3.305785로 나누면 평이 됩니다. 전용 84㎡는 84 ÷ 3.305785 ≈ 25.4평이고, 여기에 주거공용면적을 더한 공급면적이 흔히 말하는 34평형(약 112㎡)입니다. 이 계산기에 ㎡를 넣고 전용을 고르면 전용·공급 평수를 함께 보여 줍니다."
           }
         },
         {
@@ -180,7 +188,7 @@
     <div class="container">
       <section class="page-head">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">평수·면적 환산</span></nav>
-        <h1>평수 · 전용면적 ㎡ 변환 계산기</h1>
+        <h1>전용면적 평수 계산기 · ㎡ ↔ 평 변환</h1>
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 11월</span><span class="page-badge page-badge--src"><span class="page-badge__k">출처</span>계량에 관한 법률(1평=3.3058㎡)</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
         <p class="lead">부동산 매물의 <b>84㎡</b>와 <b>34평형</b>이 왜 다른 숫자인지, 한 화면에서 정리합니다. ㎡와 평을 넣으면 서로 바꿔 주고, 전용률로 <b>공급면적·주거공용면적</b>을 추정해 평형까지 표시합니다.</p>
       </section>
@@ -591,6 +599,10 @@
       <details>
         <summary>1평은 정확히 몇 ㎡인가요?</summary>
         <p>1평 = 400/121 ㎡ = 3.305785㎡입니다. 반대로 1㎡는 0.3025평입니다. 암산할 때는 ㎡에 0.3을 곱하면 거의 맞습니다(84 × 0.3 = 25.2평, 실제 25.41평). 평은 2007년 7월부터 법정 계량단위가 아니어서 계약서·공고에는 ㎡로 적힙니다.</p>
+      </details>
+      <details>
+        <summary>전용면적 평수는 어떻게 계산하나요?</summary>
+        <p>전용면적 ㎡를 3.305785로 나누면 평이 됩니다. 전용 84㎡는 84 ÷ 3.305785 ≈ 25.4평이고, 여기에 주거공용면적을 더한 공급면적이 흔히 말하는 34평형(약 112㎡)입니다. 이 계산기에 ㎡를 넣고 전용을 고르면 전용·공급 평수를 함께 보여 줍니다.</p>
       </details>
       <details>
         <summary>전용률은 보통 얼마인가요?</summary>
