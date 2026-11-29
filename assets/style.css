@@ -4752,3 +4752,9 @@ html.is-modal-open body {
     display: none;
   }
 }
+
+/* 긴 금액 표기('일금 …원정')가 좁은 화면에서 표를 밀어내지 않도록 */
+.table--words td,
+.table--words th {
+  word-break: break-all;
+}

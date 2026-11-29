@@ -207,5 +207,18 @@ window.DOTORI_INSIGHT = {
 "ai-cost": {
 "parts": [],
 "badge": "무료 조합 쓰면 연 {t:ai-free-saving} 절약"
+},
+"broker-fee": {
+"parts": [
+[
+"중개보수",
+"bf-fee"
+],
+[
+"부가세",
+"bf-vat-out"
+]
+],
+"badge": "부가세 포함 총 {t:bf-total}"
 }
 };

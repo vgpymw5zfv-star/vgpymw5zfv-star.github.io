@@ -1,6 +1,6 @@
 # 🌰 도토리랩 Dotori Lab (dotori-calc)
 
-직장인·자취생 생활비·절세·주거 계산기 21종 + 실전 체크도구 2종 + 문서·일정 도구 5종(28종) — **순수 정적 사이트(HTML + CSS + Vanilla JS)**.
+직장인·자취생 생활비·절세·주거 계산기 25종 + 실전 체크·문서 도구 5종(30종) — **순수 정적 사이트(HTML + CSS + Vanilla JS)**.
 빌드 서버 없이 GitHub Pages에 그대로 올려 쓰는 구조입니다.
 
 - 홈: https://vgpymw5zfv-star.github.io/
@@ -37,6 +37,8 @@
 | `/career/` | 경력기간 계산기 (경력별 기간, 재직 중 기준일까지, 수습 제외 인정 경력, 겹친 기간 중복 제거, 이력서용 요약 복사) | 인사 실무 관행(1개월=30일), 채용공고 경력요건 표기 기준 |
 | `/subscription-audit/` | 고정비·구독료 연간 합산 진단기 (항목별 주기 월 환산, 월·연 합계, 소득 대비 비율·50% 기준선, 카테고리 비중, 해지 후보 절약액) | 50/30/20 법칙(워런·타이기 2005), 신한카드 빅데이터연구소 2026-11, 서울시 전자상거래센터 2025-04, 대한상의·엠브레인 2025-02 |
 | `/prepayment-fee/` | 중도상환수수료 (실행일·만기일·상환금액·요율, 3년 부과기간, 면제일, 시점별 수수료 표, 이자 비교, 2026 은행별 공시 요율) | 금융소비자 보호에 관한 법률 §20①4호나목·감독규정 §14⑥9호, 은행연합회 중도상환수수료 계산방법·2026 공시, 금융위 2025-01-09 보도자료 |
+| `/broker-fee/` | 부동산 중개보수(복비) — 매매·전세·월세 상한요율·한도액, 월세 환산(×100·5천만 원 미만 ×70), 주거용 오피스텔·상가 요율, 협의 요율·부가세 10% | 공인중개사법 시행규칙 §20·별표 1·별표 2(2026. 8. 28. 시행), 시·도 주택 중개보수 조례 |
+| `/amount-korean/` | 금액 한글 변환 — 계약서 표기(일금 ○○원정), 읽는 말, 숫자+단위, 한자 갖은자, 공문서 표기, 한글→숫자 역변환 | 한글 맞춤법 §43·§44(국립국어원), 행정업무의 운영 및 혁신에 관한 규정 시행규칙 §2 |
 
 정책 페이지: `/about/` · `/privacy/` · `/contact/` · `404.html` · `robots.txt` · `sitemap.xml`
 
@@ -62,12 +64,13 @@
 │       ├── annual-leave.js · pyeong.js · freelance-tax.js · dutch-pay.js
 │       ├── cheongyak.js · career.js  (청약 가점·경력기간, DOM 비의존)
 │       ├── subscription-audit.js · prepayment-fee.js  (고정비 진단·중도상환수수료, DOM 비의존)
+│       ├── broker-fee.js · amount-korean.js  (중개보수·금액 한글 변환, DOM 비의존)
 │       ├── insight-data.js   # 결과 요약(배지·비율 바) 설정 — tools/dotori-build/build.py 가 생성
 │       ├── result-insight.js # 결과 카드 상단 결론 배지 + 구성 비율 바
 │       └── page-*.js         # 각 페이지 입력 → 결과 연결
 ├── salary/ · sme-tax/ · housing/ · electricity/ · transit/ · rent-tax/ · ai-cost/ · heating/
 ├── text-counter/ · dday/ · unit-price/ · msg-template/ · annual-leave/ · pyeong/ · freelance-tax/ · dutch-pay/
-├── cheongyak/ · career/ · subscription-audit/ · prepayment-fee/
+├── cheongyak/ · career/ · subscription-audit/ · prepayment-fee/ · broker-fee/ · amount-korean/
 └── about/ · privacy/ · contact/
 ```
 
