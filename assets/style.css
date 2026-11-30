@@ -4758,3 +4758,18 @@ html.is-modal-open body {
 .table--words th {
   word-break: break-all;
 }
+
+/* 이사 일정표 — 날짜 줄이 꺾이지 않게, 지난 항목은 흐리게 */
+#mv-plan th .cell-sub {
+  display: block;
+  white-space: nowrap;
+}
+
+table.data tbody tr.is-past th,
+table.data tbody tr.is-past td {
+  color: var(--muted);
+}
+
+table.data tbody tr.is-past th b {
+  color: var(--muted);
+}

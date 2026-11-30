@@ -3,14 +3,14 @@
   <channel>
     <title>도토리 툴즈</title>
     <link>https://vgpymw5zfv-star.github.io/</link>
-    <description>2026년 11월 기준 공식 요율로 계산하는 무료 도구 30종</description>
+    <description>2026년 11월 기준 공식 요율로 계산하는 무료 도구 32종</description>
     <language>ko</language>
-    <lastBuildDate>Sun, 29 Nov 2026 21:23:59 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 07:56:54 +0900</lastBuildDate>
     <item>
-      <title>도토리 툴즈 — 연봉·세금·생활비·고정비·전세·중개보수·청약가점 무료 도구 30종</title>
+      <title>도토리 툴즈 — 연봉·세금·생활비·야근수당·전세·이사 준비 무료 도구 32종</title>
       <link>https://vgpymw5zfv-star.github.io/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/</guid>
-      <description>2026 연봉 실수령액·최저임금 주휴수당·퇴직금·월세 세액공제·전세 vs 월세·대출 이자·중도상환수수료·부동산 중개보수·예금 이자·전기세·난방비·실업급여·단위가격·K-패스·고정비 진단·평수·청약 가점·금액 한글 변환까지 무료 도구 30종. 2026년 11월 기준 공식 요율로 브라우저에서 바로 계산하고, 입력값은 서버로 전송하지 않습니다.</description>
+      <description>2026 연봉 실수령액·최저임금 주휴수당·연장·야간·휴일 가산수당·퇴직금·월세 세액공제·전세 vs 월세·대출 이자·부동산 중개보수·예금 이자·전기세·난방비·실업급여·단위가격·K-패스·고정비 진단·이사·입주 체크리스트·청약 가점까지 무료 도구 32종. 2026년 11월 기준 공식 요율로 브라우저에서 바로 계산하고, 입력값은 서버로 전송하지 않습니다.</description>
     </item>
     <item>
       <title>중소기업 취업자 소득세 감면 90% 계산기 · 5년 경정청구 환급액 | 도토리 툴즈</title>
@@ -215,6 +215,18 @@
       <link>https://vgpymw5zfv-star.github.io/broker-fee/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/broker-fee/</guid>
       <description>공인중개사법 시행규칙 상한요율로 매매·전세·월세 중개보수와 부가세 포함 총 지급액을 계산합니다. 월세 환산(×100, 5천만 원 미만 ×70), 주거용 오피스텔 0.5%·0.4%, 상가·토지 0.9% 협의, 한도액과 협의 요율까지. 2026년 11월 기준.</description>
+    </item>
+    <item>
+      <title>연장·야간·휴일 가산수당 계산기 2026 · 1.5배·2배 (야근수당) | 도토리 툴즈</title>
+      <link>https://vgpymw5zfv-star.github.io/overtime-pay/</link>
+      <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/overtime-pay/</guid>
+      <description>월 통상임금(또는 시급)과 연장·야간·휴일 근로시간으로 2026년 근로기준법 §56 가산수당을 계산합니다. 연장 1.5배, 야간 0.5배 추가, 휴일 8시간 이내 1.5배·초과 2배, 연장 겸 야간 2배. 월 소정근로시간 209시간 환산과 5인 미만 사업장 비교까지.</description>
+    </item>
+    <item>
+      <title>이사·입주 준비 체크리스트 &amp; 일정 계산기 · 전입신고 14일·확정일자 | 도토리 툴즈</title>
+      <link>https://vgpymw5zfv-star.github.io/move-in/</link>
+      <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/move-in/</guid>
+      <description>이사일을 넣으면 전입신고(14일)·확정일자·주택 임대차 신고(계약일+30일)·우편물 전송 종료일을 날짜로 정리합니다. D-30 준비 일정, 입주 전후 체크리스트, 과태료와 수수료 기준까지. 2026년 11월 기준.</description>
     </item>
   </channel>
 </rss>

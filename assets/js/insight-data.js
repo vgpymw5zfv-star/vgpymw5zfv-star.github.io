@@ -220,5 +220,9 @@ window.DOTORI_INSIGHT = {
 ]
 ],
 "badge": "부가세 포함 총 {t:bf-total}"
+},
+"overtime-pay": {
+"parts": [],
+"badge": "통상시급 {t:ot-rate} · 가산금 {t:ot-premium}"
 }
 };
