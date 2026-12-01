@@ -443,7 +443,7 @@
       }
       if (el.exampleCaption) {
         el.exampleCaption.textContent =
-          "2026년 11월 · " + r.contractLabel + " · " + r.seasonLabel +
+          "2026년 12월 · " + r.contractLabel + " · " + r.seasonLabel +
           " 기준입니다. 기본요금 구간 점프까지 반영했습니다.";
       }
 

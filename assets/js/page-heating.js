@@ -133,7 +133,7 @@
       } else {
         out += "취사·난방 " + r.cooking.toFixed(4) + "원/MJ";
       }
-      return out + " (2026년 11월, 부가세 별도)";
+      return out + " (2026년 12월, 부가세 별도)";
     }
 
     /* ---------------- 면적 ↔ 평수 ---------------- */
@@ -419,7 +419,7 @@
           .join("");
         if (el.compareCaption) {
           el.compareCaption.textContent =
-            "2026년 11월 기준 · 부가세 별도 단가와 " + numLabel(r.mj, 1) + "MJ 사용 시 예상 청구액(부가세 포함)입니다.";
+            "2026년 12월 기준 · 부가세 별도 단가와 " + numLabel(r.mj, 1) + "MJ 사용 시 예상 청구액(부가세 포함)입니다.";
         }
         if (el.compareTableCaption) {
           el.compareTableCaption.textContent =

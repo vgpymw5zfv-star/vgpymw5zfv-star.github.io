@@ -471,7 +471,7 @@
     font(500, 20);
     ctx.fillStyle = "#8b95a1";
     ctx.textAlign = "right";
-    ctx.fillText(data.date || "2026년 11월 기준", W - PAD, y + 20);
+    ctx.fillText(data.date || "2026년 12월 기준", W - PAD, y + 20);
     ctx.textAlign = "left";
     y += 52;
     rule(y, "#e5e8eb");
