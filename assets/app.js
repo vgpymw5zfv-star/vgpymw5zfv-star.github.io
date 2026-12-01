@@ -1318,7 +1318,7 @@
   function initFilters() {
     var bar = $("[data-filter-bar]");
     if (!bar) return;
-    var chips = $$(".chip", bar);
+    var chips = $$(".tab", bar);
     var thumb = $(".tabs__thumb", bar);
     var cards = $$("[data-category]");
     var empty = $("[data-filter-empty]");
@@ -1351,18 +1351,21 @@
         text: text,
         title: h3 ? squeeze(h3.textContent) : "",
         cat: card.getAttribute("data-category") || "",
+        tabs: (card.getAttribute("data-tabs") || "").split(/\s+/).filter(Boolean),
         href: card.getAttribute("href") || ""
       };
     });
 
-    /* 카테고리별 개수 — 탭 라벨 옆 배지 */
-    var counts = { all: index.length };
+    /* 분야 탭별 개수 — 탭 라벨 옆 배지 (data-tabs 기준) */
+    var counts = {};
     index.forEach(function (item) {
-      counts[item.cat] = (counts[item.cat] || 0) + 1;
+      item.tabs.forEach(function (key) {
+        counts[key] = (counts[key] || 0) + 1;
+      });
     });
     chips.forEach(function (chip) {
-      var badge = $(".chip__count", chip);
-      var key = chip.getAttribute("data-filter") || "all";
+      var badge = $(".tab__count", chip);
+      var key = chip.getAttribute("data-filter") || "";
       if (badge) badge.textContent = String(counts[key] || 0);
     });
 
@@ -1386,7 +1389,9 @@
     }
 
     function matchCategory(item) {
-      return current === "all" || item.cat === current;
+      /* 검색어가 있으면 분야와 상관없이 32종 전체에서 찾는다 */
+      if (query) return true;
+      return item.tabs.indexOf(current) !== -1;
     }
 
     function matchQuery(item) {
@@ -1411,17 +1416,34 @@
           chip.getAttribute("data-filter") === value ? "true" : "false"
         );
       });
+      /* 제목·설명 줄을 지금 눌린 탭에 맞춰 바꾼다 */
+      var activeChip = null;
+      chips.forEach(function (chip) {
+        if (chip.getAttribute("data-filter") === value) activeChip = chip;
+      });
+      var titleEl = $("[data-tab-title]");
+      if (titleEl) {
+        titleEl.textContent = query
+          ? "‘" + query + "’ 검색 결과"
+          : activeChip
+            ? activeChip.getAttribute("data-title") || ""
+            : "도구 모음";
+      }
       if (countEl) {
-        countEl.textContent = query
-          ? "‘" + query + "’ 검색 결과 " + shown + "개"
-          : shown + "개 도구";
+        if (query) {
+          countEl.textContent = shown + "개 도구";
+        } else if (activeChip) {
+          countEl.textContent = activeChip.getAttribute("data-note") || shown + "개";
+        } else {
+          countEl.textContent = shown + "개 도구";
+        }
       }
       if (empty) {
         empty.setAttribute("data-visible", shown === 0 ? "true" : "false");
         if (shown === 0) {
           empty.textContent = query
             ? "‘" + query + "’에 맞는 도구를 찾지 못했습니다. 다른 단어로 찾아보세요."
-            : "해당 카테고리의 도구가 아직 없습니다.";
+            : "해당 분야의 도구가 아직 없습니다.";
         }
       }
       if (featured) featured.hidden = !(value === "all" && !query);
@@ -1441,7 +1463,7 @@
       }
 
       placeThumb();
-      if (!typing && (value !== "all" || query)) {
+      if (!typing && (value !== (chips[0] && chips[0].getAttribute("data-filter")) || query)) {
         var active = null;
         chips.forEach(function (chip) {
           if (chip.getAttribute("aria-pressed") === "true") active = chip;
@@ -1673,17 +1695,28 @@
       document.fonts.ready.then(placeThumb);
     }
 
-    /* 헤더 '전체 도구'의 카테고리를 누르면 index.html?cat=절세#tools 로 들어온다 */
-    var startValue = "all";
+    /* 헤더 '전체 도구'의 카테고리를 누르면 index.html?cat=절세#tools 로 들어온다.
+       헤더 카테고리(절세·생활비·주거·교통·구독·문서·일정)를 홈 분야 탭 키로 옮긴다. */
+    var CAT_TO_TAB = {
+      "절세": "세금",
+      "생활비": "생활비",
+      "주거": "주거",
+      "교통": "교통구독",
+      "구독": "교통구독",
+      "문서·일정": "문서",
+      "문서": "문서"
+    };
+    var startValue = chips[0] ? chips[0].getAttribute("data-filter") : "";
     try {
       var wantCat = new URLSearchParams(window.location.search).get("cat");
-      if (wantCat) {
+      var wantTab = wantCat ? CAT_TO_TAB[wantCat] || wantCat : "";
+      if (wantTab) {
         chips.forEach(function (chip) {
-          if (chip.getAttribute("data-filter") === wantCat) startValue = wantCat;
+          if (chip.getAttribute("data-filter") === wantTab) startValue = wantTab;
         });
       }
     } catch (e) {
-      /* URLSearchParams 미지원 브라우저는 전체 탭으로 */
+      /* URLSearchParams 미지원 브라우저는 기본(인기) 탭으로 */
     }
     current = startValue;
     paint(startValue);
