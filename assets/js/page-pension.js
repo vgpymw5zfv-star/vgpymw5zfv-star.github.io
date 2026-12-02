@@ -237,6 +237,8 @@
     }
     bindThousands(el.b);
     bindThousands(el.a);
+    if (el.b) el.b.value = D.comma(D.num(el.b.value, 3000000, 0, 1e9));
+    if (el.a) el.a.value = D.comma(D.num(el.a.value, D.A_2026, 0, 1e9));
     if (el.spouse) el.spouse.addEventListener("change", paint);
 
     if (el.timing) {
