@@ -4774,6 +4774,17 @@ table.data tbody tr.is-past th b {
   color: var(--muted);
 }
 
+/* 현재 입력값이 해당하는 행 표시 (카드 소득공제·국민연금 가입기간 표) */
+table.data tbody tr.is-current th,
+table.data tbody tr.is-current td {
+  background: #F2F7FF;
+}
+
+table.data tbody tr.is-current th {
+  color: var(--ink);
+  font-weight: 700;
+}
+
 /* ---------- 홈 분야 탭 · 도구 타일 (탭 전환형 홈) ---------- */
 
 .tools {

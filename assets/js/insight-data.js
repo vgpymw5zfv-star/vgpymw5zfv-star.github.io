@@ -224,5 +224,22 @@ window.DOTORI_INSIGHT = {
 "overtime-pay": {
 "parts": [],
 "badge": "통상시급 {t:ot-rate} · 가산금 {t:ot-premium}"
+},
+"card-deduction": {
+"parts": [
+[
+"소득공제",
+"cd-deduction"
+],
+[
+"공제 못 받은 사용액",
+"cd-no-deduction"
+]
+],
+"badge": "쓴 돈의 {pct}%가 공제"
+},
+"pension": {
+"parts": [],
+"badge": "소득대체율 {t:pn-replacement} · {t:pn-start}부터"
 }
 };

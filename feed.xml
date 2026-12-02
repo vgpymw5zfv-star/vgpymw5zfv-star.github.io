@@ -3,14 +3,14 @@
   <channel>
     <title>도토리 툴즈</title>
     <link>https://vgpymw5zfv-star.github.io/</link>
-    <description>2026년 12월 기준 공식 요율로 계산하는 무료 도구 32종</description>
+    <description>2026년 12월 기준 공식 요율로 계산하는 무료 도구 34종</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 01 Dec 2026 09:36:28 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 15:55:48 +0900</lastBuildDate>
     <item>
-      <title>도토리 툴즈 — 연봉·세금·생활비·야근수당·전세·이사 준비 무료 도구 32종</title>
+      <title>도토리 툴즈 — 연봉·세금·생활비·카드 공제·국민연금·전세·이사 준비 무료 도구 34종</title>
       <link>https://vgpymw5zfv-star.github.io/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/</guid>
-      <description>2026 연봉 실수령액·최저임금 주휴수당·연장·야간·휴일 가산수당·퇴직금·월세 세액공제·전세 vs 월세·대출 이자·부동산 중개보수·예금 이자·전기세·난방비·실업급여·단위가격·K-패스·고정비 진단·이사·입주 체크리스트·청약 가점까지 무료 도구 32종. 2026년 12월 기준 공식 요율로 브라우저에서 바로 계산하고, 입력값은 서버로 전송하지 않습니다.</description>
+      <description>2026 연봉 실수령액·최저임금 주휴수당·연장·야간·휴일 가산수당·퇴직금·월세 세액공제·신용카드 소득공제·국민연금 예상 수령액·전세 vs 월세·대출 이자·부동산 중개보수·예금 이자·전기세·난방비·실업급여·단위가격·K-패스·고정비 진단·이사·입주 체크리스트·청약 가점까지 무료 도구 34종. 2026년 12월 기준 공식 요율로 브라우저에서 바로 계산하고, 입력값은 서버로 전송하지 않습니다.</description>
     </item>
     <item>
       <title>중소기업 취업자 소득세 감면 90% 계산기 · 5년 경정청구 환급액 | 도토리 툴즈</title>
@@ -106,7 +106,7 @@
       <title>사이트맵 · 전체 페이지 한눈에 | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/sitemap/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/sitemap/</guid>
-      <description>도토리 툴즈의 모든 페이지를 한 곳에서 확인하세요. 계산기 23종·체크리스트 3종·문서·일정 도구 6종과 운영 소개, 개인정보처리방침, 문의 페이지, 검색엔진용 sitemap.xml·robots.txt 안내까지 정리했습니다.</description>
+      <description>도토리 툴즈의 모든 페이지를 한 곳에서 확인하세요. 계산기 25종·체크리스트 3종·문서·일정 도구 6종과 운영 소개, 개인정보처리방침, 문의 페이지, 검색엔진용 sitemap.xml·robots.txt 안내까지 정리했습니다.</description>
     </item>
     <item>
       <title>전세·월세 안전 계약 체크리스트 &amp; 특약 복사기 | 도토리 툴즈</title>
@@ -227,6 +227,18 @@
       <link>https://vgpymw5zfv-star.github.io/move-in/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/move-in/</guid>
       <description>이사일을 넣으면 전입신고(14일)·확정일자·주택 임대차 신고(계약일+30일)·우편물 전송 종료일을 날짜로 정리합니다. D-30 준비 일정, 입주 전후 체크리스트, 과태료와 수수료 기준까지. 2026년 12월 기준.</description>
+    </item>
+    <item>
+      <title>신용카드·체크카드 소득공제 계산기 2026 연말정산 · 300만 한도 | 도토리 툴즈</title>
+      <link>https://vgpymw5zfv-star.github.io/card-deduction/</link>
+      <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/card-deduction/</guid>
+      <description>총급여와 신용카드·체크카드·현금영수증·전통시장·대중교통 사용액으로 2026년 귀속 연말정산 소득공제액과 예상 절세액을 계산합니다. 최저사용금액 총급여 25%, 공제율 신용 15%·체크 30%·전통시장·대중교통 40%, 기본한도 300만·250만 원과 자녀 가산까지.</description>
+    </item>
+    <item>
+      <title>국민연금 예상 수령액 계산기 2026 · 조기·연기 수령액 비교 | 도토리 툴즈</title>
+      <link>https://vgpymw5zfv-star.github.io/pension/</link>
+      <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/pension/</guid>
+      <description>출생연도·가입기간·평균소득(B값)으로 2026년 A값 3,193,511원과 비례상수 1.29를 적용한 국민연금 노령연금 예상 수령액을 계산합니다. 가입기간 지급률, 부양가족연금, 조기 5년 70%·연기 5년 136%와 손익분기 나이까지.</description>
     </item>
   </channel>
 </rss>
