@@ -3,6 +3,7 @@
   "use strict";
   var UI = window.DotoriUI;
   var Core = window.DotoriCore;
+  var K = window.DotoriKit;
   var Housing = window.DotoriHousing;
   if (!UI || !Core || !Housing) return;
 
@@ -207,7 +208,42 @@
           .join("");
       }
 
+      renderWhy(r);
+
       if (window.DotoriNotifyResize) window.DotoriNotifyResize();
+    }
+
+    /* K0-4 산출 근거 — 공식 → 대입 → 결과 */
+    function renderWhy(r) {
+      if (!K) return;
+      var box = document.getElementById("housing-why");
+      if (!box) return;
+      var steps = [
+        {
+          label: "전세 월 주거비",
+          expr: "대출이자 " + won(r.jeonseInterest) + " + 자기자본 기회비용 " + won(r.jeonseOpp),
+          value: won(r.jeonseCost)
+        },
+        {
+          label: "월세 월 주거비",
+          expr:
+            "대출이자 " + won(r.wolseInterest) + " + 기회비용 " + won(r.wolseOpp) +
+            " + 월세 " + won(r.wolseMan * 10000) + " + 관리비 차이 " + won(r.maintDiffMan * 10000) +
+            " − 세액공제 " + won(r.creditMonthly),
+          value: won(r.wolseCost)
+        },
+        {
+          label: "월 차이 · 2년 총액",
+          expr: "전세 − 월세 = " + won(r.jeonseCost - r.wolseCost) + " (음수면 월세가 유리)",
+          value: won(r.gap) + " · 2년 " + won(r.total24)
+        },
+        {
+          label: "손익분기 월세",
+          expr: "월세 비용이 전세 비용과 같아지는 임대료 (세액공제 반영)",
+          value: won(r.breakEvenWolse)
+        }
+      ];
+      box.innerHTML = K.why(steps, { note: "대출 금리 " + r.loanRatePercent + "%, 기회비용 수익률 " + r.returnPercent + "%로 계산했습니다. 보증금 반환 위험·보증료는 반영하지 않았습니다." });
     }
 
     UI.onInput(

@@ -3,6 +3,7 @@
   "use strict";
   var UI = window.DotoriUI;
   var Core = window.DotoriCore;
+  var K = window.DotoriKit;
   var H = window.DotoriHeating;
   if (!UI || !Core || !H) return;
 
@@ -388,8 +389,58 @@
           .join("");
       }
 
+      renderWhy(r);
       renderCompare(r);
       if (window.DotoriNotifyResize) window.DotoriNotifyResize();
+    }
+
+    /* K0-4 산출 근거 — 공식 → 대입 → 결과 */
+    function renderWhy(r) {
+      if (!K) return;
+      var box = document.getElementById("heat-why");
+      if (!box) return;
+      var usage =
+        r.type === "gas"
+          ? Core.comma(r.mj) + "MJ" + (r.mode === "m3" ? " (검침량 × 계수)" : "")
+          : Core.comma(r.mcal) + "Mcal (" + Core.comma(r.kwh) + "kWh)";
+      var steps = [
+        {
+          label: "사용량",
+          expr: r.type === "gas" ? "도시가스 · " + r.regionLabel : "지역난방 · " + (r.plan === "single" ? "단일요금" : "계절별"),
+          value: usage
+        },
+        {
+          label: "기본요금",
+          expr: r.type === "gas" ? "주택용 기본요금" : "면적 기준 기본요금",
+          value: Core.won(r.base)
+        },
+        {
+          label: "사용열량 요금",
+          expr:
+            r.type === "gas" && r.splitApplies
+              ? "취사 516MJ까지 " + r.cookingRate.toFixed(4) + "원/MJ · 초과분 " + r.heatingRate.toFixed(4) + "원/MJ"
+              : "사용열량 × 단가",
+          value: Core.won(r.energy)
+        },
+        {
+          label: "부가세 10%",
+          expr: "(기본요금 + 사용열량 요금) × 10% (10원 미만 절사)",
+          value: Core.won(r.vat)
+        },
+        {
+          label: "이번 달 청구액",
+          expr: "공식 요금표 기준 합계",
+          value: Core.won(r.total)
+        }
+      ];
+      if (r.winterTotal) {
+        steps.push({
+          label: "겨울 4개월 예상",
+          expr: "현재 사용량이 11~2월에도 같다고 가정",
+          value: Core.won(r.winterTotal)
+        });
+      }
+      box.innerHTML = K.why(steps, { note: "2026년 12월 기준 공급사 주택용 요금표. 공용 배분·배관 손실은 반영하지 않았습니다." });
     }
 
     /* 지역별·요금제별 비교표 */

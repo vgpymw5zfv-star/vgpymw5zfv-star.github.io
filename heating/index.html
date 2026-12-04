@@ -7,6 +7,12 @@
 <meta name="description" content="2026년 12월 기준 도시가스 주택용(서울 22.5268·경기 22.6226·인천 22.5084원/MJ)과 한국지역난방공사 요금(52.40원/㎡·112.32원/Mcal)으로 이번 달 난방비와 겨울 4개월 예상액을 계산합니다. 사용열량(MJ·Mcal)·계량기(㎥)·평수 입력 지원.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#F9FAFB">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="도토리랩">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<meta name="format-detection" content="telephone=no">
 <meta name="google-site-verification" content="_dxc0C2kiFi1gcrJOmOw2CYSbvuWM6zPb_HV6ua8Irc">
 <meta name="naver-site-verification" content="8cae25a2a99bf6fc06dd7b48bcecf8f519ab032f">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -148,7 +154,7 @@
 }
 </script>
 </head>
-<body>
+<body data-slug="heating">
   <a class="skip-link" href="#main">본문 바로가기</a>
   <header class="site-header">
     <div class="container site-header__inner">
@@ -385,6 +391,7 @@
 
         <div class="result-col">
           <div class="result-card" aria-live="polite">
+            <p class="result-empty" data-result-empty hidden aria-live="polite"></p>
             <p class="result-card__label" id="heat-hero-label">이번 달 예상 난방비</p>
             <p class="result-value"><span id="heat-total">0</span><small>원</small></p>
             <p class="result-sub" id="heat-sub">도시가스 1,000MJ · 서울</p>
@@ -418,6 +425,7 @@
               </div>
             </dl>
             <p class="result-note" id="heat-result-note">서울도시가스 기준 · 기본요금 + 사용열량 × 단가 + 부가세 10% (10원 미만 절사)</p>
+            <div id="heat-why" data-why-block></div>
           </div>
 
           <div class="summary">
@@ -446,6 +454,21 @@
           <div id="heat-warnings" class="stack"></div>
         </div>
       </div>
+
+      <section class="share-bar" data-share-block aria-labelledby="share-title-heating">
+        <div class="share-bar__head">
+          <h2 id="share-title-heating">결과 저장 · 공유</h2>
+          <p>입력값은 링크에만 담깁니다. 서버로 전송하지 않습니다.</p>
+        </div>
+        <div class="share-bar__actions">
+          <button type="button" class="btn-ghost" data-share-action="link">결과 링크 복사</button>
+          <button type="button" class="btn-ghost" data-share-action="summary">요약 복사</button>
+          <button type="button" class="btn-ghost" data-share-action="png">결과 카드 PNG</button>
+          <button type="button" class="btn-ghost" data-share-action="native">카톡·SNS 공유</button>
+        </div>
+        <p class="share-bar__status" role="status" data-share-status></p>
+        <p class="share-bar__note">‘겨울 난방비’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
+      </section>
 
       <div class="ads-slot" data-slot="top" hidden></div>
 
@@ -669,9 +692,12 @@
   <script src="../assets/js/search-index.js"></script>
   <script src="../assets/app.js"></script>
   <script src="../assets/js/dotori-core.js"></script>
+  <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/heating.js"></script>
   <script src="../assets/js/page-heating.js"></script>
   <script src="../assets/js/insight-data.js"></script>
   <script src="../assets/js/result-insight.js"></script>
+  <script src="../assets/js/dotori-share.js"></script>
+  <script src="../assets/js/dotori-pwa.js"></script>
 </body>
 </html>

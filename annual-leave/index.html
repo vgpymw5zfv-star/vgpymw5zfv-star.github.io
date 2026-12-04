@@ -7,6 +7,12 @@
 <meta name="description" content="입사일과 기준일로 2026년 근로기준법 기준 연차 일수(1년 미만 최대 11일·1년 15일·2년마다 1일 가산 최대 25일)와 사용기한을 계산하고, 월 통상임금으로 1일 통상임금과 미사용 연차수당을 구합니다.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#F9FAFB">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="도토리랩">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<meta name="format-detection" content="telephone=no">
 <meta name="google-site-verification" content="_dxc0C2kiFi1gcrJOmOw2CYSbvuWM6zPb_HV6ua8Irc">
 <meta name="naver-site-verification" content="8cae25a2a99bf6fc06dd7b48bcecf8f519ab032f">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -148,7 +154,7 @@
 }
 </script>
 </head>
-<body>
+<body data-slug="annual-leave">
   <a class="skip-link" href="#main">본문 바로가기</a>
   <header class="site-header">
     <div class="container site-header__inner">
@@ -263,6 +269,7 @@
 
         <div class="result-col">
           <div class="result-card" aria-live="polite">
+            <p class="result-empty" data-result-empty hidden aria-live="polite"></p>
             <p class="result-card__label">이번 연차 연도 발생 연차</p>
             <p class="result-value"><span id="al-days">—</span></p>
             <p class="result-sub" id="al-days-sub">입사일과 기준일을 넣으면 연차 일수를 계산합니다.</p>
@@ -309,6 +316,21 @@
           </div>
         </div>
       </div>
+
+      <section class="share-bar" data-share-block aria-labelledby="share-title-annual-leave">
+        <div class="share-bar__head">
+          <h2 id="share-title-annual-leave">결과 저장 · 공유</h2>
+          <p>입력값은 링크에만 담깁니다. 서버로 전송하지 않습니다.</p>
+        </div>
+        <div class="share-bar__actions">
+          <button type="button" class="btn-ghost" data-share-action="link">결과 링크 복사</button>
+          <button type="button" class="btn-ghost" data-share-action="summary">요약 복사</button>
+          <button type="button" class="btn-ghost" data-share-action="png">결과 카드 PNG</button>
+          <button type="button" class="btn-ghost" data-share-action="native">카톡·SNS 공유</button>
+        </div>
+        <p class="share-bar__status" role="status" data-share-status></p>
+        <p class="share-bar__note">‘연차 일수·연차수당’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
+      </section>
 
       <div class="ads-slot" data-slot="top" hidden></div>
 
@@ -621,9 +643,12 @@
   <script src="../assets/js/search-index.js"></script>
   <script src="../assets/app.js"></script>
   <script src="../assets/js/dotori-core.js"></script>
+  <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/annual-leave.js"></script>
   <script src="../assets/js/page-annual-leave.js"></script>
   <script src="../assets/js/insight-data.js"></script>
   <script src="../assets/js/result-insight.js"></script>
+  <script src="../assets/js/dotori-share.js"></script>
+  <script src="../assets/js/dotori-pwa.js"></script>
 </body>
 </html>

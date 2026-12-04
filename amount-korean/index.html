@@ -7,6 +7,12 @@
 <meta name="description" content="숫자 금액을 계약서에 그대로 옮길 '일금 일억이천만원정' 꼴과 읽는 말, 숫자+단위, 한자 갖은자, 공문서 표기로 바꿉니다. 한글·한자로 적힌 금액을 숫자로 되돌리는 역변환까지. 입력값은 브라우저에서만 처리합니다.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#F9FAFB">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="도토리랩">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<meta name="format-detection" content="telephone=no">
 <meta name="google-site-verification" content="_dxc0C2kiFi1gcrJOmOw2CYSbvuWM6zPb_HV6ua8Irc">
 <meta name="naver-site-verification" content="8cae25a2a99bf6fc06dd7b48bcecf8f519ab032f">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -148,7 +154,7 @@
 }
 </script>
 </head>
-<body>
+<body data-slug="amount-korean">
   <a class="skip-link" href="#main">본문 바로가기</a>
   <header class="site-header">
     <div class="container site-header__inner">
@@ -235,6 +241,7 @@
 
         <div class="result-col">
           <div class="result-card" aria-live="polite">
+            <p class="result-empty" data-result-empty hidden aria-live="polite"></p>
             <p class="result-card__label">계약서 표기</p>
             <p class="result-value"><span id="ak-contract">—</span></p>
             <p class="result-sub">숫자와 나란히 적어 두면 서로를 검증하는 장치가 됩니다.</p>
@@ -281,6 +288,21 @@
           </div>
         </div>
       </div>
+
+      <section class="share-bar" data-share-block aria-labelledby="share-title-amount-korean">
+        <div class="share-bar__head">
+          <h2 id="share-title-amount-korean">결과 저장 · 공유</h2>
+          <p>입력값은 링크에만 담깁니다. 서버로 전송하지 않습니다.</p>
+        </div>
+        <div class="share-bar__actions">
+          <button type="button" class="btn-ghost" data-share-action="link">결과 링크 복사</button>
+          <button type="button" class="btn-ghost" data-share-action="summary">요약 복사</button>
+          <button type="button" class="btn-ghost" data-share-action="png">결과 카드 PNG</button>
+          <button type="button" class="btn-ghost" data-share-action="native">카톡·SNS 공유</button>
+        </div>
+        <p class="share-bar__status" role="status" data-share-status></p>
+        <p class="share-bar__note">‘금액 한글 변환’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
+      </section>
 
       <section class="section" aria-labelledby="ak-rev-title">
         <div class="section-head">
@@ -541,9 +563,12 @@
   <script src="../assets/js/search-index.js"></script>
   <script src="../assets/app.js"></script>
   <script src="../assets/js/dotori-core.js"></script>
+  <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/amount-korean.js"></script>
   <script src="../assets/js/page-amount-korean.js"></script>
   <script src="../assets/js/insight-data.js"></script>
   <script src="../assets/js/result-insight.js"></script>
+  <script src="../assets/js/dotori-share.js"></script>
+  <script src="../assets/js/dotori-pwa.js"></script>
 </body>
 </html>

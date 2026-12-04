@@ -7,6 +7,12 @@
 <meta name="description" content="출생연도·가입기간·평균소득(B값)으로 2026년 A값 3,193,511원과 비례상수 1.29를 적용한 국민연금 노령연금 예상 수령액을 계산합니다. 가입기간 지급률, 부양가족연금, 조기 5년 70%·연기 5년 136%와 손익분기 나이까지.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#F9FAFB">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="도토리랩">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<meta name="format-detection" content="telephone=no">
 <meta name="google-site-verification" content="_dxc0C2kiFi1gcrJOmOw2CYSbvuWM6zPb_HV6ua8Irc">
 <meta name="naver-site-verification" content="8cae25a2a99bf6fc06dd7b48bcecf8f519ab032f">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -156,7 +162,7 @@
 }
 </script>
 </head>
-<body>
+<body data-slug="pension">
   <a class="skip-link" href="#main">본문 바로가기</a>
   <header class="site-header">
     <div class="container site-header__inner">
@@ -305,6 +311,7 @@
 
         <div class="result-col">
           <div class="result-card" aria-live="polite">
+            <p class="result-empty" data-result-empty hidden aria-live="polite"></p>
             <p class="result-card__label">예상 월 연금액</p>
             <p class="result-value"><span id="pn-monthly">—</span></p>
             <p class="result-sub" id="pn-sub">정상 수령 시 월액이 먼저 나옵니다.</p>
@@ -356,6 +363,21 @@
           </div>
         </div>
       </div>
+
+      <section class="share-bar" data-share-block aria-labelledby="share-title-pension">
+        <div class="share-bar__head">
+          <h2 id="share-title-pension">결과 저장 · 공유</h2>
+          <p>입력값은 링크에만 담깁니다. 서버로 전송하지 않습니다.</p>
+        </div>
+        <div class="share-bar__actions">
+          <button type="button" class="btn-ghost" data-share-action="link">결과 링크 복사</button>
+          <button type="button" class="btn-ghost" data-share-action="summary">요약 복사</button>
+          <button type="button" class="btn-ghost" data-share-action="png">결과 카드 PNG</button>
+          <button type="button" class="btn-ghost" data-share-action="native">카톡·SNS 공유</button>
+        </div>
+        <p class="share-bar__status" role="status" data-share-status></p>
+        <p class="share-bar__note">‘국민연금 예상 수령액’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
+      </section>
 
       <div class="ads-slot" data-slot="top" hidden></div>
 
@@ -631,9 +653,12 @@
   <script src="../assets/js/search-index.js"></script>
   <script src="../assets/app.js"></script>
   <script src="../assets/js/dotori-core.js"></script>
+  <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/pension.js"></script>
   <script src="../assets/js/page-pension.js"></script>
   <script src="../assets/js/insight-data.js"></script>
   <script src="../assets/js/result-insight.js"></script>
+  <script src="../assets/js/dotori-share.js"></script>
+  <script src="../assets/js/dotori-pwa.js"></script>
 </body>
 </html>

@@ -7,6 +7,12 @@
 <meta name="description" content="2026 연봉 실수령액·최저임금 주휴수당·연장·야간·휴일 가산수당·퇴직금·연말정산 공제·신용카드 소득공제·국민연금·전세 vs 월세·대출 이자·청약 가점·스드메 추가금 탐지기·전기세·난방비·실업급여·K-패스·고정비 진단·이사 체크리스트까지 무료 도구 35종. 결혼·월급·전세·고정비 4상황 묶음으로 2026년 12월 공식 요율 그대로 브라우저에서 바로 계산하고, 입력값은 서버로 전송하지 않습니다.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#F9FAFB">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="도토리랩">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="format-detection" content="telephone=no">
 <meta name="google-site-verification" content="_dxc0C2kiFi1gcrJOmOw2CYSbvuWM6zPb_HV6ua8Irc">
 <meta name="naver-site-verification" content="8cae25a2a99bf6fc06dd7b48bcecf8f519ab032f">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -303,7 +309,7 @@
 }
 </script>
 </head>
-<body>
+<body data-slug="home">
   <a class="skip-link" href="#main">본문 바로가기</a>
   <header class="site-header">
     <div class="container site-header__inner">
@@ -348,6 +354,8 @@
               <li><a href="heating/">겨울 난방비 <span class="home-v3-now-meta">12월</span></a></li>
             </ul>
           </div>
+
+          <div class="recent-tools" data-recent-tools hidden></div>
         </section>
 
         <section class="home-v3-section" id="situations" aria-labelledby="home-v3-situations-title">
@@ -509,5 +517,7 @@
   <script src="assets/site-config.js"></script>
   <script src="assets/js/search-index.js"></script>
   <script src="assets/app.js"></script>
+  <script src="assets/js/dotori-share.js"></script>
+  <script src="assets/js/dotori-pwa.js"></script>
 </body>
 </html>

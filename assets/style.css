@@ -5978,3 +5978,444 @@ table.data tbody tr.is-current th {
     text-align: right;
   }
 }
+
+/* ==========================================================================
+   배치 0.5 — 공통 성장 기반
+   K0 빈 상태 · K5 공유 바 · K9-4 산출 근거 · K9-7 최근 도구 · K8-3 설치 안내
+   ========================================================================== */
+
+/* ---------- K0 빈 상태 ---------- */
+
+.result-empty {
+  display: none;
+  margin: 14px 0 0;
+  padding: 18px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface-2);
+  color: var(--sub);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: -0.012em;
+}
+
+.result-empty::before {
+  content: "i";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 800;
+  vertical-align: 1px;
+}
+
+body.calc-empty .result-card > *:not(.result-empty) {
+  display: none !important;
+}
+
+body.calc-empty .result-card > .result-empty {
+  display: block;
+}
+
+body.calc-empty .result-col .summary,
+body.calc-empty .result-col .result-insight,
+body.calc-empty .result-col .stack,
+body.calc-empty .result-col [data-why-block] {
+  display: none !important;
+}
+
+body.calc-empty .share-bar [data-share-action] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- K0 산출 근거 ---------- */
+
+.why {
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.why > summary {
+  padding: 13px 16px;
+  color: var(--sub);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.why > summary::-webkit-details-marker {
+  display: none;
+}
+
+.why > summary::after {
+  content: "＋";
+  float: right;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.why[open] > summary::after {
+  content: "－";
+}
+
+.why table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.why th,
+.why td {
+  padding: 9px 16px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.why th {
+  width: 34%;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.why td {
+  color: var(--ink);
+}
+
+.why__expr {
+  display: block;
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+}
+
+.why__value {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.why__note {
+  padding: 10px 16px 14px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+/* ---------- K5 공유 바 ---------- */
+
+.share-bar {
+  margin: 22px 0 8px;
+  padding: 20px 22px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.share-bar__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.share-bar__head h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.share-bar__head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.share-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.share-bar__actions .btn-ghost {
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--sub);
+  font-size: 13.5px;
+}
+
+.share-bar__actions .btn-ghost:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.share-bar__status {
+  min-height: 0;
+  margin: 0;
+  color: var(--green);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.share-bar__status.is-on {
+  margin-top: 10px;
+}
+
+.share-bar__note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+body.embed-mode .share-bar,
+body.embed-mode .recent-bar,
+body.embed-mode .pwa-install {
+  display: none !important;
+}
+
+/* ---------- K9-7 최근 본 도구 ---------- */
+
+.recent-tools {
+  margin: 14px 0 0;
+}
+
+.recent-tools__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.recent-tools__label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.recent-tools__clear {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.recent-tools__list,
+.recent-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.recent-tools__item {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.recent-tools__item:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.recent-bar {
+  align-items: center;
+  margin: 0 0 14px;
+}
+
+.recent-bar__label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ---------- K8-3 홈 화면 추가 안내 ---------- */
+
+.pwa-install {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(460px, calc(100vw - 24px));
+  padding: 14px 14px 14px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+  transform: translateX(-50%);
+  animation: pwaIn 0.22s ease-out;
+}
+
+@keyframes pwaIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.pwa-install__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pwa-install__title {
+  margin: 0;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.pwa-install__desc {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.pwa-install__btn {
+  flex: none;
+  height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pwa-install__close {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--sub);
+  font-size: 18px;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pwa-install {
+    animation: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .share-bar {
+    padding: 16px 16px 14px;
+  }
+
+  .share-bar__actions .btn-ghost {
+    flex: 1 1 calc(50% - 4px);
+    justify-content: center;
+    height: 44px;
+  }
+
+  .recent-tools__item {
+    height: 38px;
+  }
+
+  .pwa-install {
+    padding: 12px 10px 12px 14px;
+    gap: 8px;
+  }
+}
+
+/* K0 경계값 인라인 안내 */
+.field-clamp {
+  display: block;
+  margin-top: 6px;
+  color: var(--warn);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.field-clamp::before {
+  content: "!";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: 10px;
+  font-weight: 800;
+  vertical-align: 1px;
+}
+
+.result-empty__text {
+  display: block;
+}
+
+.result-empty__demo {
+  margin-top: 12px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.result-empty__demo:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+/* 빈 상태에서는 결과 카드만 남기고 파생 블록(요약·표·경과 안내)을 숨긴다 */
+body.calc-empty .result-col > *:not(.result-card) {
+  display: none !important;
+}

@@ -7,6 +7,12 @@
 <meta name="description" content="2026년 한국전력 주택용 저압(120/214.6/307.3원)과 고압(105/174/242.3원) 누진제를 평수·전용면적·가전별로 계산합니다. 하계 300/450kWh 구간, 슈퍼유저, 기후환경요금·연료비조정요금·부가세·전력산업기반기금 2.7%까지 반영.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#F9FAFB">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="도토리랩">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<meta name="format-detection" content="telephone=no">
 <meta name="google-site-verification" content="_dxc0C2kiFi1gcrJOmOw2CYSbvuWM6zPb_HV6ua8Irc">
 <meta name="naver-site-verification" content="8cae25a2a99bf6fc06dd7b48bcecf8f519ab032f">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -148,7 +154,7 @@
 }
 </script>
 </head>
-<body>
+<body data-slug="electricity">
   <a class="skip-link" href="#main">본문 바로가기</a>
   <header class="site-header">
     <div class="container site-header__inner">
@@ -361,6 +367,7 @@
 
         <div class="result-col">
           <div class="result-card" aria-live="polite">
+            <p class="result-empty" data-result-empty hidden aria-live="polite"></p>
             <p class="result-card__label" id="elec-hero-label">이번 달 예상 전기요금</p>
             <p class="result-value"><span id="elec-extra">0</span><small>원</small></p>
             <p class="result-sub" id="elec-sub">총 200kWh · 1구간</p>
@@ -393,6 +400,7 @@
               </div>
             </dl>
             <p class="result-note" id="elec-result-note">주택용 저압 · 일반(3~6·9~12월) 기준 · 기본요금 + 전력량요금 + 기후환경요금 9원 + 연료비조정요금 5원 + 부가세 10% + 전력산업기반기금 2.7%</p>
+            <div id="elec-why" data-why-block></div>
           </div>
 
           <div class="summary">
@@ -419,6 +427,21 @@
           <div id="elec-warnings" class="stack"></div>
         </div>
       </div>
+
+      <section class="share-bar" data-share-block aria-labelledby="share-title-electricity">
+        <div class="share-bar__head">
+          <h2 id="share-title-electricity">결과 저장 · 공유</h2>
+          <p>입력값은 링크에만 담깁니다. 서버로 전송하지 않습니다.</p>
+        </div>
+        <div class="share-bar__actions">
+          <button type="button" class="btn-ghost" data-share-action="link">결과 링크 복사</button>
+          <button type="button" class="btn-ghost" data-share-action="summary">요약 복사</button>
+          <button type="button" class="btn-ghost" data-share-action="png">결과 카드 PNG</button>
+          <button type="button" class="btn-ghost" data-share-action="native">카톡·SNS 공유</button>
+        </div>
+        <p class="share-bar__status" role="status" data-share-status></p>
+        <p class="share-bar__note">‘우리집 전기세·누진제’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
+      </section>
 
       <div class="ads-slot" data-slot="top" hidden></div>
 
@@ -680,9 +703,12 @@
   <script src="../assets/js/search-index.js"></script>
   <script src="../assets/app.js"></script>
   <script src="../assets/js/dotori-core.js"></script>
+  <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/electricity.js"></script>
   <script src="../assets/js/page-elec.js"></script>
   <script src="../assets/js/insight-data.js"></script>
   <script src="../assets/js/result-insight.js"></script>
+  <script src="../assets/js/dotori-share.js"></script>
+  <script src="../assets/js/dotori-pwa.js"></script>
 </body>
 </html>

@@ -3,6 +3,7 @@
   "use strict";
   var UI = window.DotoriUI;
   var Core = window.DotoriCore;
+  var K = window.DotoriKit;
   var Elec = window.DotoriElec;
   if (!UI || !Core || !Elec) return;
 
@@ -336,8 +337,49 @@
           .join("");
       }
 
+      renderWhy(result);
       renderExamples(result);
       if (window.DotoriNotifyResize) window.DotoriNotifyResize();
+    }
+
+    /* K0-4 산출 근거 — 공식 → 대입 → 결과 */
+    function renderWhy(result) {
+      if (!K) return;
+      var box = document.getElementById("elec-why");
+      if (!box) return;
+      var b = result.after ? result.after : result;
+      var steps = [
+        {
+          label: "기본요금 + 전력량요금",
+          expr:
+            "기본 " + Core.comma(b.base) + "원 + 사용 " + Core.comma(b.kwh) +
+            "kWh × " + (b.parts && b.parts.length ? "구간별 단가 " + b.parts.map(function (p) { return p.kwh + "kWh×" + p.rate + "원"; }).join(" + ") : ""),
+          value: Core.won(b.energy + b.base)
+        },
+        {
+          label: "기후환경요금 + 연료비조정요금",
+          expr: "사용량 × 9원 + 사용량 × 5원",
+          value: Core.won(b.climate + b.fuel)
+        },
+        {
+          label: "부가세 · 전력산업기반기금",
+          expr: "10% + 2.7% (10원 미만 절사)",
+          value: Core.won(b.vat + b.fund)
+        },
+        {
+          label: "이번 달 청구액",
+          expr: b.contractLabel + " · " + b.seasonLabel + " · " + b.tierLabel,
+          value: Core.won(b.total)
+        }
+      ];
+      if (result.extraBill) {
+        steps.push({
+          label: "추가 사용분 영향",
+          expr: "입력하신 가전·시간 사용분 " + Core.comma(result.extraKwh) + "kWh",
+          value: "+" + Core.won(result.extraBill)
+        });
+      }
+      box.innerHTML = K.why(steps, { note: "2026년 12월 한국전력 주택용 요금표. 복지할인·TV수신료·공용 전기료는 반영하지 않았습니다." });
     }
 
     /* 면적 칩 */

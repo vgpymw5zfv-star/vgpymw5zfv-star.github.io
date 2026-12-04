@@ -3,6 +3,7 @@
   "use strict";
   var UI = window.DotoriUI;
   var Core = window.DotoriCore;
+  var K = window.DotoriKit;
   var Un = window.DotoriUnemployment;
   if (!UI || !Core || !Un) return;
 
@@ -61,7 +62,45 @@
           .join("");
       }
 
+      renderWhy(r);
+
       if (window.DotoriNotifyResize) window.DotoriNotifyResize();
+    }
+
+    /* K0-4 산출 근거 — 공식 → 대입 → 결과 */
+    function renderWhy(r) {
+      if (!K) return;
+      var box = document.getElementById("un-why");
+      if (!box) return;
+      var applied = { cap: "상한액 적용", floor: "하한액 적용", normal: "평균임금 60% 적용" }[r.applied] || "";
+      var steps = [
+        {
+          label: "1일 평균임금",
+          expr: "(월 임금 " + Core.comma(r.monthlyMan) + "만원 × 3개월) ÷ " + r.days3m + "일",
+          value: Core.won(r.dailyAvg)
+        },
+        {
+          label: "평균임금의 60%",
+          expr: "1일 평균임금 × 60%",
+          value: Core.won(r.candidate)
+        },
+        {
+          label: "하한·상한 적용",
+          expr: "하한 " + Core.won(r.floor) + " · 상한 " + Core.won(r.cap) + " → " + applied,
+          value: Core.won(r.daily)
+        },
+        {
+          label: "소정급여일수",
+          expr: r.ageLabel + " · " + r.insuredLabel,
+          value: r.benefitDays + "일"
+        },
+        {
+          label: "총 수령액 (세전)",
+          expr: "1일 구직급여 " + Core.won(r.daily) + " × " + r.benefitDays + "일",
+          value: Core.won(r.total)
+        }
+      ];
+      box.innerHTML = K.why(steps, { note: "2026년 12월 시행령 기준. 주 6일 지급·상한 연동 개편안은 법령 개정 전이라 반영하지 않았습니다." });
     }
 
     function renderTable() {

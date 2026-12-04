@@ -3,6 +3,7 @@
   "use strict";
   var UI = window.DotoriUI;
   var Core = window.DotoriCore;
+  var K = window.DotoriKit;
   var Sev = window.DotoriSeverance;
   if (!UI || !Core || !Sev) return;
 
@@ -101,7 +102,54 @@
       var svc = document.getElementById("sev-service-pill");
       if (svc) svc.textContent = "근속 " + r.serviceLabel + " · 세법상 " + r.taxYears + "년";
 
+      renderWhy(r, readInput());
+
       if (window.DotoriNotifyResize) window.DotoriNotifyResize();
+    }
+
+    /* K0-4 산출 근거 — 공식 → 대입 → 결과 */
+    function renderWhy(r, inp) {
+      if (!K) return;
+      var box = document.getElementById("sev-why");
+      if (!box) return;
+      var monthly = inp.baseMan + inp.allowMan + inp.bonusMan / 12 + (inp.includeNonTax ? inp.nonTaxWon / 10000 : 0);
+      var steps = [
+        {
+          label: "1일 평균임금",
+          expr:
+            "(월 기본급 " + UI.toNumber(el.base, 0) + "만 + 고정수당 " + UI.toNumber(el.allow, 0) +
+            "만 + 상여 " + UI.toNumber(el.bonus, 0) + "만÷12" +
+            (inp.includeNonTax ? " + 비과세 " + Core.comma(inp.nonTaxWon) + "원" : "") +
+            ") × 3개월 ÷ " + UI.toNumber(el.avgDays, 91) + "일",
+          value: Core.won(r.dailyAvg)
+        },
+        {
+          label: "퇴직금 (세전)",
+          expr: "1일 평균임금 × 30일 × (계속근로일수 ÷ 365) · 근속 " + r.serviceLabel,
+          value: Core.won(r.pay)
+        },
+        {
+          label: "근속연수공제",
+          expr: "소득세법 §48 근속연수공제 (" + r.taxYears + "년)",
+          value: Core.won(r.tax.serviceDeduction)
+        },
+        {
+          label: "환산급여 → 환산급여공제",
+          expr: Core.won(r.tax.converted) + " − " + Core.won(r.tax.convertedDeduction),
+          value: "과세표준 " + Core.won(r.tax.taxBase)
+        },
+        {
+          label: "퇴직소득세",
+          expr: "환산산출세액 ÷ 12 × 근속연수 + 지방소득세 10%",
+          value: Core.won(r.tax.total)
+        },
+        {
+          label: "실수령액",
+          expr: "세전 합계 " + Core.won(r.gross) + " − 세금 " + Core.won(r.tax.total),
+          value: Core.won(r.net)
+        }
+      ];
+      box.innerHTML = K.why(steps, { note: "2026년 12월 기준 소득세법 §48 · 시행규칙 별지 제40호의2. 부양가족·연금계좌 공제는 반영하지 않은 추정입니다." });
     }
 
     function renderTable() {
