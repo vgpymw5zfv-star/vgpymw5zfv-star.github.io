@@ -6917,3 +6917,20 @@ body.calc-empty .result-col > *:not(.result-card) {
 main h2[id] {
   scroll-margin-top: 84px;
 }
+
+/* 모바일 칩 터치 타깃 (K6) */
+@media (max-width: 720px) {
+  .page-toc a,
+  .preset {
+    min-height: 38px;
+  }
+
+  .preset {
+    height: auto;
+    padding: 8px 16px;
+  }
+
+  .page-toc {
+    gap: 8px;
+  }
+}
