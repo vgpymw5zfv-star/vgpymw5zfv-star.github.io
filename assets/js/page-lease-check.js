@@ -338,6 +338,28 @@
     }
     UI.onInput([el.deposit, el.senior, el.market, el.official].filter(Boolean), renderSafety, 90);
 
+    /* 탭 — 안전 점검 / 특약 문구 */
+    var tabGroup = document.getElementById("lease-tabs");
+    if (tabGroup) {
+      var tabBtns = Array.prototype.slice.call(tabGroup.querySelectorAll("button[data-value]"));
+      var panels = Array.prototype.slice.call(document.querySelectorAll("[data-lease-panel]"));
+      var showTab = function (value) {
+        tabBtns.forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-value") === value ? "true" : "false");
+        });
+        panels.forEach(function (pn) {
+          pn.hidden = pn.getAttribute("data-lease-panel") !== value;
+        });
+        if (window.DotoriViz && window.DotoriViz.relayout) window.setTimeout(window.DotoriViz.relayout, 80);
+        if (window.DotoriNotifyResize) window.setTimeout(window.DotoriNotifyResize, 90);
+      };
+      tabBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          showTab(b.getAttribute("data-value") || "check");
+        });
+      });
+    }
+
     renderSafety();
   }
 

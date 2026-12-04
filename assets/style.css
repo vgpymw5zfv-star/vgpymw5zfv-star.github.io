@@ -6939,3 +6939,19 @@ main h2[id] {
 body.salary-reverse [data-insight] {
   display: none !important;
 }
+
+/* 배치 3 — 페이지 내 탭 (전세 안전 점검 허브) */
+.page-tabs {
+  margin: 4px 0 22px;
+}
+
+.page-tabs button {
+  min-height: 40px;
+  padding: 0 18px;
+}
+
+@media (max-width: 720px) {
+  .page-tabs {
+    margin-bottom: 18px;
+  }
+}

@@ -86,8 +86,37 @@
       return (Math.round(v * 100) / 100).toFixed(2) + "%";
     }
 
+    /* 비교할 조건이 비면 가짜 숫자를 남기지 않는다 (K0) */
+    function blank(id) {
+      var node = document.getElementById(id);
+      if (!node) return;
+      node._countToken = (node._countToken || 0) + 1;
+      node.textContent = "—";
+    }
+
+    function renderBlank() {
+      UI.setText("housing-hero-label", "비교할 조건을 입력하세요");
+      blank("housing-gap");
+      UI.setText("housing-sub", "—");
+      UI.setText("housing-pill", "—");
+      ["housing-jcost", "housing-wcost", "housing-month-gap", "housing-total24",
+        "housing-breakeven", "housing-breakeven-rate"].forEach(blank);
+      if (el.compare) el.compare.innerHTML = "";
+      if (el.conversion) el.conversion.innerHTML = "";
+      var beText = document.getElementById("housing-breakeven-text");
+      if (beText) beText.textContent = "전세 보증금과 월세를 입력하면 손익분기 월세가 계산됩니다.";
+      var verdict = document.getElementById("housing-verdict-text");
+      if (verdict) verdict.textContent = "두 조건을 입력하면 유리한 쪽을 표시합니다.";
+      if (el.warnings) el.warnings.innerHTML = "";
+      if (window.DotoriNotifyResize) window.DotoriNotifyResize();
+    }
+
     function render() {
       var input = readInput();
+      if (!(input.jeonseDepositMan > 0) || (!(input.wolseDepositMan > 0) && !(input.wolseMan > 0))) {
+        renderBlank();
+        return;
+      }
       var r = Housing.compute(input);
 
       var winnerLabel =

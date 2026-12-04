@@ -112,7 +112,7 @@
       <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8v1.9"/><path d="M5.9 9.1c0-2.5 2.7-4.5 6.1-4.5s6.1 2 6.1 4.5c0 .5-.4.9-.9.9H6.8c-.5 0-.9-.4-.9-.9z"/><path d="M7.3 10.9h9.4c0 4.4-1.9 8.6-4.7 10.2-2.8-1.6-4.7-5.8-4.7-10.2z"/></svg></span>
       <span>도토리랩</span>
     </a>
-    <a class="head__link" href="../index.html">무료 도구 34종</a>
+    <a class="head__link" href="../index.html">무료 도구 35종</a>
   </div>
 </header>
 
@@ -232,6 +232,17 @@
       </div>
     </div>
 
+    <div class="card tips" id="basisonly-card" role="status" hidden>
+      <h2>총액만 있는 견적서입니다</h2>
+      <p>견적서에서 <b>기본가만</b> 확인했습니다. 항목 이름이 없어 추가금을 시세로 더하면 실제와 다른 금액이 되므로,
+        이 경우에는 <b>기본가만</b> 계산하거나 항목을 직접 점검하는 길을 보여 드립니다.</p>
+      <p class="note">확인된 기본가: <b id="basisonly-amount">—</b></p>
+      <div class="result-actions">
+        <button class="btn btn--primary btn--block" type="button" id="basisonly-calc">기본가만으로 계산하기</button>
+        <button class="btn btn--ghost btn--block" type="button" id="basisonly-quick">빠른 체크로 항목 점검하기</button>
+      </div>
+    </div>
+
     <details class="card ocr-text" id="ocr-text-box" hidden>
       <summary>인식된 견적서 글자 보기 · 고쳐서 다시 분석</summary>
       <textarea id="ocr-text" class="textarea" rows="8" aria-label="인식된 견적서 텍스트"></textarea>
@@ -247,6 +258,7 @@
 
     <div class="result-actions">
       <button class="btn btn--primary btn--block" type="button" id="btn-copy">점검 결과 복사하기</button>
+      <button class="btn btn--ghost btn--block" type="button" id="btn-png">결과 카드 PNG로 저장</button>
       <p class="note" id="copy-note" hidden>복사했어요. 상담 갈 때 붙여넣어 쓰세요.</p>
     </div>
 
@@ -278,7 +290,7 @@
     <h2 class="sect-title">추가금 항목별 2026년 시세</h2>
     <p class="sect-sub">한국소비자원 참가격 2026년 9월 선택품목 전국 중간값을 중심으로, 실제 계약에서 자주 나오는 범위를 정리했습니다.</p>
     <div class="table-wrap">
-      <table class="table">
+      <table class="table table--stack" id="guide-table">
         <caption class="sr-only">스드메 추가금 항목별 시세와 표준계약서 처리</caption>
         <thead>
           <tr><th scope="col">항목</th><th scope="col">예상 금액</th><th scope="col">표준계약서</th><th scope="col">계약 전 확인</th></tr>
@@ -309,6 +321,22 @@
         <h3>실제 예상 총액을 계산합니다</h3>
         <p>견적서에 금액이 적혀 있으면 그 금액을, 없으면 2026년 시세 범위를 더해 기본 견적가와 함께 보여 줍니다.</p>
       </div>
+    </div>
+  </section>
+  <!-- 퍼가기 -->
+  <section class="wrap" id="embed">
+    <h2 class="sect-title">이 탐지기 퍼가기</h2>
+    <p class="sect-sub">웨딩 카페·블로그·노션에 붙이면 방문자가 그 자리에서 견적서를 점검할 수 있습니다. 사진은 방문자 브라우저 안에서만 처리됩니다.</p>
+    <div class="card embed-box">
+      <label class="sr-only" for="embed-code">임베드 코드</label>
+      <textarea id="embed-code" class="textarea" rows="3" readonly spellcheck="false">&lt;iframe src="https://vgpymw5zfv-star.github.io/sdm-check/?embed=1" width="100%" height="720" loading="lazy" style="border:0;max-width:720px;border-radius:16px" title="스드메 견적서 추가금 탐지기 — 도토리랩"&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href="https://vgpymw5zfv-star.github.io/sdm-check/"&gt;스드메 견적서 추가금 탐지기&lt;/a&gt; · 도토리랩&lt;/p&gt;</textarea>
+      <div class="result-actions" style="margin-top:12px">
+        <button class="btn btn--ghost btn--block" type="button" id="btn-embed-copy">iframe 코드 복사</button>
+        <button class="btn btn--ghost btn--block" type="button" id="btn-embed-url">노션용 URL 복사</button>
+        <a class="btn btn--ghost btn--block" href="?embed=1" target="_blank" rel="noopener">임베드 미리보기 ↗</a>
+      </div>
+      <p class="note">출처 링크가 함께 들어가 있습니다. 붙일 때 이 문단은 빼도 되지만 링크는 남겨 주세요.</p>
     </div>
   </section>
 </main>

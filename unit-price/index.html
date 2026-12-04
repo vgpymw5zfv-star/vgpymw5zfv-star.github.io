@@ -153,7 +153,7 @@
     <div class="container">
       <section class="page-head">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">단위가격 비교</span></nav>
-        <h1>단위가격 · 1+1 실구매가 비교기</h1>
+        <h1>100g·100ml당 단가는 어느 상품이 쌀까?</h1>
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--src"><span class="page-badge__k">출처</span>계량에 관한 법률 · 한국소비자원</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
         <p class="lead">마트·쿠팡·올리브영에서 헷갈리는 <b>100g·100ml·1개당 실제 단가</b>를 상품 4개까지 나란히 비교합니다. 가격과 용량, 1+1 같은 구성 수량, 쿠폰·카드 적립 할인을 넣으면 실구매가 기준 단가와 최저 단가 상품, 2등 대비 절약률이 바로 나옵니다.</p>
       </section>
@@ -421,7 +421,10 @@
               </div>
             </dl>
             <p class="result-note" id="up-note">단가는 쿠폰을 먼저 빼고, 남은 결제액에 카드·적립 할인을 적용해 계산했습니다.</p>
-          </div>
+                      <div class="grade" data-boost-grade hidden></div>
+            <div data-boost-loss hidden></div>
+            <div data-why></div>
+</div>
 
           <div class="field-group" style="margin-top:18px">
             <div class="field-group__title">
@@ -450,6 +453,28 @@
         </div>
         <p class="share-bar__status" role="status" data-share-status></p>
         <p class="share-bar__note">‘단위가격·1+1 실구매가’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
+      </section>
+
+      <section class="section boost" id="unit-price-chart" data-boost-section hidden aria-labelledby="unit-price-chart-title">
+        <div class="section-head">
+          <h2 id="unit-price-chart-title">단가와 실제 결제액을 나란히</h2>
+          <p>용량이 다르면 총액이 아니라 단가로 비교해야 합니다. 같은 용량을 살 때 실제로 얼마를 내는지도 함께 계산합니다.</p>
+        </div>
+        <div class="viz" data-boost-chart></div>
+        <div class="viz" data-boost-chart></div>
+        <h3 class="boost__h3" id="unit-price-ab-title">A vs B — 1+1 구성 vs 낱개 구매</h3>
+        <div data-boost-ab></div>
+        <h3 class="boost__h3" id="unit-price-insight-title">내 조건에서 확인할 것</h3>
+        <div data-boost-insight></div>
+        <div class="chain-links" data-boost-chain-links hidden></div>
+      </section>
+
+      <section class="section" id="unit-price-example" hidden aria-labelledby="unit-price-example-title">
+        <div class="section-head">
+          <h2 id="unit-price-example-title">실전 예시 — 자주 비교하는 상품의 단가</h2>
+          <p>마트·쿠팡에서 자주 헷갈리는 상품을 같은 기준으로 비교한 예입니다.</p>
+        </div>
+        <div data-boost-examples></div>
       </section>
 
       <div class="ads-slot" data-slot="top" hidden></div>
@@ -567,6 +592,28 @@
           <p>단가 비교는 <strong>같은 종류의 상품을 같은 기준으로 놓았을 때</strong>만 의미가 있습니다. 우유 900ml와 1L, 샴푸 500ml와 680ml처럼 부피가 다른 상품은 100ml당 단가로 바로 정리되지만, 커피 원두(g)와 액상 원액(ml)은 밀도가 달라 숫자를 나란히 놓을 수 없습니다. 계산기는 무게·부피·개수가 섞이면 경고를 띄웁니다.</p>
           <p>또 하나는 <strong>총지출</strong>입니다. 대용량이 100g당 단가가 30% 싸도, 절반을 버린다면 실제로는 더 비쌉니다. 1+1은 총량이 두 배가 되므로 냉장고·수납 공간과 유통기한을 함께 봐야 하고, 온라인은 배송비와 최소 주문 금액까지 더한 금액으로 비교해야 정확합니다. 계산기의 ‘가격’에는 배송비를 포함해 넣으세요.</p>
           <p>할인은 <strong>붙는 순서</strong>도 중요합니다. 쿠폰은 정가에서 먼저 빠지고, 카드·포인트 적립은 쿠폰이 적용된 결제액을 기준으로 계산됩니다. 10% 쿠폰과 5% 적립을 함께 쓰면 15%가 아니라 14.5% 할인입니다. 이 계산기는 그 순서를 그대로 반영합니다.</p>
+        </div>
+      </section>
+
+      <section class="section" id="unit-price-pitfalls" aria-labelledby="unit-price-pitfalls-title">
+        <div class="section-head">
+          <h2 id="unit-price-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
+          <p>같은 숫자를 넣어도 기준을 잘못 잡으면 결과가 달라집니다. 아래 세 가지를 먼저 확인하세요.</p>
+        </div>
+        <div class="prose">
+          <h3>자주 틀리는 계산 세 가지</h3>
+          <p><strong>① 1+1 상품을 1개 가격으로 입력합니다.</strong> 가격에는 실제 결제액을, 구성 수량에는 2를 넣어야 1개당 단가가 나옵니다.</p>
+          <p><strong>② 쿠폰을 카드 할인 뒤에 적용합니다.</strong> 계산기는 쿠폰을 정가에서 먼저 빼고, 남은 결제액에 카드·적립 할인을 적용합니다.</p>
+          <p><strong>③ 무게와 부피를 같은 기준으로 비교합니다.</strong> 무게는 100g당, 부피는 100ml당, 개수는 1개당입니다. 기준이 섞이면 단가를 나란히 볼 수 없습니다.</p>
+
+          <h3>적용되지 않는 경우</h3>
+          <ul>
+            <li>배송비가 붙는 상품(가격에 더해 입력)</li>
+            <li>사은품처럼 용량이 다른 증정품</li>
+            <li>낱개·세트 등 묶음 판매 단위가 다른 경우</li>
+            <li>유통기한이 짧아 다 쓰기 어려운 식품</li>
+            <li>카드 청구할인이 실제로 적용되는 조건</li>
+          </ul>
         </div>
       </section>
 

@@ -185,7 +185,7 @@
     <div class="container">
       <section class="page-head">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">차 유지비</span></nav>
-        <h1>내 차 유지비 vs 대중교통 계산기</h1>
+        <h1>내 차 유지비와 대중교통비, 5년 뒤 차이는?</h1>
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--src"><span class="page-badge__k">출처</span>지방세법 §127·§128 · 오피넷 유가</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
         <p class="lead">기름값·자동차세·보험·정비·주차비를 모두 넣어 내 차의 월 유지비를 구하고, K-패스 환급을 반영한 대중교통비와 나란히 비교합니다.</p>
       </section>
@@ -430,7 +430,10 @@
               </dl>
             </details>
             <p class="result-note">차를 처분하고 대중교통으로 바꾸면 남는 돈으로 택시를 월 <strong id="car-taxi-rides">0회</strong>까지 탈 수 있는 금액입니다.</p>
-          </div>
+                      <div class="grade" data-boost-grade hidden></div>
+            <div data-boost-loss hidden></div>
+            <div data-why></div>
+</div>
           <aside class="ts-cta" aria-label="티스토리 도토리사원의 재테크 연구소 관련 글">
             <a class="ts-cta__link" href="https://news67.tistory.com/29" target="_blank" rel="noopener">
               <span class="ts-cta__body">
@@ -492,6 +495,28 @@
         </div>
         <p class="share-bar__status" role="status" data-share-status></p>
         <p class="share-bar__note">‘내 차 유지비 vs 대중교통’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
+      </section>
+
+      <section class="section boost" id="car-cost-chart" data-boost-section hidden aria-labelledby="car-cost-chart-title">
+        <div class="section-head">
+          <h2 id="car-cost-chart-title">차에 매달 얼마가 들어가나</h2>
+          <p>연료·세금·보험·정비·주차를 합친 월 비용과, 같은 돈으로 대중교통을 이용했을 때를 비교합니다. 주행거리가 늘면 연료비만 늘어납니다.</p>
+        </div>
+        <div class="viz" data-boost-chart></div>
+        <div class="viz" data-boost-chart></div>
+        <h3 class="boost__h3" id="car-cost-ab-title">A vs B — 월 1,000km vs 1,500km</h3>
+        <div data-boost-ab></div>
+        <h3 class="boost__h3" id="car-cost-insight-title">내 조건에서 확인할 것</h3>
+        <div data-boost-insight></div>
+        <div class="chain-links" data-boost-chain-links hidden></div>
+      </section>
+
+      <section class="section" id="car-cost-example" hidden aria-labelledby="car-cost-example-title">
+        <div class="section-head">
+          <h2 id="car-cost-example-title">실전 예시 — 주행거리별 월 비용 차이</h2>
+          <p>지금 입력한 차·보험·정비 조건을 그대로 두고 주행거리만 바꾼 값입니다.</p>
+        </div>
+        <div data-boost-examples></div>
       </section>
 
       <div class="ads-slot" data-slot="top" hidden></div>
@@ -564,6 +589,28 @@
             </thead>
             <tbody id="car-km-table"></tbody>
           </table>
+        </div>
+      </section>
+
+      <section class="section" id="car-cost-pitfalls" aria-labelledby="car-cost-pitfalls-title">
+        <div class="section-head">
+          <h2 id="car-cost-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
+          <p>같은 숫자를 넣어도 기준을 잘못 잡으면 결과가 달라집니다. 아래 세 가지를 먼저 확인하세요.</p>
+        </div>
+        <div class="prose">
+          <h3>자주 틀리는 계산 세 가지</h3>
+          <p><strong>① 감가상각을 빼고 대중교통과 비교합니다.</strong> 계산기는 기름값·세금·보험·정비·주차만 넣습니다. 실제 차량 비용에는 연 차값의 10% 안팎 감가상각이 더해집니다.</p>
+          <p><strong>② 자동차세 연납 공제를 빼먹습니다.</strong> 1월 연납이면 4.58%, 3월 3.76%가 공제됩니다. 선택하지 않으면 1년치를 그대로 냅니다.</p>
+          <p><strong>③ 보험료를 월 납입액으로 착각합니다.</strong> 입력은 연 보험료입니다. 12로 나눠 월 비용으로 반영합니다.</p>
+
+          <h3>적용되지 않는 경우</h3>
+          <ul>
+            <li>취득세·등록비 같은 일회성 비용</li>
+            <li>보험 할인·할증(무사고·연령)</li>
+            <li>범칙금·과태료</li>
+            <li>리스·렌트의 잔존가치 조건</li>
+            <li>회사 유류비·통행료 지원</li>
+          </ul>
         </div>
       </section>
 

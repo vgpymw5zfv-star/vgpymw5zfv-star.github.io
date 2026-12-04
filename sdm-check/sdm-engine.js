@@ -292,7 +292,28 @@
       else if (itemHits >= 3 && ctx >= 2) ok = true;             // 스드메 단어 없이도 항목 여러 개 + 견적 문맥
     }
 
-    return { ok: ok, itemHits: itemHits, core: core, ctx: ctx, amounts: amounts, chars: chars };
+    /* 기본가만 적힌 견적서 — 스드메 단어가 있고 총액(합계·견적가) 줄에 금액만 있는 경우.
+       항목을 못 찾았다고 해서 무관한 사진으로 막지 않고, ‘기본가만으로 계산’ 경로로 안내한다.
+       스드메 단어가 하나도 없으면(영수증·일반 사진) 이 경로도 열지 않는다. */
+    var baseOnly = false;
+    var baseAmount = null;
+    if (!ok && core >= 1 && chars >= 4) {
+      for (var bi = 0; bi < lines.length; bi++) {
+        var lc = compact(lines[bi]);
+        if (!hasAny(lc, BASE_WORDS)) continue;
+        if (hasAny(lc, NOT_BASE_WORDS)) continue;
+        var amts = parseAmounts(lines[bi]);
+        if (!amts.length) continue;
+        for (var ai = 0; ai < amts.length; ai++) {
+          if (amts[ai].value >= 1) baseAmount = amts[ai].value; /* 마지막(가장 큰) 금액을 총액으로 본다 */
+        }
+        if (baseAmount !== null) break;
+      }
+      baseOnly = baseAmount !== null;
+    }
+
+    return { ok: ok, itemHits: itemHits, core: core, ctx: ctx, amounts: amounts,
+      chars: chars, baseOnly: baseOnly, baseAmount: baseAmount };
   }
 
   /* 항목의 기본 '계산에 포함' 여부 — 견적서에 포함으로 적혔으면 빼고, 별도·금액이 있으면 넣는다 */

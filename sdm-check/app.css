@@ -407,3 +407,60 @@ a { color: inherit; }
   .item__detail { display: block !important; }
   .switch { display: none; }
 }
+
+/* ---------- 표 모바일 카드화 (가로 스크롤 0) ---------- */
+@media (max-width: 760px) {
+  .table-wrap { overflow-x: visible; }
+  .table.table--stack { min-width: 0; width: 100%; display: block; }
+  .table.table--stack thead { display: none; }
+  .table.table--stack tbody { display: block; }
+  .table.table--stack tbody tr {
+    display: block;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .table.table--stack tbody tr:last-child { border-bottom: 0; }
+  .table.table--stack tbody th {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink, #191f28);
+    padding: 0 0 6px;
+    border: 0;
+  }
+  .table.table--stack tbody td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 0;
+    border: 0;
+    font-size: 13px;
+    min-width: 0;
+    white-space: normal;
+  }
+  .table.table--stack tbody td::before {
+    content: attr(data-label);
+    flex: none;
+    color: var(--muted, #8b95a1);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .table.table--stack tbody td:first-child { white-space: normal; }
+  .table-hint { display: none; }
+}
+
+/* ---------- 퍼가기 블록 ---------- */
+.embed-box { margin-top: 8px; }
+.embed-box .textarea { font-size: 12.5px; }
+
+/* ---------- 임베드 모드 (?embed=1) ---------- */
+.embed-mode .head,
+.embed-mode .foot,
+.embed-mode .hero,
+.embed-mode #guide,
+.embed-mode #how,
+.embed-mode #embed,
+.embed-mode #cta,
+.embed-mode .disclaimer { display: none !important; }
+.embed-mode main { padding-top: 8px; }
+body.embed-mode { background: #fff; }

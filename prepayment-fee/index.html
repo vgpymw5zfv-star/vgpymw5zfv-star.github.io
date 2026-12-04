@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>중도상환수수료 계산기 · 3년 규칙·잔여일수·은행별 요율 2026 | 도토리 툴즈</title>
-<meta name="description" content="중도상환금액 × 수수료율 × 잔여일수 ÷ 대출기간으로 중도상환수수료를 계산합니다. 대출기간이 3년을 넘으면 3년 기준, 면제일(D-day)과 시점별 수수료 표, 지금 갚을지 이자와 비교, 2026년 은행별 공시 요율까지. 2026년 12월 기준.">
+<title>중도상환수수료 3년 규칙 — 잔여일수별 수수료 (2026) | 도토리 툴즈</title>
+<meta name="description" content="중도상환수수료는 상환금액 × 요율 × 잔여일수 ÷ 부과기간입니다. 계약일부터 3년이 지나면 부과할 수 없어, 상환 시점별 수수료와 지금 갚기·기다리기 차이를 계산합니다. 2026년 12월 기준.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#F9FAFB">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -21,14 +21,14 @@
 <meta property="og:site_name" content="도토리 툴즈">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="중도상환수수료, 지금 갚으면 얼마? 3년 규칙까지">
-<meta property="og:description" content="중도상환금액 × 수수료율 × 잔여일수 ÷ 대출기간으로 중도상환수수료를 계산합니다. 대출기간이 3년을 넘으면 3년 기준, 면제일(D-day)과 시점별 수수료 표, 지금 갚을지 이자와 비교, 2026년 은행별 공시 요율까지. 2026년 12월 기준.">
+<meta property="og:description" content="중도상환수수료는 상환금액 × 요율 × 잔여일수 ÷ 부과기간입니다. 계약일부터 3년이 지나면 부과할 수 없어, 상환 시점별 수수료와 지금 갚기·기다리기 차이를 계산합니다. 2026년 12월 기준.">
 <meta property="og:url" content="https://vgpymw5zfv-star.github.io/prepayment-fee/">
 <meta property="og:image" content="https://vgpymw5zfv-star.github.io/assets/og/prepayment-fee.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="중도상환수수료, 지금 갚으면 얼마? 3년 규칙까지">
-<meta name="twitter:description" content="중도상환금액 × 수수료율 × 잔여일수 ÷ 대출기간으로 중도상환수수료를 계산합니다. 대출기간이 3년을 넘으면 3년 기준, 면제일(D-day)과 시점별 수수료 표, 지금 갚을지 이자와 비교, 2026년 은행별 공시 요율까지. 2026년 12월 기준.">
+<meta name="twitter:description" content="중도상환수수료는 상환금액 × 요율 × 잔여일수 ÷ 부과기간입니다. 계약일부터 3년이 지나면 부과할 수 없어, 상환 시점별 수수료와 지금 갚기·기다리기 차이를 계산합니다. 2026년 12월 기준.">
 <meta name="twitter:image" content="https://vgpymw5zfv-star.github.io/assets/og/prepayment-fee.png">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -43,7 +43,7 @@
       "@type": "WebApplication",
       "name": "중도상환수수료 계산기",
       "url": "https://vgpymw5zfv-star.github.io/prepayment-fee/",
-      "description": "중도상환금액 × 수수료율 × 잔여일수 ÷ 대출기간으로 중도상환수수료를 계산합니다. 대출기간이 3년을 넘으면 3년 기준, 면제일(D-day)과 시점별 수수료 표, 지금 갚을지 이자와 비교, 2026년 은행별 공시 요율까지. 2026년 12월 기준.",
+      "description": "중도상환수수료는 상환금액 × 요율 × 잔여일수 ÷ 부과기간입니다. 계약일부터 3년이 지나면 부과할 수 없어, 상환 시점별 수수료와 지금 갚기·기다리기 차이를 계산합니다. 2026년 12월 기준.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "browserRequirements": "JavaScript 지원 브라우저",
@@ -201,13 +201,16 @@
     <div class="container">
       <section class="page-head">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">중도상환수수료</span></nav>
-        <h1>중도상환수수료 계산기 · 3년 규칙·잔여일수</h1>
+        <h1>지금 갚으면 중도상환수수료는 얼마이고, 기다리면 얼마일까?</h1>
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--src"><span class="page-badge__k">출처</span>금융소비자보호법 §20 · 감독규정 §14</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
         <p class="lead">대출 실행일·만기일·갚을 금액만 넣으면 <b>중도상환수수료</b>가 바로 나옵니다. 은행연합회·금융감독원 산식(<b>갚는 금액 × 수수료율 × 잔여일수 ÷ 대출기간</b>)과, 대출기간이 3년을 넘으면 3년을 기준으로 삼는 규칙을 그대로 적용합니다.</p>
       </section>
 
+      <nav class="page-toc" aria-label="이 페이지 목차"><span class="page-toc__label">목차</span><a href="#pf-compare-title">지금 갚을까, 기다릴까</a><a href="#pf-summary-title">은행 문의용 요약</a><a href="#prepayment-fee-chart-title">갚는 시점별 수수료 체감</a><a href="#prepayment-fee-example-title">실전 예시 — 금액·시점별 수수료</a><a href="#pf-schedule-title">갚는 시점별 수수료</a></nav>
+
       <div class="calc-layout">
         <div class="calc-col">
+          <div class="presets" role="group" aria-label="자주 쓰는 값 빠른 설정"><span class="presets__label">빠른 설정</span><button type="button" class="preset" data-preset="[[&quot;pf-rate&quot;,&quot;0.75&quot;],[&quot;pf-amount&quot;,&quot;100000000&quot;]]">주담대 3년 경과</button><button type="button" class="preset" data-preset="[[&quot;pf-rate&quot;,&quot;1.2&quot;]]">1년 남음</button><button type="button" class="preset" data-preset="[[&quot;pf-rate&quot;,&quot;0.5&quot;],[&quot;pf-loan-rate&quot;,&quot;5.5&quot;]]">신용대출</button><button type="button" class="preset" data-preset="[[&quot;pf-amount&quot;,&quot;100000000&quot;]]">1억 상환</button><button type="button" class="preset" data-preset="[[&quot;pf-amount&quot;,&quot;300000000&quot;]]">3억 상환</button></div>
           <div class="field-group">
             <div class="field-group__title">
               <h2><span class="step-no">1</span>대출 조건</h2>
@@ -309,6 +312,9 @@
             </dl>
 
             <p class="result-note" id="pf-note">금융소비자 보호에 관한 법률 제20조제1항제4호나목에 따라, 중도상환수수료는 대출계약 성립일부터 3년 이내에 상환할 때만 부과할 수 있습니다.</p>
+            <div class="grade" data-boost-grade hidden></div>
+                      <div data-boost-loss hidden></div>
+                      <div data-why></div>
           </div>
           <aside class="ts-cta" aria-label="티스토리 도토리사원의 재테크 연구소 관련 글">
             <a class="ts-cta__link" href="https://news67.tistory.com/15" target="_blank" rel="noopener">
@@ -328,7 +334,7 @@
 
           <div class="field-group">
             <div class="field-group__title">
-              <h2>지금 갚을까, 기다릴까</h2>
+              <h2 id="pf-compare-title">지금 갚을까, 기다릴까</h2>
             </div>
             <dl class="kv-rows">
               <div class="kv-row">
@@ -349,7 +355,7 @@
 
           <div class="field-group">
             <div class="field-group__title">
-              <h2>은행 문의용 요약</h2>
+              <h2 id="pf-summary-title">은행 문의용 요약</h2>
               <button type="button" class="btn-ghost" id="pf-copy">요약 복사</button>
             </div>
             <label class="sr-only" for="pf-text">중도상환수수료 계산 요약</label>
@@ -372,6 +378,28 @@
         </div>
         <p class="share-bar__status" role="status" data-share-status></p>
         <p class="share-bar__note">‘중도상환수수료’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
+      </section>
+
+      <section class="section boost" id="prepayment-fee-chart" data-boost-section aria-labelledby="prepayment-fee-chart-title">
+        <div class="section-head">
+          <h2 id="prepayment-fee-chart-title">갚는 시점별 수수료 체감</h2>
+          <p>수수료는 잔여일수에 비례합니다. 실행 직후가 가장 크고 부과기간(3년)이 끝나면 0원이 됩니다.</p>
+        </div>
+        <div class="viz" data-boost-chart></div>
+        <div class="viz" data-boost-chart></div>
+        <h3 class="boost__h3" id="prepayment-fee-ab-title">A vs B — 지금 상환 vs 3개월 후 상환</h3>
+        <div data-boost-ab></div>
+        <h3 class="boost__h3" id="prepayment-fee-insight-title">내 조건에서 확인할 것</h3>
+        <div data-boost-insight></div>
+        <div data-boost-chain-links hidden></div>
+      </section>
+
+      <section class="section" id="prepayment-fee-example" aria-labelledby="prepayment-fee-example-title">
+        <div class="section-head">
+          <h2 id="prepayment-fee-example-title">실전 예시 — 금액·시점별 수수료</h2>
+          <p>같은 대출 기간·요율에서 상환 시점만 바꾼 값입니다.</p>
+        </div>
+        <div data-boost-examples></div>
       </section>
 
       <div class="ads-slot" data-slot="top" hidden></div>
@@ -553,9 +581,30 @@
         </div>
       </section>
 
+      <section class="section" aria-labelledby="pf-exceptions-title">
+        <div class="section-head">
+          <h2 id="pf-exceptions-title">예외 조건과 자주 틀리는 계산</h2>
+          <p>수수료는 은행 약정이 기준입니다. 아래 조건이 다르면 금액이 달라집니다.</p>
+        </div>
+        <div class="prose">
+          <ul>
+            <li><strong>은행별 요율·면제 기준</strong> — 요율은 0.5~1.4% 안팎이고, 잔여 1개월 미만이면 면제하는 약정도 있습니다. 정확한 값은 은행 앱의 ‘중도상환 예상수수료’로 확인하세요.</li>
+            <li><strong>3년이 지나면 부과할 수 없습니다</strong> — 금융소비자 보호에 관한 법률 §20에 따라 계약 성립일부터 3년이 지난 상환에는 수수료를 부과할 수 없습니다.</li>
+            <li><strong>일부 상환과 전액 상환</strong> — 수수료는 실제 상환 금액에 비례합니다. 일부만 갚으면 그 금액 기준으로 계산합니다.</li>
+            <li><strong>금리인하요구권·대환</strong> — 대환대출로 갈아타면 기존 대출의 중도상환수수료가 발생하고, 새 대출에도 인지세·설정비가 붙습니다.</li>
+            <li><strong>고정금리·변동금리</strong> — 같은 요율이라도 금리 유형에 따라 기다리는 동안의 이자 부담이 달라집니다.</li>
+          </ul>
+
+          <h3>자주 틀리는 계산 3가지</h3>
+          <p><strong>① 수수료만 보고 갚을 시점을 정합니다.</strong> 기다리는 동안 대출 이자가 붙습니다. 수수료와 이자를 합쳐 비교해야 실제 차이가 보입니다.</p>
+          <p><strong>② 만기일을 부과기간으로 착각합니다.</strong> 부과기간은 계약일부터 3년입니다. 30년 만기 대출이라도 3년이 지나면 수수료가 없습니다.</p>
+          <p><strong>③ 상환 예정일을 계약일보다 앞에 넣습니다.</strong> 그 경우 계산할 수 없습니다. 날짜를 확인하면 화면에 안내가 표시됩니다.</p>
+        </div>
+      </section>
+
       <section class="section">
         <div class="section-head">
-          <h2>자주 묻는 질문</h2>
+          <h2 id="pf-faq">자주 묻는 질문</h2>
         </div>
         <div class="faq">
       <details>
@@ -710,6 +759,8 @@
   <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/prepayment-fee.js"></script>
   <script src="../assets/js/page-prepayment-fee.js"></script>
+  <script src="../assets/js/dotori-viz.js"></script>
+  <script src="../assets/js/dotori-boost.js"></script>
   <script src="../assets/js/insight-data.js"></script>
   <script src="../assets/js/result-insight.js"></script>
   <script src="../assets/js/dotori-share.js"></script>

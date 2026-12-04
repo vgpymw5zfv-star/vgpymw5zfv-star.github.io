@@ -282,9 +282,20 @@
         var j = valueOf(doc.getElementById("housing-jdeposit"));
         var w = valueOf(doc.getElementById("housing-wdeposit"));
         var r = valueOf(doc.getElementById("housing-wrent"));
-        if ((j || 0) > 0) return { ok: true };
-        if ((w || 0) > 0 || (r || 0) > 0) return { ok: true };
-        return { ok: false, msg: "전세 보증금이나 월세를 입력하면 두 조건을 비교합니다" };
+        if (!(j > 0)) return { ok: false, msg: "전세 보증금을 입력하면 월세와 비교합니다" };
+        if (!((w || 0) > 0 || (r || 0) > 0)) return { ok: false, msg: "월세 보증금이나 월세를 입력하면 두 조건을 비교합니다" };
+        return { ok: true };
+      }
+    },
+    "move-in": {
+      fn: function () {
+        var d = doc.getElementById("mv-date");
+        if (!d || !d.value) return { ok: false, msg: "이사일을 입력하면 전입신고·확정일자 기한이 계산됩니다" };
+        var c = doc.getElementById("mv-contract");
+        if (c && c.value && c.value > d.value) {
+          return { ok: false, msg: "계약일이 이사일보다 늦습니다. 날짜를 확인해 주세요" };
+        }
+        return { ok: true };
       }
     },
     electricity: {

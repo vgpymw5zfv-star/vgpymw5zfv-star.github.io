@@ -153,7 +153,7 @@
     <div class="container">
       <section class="page-head">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">AI 구독</span></nav>
-        <h1>직장인 AI 구독 조합 가성비 계산기</h1>
+        <h1>AI 구독 조합, 월 얼마면 적당할까?</h1>
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--src"><span class="page-badge__k">출처</span>각 서비스 공식 요금 안내</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
         <p class="lead">네 개 AI 서비스의 플랜을 고르면 월·연 구독료와 절약액이 바로 나옵니다.</p>
       </section>
@@ -251,7 +251,10 @@
               </div>
             </dl>
             <p class="result-note">모두 무료 플랜으로 내리면 월 0원입니다. 실제 결제액은 환율과 카드 수수료에 따라 달라집니다.</p>
-          </div>
+                      <div class="grade" data-boost-grade hidden></div>
+            <div data-boost-loss hidden></div>
+            <div data-why></div>
+</div>
 
           <div class="summary">
             <h3>서비스별 내역</h3>
@@ -280,6 +283,28 @@
         </div>
         <p class="share-bar__status" role="status" data-share-status></p>
         <p class="share-bar__note">‘AI 구독 조합 가성비’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
+      </section>
+
+      <section class="section boost" id="ai-cost-chart" data-boost-section hidden aria-labelledby="ai-cost-chart-title">
+        <div class="section-head">
+          <h2 id="ai-cost-chart-title">조합을 바꾸면 월 얼마가 되나</h2>
+          <p>서비스별 요금과 조합별 총액을 함께 봅니다. 같은 기능을 두 곳에서 결제하고 있지 않은지가 핵심입니다.</p>
+        </div>
+        <div class="viz" data-boost-chart></div>
+        <div class="viz" data-boost-chart></div>
+        <h3 class="boost__h3" id="ai-cost-ab-title">A vs B — ChatGPT+Claude vs Gemini+Perplexity</h3>
+        <div data-boost-ab></div>
+        <h3 class="boost__h3" id="ai-cost-insight-title">내 조건에서 확인할 것</h3>
+        <div data-boost-insight></div>
+        <div class="chain-links" data-boost-chain-links hidden></div>
+      </section>
+
+      <section class="section" id="ai-cost-example" hidden aria-labelledby="ai-cost-example-title">
+        <div class="section-head">
+          <h2 id="ai-cost-example-title">실전 예시 — 조합별 월·연 비용</h2>
+          <p>지금 입력한 환율을 그대로 적용한 조합별 비용입니다.</p>
+        </div>
+        <div data-boost-examples></div>
       </section>
 
       <div class="ads-slot" data-slot="top" hidden></div>
@@ -332,6 +357,28 @@
             </thead>
             <tbody id="ai-example-table"></tbody>
           </table>
+        </div>
+      </section>
+
+      <section class="section" id="ai-cost-pitfalls" aria-labelledby="ai-cost-pitfalls-title">
+        <div class="section-head">
+          <h2 id="ai-cost-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
+          <p>같은 숫자를 넣어도 기준을 잘못 잡으면 결과가 달라집니다. 아래 세 가지를 먼저 확인하세요.</p>
+        </div>
+        <div class="prose">
+          <h3>자주 틀리는 계산 세 가지</h3>
+          <p><strong>① 달러 요금을 원화로 착각합니다.</strong> Claude Pro $22, Perplexity Pro $20은 달러 결제입니다. 환율을 곱해야 원화 청구액이 나옵니다.</p>
+          <p><strong>② 연간 할인가를 월 비용으로 봅니다.</strong> 연간 결제는 한 번에 1년치를 냅니다. 월 결제와 총액이 다르므로 같은 기준으로 비교해야 합니다.</p>
+          <p><strong>③ 부가세·해외이용수수료를 빼고 계산합니다.</strong> 원화 표시 상품은 부가세가 포함되어 있지만, 달러 결제에는 카드 해외이용수수료가 1~2% 붙습니다.</p>
+
+          <h3>적용되지 않는 경우</h3>
+          <ul>
+            <li>팀·교육용 할인 요금</li>
+            <li>첫 달 프로모션 가격</li>
+            <li>연간 결제의 환불 규정</li>
+            <li>세금계산서 발급 가능 여부</li>
+            <li>계정 공유·가족 요금제 정책</li>
+          </ul>
         </div>
       </section>
 

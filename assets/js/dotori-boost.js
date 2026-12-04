@@ -2358,6 +2358,1179 @@
     }
   };
 
+  /* ================================================================
+     배치 3 — 주거·웨딩 8종 (build.py 기반 도구)
+     housing · loan · lease-check · pyeong · cheongyak ·
+     prepayment-fee · broker-fee · move-in
+     (sdm-check 는 독립 앱이라 이 파일을 쓰지 않는다)
+     ================================================================ */
+
+  var DAY3 = 86400000;
+
+  function isoAddDays(iso, days) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+    if (!m) return "";
+    var t = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) + days * DAY3;
+    var d = new Date(t);
+    var mm = String(d.getUTCMonth() + 1);
+    var dd = String(d.getUTCDate());
+    return d.getUTCFullYear() + "-" + (mm.length < 2 ? "0" + mm : mm) + "-" + (dd.length < 2 ? "0" + dd : dd);
+  }
+
+  function isoAddMonths(iso, months) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+    if (!m) return "";
+    var y = Number(m[1]);
+    var mo = Number(m[2]) - 1 + months;
+    var d = Number(m[3]);
+    var target = new Date(Date.UTC(y, mo, 1));
+    var last = new Date(Date.UTC(target.getUTCFullYear(), target.getUTCMonth() + 1, 0)).getUTCDate();
+    target = new Date(Date.UTC(target.getUTCFullYear(), target.getUTCMonth(), Math.min(d, last)));
+    var mm = String(target.getUTCMonth() + 1);
+    var dd = String(target.getUTCDate());
+    return target.getUTCFullYear() + "-" + (mm.length < 2 ? "0" + mm : mm) + "-" + (dd.length < 2 ? "0" + dd : dd);
+  }
+
+  function isoAddYears(iso, years) {
+    return isoAddMonths(iso, years * 12);
+  }
+
+  function isoToday3() {
+    var d = new Date();
+    var mm = String(d.getMonth() + 1);
+    var dd = String(d.getDate());
+    return d.getFullYear() + "-" + (mm.length < 2 ? "0" + mm : mm) + "-" + (dd.length < 2 ? "0" + dd : dd);
+  }
+
+  function pctOf(x, digits) {
+    var d = typeof digits === "number" ? digits : 1;
+    if (!isFinite(x)) return "—";
+    return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d).replace(/\.0+$/, "") + "%";
+  }
+
+  function manLabel3(man) {
+    var v = Math.round(Number(man) || 0);
+    var eok = Math.floor(v / 10000);
+    var rest = v - eok * 10000;
+    var out = "";
+    if (eok > 0) out += comma(eok) + "억 ";
+    if (rest > 0 || eok === 0) out += comma(rest) + "만";
+    return out.trim() + "원";
+  }
+
+  /* ========== 1) 전세 vs 월세 손익분기 ========== */
+  TOOLS["housing"] = {
+    run: function () {
+      var D = root.DotoriHousing;
+      if (!D) return null;
+      var jDep = num("housing-jdeposit");
+      var wDep = num("housing-wdeposit");
+      var wRent = num("housing-wrent");
+      if (!(jDep > 0)) return null;
+      if (!(wDep > 0) && !(wRent > 0)) return null;
+
+      var bandNode = el("housing-band");
+      var base = {
+        loanRatePercent: pick("housing-loan-rate", 4),
+        returnPercent: pick("housing-return", 3.5),
+        wolseDepositMan: wDep || 0,
+        wolseLoanMan: num("housing-wloan") || 0,
+        wolseMan: wRent || 0,
+        maintDiffMan: num("housing-maint") || 0,
+        salaryBand: bandNode ? bandNode.value : "none"
+      };
+      var jLoan = num("housing-jloan") || 0;
+      var jLoanIn = Math.min(jLoan, jDep || jLoan);
+
+      function at(loanMan) {
+        var o = {};
+        for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k];
+        o.jeonseDepositMan = jDep || 0;
+        o.jeonseLoanMan = loanMan;
+        return D.compute(o);
+      }
+
+      var r = at(jLoanIn);
+      if (!r) return null;
+      LAST.housing = { depositMan: jDep || 0, rentMan: wRent || 0, loanMan: jLoanIn };
+
+      var sideCost = r.wolseCost - r.wolseMan * 10000 + r.creditMonthly; /* 임대료·공제를 뺀 고정 부분 */
+      var capMonth = D.CONST.RENT_CREDIT_CAP_YEAR / 12;
+      var slope = r.creditRate * (1 + D.CONST.LOCAL_TAX_RATE);
+
+      function wolseCostAt(rentWon) {
+        var credit = Math.min(rentWon, capMonth) * slope;
+        return sideCost + rentWon - credit;
+      }
+
+      /* 월세 축(만원)별 2년 누적 차이 — 전세가 비싸면 +, 월세가 비싸면 − */
+      var rents = [40, 60, 80, 100, 120];
+      var points = rents.map(function (man) {
+        return { y: Math.round((r.jeonseCost - wolseCostAt(man * 10000)) * r.months) };
+      });
+      var beMan = r.breakEvenWolse / 10000;
+      var markIdx = 0;
+      var bestGap = Infinity;
+      rents.forEach(function (man, i) {
+        var gap = Math.abs(man - beMan);
+        if (gap < bestGap) {
+          bestGap = gap;
+          markIdx = i;
+        }
+      });
+      if (beMan < rents[0] || beMan > rents[rents.length - 1]) markIdx = -1;
+
+      /* 5년 누적 */
+      var jeonse5 = r.jeonseCost * 60;
+      var wolse5 = r.wolseCost * 60;
+
+      /* 등급 — 어느 쪽이 유리한지 + 차이 */
+      var grade = {
+        grade: r.winner === "wolse" ? "월세" : r.winner === "jeonse" ? "전세" : "동일",
+        tone: r.winner === "same" ? "info" : "ok",
+        label:
+          r.winner === "same"
+            ? "두 조건의 월 주거비가 같습니다"
+            : "월 주거비가 " + won(r.gap) + " 낮습니다",
+        note: "손익분기 월세 " + won(r.breakEvenWolse) + (r.breakEvenRate === null ? "" : " · 전환율 " + pctOf(r.breakEvenRate, 2))
+      };
+
+      var insights = [];
+      if (r.winner === "wolse") {
+        insights.push(
+          "지금 월세 <b>" + won(r.wolseMan * 10000) + "</b>은 손익분기 " + won(r.breakEvenWolse) +
+          "보다 " + won(Math.max(0, r.breakEvenWolse - r.wolseMan * 10000)) + " 낮습니다. 월세가 그 금액을 넘으면 전세 쪽 주거비가 낮아집니다."
+        );
+      } else if (r.winner === "jeonse") {
+        insights.push(
+          "지금 월세 <b>" + won(r.wolseMan * 10000) + "</b>은 손익분기 " + won(r.breakEvenWolse) +
+          "보다 " + won(Math.max(0, r.wolseMan * 10000 - r.breakEvenWolse)) + " 높습니다. 월세가 그 아래로 내려오면 월세 쪽이 낮아집니다."
+        );
+      } else {
+        insights.push("지금 조건은 전세와 월세의 월 주거비가 같습니다. 보증금 반환 위험·이사비 같은 정성 요소로 판단할 구간입니다.");
+      }
+      var ltvNow = (jDep || 0) > 0 ? Math.round((jLoanIn / jDep) * 100) : 0;
+      insights.push(
+        "전세대출을 보증금의 " + ltvNow + "%(" + manLabel3(jLoanIn) + ") 쓰는 조건입니다. 대출 비중을 40%로 낮추면 전세 월 주거비가 " +
+        won(Math.max(0, r.jeonseCost - at(Math.round((jDep || 0) * 0.4)).jeonseCost)) + " 줄어듭니다."
+      );
+      if (r.creditRate > 0 && r.creditCapped) {
+        insights.push({ tone: "warn", text: "월세 세액공제는 연 1,000만원까지만 반영되어, 월세 " + won(r.wolseMan * 10000) + " 중 초과분은 공제 없이 계산했습니다." });
+      }
+      if (r.creditRate === 0) {
+        insights.push({ tone: "warn", text: "총급여 8,000만원 초과로 월세 세액공제를 넣지 않았습니다. 실제 차이는 공제액만큼 더 벌어집니다." });
+      }
+
+      var b40 = at(Math.round((jDep || 0) * 0.4));
+      var abRows = [
+        { label: "전세 월 주거비", a: won(r.jeonseCost), b: won(b40.jeonseCost), diff: (b40.jeonseCost - r.jeonseCost === 0 ? "—" : (b40.jeonseCost < r.jeonseCost ? "−" : "+") + won(Math.abs(b40.jeonseCost - r.jeonseCost))) },
+        { label: "2년 총액 차이", a: won(r.total24), b: won(b40.total24), diff: (b40.total24 < r.total24 ? "−" : "+") + won(Math.abs(b40.total24 - r.total24)) },
+        { label: "5년 누적 차이", a: won(r.gap * 60), b: won(b40.gap * 60), diff: (b40.gap < r.gap ? "−" : "+") + won(Math.abs(b40.gap - r.gap) * 60) },
+        { label: "손익분기 월세", a: won(r.breakEvenWolse), b: won(b40.breakEvenWolse), diff: (b40.breakEvenWolse < r.breakEvenWolse ? "−" : "+") + won(Math.abs(b40.breakEvenWolse - r.breakEvenWolse)) }
+      ];
+
+      var exCases = [
+        { j: 20000, w: 50 },
+        { j: 30000, w: 70 },
+        { j: 30000, w: 90 },
+        { j: 40000, w: 100 }
+      ];
+      var ltvRatio = (jDep || 0) > 0 ? jLoanIn / jDep : 0;
+      var exRows = exCases.map(function (c) {
+        var o = {};
+        for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k];
+        o.jeonseDepositMan = c.j;
+        o.jeonseLoanMan = Math.round(c.j * ltvRatio);
+        o.wolseMan = c.w;
+        var x = D.compute(o);
+        return [
+          "전세 " + manLabel3(c.j) + " vs 월세 " + c.w + "만",
+          won(x.jeonseCost),
+          won(x.wolseCost),
+          won(x.total24),
+          won(x.breakEvenWolse)
+        ];
+      });
+
+      return {
+        why: [
+          { label: "전세 월 주거비", expr: "대출이자 " + won(r.jeonseInterest) + " + 자기자본 기회비용 " + won(r.jeonseOpp), value: won(r.jeonseCost) },
+          {
+            label: "월세 월 주거비",
+            expr: "대출이자 " + won(r.wolseInterest) + " + 기회비용 " + won(r.wolseOpp) + " + 월세 " + won(r.wolseMan * 10000) +
+              " + 관리비 차이 " + won(r.maintDiffMan * 10000) + " − 세액공제 " + won(r.creditMonthly),
+            value: won(r.wolseCost)
+          },
+          { label: "월 차이 · 2년", expr: "전세 − 월세 = " + won(r.jeonseCost - r.wolseCost), value: won(r.gap) + " · 2년 " + won(r.total24) },
+          { label: "5년 누적", expr: "월 차이 × 60개월", value: won(r.gap * 60) },
+          { label: "손익분기 월세", expr: "월세 비용 = 전세 비용이 되는 임대료(세액공제 " + pctOf(r.creditRate * 100, 0) + " 반영)", value: won(r.breakEvenWolse) }
+        ],
+        whyNote:
+          "대출 금리 " + r.loanRatePercent + "%, 기회비용 수익률 " + r.returnPercent + "%로 계산했습니다. 보증금 반환 위험·보증료·이사비는 넣지 않았습니다.",
+        grade: grade,
+        loss:
+          r.winner === "jeonse" && wRent > 0
+            ? "월세가 손익분기보다 " + won(wRent * 10000 - r.breakEvenWolse) + " 높아 2년 누적 " + won(wRent * 10000 - r.breakEvenWolse > 0 ? (wRent * 10000 - r.breakEvenWolse) * 24 : 0) + " 차이입니다."
+            : "",
+        charts: [
+          {
+            type: "bars",
+            caption: "전세·월세 월 주거비 구성",
+            note: "세액공제는 월세 쪽에서 빼는 금액이라 ‘−’가 아니라 월 주거비에 반영된 상태로 비교합니다.",
+            rows: [
+              { label: "전세 대출이자", value: r.jeonseInterest, tone: "blue" },
+              { label: "전세 기회비용", value: r.jeonseOpp, tone: "sky" },
+              { label: "월세 대출이자", value: r.wolseInterest, tone: "blue" },
+              { label: "월세 기회비용", value: r.wolseOpp, tone: "sky" },
+              { label: "월세 임대료", value: r.wolseMan * 10000, tone: "amber" },
+              { label: "월세 세액공제", value: r.creditMonthly, tone: "mint" }
+            ]
+          },
+          {
+            type: "line",
+            caption: "월세 금액별 2년 누적 차이 (전세 − 월세)",
+            note: "0선 위는 월세가, 아래는 전세가 2년 누적 비용이 낮다는 뜻입니다. 점선 세로선이 손익분기 월세입니다.",
+            yMin: "auto",
+            series: [{ name: "2년 차이", points: points, tone: "blue" }],
+            marker: markIdx >= 0 ? { index: markIdx } : null,
+            xTicks: rents.map(function (man, i) {
+              return { index: i, label: man + "만" };
+            }),
+            yFormat: function (v) {
+              return V.wonShort(v);
+            }
+          }
+        ],
+        ab: {
+          rowHead: "구분",
+          heads: ["A · 전세대출 " + ltvNow + "%", "B · 전세대출 40%"],
+          switchLabel: "전세대출 비중만 40%로 바꾼 값입니다(다른 조건 그대로).",
+          rows: abRows,
+          note: "2년 총액은 손익분기 계산과 같은 월 주거비 기준입니다."
+        },
+        insights: insights,
+        examples: {
+          caption: "전세 보증금·월세별 2년 누적 비용 (입력한 금리·수익률·소득구간 기준)",
+          head: ["조건", "전세 월 주거비", "월세 월 주거비", "2년 총액 차이", "손익분기 월세"],
+          rows: exRows,
+          note: "전세대출 비중은 지금 입력한 비율(" + ltvNow + "%)을 그대로 적용했습니다."
+        }
+      };
+    }
+  };
+
+  /* ========== 2) 대출 이자·상환방식 ========== */
+  TOOLS["loan"] = {
+    run: function () {
+      var D = root.DotoriLoan;
+      if (!D) return null;
+      var principal = num("loan-principal");
+      if (!(principal > 0)) return null;
+      var methodNode = el("loan-method");
+      var method = methodNode ? methodNode.value : "equal";
+      var input = {
+        principalMan: principal,
+        interestRate: pick("loan-rate", 4),
+        years: pick("loan-years", 30),
+        graceMonths: pick("loan-grace", 0),
+        growthRate: pick("loan-growth", 5) / 100,
+        method: method
+      };
+      var r = D.compute(input);
+      var list = D.compare(input);
+      if (!r || !list.length) return null;
+      LAST.loan = { principalMan: principal, rate: input.interestRate, years: input.years };
+
+      var equal = list.filter(function (x) { return x.method === "equal"; })[0];
+      var principalFirst = list.filter(function (x) { return x.method === "principal"; })[0];
+      var gradual = list.filter(function (x) { return x.method === "gradual"; })[0];
+      var bullet = list.filter(function (x) { return x.method === "bullet"; })[0];
+
+      var grade = {
+        grade: pctOf(r.interestRatio * 100, 0),
+        tone: r.interestRatio >= 0.6 ? "warn" : "info",
+        label: "총 납입액 중 이자 비중",
+        note: r.methodLabel + " · 총 이자 " + won(r.totalInterest)
+      };
+
+      var insights = [];
+      if (equal && principalFirst) {
+        var diffInterest = equal.totalInterest - principalFirst.totalInterest;
+        var diffFirst = principalFirst.firstPayment - equal.firstPayment;
+        if (diffInterest > 0) {
+          insights.push(
+            "원금균등은 총이자가 <b>" + won(diffInterest) + "</b> 적고, 첫 달 납입액은 <b>" + won(Math.max(0, diffFirst)) + "</b> 더 많습니다. 초기 현금흐름이 감당되는지로 고르는 구간입니다."
+          );
+        }
+      }
+      if (gradual && equal) {
+        insights.push("체증식은 첫 달 " + won(gradual.firstPayment) + "로 시작해 원리금균등(" + won(equal.firstPayment) + ")보다 낮지만, 총이자는 " + won(Math.max(0, gradual.totalInterest - equal.totalInterest)) + " 많습니다.");
+      }
+      if (bullet) {
+        insights.push("만기일시는 월 이자 " + won(bullet.firstPayment) + "만 내다 만기에 원금 " + won(r.principal) + "을 갚습니다. 이자 비중이 " + pctOf(bullet.interestRatio * 100, 0) + "입니다.");
+      }
+      if (r.graceMonths > 0) {
+        insights.push({ tone: "warn", text: "거치 " + r.graceMonths + "개월 동안은 이자만 냅니다. 거치가 끝나면 월 납입액이 " + won(r.firstRepayPayment) + "로 바뀝니다." });
+      }
+
+      /* 잔액 라인 — 원리금균등 vs 원금균등 */
+      var eq = D.compute(Object.assign({}, input, { method: "equal" }));
+      var pr = D.compute(Object.assign({}, input, { method: "principal" }));
+      var years = Math.max(1, Math.round(r.years));
+      var stepY = years > 20 ? Math.ceil(years / 6) : Math.max(1, Math.ceil(years / 5));
+      var idxs = [];
+      for (var y = 0; y <= years; y += stepY) idxs.push(y);
+      if (idxs[idxs.length - 1] !== years) idxs.push(years);
+      var balEq = idxs.map(function (y) {
+        var row = eq.yearly[Math.min(eq.yearly.length, Math.max(1, y)) - 1];
+        return { y: y === 0 ? eq.principal : row ? row.balance : 0 };
+      });
+      var balPr = idxs.map(function (y) {
+        var row = pr.yearly[Math.min(pr.yearly.length, Math.max(1, y)) - 1];
+        return { y: y === 0 ? pr.principal : row ? row.balance : 0 };
+      });
+
+      var abYears = Math.min(50, Math.round(r.years * 4 / 3));
+      var abR = D.compute(Object.assign({}, input, { years: abYears }));
+
+      var exRows = [
+        { p: 30000, rate: 4, yrs: 30 },
+        { p: 20000, rate: 3.8, yrs: 2 },
+        { p: 3000, rate: 5.5, yrs: 5 }
+      ].map(function (c) {
+        var a = D.compute({ principalMan: c.p, interestRate: c.rate, years: c.yrs, graceMonths: 0, method: "equal" });
+        var b = D.compute({ principalMan: c.p, interestRate: c.rate, years: c.yrs, graceMonths: 0, method: "principal" });
+        return [
+          manLabel3(c.p) + " · " + c.rate + "% · " + c.yrs + "년",
+          won(a.totalInterest),
+          won(b.totalInterest),
+          won(a.totalInterest - b.totalInterest),
+          won(b.firstPayment - a.firstPayment)
+        ];
+      });
+
+      return {
+        why: [
+          { label: "월 이자", expr: "잔액 " + won(r.principal) + " × 연 " + r.annualRate + "% ÷ 12", value: "첫 달 " + won(r.rows.length ? r.rows[0].interest : 0) },
+          { label: "월 납입액", expr: r.methodLabel + " 공식", value: r.graceMonths > 0 ? "거치 " + won(r.firstPayment) + " → 상환 " + won(r.firstRepayPayment) : won(r.firstPayment) },
+          { label: "총 이자", expr: "기간 " + r.months + "개월 합계", value: won(r.totalInterest) },
+          { label: "총 납입액", expr: "원금 " + won(r.principal) + " + 이자 " + won(r.totalInterest), value: won(r.totalPayment) },
+          { label: "이자 비중", expr: "총 이자 ÷ 원금", value: pctOf(r.interestRatio * 100, 1) }
+        ],
+        whyNote: "원금에 월 이자를 붙이는 단순 상환 모델입니다. 중도상환수수료·인지세·근저당 설정비·변동금리는 넣지 않았습니다.",
+        grade: grade,
+        loss: "",
+        charts: [
+          {
+            type: "bars",
+            caption: "상환방식 4종 총이자 비교",
+            note: "같은 원금·금리·기간에서 방식만 바꾼 값입니다.",
+            rows: list.map(function (x) {
+              return { label: x.label, value: x.totalInterest, tone: x.method === r.method ? "blue" : "pale" };
+            })
+          },
+          {
+            type: "line",
+            caption: "연도별 남은 잔액 — 원리금균등 vs 원금균등",
+            note: "원금균등은 잔액이 빠르게 줄어 이자가 적게 붙습니다.",
+            series: [
+              { name: "원리금균등", points: balEq, tone: "blue" },
+              { name: "원금균등", points: balPr, tone: "mint", dash: true }
+            ],
+            xTicks: idxs.map(function (y, i) {
+              return { index: i, label: y + "년" };
+            }),
+            yFormat: function (v) {
+              return V.wonShort(v);
+            }
+          }
+        ],
+        ab: {
+          rowHead: "구분",
+          heads: ["A · " + r.years + "년", "B · " + abYears + "년"],
+          switchLabel: "기간만 " + abYears + "년으로 바꾼 값입니다(다른 조건 그대로).",
+          rows: [
+            { label: "첫 달 납입", a: won(r.firstPayment), b: won(abR.firstPayment), diff: won(Math.abs(abR.firstPayment - r.firstPayment)) },
+            { label: "총 이자", a: won(r.totalInterest), b: won(abR.totalInterest), diff: (abR.totalInterest < r.totalInterest ? "−" : "+") + won(Math.abs(abR.totalInterest - r.totalInterest)) },
+            { label: "총 납입", a: won(r.totalPayment), b: won(abR.totalPayment), diff: (abR.totalPayment < r.totalPayment ? "−" : "+") + won(Math.abs(abR.totalPayment - r.totalPayment)) }
+          ],
+          note: "기간을 늘리면 월 부담은 줄고 총이자는 늘어납니다."
+        },
+        insights: insights,
+        examples: {
+          caption: "대출 조건별 총이자 — 원리금균등 vs 원금균등",
+          head: ["조건", "원리금균등 총이자", "원금균등 총이자", "차이", "첫 달 차이"],
+          rows: exRows,
+          note: "거치기간 0개월, 같은 금리·기간으로 계산했습니다."
+        }
+      };
+    }
+  };
+
+  /* ========== 3) 전세 계약 안전 점검 (허브) ========== */
+  TOOLS["lease-check"] = {
+    run: function () {
+      var D = root.DotoriLease;
+      if (!D) return null;
+      var deposit = num("lease-deposit");
+      if (!(deposit > 0)) return null;
+      var pressedMode = $('[data-price-mode][aria-pressed="true"]');
+      var mode = pressedMode ? pressedMode.getAttribute("data-price-mode") : "market";
+      var input = {
+        depositMan: deposit,
+        seniorMan: num("lease-senior") || 0,
+        marketMan: num("lease-market") || 0,
+        officialMan: num("lease-official") || 0,
+        priceMode: mode,
+        region: (el("lease-region") || {}).value || "metro"
+      };
+      var r = D.compute(input);
+      if (!r) return null;
+      LAST.lease = { depositMan: deposit, marketMan: r.priceMan, seniorMan: input.seniorMan };
+
+      var boxes = $all("[data-check]");
+      var done = boxes.filter(function (b) { return b.checked; }).length;
+      var total = boxes.length || 1;
+      var rate = Math.round((done / total) * 100);
+
+      var levelText = { safe: "안전", caution: "주의", danger: "위험", unknown: "확인 필요" };
+      var tone = r.level === "safe" ? "ok" : r.level === "caution" ? "info" : r.level === "danger" ? "warn" : "info";
+      var grade = {
+        grade: levelText[r.level] || "확인 필요",
+        tone: tone,
+        label: "전세가율 " + pctOf(r.ratio * 100) + " · 부채비율 " + pctOf(r.debtRatio * 100),
+        note: "기준: 80% 미만 안전 · 80~90% 주의 · 90% 초과 위험 / HUG 가입 " + (r.hugOk ? "가능" : "어려움")
+      };
+
+      var abSenior = D.compute(Object.assign({}, input, { seniorMan: 5000 }));
+      var exRows = [
+        { d: 20000, m: 28000, s: 0 },
+        { d: 30000, m: 33000, s: 5000 },
+        { d: 15000, m: 16000, s: 0 }
+      ].map(function (c) {
+        var x = D.compute({ depositMan: c.d, marketMan: c.m, officialMan: 0, priceMode: "market", seniorMan: c.s, region: input.region });
+        return [
+          "보증금 " + manLabel3(c.d) + " · 시세 " + manLabel3(c.m) + (c.s ? " · 선순위 " + manLabel3(c.s) : ""),
+          pctOf(x.ratio * 100),
+          pctOf(x.debtRatio * 100),
+          levelText[x.level] || "—",
+          x.hugOk ? "가능" : "어려움"
+        ];
+      });
+
+      var insights = [];
+      if (r.hugOk) {
+        insights.push("HUG 전세보증금반환보증 가입 요건(보증금 상한·90% 한도·선순위 60%)을 넘지 않는 조건으로 보입니다. 보증한도 추정 " + manLabel3(r.hugLimitMan) + "이며, 가입 여부는 HUG 심사로 확정됩니다.");
+      } else {
+        insights.push({ tone: "warn", text: "HUG 보증 가입이 어려운 조건입니다. " + (r.reasons[0] || "보증금·선순위 조건을 확인하세요") });
+      }
+      if (r.debtRatio >= D.SAFE) {
+        insights.push({ tone: "warn", text: "부채비율 " + pctOf(r.debtRatio * 100) + "로 80% 안전선을 넘었습니다. 선순위 채권 말소 조건을 특약에 넣는지 확인하세요." });
+      }
+      insights.push("계약 체크리스트 " + done + "/" + boxes.length + " 완료(" + rate + "%). 남은 항목은 ‘3단계 계약 체크리스트’에서 단계별로 확인할 수 있습니다.");
+
+      return {
+        why: [
+          { label: "주택 가격", expr: r.officialUsed ? "공시가격 " + manLabel3(input.officialMan) + " × 140%" : "입력한 시세", value: manLabel3(r.priceMan) },
+          { label: "전세가율", expr: "보증금 " + manLabel3(deposit) + " ÷ 주택가격", value: pctOf(r.ratio * 100) },
+          { label: "부채비율", expr: "(보증금 " + manLabel3(deposit) + " + 선순위 " + manLabel3(input.seniorMan) + ") ÷ 주택가격", value: pctOf(r.debtRatio * 100) },
+          { label: "HUG 보증한도", expr: "주택가격 × 90% − 선순위", value: manLabel3(r.hugLimitMan) },
+          { label: "선순위 한도", expr: "주택가액(주택가격 × 90%) × 60%", value: manLabel3(r.seniorLimitMan) }
+        ],
+        whyNote: "위험도 기준은 국토교통부 안심전세앱(80/90%), HUG 가입 요건을 단순화한 추정입니다. 가입 여부는 HUG 심사로만 확정됩니다.",
+        grade: grade,
+        loss: "",
+        charts: [
+          {
+            type: "donut",
+            caption: "전세가율",
+            value: Math.min(1, r.ratio),
+            max: 1,
+            center: pctOf(r.ratio * 100),
+            sub: "80% 미만 안전",
+            tone: r.level === "danger" ? "red" : r.level === "caution" ? "amber" : "mint",
+            note: "전세가율과 부채비율 중 더 위험한 쪽을 등급으로 씁니다."
+          },
+          {
+            type: "bars",
+            caption: "위험 지표별 비율",
+            max: 1.1,
+            rows: [
+              { label: "전세가율", value: r.ratio, text: pctOf(r.ratio * 100), tone: "blue" },
+              { label: "부채비율", value: r.debtRatio, text: pctOf(r.debtRatio * 100), tone: "amber" },
+              { label: "선순위 비율", value: r.seniorRatio, text: pctOf(r.seniorRatio * 100), tone: "pale" },
+              { label: "체크 진행률", value: rate / 100, text: rate + "%", tone: "mint" }
+            ],
+            note: "전세가율·부채비율은 80%와 90%가 기준선입니다."
+          }
+        ],
+        ab: {
+          rowHead: "구분",
+          heads: ["A · 선순위 " + manLabel3(input.seniorMan), "B · 선순위 5,000만원"],
+          switchLabel: "선순위 채권만 5,000만원으로 바꾼 값입니다.",
+          rows: [
+            { label: "전세가율", a: pctOf(r.ratio * 100), b: pctOf(abSenior.ratio * 100), diff: "동일" },
+            { label: "부채비율", a: pctOf(r.debtRatio * 100), b: pctOf(abSenior.debtRatio * 100), diff: pctOf((abSenior.debtRatio - r.debtRatio) * 100) },
+            { label: "위험도", a: levelText[r.level], b: levelText[abSenior.level], diff: "—" },
+            { label: "HUG 가입", a: r.hugOk ? "가능" : "어려움", b: abSenior.hugOk ? "가능" : "어려움", diff: "—" }
+          ],
+          note: "선순위가 늘면 같은 보증금이라도 부채비율과 보증한도가 달라집니다."
+        },
+        insights: insights,
+        examples: {
+          caption: "보증금·시세별 전세가율과 HUG 가입 가능성",
+          head: ["조건", "전세가율", "부채비율", "위험도", "HUG"],
+          rows: exRows,
+          note: "지역 설정(" + (input.region === "metro" ? "수도권 7억" : "그 외 5억") + ")과 같은 기준으로 계산했습니다."
+        }
+      };
+    }
+  };
+
+  /* ========== 4) 평수·㎡ 변환 ========== */
+  TOOLS["pyeong"] = {
+    run: function () {
+      var P = root.DotoriPyeong;
+      if (!P) return null;
+      var sqm = P.num(el("py-sqm") ? el("py-sqm").value : "", 0);
+      var py = P.num(el("py-pyeong") ? el("py-pyeong").value : "", 0);
+      if (!(sqm > 0) && py > 0) sqm = P.pyeongToSqm(py);
+      if (!(sqm > 0)) return null;
+      var ratePct = P.num(el("py-rate") ? el("py-rate").value : "", 75);
+      var basis = seg("py-basis") || "exclusive";
+      var price = P.num(el("py-price") ? el("py-price").value : "", 0);
+      var calc = basis === "supply" ? P.exclusiveOf(sqm, ratePct) : P.supplyOf(sqm, ratePct);
+      var pyeong = P.sqmToPyeong(sqm);
+      var type = P.pyeongType(calc.supply);
+      var perPyeongSupply = P.pricePerPyeong(price, calc.supply);
+      var perPyeongExclusive = P.pricePerPyeong(price, calc.exclusive);
+
+      var grade = {
+        grade: P.comma(calc.rate * 100, 0) + "%",
+        tone: "info",
+        label: "전용률 " + P.comma(calc.rate * 100, 1) + "%로 계산",
+        note: "입력한 면적은 " + (basis === "supply" ? "공급면적" : "전용면적") + " 기준입니다."
+      };
+
+      var insights = [];
+      insights.push(P.comma(sqm, 1) + "㎡는 <b>" + P.comma(pyeong, 2) + "평</b>이고, 전용률 " + P.comma(calc.rate * 100, 1) + "%면 공급면적은 " + P.comma(calc.supply, 1) + "㎡(" + P.comma(P.sqmToPyeong(calc.supply), 1) + "평)입니다.");
+      if (perPyeongSupply > 0) {
+        insights.push("공급면적 기준 평당 " + won(perPyeongSupply) + ", 전용면적 기준 평당 " + won(perPyeongExclusive) + "입니다. 같은 집값이라도 기준 면적에 따라 평당가가 달라집니다.");
+      }
+      insights.push("계약서·등기부에는 ㎡, 부동산 매물에는 평이 섞여 쓰입니다. 1평은 3.3058㎡(400/121)입니다.");
+
+      var compareRates = [0.72, 0.78];
+      var exRows = [59, 84, 101].map(function (ex) {
+        var s = P.supplyOf(ex, ratePct);
+        return [
+          "전용 " + ex + "㎡",
+          P.comma(P.sqmToPyeong(ex), 1) + "평",
+          P.comma(s.supply, 1) + "㎡",
+          P.comma(P.sqmToPyeong(s.supply), 1) + "평",
+          P.pyeongType(s.supply) + "평형"
+        ];
+      });
+
+      var abBase = P.supplyOf(sqm, ratePct);
+      var abAlt = P.exclusiveOf(sqm, ratePct);
+
+      return {
+        why: [
+          { label: "㎡ → 평", expr: P.comma(sqm, 1) + "㎡ ÷ 3.3058", value: P.comma(pyeong, 2) + "평" },
+          { label: "공급면적", expr: basis === "supply" ? "입력값 그대로" : "전용 " + P.comma(sqm, 1) + "㎡ ÷ 전용률 " + P.comma(calc.rate * 100, 1) + "%", value: P.comma(calc.supply, 1) + "㎡" },
+          { label: "주거공용면적", expr: "공급 − 전용", value: P.comma(calc.shared, 1) + "㎡" },
+          { label: "평형 표기", expr: "공급 평을 반올림", value: type + "평형" },
+          { label: "평당가(공급)", expr: "집값 " + won(price) + " ÷ " + P.comma(P.sqmToPyeong(calc.supply), 1) + "평", value: perPyeongSupply > 0 ? won(perPyeongSupply) : "집값 미입력" }
+        ],
+        whyNote: "전용률은 단지 면적표에 적힌 값을 넣는 편이 정확합니다. 여기서는 입력한 전용률로 추정했습니다.",
+        grade: grade,
+        loss: "",
+        charts: [
+          {
+            type: "donut",
+            caption: "전용률",
+            value: calc.rate,
+            max: 1,
+            center: P.comma(calc.rate * 100, 0) + "%",
+            sub: "전용 " + P.comma(calc.exclusive, 1) + "㎡",
+            tone: "blue",
+            note: "공급면적 중 전용면적이 차지하는 비율입니다."
+          },
+          {
+            type: "bars",
+            caption: "면적 구성 (㎡)",
+            rows: [
+              { label: "전용면적", value: calc.exclusive, text: P.comma(calc.exclusive, 1) + "㎡", tone: "blue" },
+              { label: "주거공용", value: calc.shared, text: P.comma(calc.shared, 1) + "㎡", tone: "sky" },
+              { label: "공급면적", value: calc.supply, text: P.comma(calc.supply, 1) + "㎡", tone: "pale" }
+            ],
+            note: "공급면적 = 전용면적 + 주거공용면적."
+          }
+        ],
+        ab: {
+          rowHead: "구분",
+          heads: ["A · " + (basis === "supply" ? "공급" : "전용") + " 기준", "B · " + (basis === "supply" ? "전용" : "공급") + " 기준"],
+          switchLabel: "같은 " + P.comma(sqm, 1) + "㎡를 반대 기준으로 읽었을 때입니다.",
+          rows: [
+            { label: "공급면적", a: P.comma(abBase.supply, 1) + "㎡", b: P.comma(abAlt.supply, 1) + "㎡", diff: "—" },
+            { label: "전용면적", a: P.comma(abBase.exclusive, 1) + "㎡", b: P.comma(abAlt.exclusive, 1) + "㎡", diff: "—" },
+            { label: "평당가(공급)", a: perPyeongSupply > 0 ? won(perPyeongSupply) : "—", b: price > 0 ? won(P.pricePerPyeong(price, abAlt.supply)) : "—", diff: "—" }
+          ],
+          note: "매물 평당가는 보통 공급면적 기준, 실사용 평당가는 전용면적 기준입니다."
+        },
+        insights: insights,
+        examples: {
+          caption: "전용면적별 평수·공급면적 (전용률 " + P.comma(calc.rate * 100, 1) + "% 기준)",
+          head: ["전용면적", "평", "공급면적", "공급 평", "평형"],
+          rows: exRows,
+          note: "전용률이 다르면 같은 전용면적이라도 공급면적·평형이 달라집니다."
+        }
+      };
+    }
+  };
+
+  /* ========== 5) 청약 가점 ========== */
+  TOOLS["cheongyak"] = {
+    run: function () {
+      var C = root.DotoriCheongyak;
+      if (!C) return null;
+      var baseNode = el("ck-base");
+      var birthNode = el("ck-birth");
+      if (!baseNode || !birthNode || !baseNode.value || !birthNode.value) return null;
+      var married = seg("ck-married") === "yes";
+      var ownedMode = seg("ck-owned") || "none";
+      var opts = {
+        base: baseNode.value,
+        birth: birthNode.value,
+        married: married,
+        marriage: married && el("ck-marriage") ? el("ck-marriage").value : "",
+        owned: ownedMode === "own",
+        disposed: ownedMode === "sold" && el("ck-disposed") ? el("ck-disposed").value : "",
+        depSelf: el("ck-dep-self") ? el("ck-dep-self").value : 0,
+        depSpouse: married && el("ck-dep-spouse") ? el("ck-dep-spouse").value : 0,
+        depChild: el("ck-dep-child") ? el("ck-dep-child").value : 0,
+        joinDate: el("ck-join") ? el("ck-join").value : "",
+        spouseAccountMonths: married && el("ck-spouse-account") ? el("ck-spouse-account").value : 0
+      };
+      var r = C.compute(opts);
+      if (!r || !r.ok) return null;
+      LAST.cheongyak = { total: r.total, base: opts.base };
+
+      var grade = {
+        grade: r.total + "점",
+        tone: r.total >= 60 ? "ok" : r.total >= 40 ? "info" : "warn",
+        label: "84점 만점 중 " + r.total + "점 (" + Math.round((r.total / 84) * 100) + "%)",
+        note: r.owned ? "유주택은 1순위 가점제 대상이 아닙니다(참고값)." : "입주자모집공고일 기준 · 실제 가점은 청약홈에서 확정됩니다."
+      };
+
+      var laterBase = isoAddYears(opts.base, 2);
+      var later = C.compute(Object.assign({}, opts, { base: laterBase }));
+      var depPlus = C.compute(Object.assign({}, opts, { depSelf: Number(opts.depSelf || 0) + 1 }));
+
+      var insights = [];
+      if (r.owned) {
+        insights.push({ tone: "warn", text: "지금 유주택이면 1순위 가점제 대상이 아닙니다. 가점 대신 추첨제·특별공급 요건을 확인할 구간입니다." });
+      } else if (r.noHouse.zeroReason === "under30") {
+        insights.push("만 30세 미만 미혼이라 무주택기간 점수는 0점입니다. 만 30세가 되는 " + isoAddYears(opts.birth, 30) + "부터 1년마다 2점씩 쌓입니다.");
+      } else if (r.noHouse.score < 32) {
+        insights.push("무주택기간 " + r.noHouse.score + "점(만 " + Math.floor(r.noHouse.months / 12) + "년 " + (r.noHouse.months % 12) + "개월)입니다. 1년마다 2점씩 올라 15년 이상이면 32점 만점입니다.");
+      }
+      if (r.dependent.score < 35) {
+        insights.push("부양가족 " + r.dependent.count + "명으로 " + r.dependent.score + "점입니다. 등본에 3년 이상 함께 등재된 직계존속·미혼 자녀 1명마다 5점입니다.");
+      }
+      if (r.next) {
+        insights.push(r.next.kind === "noHouse"
+          ? "무주택기간 다음 구간까지 " + r.next.months + "개월(" + r.next.date + ") 남았습니다."
+          : "청약통장 다음 구간까지 " + r.next.months + "개월(" + r.next.date + ") 남았습니다. 해지하면 6개월 미만(1점)부터 다시 시작합니다.");
+      }
+
+      var exRows = [
+        { birth: "1996-03-01", join: "2019-01-15", married: false, dep: 0, child: 0 },
+        { birth: "1991-08-20", join: "2015-06-10", married: true, dep: 1, child: 1 },
+        { birth: "1983-02-11", join: "2009-03-02", married: true, dep: 2, child: 2 }
+      ].map(function (c) {
+        var x = C.compute({
+          base: opts.base,
+          birth: c.birth,
+          married: c.married,
+          marriage: c.married ? "2021-05-01" : "",
+          depSelf: c.dep,
+          depSpouse: c.married ? 1 : 0,
+          depChild: c.child,
+          joinDate: c.join,
+          spouseAccountMonths: c.married ? 60 : 0
+        });
+        if (!x || !x.ok) return ["—", "—", "—", "—", "—"];
+        return [
+          (c.married ? "기혼" : "미혼") + " · 통장 " + c.join.slice(0, 4) + "년 가입",
+          x.noHouse.score + "점",
+          x.dependent.score + "점",
+          x.account.score + "점",
+          x.total + "점"
+        ];
+      });
+
+      return {
+        why: [
+          { label: "무주택기간", expr: r.noHouse.zeroReason === "under30" ? "만 30세 미만 미혼 → 0점" : r.noHouse.zeroReason === "owned" ? "유주택 → 0점" : "기산일부터 " + r.noHouse.months + "개월 → 1년마다 2점(최대 32점)", value: r.noHouse.score + "점" },
+          { label: "부양가족", expr: "본인 제외 " + r.dependent.count + "명 → 1명마다 5점(최대 35점)", value: r.dependent.score + "점" },
+          { label: "청약통장", expr: "가입 " + r.account.months + "개월" + (r.account.spouseScore > 0 ? " + 배우자 " + r.account.spouseScore + "점" : "") + " → 1년마다 1점(최대 17점)", value: r.account.score + "점" },
+          { label: "합계", expr: "무주택 " + r.noHouse.score + " + 부양 " + r.dependent.score + " + 통장 " + r.account.score, value: r.total + "점 / 84점" }
+        ],
+        whyNote: "「주택공급에 관한 규칙」 제28조·별표1 배점표로 계산한 참고값입니다. 실제 가점은 공고일 기준 청약홈 순위확인서로 확정됩니다.",
+        grade: grade,
+        loss: "",
+        charts: [
+          {
+            type: "stack",
+            caption: "가점 구성 (84점 중)",
+            segments: [
+              { label: "무주택 " + r.noHouse.score, value: r.noHouse.score, tone: "blue" },
+              { label: "부양가족 " + r.dependent.score, value: r.dependent.score, tone: "mint" },
+              { label: "통장 " + r.account.score, value: r.account.score, tone: "amber" },
+              { label: "남은 점수 " + (84 - r.total), value: Math.max(0, 84 - r.total), tone: "grey" }
+            ],
+            note: "항목별 상한은 무주택 32 · 부양가족 35 · 통장 17점입니다."
+          },
+          {
+            type: "bars",
+            caption: "항목별 점수와 상한",
+            rows: [
+              { label: "무주택기간", value: r.noHouse.score, text: r.noHouse.score + "/32", tone: "blue" },
+              { label: "부양가족", value: r.dependent.score, text: r.dependent.score + "/35", tone: "mint" },
+              { label: "청약통장", value: r.account.score, text: r.account.score + "/17", tone: "amber" }
+            ],
+            note: "각 항목에서 남은 점수를 확인하면 어디를 늘릴 수 있는지 보입니다."
+          }
+        ],
+        ab: {
+          rowHead: "구분",
+          heads: ["A · 지금", "B · 2년 후"],
+          switchLabel: "기준일만 2년 뒤로 옮긴 값입니다(나이·가입기간이 함께 늘어남).",
+          rows: [
+            { label: "무주택기간", a: r.noHouse.score + "점", b: later ? later.noHouse.score + "점" : "—", diff: later ? "+" + Math.max(0, later.noHouse.score - r.noHouse.score) : "—" },
+            { label: "청약통장", a: r.account.score + "점", b: later ? later.account.score + "점" : "—", diff: later ? "+" + Math.max(0, later.account.score - r.account.score) : "—" },
+            { label: "합계", a: r.total + "점", b: later ? later.total + "점" : "—", diff: later ? "+" + Math.max(0, later.total - r.total) : "—" },
+            { label: "부양가족 1명 추가", a: r.total + "점", b: depPlus && depPlus.ok ? depPlus.total + "점" : "—", diff: depPlus && depPlus.ok ? "+" + (depPlus.total - r.total) : "—" }
+          ],
+          note: "2년이 지나면 무주택기간·통장 가입기간이 함께 늘어납니다."
+        },
+        insights: insights,
+        examples: {
+          caption: "프로필별 가점 (기준일 " + opts.base + ")",
+          head: ["프로필", "무주택", "부양가족", "청약통장", "합계"],
+          rows: exRows,
+          note: "혼인·부양가족 입력에 따라 달라지는 값입니다. 실제 인정 여부는 등본 기준입니다."
+        }
+      };
+    }
+  };
+
+  /* ========== 6) 중도상환수수료 ========== */
+  TOOLS["prepayment-fee"] = {
+    run: function () {
+      var D = root.DotoriPrepay;
+      if (!D) return null;
+      var amount = num("pf-amount");
+      if (!(amount > 0)) return null;
+      var r = D.compute({
+        start: el("pf-start") ? el("pf-start").value : "",
+        maturity: el("pf-maturity") ? el("pf-maturity").value : "",
+        repay: el("pf-repay") ? el("pf-repay").value : "",
+        amount: amount,
+        rate: el("pf-rate") ? el("pf-rate").value : 0,
+        loanRate: el("pf-loan-rate") ? el("pf-loan-rate").value : 0
+      });
+      if (!r || !r.ok) return null;
+      LAST.prepay = { amount: amount, rate: r.rate, loanRate: r.loanRate };
+
+      var grade;
+      if (r.fee <= 0) {
+        grade = { grade: "면제", tone: "ok", label: "수수료 0원", note: r.exemptReason === "maturity" ? "만기 이후 상환이라 부과되지 않습니다." : "부과기간(3년)이 지나 수수료가 없습니다." };
+      } else if (r.daysToExempt > 0 && r.daysToExempt <= 90) {
+        grade = { grade: "면제 임박", tone: "info", label: "수수료 " + won(r.fee), note: "면제까지 " + r.daysToExempt + "일 남았습니다." };
+      } else {
+        grade = { grade: "부과", tone: "warn", label: "수수료 " + won(r.fee), note: "잔여 " + r.remainDays + "일 · 부과기간 " + r.denomDays + "일 기준" };
+      }
+
+      var insights = [];
+      if (r.fee > 0) {
+        insights.push("지금 갚으면 수수료 <b>" + won(r.fee) + "</b>이고, 면제일(" + r.limitDate + ")까지 " + r.daysToExempt + "일 남았습니다. 그 사이 하루당 약 " + won(r.fee / Math.max(1, r.daysToExempt)) + "씩 줄어듭니다.");
+      }
+      if (r.benefitNow !== null) {
+        insights.push(
+          r.benefitNow >= 0
+            ? "대출금리 " + r.loanRate + "% 기준으로 면제일까지 기다리는 이자 " + won(r.waitInterest) + "가 지금 내는 수수료보다 큽니다. 지금 갚는 쪽의 차이가 " + won(r.benefitNow) + "입니다."
+            : "대출금리 " + r.loanRate + "% 기준으로 기다리는 이자 " + won(r.waitInterest) + "가 수수료 " + won(r.fee) + "보다 적습니다. 면제일까지 기다리는 쪽의 차이가 " + won(-r.benefitNow) + "입니다."
+        );
+      }
+      insights.push("금융소비자보호법 §20에 따라 계약 성립일부터 3년이 지난 뒤 상환에는 수수료를 부과할 수 없습니다. 은행별로 잔여 1개월 미만이면 면제하는 약정도 있습니다.");
+
+      var schedulePoints = r.schedule.map(function (s) {
+        return { y: s.fee };
+      });
+
+      var laterRepay = isoAddMonths(r.repay, 3);
+      var later = D.compute({
+        start: r.start,
+        maturity: r.maturity,
+        repay: laterRepay,
+        amount: amount,
+        rate: r.rate,
+        loanRate: r.loanRate
+      });
+
+      var exBasis = { start: r.start, maturity: r.maturity, rate: r.rate, loanRate: r.loanRate };
+      var exRows = [
+        { amt: 100000000, months: 12 },
+        { amt: 300000000, months: 24 },
+        { amt: 300000000, months: 34 }
+      ].map(function (c) {
+        var repay = isoAddMonths(exBasis.start, c.months);
+        var x = D.compute({
+          start: exBasis.start,
+          maturity: exBasis.maturity,
+          repay: repay,
+          amount: c.amt,
+          rate: exBasis.rate,
+          loanRate: exBasis.loanRate
+        });
+        return [
+          manLabel3(c.amt) + " · " + c.months + "개월 차",
+          x && x.ok ? x.remainDays + "일" : "—",
+          x && x.ok ? won(x.fee) : "—",
+          x && x.ok ? (x.fee > 0 ? "부과" : "면제") : "—"
+        ];
+      });
+
+      return {
+        why: [
+          { label: "부과기간", expr: "계약일 " + r.start + "부터 3년" + (r.capped ? "(대출기간이 3년 초과라 3년 적용)" : ""), value: r.denomDays + "일" },
+          { label: "잔여일수", expr: "부과기간 " + r.denomDays + "일 − 경과 " + r.elapsedDays + "일", value: r.remainDays + "일" },
+          { label: "수수료", expr: "상환액 " + won(r.amount) + " × 요율 " + r.rate + "% × " + r.remainDays + " ÷ " + r.denomDays, value: won(r.fee) },
+          { label: "면제일", expr: "계약일 + 3년", value: r.limitDate }
+        ],
+        whyNote: "원 미만은 버립니다. 은행 약정에 따라 요율·면제 기준이 다를 수 있습니다.",
+        grade: grade,
+        loss: "",
+        charts: [
+          {
+            type: "line",
+            caption: "상환 시점별 수수료 (체감)",
+            note: "실행 직후가 가장 높고 부과기간이 끝나면 0원이 됩니다.",
+            series: [{ name: "수수료", points: schedulePoints, tone: "blue" }],
+            xTicks: r.schedule.map(function (s, i) {
+              return { index: i, label: s.label };
+            }),
+            yFormat: function (v) {
+              return V.wonShort(v);
+            }
+          },
+          {
+            type: "bars",
+            caption: "지금 갚기 vs 기다리기",
+            rows: [
+              { label: "지금 수수료", value: r.fee, tone: "amber" },
+              { label: "면제까지 이자", value: Math.max(0, r.waitInterest), tone: "sky" }
+            ],
+            note: "대출금리를 넣으면 기다리는 동안 내는 이자와 비교할 수 있습니다."
+          }
+        ],
+        ab: {
+          rowHead: "구분",
+          heads: ["A · " + r.repay, "B · 3개월 후"],
+          switchLabel: "상환일만 3개월 뒤로 옮긴 값입니다.",
+          rows: [
+            { label: "잔여일수", a: r.remainDays + "일", b: later && later.ok ? later.remainDays + "일" : "—", diff: later && later.ok ? "−" + Math.max(0, r.remainDays - later.remainDays) + "일" : "—" },
+            { label: "수수료", a: won(r.fee), b: later && later.ok ? won(later.fee) : "—", diff: later && later.ok ? "−" + won(Math.max(0, r.fee - later.fee)) : "—" }
+          ],
+          note: "기다리는 동안 대출 이자가 붙으므로 위 차트와 함께 보세요."
+        },
+        insights: insights,
+        examples: {
+          caption: "상환 시점별 수수료 (요율 " + r.rate + "%)",
+          head: ["조건", "잔여일수", "수수료", "부과"],
+          rows: exRows,
+          note: "같은 대출 기간·요율에서 상환 시점만 바꾼 값입니다."
+        }
+      };
+    }
+  };
+
+  /* ========== 7) 부동산 중개보수 ========== */
+  TOOLS["broker-fee"] = {
+    run: function () {
+      var D = root.DotoriBroker;
+      if (!D) return null;
+      var deal = seg("bf-deal") || "sale";
+      var kind = seg("bf-kind") || "house";
+      var price = num("bf-price") || 0;
+      var deposit = num("bf-deposit") || 0;
+      var monthly = num("bf-monthly") || 0;
+      if (deal === "sale" ? !(price > 0) : !(deposit > 0)) return null;
+      var vat = (seg("bf-vat") || "general") !== "simple";
+      var customNode = el("bf-custom");
+      var opts = {
+        kind: kind,
+        deal: deal,
+        price: price,
+        deposit: deposit,
+        monthly: deal === "wolse" ? monthly : 0,
+        customRate: customNode ? customNode.value : "",
+        vat: vat
+      };
+      var r = D.calc(opts);
+      if (!r || !(r.amount > 0)) return null;
+      LAST.broker = { depositMan: Math.round((deal === "sale" ? price : deposit) / 10000), rentMan: Math.round(monthly / 10000) };
+
+      var grade = {
+        grade: r.appliedRatePct + "%",
+        tone: r.overRate ? "warn" : "info",
+        label: r.tableLabel + " 상한요율 " + r.tableRatePct + "%" + (r.cap ? " · 한도 " + won(r.cap) : ""),
+        note: r.capped ? "한도액이 적용되어 상한보다 낮게 계산됐습니다." : "부가세 " + (vat ? "포함" : "제외") + " 기준으로 계산했습니다."
+      };
+
+      var insights = [];
+      insights.push("거래금액 " + won(r.amount) + "에 상한요율 " + r.tableRatePct + "%를 적용하면 중개보수 상한은 <b>" + won(r.fee) + "</b>, 부가세 10%를 더하면 <b>" + won(r.total) + "</b>입니다(매도·매수 각각 한쪽 기준).");
+      if (r.amountMethod === "monthly100" || r.amountMethod === "monthly70") {
+        insights.push("월세는 보증금 + 월차임 × " + (r.amountMethod === "monthly70" ? "70" : "100") + "으로 환산합니다. 환산액 " + won(r.amount) + "이 요율 구간을 정합니다.");
+      }
+      if (r.overRate) {
+        insights.push({ tone: "warn", text: "입력한 협의 요율 " + r.customRate + "%가 상한요율보다 높아 상한액으로 계산했습니다. 상한을 넘는 요율은 받을 수 없습니다." });
+      }
+      var near = 900000000;
+      if (r.deal === "sale" && r.kind === "house" && Math.abs(r.amount - near) <= 10000000) {
+        insights.push("9억원 경계에서는 상한요율이 0.4%에서 0.5%로 바뀝니다. 8억 9,000만원과 9억 1,000만원의 중개보수가 크게 벌어지는 구간입니다.");
+      }
+      if (r.customRate === null) {
+        insights.push("상한요율은 ‘최대’입니다. 중개사와 협의해 낮출 수 있고, 협의 요율을 넣으면 그 값으로 다시 계산합니다.");
+      }
+
+      var tierRows = [];
+      var table = kind === "house" ? (deal === "sale" ? D.TABLE.HOUSE_SALE : D.TABLE.HOUSE_RENT) : null;
+      if (!table) {
+        tierRows = [
+          { label: "상한요율", value: r.tableRatePct, text: r.tableRatePct + "%", tone: "blue" },
+          { label: "적용 요율", value: r.appliedRatePct, text: r.appliedRatePct + "%", tone: "mint" },
+          { label: "부가세율", value: vat ? 10 : 0, text: vat ? "10%" : "0%", tone: "pale" }
+        ];
+      }
+      if (table) {
+        var prev = 0;
+        table.forEach(function (t) {
+          var label = (t.under === Infinity ? "15억 이상" : (prev === 0 ? "5천만 미만" : manLabel3(prev / 10000) + "~" + manLabel3(t.under / 10000)));
+          tierRows.push({
+            label: label,
+            value: t.rate * 100,
+            text: (t.rate * 100).toFixed(1) + "%",
+            tone: r.amount >= prev && r.amount < t.under ? "blue" : "pale"
+          });
+          prev = t.under;
+        });
+      }
+
+      var below = D.calc(Object.assign({}, opts, { price: 890000000, deposit: 890000000 }));
+      var above = D.calc(Object.assign({}, opts, { price: 910000000, deposit: 910000000 }));
+
+      var exRows = [
+        { deal: "sale", kind: "house", price: 600000000, deposit: 0, monthly: 0, label: "매매 6억" },
+        { deal: "sale", kind: "house", price: 900000000, deposit: 0, monthly: 0, label: "매매 9억" },
+        { deal: "jeonse", kind: "house", price: 0, deposit: 300000000, monthly: 0, label: "전세 3억" },
+        { deal: "wolse", kind: "house", price: 0, deposit: 100000000, monthly: 600000, label: "월세 1억/60만" }
+      ].map(function (c) {
+        var x = D.calc({ kind: c.kind, deal: c.deal, price: c.price, deposit: c.deposit, monthly: c.monthly, customRate: "", vat: true });
+        return [c.label, won(x.amount), x.tableRatePct + "%", won(x.fee), won(x.total)];
+      });
+
+      return {
+        why: [
+          { label: "거래금액", expr: deal === "sale" ? "매매가" : r.amountMethod === "deposit" ? "보증금" : "보증금 + 월차임 × " + (r.amountMethod === "monthly70" ? "70" : "100"), value: won(r.amount) },
+          { label: "상한요율", expr: r.tableLabel + " · " + r.tableRatePct + "%" + (r.cap ? " (한도 " + won(r.cap) + ")" : ""), value: won(r.limitFee) },
+          { label: "적용 요율", expr: r.customRate !== null && !r.overRate ? "협의 요율 " + r.appliedRatePct + "%" : "상한요율 그대로", value: won(r.fee) },
+          { label: "부가세", expr: vat ? "중개보수 × 10%" : "간이과세·면세", value: vat ? won(r.vat) : "0원" },
+          { label: "총 지급액", expr: "중개보수 + 부가세", value: won(r.total) }
+        ],
+        whyNote: "공인중개사법 시행규칙 §20·별표1 요율표를 적용했습니다. 매도·매수(임대·임차) 각각 한쪽이 내는 금액입니다.",
+        grade: grade,
+        loss: "",
+        charts: [
+          {
+            type: "bars",
+            caption: r.tableLabel + " 구간별 상한요율 (%)",
+            note: "지금 거래금액이 속한 구간을 진한 색으로 표시했습니다.",
+            rows: tierRows
+          },
+          {
+            type: "bars",
+            caption: "중개보수 구성 (원)",
+            rows: [
+              { label: "상한액", value: r.limitFee, tone: "pale" },
+              { label: "적용 중개보수", value: r.fee, tone: "blue" },
+              { label: "부가세", value: r.vat, tone: "sky" },
+              { label: "총 지급액", value: r.total, tone: "mint" }
+            ],
+            note: "협의 요율을 넣으면 ‘적용 중개보수’가 그 값으로 바뀝니다."
+          }
+        ],
+        ab: {
+          rowHead: "구분",
+          heads: ["A · 8억 9,000만", "B · 9억 1,000만"],
+          switchLabel: "주택 매매에서 9억원 경계를 사이에 둔 두 금액입니다.",
+          rows: [
+            { label: "상한요율", a: below.tableRatePct + "%", b: above.tableRatePct + "%", diff: "+" + (above.tableRatePct - below.tableRatePct).toFixed(1) + "%p" },
+            { label: "중개보수", a: won(below.fee), b: won(above.fee), diff: "+" + won(above.fee - below.fee) },
+            { label: "부가세 포함", a: won(below.total), b: won(above.total), diff: "+" + won(above.total - below.total) }
+          ],
+          note: "거래금액은 2,000만원 차이지만 요율 구간이 바뀌어 중개보수 차이가 더 커집니다."
+        },
+        insights: insights,
+        examples: {
+          caption: "거래 유형별 중개보수 상한 (부가세 포함)",
+          head: ["거래", "거래금액", "상한요율", "중개보수", "부가세 포함"],
+          rows: exRows,
+          note: "주택·일반과세 기준입니다. 주거용 오피스텔·상가는 요율이 다릅니다."
+        }
+      };
+    }
+  };
+
+  /* ========== 8) 이사·입주 일정 ========== */
+  TOOLS["move-in"] = {
+    run: function () {
+      var D = root.DotoriMove;
+      if (!D) return null;
+      var moveNode = el("mv-date");
+      if (!moveNode || !moveNode.value) return null;
+      var deal = seg("mv-deal") || "rent";
+      var deposit = num("mv-deposit") || 0;
+      var rent = num("mv-rent") || 0;
+      var r = D.calc({
+        moveDate: moveNode.value,
+        contractDate: el("mv-contract") ? el("mv-contract").value : "",
+        deal: deal,
+        deposit: deposit * 10000,
+        rent: rent * 10000,
+        region: seg("mv-region") === "other" ? "other" : "same",
+        car: checked("mv-car"),
+        internet: checked("mv-internet"),
+        gas: checked("mv-gas")
+      });
+      if (!r) return null;
+      LAST.movein = { depositMan: deposit, rentMan: rent };
+
+      var boxes = $all("[data-mv-check]");
+      var done = boxes.filter(function (b) { return b.checked; }).length;
+      var rate = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
+
+      var grade = {
+        grade: rate + "%",
+        tone: r.juminPassed ? "warn" : rate >= 80 ? "ok" : "info",
+        label: "입주 준비 " + done + "/" + boxes.length + " 완료",
+        note: r.juminPassed ? "전입신고 기한이 지습니다." : "전입신고 기한 " + r.juminKorean + " (" + (r.juminLeft >= 0 ? "D-" + r.juminLeft : "지남") + ")"
+      };
+
+      var insights = [];
+      insights.push("이사일 " + r.moveKorean + " 기준으로 전입신고 기한은 <b>" + r.juminKorean + "</b>입니다. " + (r.juminLeft > 0 ? r.juminLeft + "일 남았습니다." : r.juminLeft === 0 ? "오늘이 마지막 날입니다." : "기한이 지나 과태료 대상이 될 수 있습니다."));
+      insights.push(r.reportRequired
+        ? "보증금 " + manLabel3(deposit) + "·월세 " + rent + "만원으로 임대차 신고 대상입니다. 계약일 +30일인 " + r.reportKorean + "까지 신고해야 합니다(전입신고 때 계약서를 내면 갈음)."
+        : "보증금 6천만원 이하·월세 30만원 이하라 임대차 신고 대상은 아니지만, 전입신고와 확정일자는 그대로 챙겨야 합니다.");
+      if (r.next) {
+        insights.push("가장 가까운 할 일은 ‘" + r.next.title + "’(" + (r.next.dday === 0 ? "오늘" : "D-" + r.next.dday) + ")입니다.");
+      }
+
+      var planPoints = r.plan.filter(function (p) {
+        return p.offset <= 0;
+      });
+
+      var abMove = isoAddDays(r.moveIso, 7);
+      var alt = D.calc({
+        moveDate: abMove,
+        contractDate: r.contractIso,
+        deal: deal,
+        deposit: deposit * 10000,
+        rent: rent * 10000,
+        region: seg("mv-region") === "other" ? "other" : "same",
+        car: checked("mv-car"),
+        internet: checked("mv-internet"),
+        gas: checked("mv-gas")
+      });
+
+      var exRows = [30, 14, 0].map(function (offset) {
+        var move = isoAddDays(r.todayIso, offset);
+        var x = D.calc({
+          moveDate: move,
+          contractDate: isoAddDays(move, -30),
+          deal: deal,
+          deposit: deposit * 10000,
+          rent: rent * 10000,
+          region: "same",
+          car: false,
+          internet: true,
+          gas: true
+        });
+        return [
+          "이사 " + (offset === 0 ? "오늘" : "D-" + offset),
+          x.juminIso,
+          x.reportRequired ? x.reportIso : "대상 아님",
+          x.next ? x.next.title : "—"
+        ];
+      });
+
+      return {
+        why: [
+          { label: "이사일", expr: "입력값", value: r.moveIso },
+          { label: "전입신고 기한", expr: "이사일 + 14일 (주민등록법 §16)", value: r.juminIso },
+          { label: "확정일자", expr: "이사 당일 권장", value: r.fixedIso },
+          { label: "임대차 신고", expr: "계약일 " + r.contractIso + " + 30일 (부동산거래신고법 §6의2)", value: r.reportRequired ? r.reportIso : "대상 아님" },
+          { label: "우편물 전송", expr: "이사일 + 3개월", value: r.postEndIso }
+        ],
+        whyNote: "대항력은 인도와 전입신고를 마친 다음 날 0시부터 생깁니다. 신고 기한은 공휴일과 관계없이 달력일 기준입니다.",
+        grade: grade,
+        loss: "",
+        charts: [
+          {
+            type: "donut",
+            caption: "입주 준비 완료율",
+            value: done,
+            max: boxes.length || 1,
+            center: rate + "%",
+            sub: done + "/" + boxes.length + " 항목",
+            tone: "blue",
+            note: "체크 상태는 이 브라우저에만 저장됩니다."
+          },
+          {
+            type: "bars",
+            caption: "법정 기한까지 남은 날",
+            rows: [
+              { label: "전입신고", value: Math.max(0, r.juminLeft), text: r.juminLeft >= 0 ? r.juminLeft + "일" : "지남", tone: r.juminLeft < 0 ? "red" : "blue" },
+              { label: "임대차 신고", value: r.reportRequired ? Math.max(0, D.diffDays(r.today, r.report)) : 0, text: r.reportRequired ? (r.reportPassed ? "지남" : D.diffDays(r.today, r.report) + "일") : "대상 아님", tone: "amber" },
+              { label: "우편물 전송", value: Math.max(0, D.diffDays(r.today, r.postEnd)), text: D.diffDays(r.today, r.postEnd) + "일", tone: "mint" }
+            ],
+            note: "기한이 지난 항목은 0일로 표시됩니다."
+          }
+        ],
+        ab: {
+          rowHead: "구분",
+          heads: ["A · " + r.moveIso, "B · 7일 뒤"],
+          switchLabel: "이사일만 7일 뒤로 옮긴 값입니다(계약일은 그대로).",
+          rows: [
+            { label: "전입신고 기한", a: r.juminIso, b: alt ? alt.juminIso : "—", diff: "7일 늦춤" },
+            { label: "남은 기한", a: r.juminLeft + "일", b: alt ? alt.juminLeft + "일" : "—", diff: "+7일" },
+            { label: "임대차 신고", a: r.reportRequired ? r.reportIso : "대상 아님", b: alt ? (alt.reportRequired ? alt.reportIso : "대상 아님") : "—", diff: "동일" }
+          ],
+          note: "임대차 신고 기한은 계약일 기준이라 이사일을 옮겨도 바뀌지 않습니다."
+        },
+        insights: insights,
+        examples: {
+          caption: "이사일별 전입신고·임대차 신고 기한",
+          head: ["이사일", "전입신고 기한", "임대차 신고", "다음 할 일"],
+          rows: exRows,
+          note: "계약일을 이사일 30일 전으로 두고 계산했습니다."
+        }
+      };
+    }
+  };
+
   /* ---------------- 도구 간 값 이어받기 (K9-3) ---------------- */
 
   var CHAIN = {
@@ -2486,6 +3659,102 @@
           { href: "../salary/?salary=" + m * 12, label: "연봉 실수령" }
         ];
       }
+    },
+    /* 배치 3 — 주거·웨딩 */
+    "housing": {
+      deposit: "housing-jdeposit",
+      rent: "housing-wrent",
+      loan: "housing-jloan",
+      rate: "housing-loan-rate",
+      links: function () {
+        var x = LAST.housing;
+        if (!x) return [];
+        var out = [];
+        if (x.depositMan > 0) out.push({ href: "../lease-check/?deposit=" + Math.round(x.depositMan), label: "전세 안전 점검" });
+        out.push({ href: "../move-in/?deposit=" + Math.round(x.depositMan) + "&rent=" + Math.round(x.rentMan), label: "이사 일정" });
+        if (x.loanMan > 0) out.push({ href: "../loan/?loan=" + Math.round(x.loanMan) + "&rate=" + (num("housing-loan-rate") || 4), label: "대출 이자" });
+        out.push({ href: "../broker-fee/", label: "중개보수(복비)" });
+        return out;
+      }
+    },
+    "loan": {
+      loan: "loan-principal",
+      rate: "loan-rate",
+      years: "loan-years",
+      links: function () {
+        var x = LAST.loan;
+        if (!x || !(x.principalMan > 0)) return [];
+        var p = Math.round(x.principalMan);
+        return [
+          { href: "../prepayment-fee/?loan=" + p * 10000 + "&rate=" + x.rate, label: "중도상환수수료" },
+          { href: "../housing/?loan=" + p + "&rate=" + x.rate, label: "전세 vs 월세" },
+          { href: "../lease-check/", label: "전세 안전 점검" }
+        ];
+      }
+    },
+    "lease-check": {
+      deposit: "lease-deposit",
+      market: "lease-market",
+      links: function () {
+        var x = LAST.lease;
+        if (!x || !(x.depositMan > 0)) return [];
+        return [
+          { href: "../housing/?deposit=" + Math.round(x.depositMan), label: "전세 vs 월세" },
+          { href: "../move-in/?deposit=" + Math.round(x.depositMan), label: "이사 일정" },
+          { href: "../loan/", label: "대출 이자" }
+        ];
+      }
+    },
+    "pyeong": {
+      area: "py-sqm",
+      links: function () {
+        return [
+          { href: "../housing/", label: "전세 vs 월세" },
+          { href: "../cheongyak/", label: "청약 가점" },
+          { href: "../broker-fee/", label: "중개보수(복비)" }
+        ];
+      }
+    },
+    "cheongyak": {
+      links: function () {
+        return [
+          { href: "../housing/", label: "전세 vs 월세" },
+          { href: "../move-in/", label: "이사 일정" },
+          { href: "../loan/", label: "대출 이자" }
+        ];
+      }
+    },
+    "prepayment-fee": {
+      links: function () {
+        var x = LAST.prepay;
+        if (!x || !(x.amount > 0)) return [];
+        return [
+          { href: "../loan/?loan=" + Math.round(x.amount / 10000) + "&rate=" + (x.loanRate || 4), label: "대출 이자" },
+          { href: "../housing/", label: "전세 vs 월세" }
+        ];
+      }
+    },
+    "broker-fee": {
+      links: function () {
+        var x = LAST.broker;
+        var out = [];
+        if (x && x.rentMan > 0) out.push({ href: "../housing/?rent=" + Math.round(x.rentMan), label: "전세 vs 월세" });
+        if (x && x.depositMan > 0) out.push({ href: "../move-in/?deposit=" + Math.round(x.depositMan), label: "이사 일정" });
+        out.push({ href: "../lease-check/", label: "전세 안전 점검" });
+        return out;
+      }
+    },
+    "move-in": {
+      deposit: "mv-deposit",
+      rent: "mv-rent",
+      links: function () {
+        var x = LAST.movein;
+        if (!x) return [];
+        var out = [{ href: "../lease-check/?deposit=" + Math.round(x.depositMan), label: "전세 안전 점검" }];
+        out.push({ href: "../housing/?deposit=" + Math.round(x.depositMan) + "&rent=" + Math.round(x.rentMan), label: "전세 vs 월세" });
+        out.push({ href: "../broker-fee/", label: "중개보수(복비)" });
+        return out;
+      }
     }
   };
 
@@ -2496,7 +3765,12 @@
     rent: "월세",
     monthly: "월 실수령",
     kwh: "전기 사용량",
-    pay: "월급"
+    pay: "월급",
+    market: "시세",
+    loan: "대출",
+    rate: "금리",
+    years: "기간(년)",
+    area: "면적"
   };
 
   function applyChain() {

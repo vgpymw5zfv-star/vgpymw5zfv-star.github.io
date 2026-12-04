@@ -169,7 +169,7 @@
     <div class="container">
       <section class="page-head">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">교통비 비교</span></nav>
-        <h1>K-패스 vs 기후동행카드 교통비 손익분기 계산기</h1>
+        <h1>K-패스와 기후동행카드, 몇 번 타면 유리할까?</h1>
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--src"><span class="page-badge__k">출처</span>국토교통부 K-패스 · 서울시 기후동행카드</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
         <p class="lead">출퇴근 일수만 넣으면 K-패스 환급 후 실부담과 기후동행카드 월정액을 나란히 비교합니다.</p>
       </section>
@@ -312,7 +312,10 @@
               </div>
             </dl>
             <p class="result-note">K-패스는 이용 다음 달에 환급됩니다. 월 15회 미만이면 환급 대상이 아닙니다.</p>
-          </div>
+                      <div class="grade" data-boost-grade hidden></div>
+            <div data-boost-loss hidden></div>
+            <div data-why></div>
+</div>
           <aside class="ts-cta" aria-label="티스토리 도토리사원의 재테크 연구소 관련 글">
             <a class="ts-cta__link" href="https://news67.tistory.com/21" target="_blank" rel="noopener">
               <span class="ts-cta__body">
@@ -357,6 +360,28 @@
         </div>
         <p class="share-bar__status" role="status" data-share-status></p>
         <p class="share-bar__note">‘K-패스 vs 기후동행카드’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
+      </section>
+
+      <section class="section boost" id="transit-chart" data-boost-section hidden aria-labelledby="transit-chart-title">
+        <div class="section-head">
+          <h2 id="transit-chart-title">몇 번 타면 어느 카드가 유리한가</h2>
+          <p>K-패스는 쓴 만큼 다음 달에 돌려주고, 기후동행카드는 월정액을 미리 냅니다. 이용 횟수가 본전을 넘는 지점이 갈림길입니다.</p>
+        </div>
+        <div class="viz" data-boost-chart></div>
+        <div class="viz" data-boost-chart></div>
+        <h3 class="boost__h3" id="transit-ab-title">A vs B — 월 30회 vs 44회</h3>
+        <div data-boost-ab></div>
+        <h3 class="boost__h3" id="transit-insight-title">내 조건에서 확인할 것</h3>
+        <div data-boost-insight></div>
+        <div class="chain-links" data-boost-chain-links hidden></div>
+      </section>
+
+      <section class="section" id="transit-example" hidden aria-labelledby="transit-example-title">
+        <div class="section-head">
+          <h2 id="transit-example-title">실전 예시 — 월 이용 횟수별 비교</h2>
+          <p>1회 요금과 대상 유형을 지금 조건으로 고정하고 횟수만 바꾼 표입니다.</p>
+        </div>
+        <div data-boost-examples></div>
       </section>
 
       <div class="ads-slot" data-slot="top" hidden></div>
@@ -412,6 +437,28 @@
             </thead>
             <tbody id="transit-example-table"></tbody>
           </table>
+        </div>
+      </section>
+
+      <section class="section" id="transit-pitfalls" aria-labelledby="transit-pitfalls-title">
+        <div class="section-head">
+          <h2 id="transit-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
+          <p>같은 숫자를 넣어도 기준을 잘못 잡으면 결과가 달라집니다. 아래 세 가지를 먼저 확인하세요.</p>
+        </div>
+        <div class="prose">
+          <h3>자주 틀리는 계산 세 가지</h3>
+          <p><strong>① 월 15회 미만인데 환급을 계산합니다.</strong> K-패스는 월 15회 이상 이용해야 환급됩니다. 그 아래에서는 원금을 그대로 냅니다.</p>
+          <p><strong>② 60회를 넘는 이용까지 환급으로 계산합니다.</strong> K-패스는 월 60회까지만 환급합니다. 초과분은 환급 대상이 아닙니다.</p>
+          <p><strong>③ 기후동행카드를 서울 밖 구간에도 적용합니다.</strong> 기후동행카드는 서울 지하철·버스 기준입니다. 경기·인천 구간은 별도 요금이 붙습니다.</p>
+
+          <h3>적용되지 않는 경우</h3>
+          <ul>
+            <li>환승 할인·청년권 별도 카드 발급</li>
+            <li>김포골드라인·진접선 등 일부 연장 구간</li>
+            <li>주말·심야 이용 비중이 큰 경우</li>
+            <li>K-패스 가입일 이전 이용분</li>
+            <li>카드사별 환급 시점과 방식 차이</li>
+          </ul>
         </div>
       </section>
 

@@ -27,7 +27,9 @@
     rawText: "",
     analyzed: false,
     valid: true,
-    verdict: null
+    verdict: null,
+    baseOnly: false,
+    thin: 0
   };
   var expanded = {};
 
@@ -50,6 +52,7 @@
     setupDrop();
     setupButtons();
     applyCTA();
+    initEmbed();
     initGA();
   }
 
@@ -73,11 +76,18 @@
     if (!body) return;
     ITEMS.forEach(function (it) {
       var tr = document.createElement("tr");
-      tr.appendChild(h("td", null, it.name));
-      var tdAmt = h("td", "num", E.manwonRange(it.min, it.max));
-      tr.appendChild(tdAmt);
-      tr.appendChild(h("td", null, stdOf(it)));
-      tr.appendChild(h("td", null, it.ask));
+      var th = document.createElement("th");
+      th.scope = "row";
+      th.textContent = it.name;
+      tr.appendChild(th);
+      function cell(cls, text, label) {
+        var td = h("td", cls, text);
+        td.setAttribute("data-label", label);
+        return td;
+      }
+      tr.appendChild(cell("num", E.manwonRange(it.min, it.max), "예상 금액"));
+      tr.appendChild(cell(null, stdOf(it), "표준계약서"));
+      tr.appendChild(cell(null, it.ask, "계약 전 확인"));
       body.appendChild(tr);
     });
   }
@@ -232,6 +242,35 @@
     if (s2) s2.addEventListener("click", function () { setMode("text"); loadSample(); });
     $("btn-reset").addEventListener("click", resetAll);
     $("btn-copy").addEventListener("click", copyResult);
+    var pngBtn = $("btn-png");
+    if (pngBtn) pngBtn.addEventListener("click", saveCard);
+    var baseCalcBtn = $("basisonly-calc");
+    if (baseCalcBtn) baseCalcBtn.addEventListener("click", function () {
+      state.valid = true;
+      state.baseOnly = true;
+      state.findings = {};
+      state.source = "baseonly";
+      setResultVisibility(true);
+      var card = $("basisonly-card");
+      if (card) card.hidden = true;
+      renderResult();
+      $("result-section").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    var embCopy = $("btn-embed-copy");
+    if (embCopy) embCopy.addEventListener("click", function () {
+      copyToClipboard($("embed-code").value);
+    });
+    var embUrl = $("btn-embed-url");
+    if (embUrl) embUrl.addEventListener("click", function () {
+      copyToClipboard("https://vgpymw5zfv-star.github.io/sdm-check/?embed=1");
+    });
+    var baseQuickBtn = $("basisonly-quick");
+    if (baseQuickBtn) baseQuickBtn.addEventListener("click", function () {
+      var card = $("basisonly-card");
+      if (card) card.hidden = true;
+      setMode("quick");
+      $("btn-quick").click();
+    });
     $("btn-go-base").addEventListener("click", function () {
       $("base-input").scrollIntoView({ behavior: "smooth", block: "center" });
       setTimeout(function () { $("base-input").focus(); }, 260);
@@ -486,8 +525,29 @@
     /* 스드메 견적서가 아닌 글자(무관한 사진·영수증 등)에는 금액을 계산하지 않는다 */
     state.verdict = E.validate ? E.validate(text || "", ITEMS) : null;
     state.valid = source === "quick" || !state.verdict || state.verdict.ok;
+    state.baseOnly = false;
 
     if (!state.valid) {
+      /* 스드메 견적서지만 항목 없이 총액만 적힌 경우 — 기본가만으로 계산하는 길을 보여 준다 */
+      if (state.verdict && state.verdict.baseOnly && source !== "quick") {
+        state.base = state.verdict.baseAmount;
+        state.baseByUser = false;
+        var bInput = $("base-input");
+        if (bInput) bInput.value = Math.round(state.verdict.baseAmount * 10000).toLocaleString("ko-KR");
+        renderBaseOnlyCard(state.verdict.baseAmount);
+        var ocrBoxBase = $("ocr-text-box");
+        if (source === "ocr") {
+          ocrBoxBase.hidden = false;
+          $("ocr-text").value = text || "";
+        } else {
+          ocrBoxBase.hidden = true;
+        }
+        setResultVisibility(false);
+        track("sdm_analyze", { mode: source, found: 0, baseonly: 1 });
+        $("result-section").hidden = false;
+        $("result-section").scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
       renderNoQuote();
       var ocrBoxInvalid = $("ocr-text-box");
       if (source === "ocr") {
@@ -505,6 +565,15 @@
 
     var noQuote = $("noquote-card");
     if (noQuote) noQuote.hidden = true;
+    var baseCard = $("basisonly-card");
+    if (baseCard) baseCard.hidden = true;
+
+    /* 항목을 거의 못 찾았고 총액만 있으면, 추가금을 지어내지 않고 기본가만 보여 준다 */
+    state.thin = Object.keys(result.findings || {}).length;
+    if (source !== "quick" && state.thin <= 1 && result.base && !state.baseByUser) {
+      state.baseOnly = true;
+    }
+
     setResultVisibility(true);
 
     if (result.base && !state.baseByUser) {
@@ -542,6 +611,19 @@
     if (copyBtn && copyBtn.parentNode) copyBtn.parentNode.hidden = !numeric;
   }
 
+  /* 총액만 있는 견적서 — 기본가만으로 계산하는 카드 */
+  function renderBaseOnlyCard(baseMan) {
+    var card = $("basisonly-card");
+    if (!card) return;
+    card.hidden = false;
+    var amt = $("basisonly-amount");
+    if (amt) amt.textContent = E.manwon(baseMan);
+    ["noquote-card"].forEach(function (id) {
+      var n = $(id);
+      if (n) n.hidden = true;
+    });
+  }
+
   /* 견적서로 볼 수 없을 때 보여 주는 안내 카드 */
   function renderNoQuote(msg) {
     var card = $("noquote-card");
@@ -568,6 +650,7 @@
   function renderResult() {
     if (!state.valid) return;
     if (!state.findings && state.source !== "quick") return;
+    if (state.baseOnly) { renderBaseOnlyResult(); return; }
     var rows = E.rows(ITEMS, state.findings || {}, state.overrides);
     var t = E.totals(rows);
 
@@ -606,9 +689,12 @@
     if (foundEl) {
       if (state.source === "ocr" || state.source === "text") {
         var foundN = Object.keys(state.findings || {}).length;
+        var amounts = state.verdict ? state.verdict.amounts : 0;
+        var conf = foundN >= 5 && amounts >= 3 ? "높음" : foundN >= 3 && amounts >= 2 ? "보통" : "낮음";
         foundEl.hidden = false;
         foundEl.textContent = foundN > 0
-          ? "견적서에서 항목 " + foundN + "개를 찾았습니다. 찾지 못한 항목은 시세로 계산했습니다."
+          ? "견적서에서 항목 " + foundN + "개·금액 " + amounts + "건을 찾았습니다 · 인식 신뢰도 " + conf +
+            (foundN <= 1 ? " · 항목이 1개 이하라 참고용입니다." : " · 찾지 못한 항목은 시세로 계산했습니다.")
           : "견적서에서 항목 이름을 찾지 못했어요. 빠른 체크나 텍스트 붙여넣기로 점검해 보세요.";
       } else {
         foundEl.hidden = true;
@@ -634,6 +720,45 @@
         true
       ));
     }
+  }
+
+  /* 총액만 확인된 견적서 — 기본가만 표시하고 추가금은 지어내지 않는다 */
+  function renderBaseOnlyResult() {
+    var label = $("summary-label"), value = $("summary-value"), sub = $("summary-sub"), hint = $("summary-hint");
+    label.textContent = "기본 견적가";
+    value.textContent = E.manwon(state.base);
+    sub.textContent = "총액만 확인된 견적서입니다. 항목별 추가금은 더하지 않았습니다.";
+    if (hint) hint.hidden = true;
+
+    var chips = $("summary-chips");
+    chips.innerHTML = "";
+    chips.appendChild(h("li", "pill pill--blue", "기본가만 반영"));
+    chips.appendChild(h("li", "pill pill--warn", "항목 미확인"));
+
+    var foundEl = $("summary-found");
+    if (foundEl) {
+      foundEl.hidden = false;
+      foundEl.textContent = "견적서에서 총액 1건만 확인했습니다. 항목 이름이 없어 2026년 시세로 더하지 않았습니다.";
+    }
+
+    var groups = $("groups");
+    groups.innerHTML = "";
+    var sec = h("div", "group");
+    var head = h("div", "group__head");
+    head.appendChild(h("h3", "group__title", "왜 추가금을 더하지 않았나"));
+    sec.appendChild(head);
+    sec.appendChild(h("p", "group__desc",
+      "총액만 있는 견적서에 시세를 더하면 실제와 다른 금액이 됩니다. 이 화면은 계약서에 적힌 기본가만 보여 줍니다."));
+    var btn = h("button", "btn btn--ghost btn--block", "항목별로 계산해 보기 (참고용)");
+    btn.type = "button";
+    btn.style.marginTop = "12px";
+    btn.addEventListener("click", function () {
+      state.baseOnly = false;
+      renderResult();
+    });
+    sec.appendChild(btn);
+    groups.appendChild(sec);
+    if (window.DotoriNotifyResize) window.DotoriNotifyResize();
   }
 
   var STATUS = {
@@ -735,6 +860,12 @@
 
   /* 결과 복사 */
   function copyResult() {
+    if (state.baseOnly) {
+      var txt = "[스드메 견적서 점검]\n기본 견적가 " + E.won(state.base) +
+        "\n항목별 추가금은 견적서에 없어 계산하지 않았습니다.\n계약 전에 헬퍼비·피팅비·원본 구매비가 포함인지 숫자로 확인하세요.\n출처: 도토리랩 sdm-check";
+      copyToClipboard(txt);
+      return;
+    }
     var rows = E.rows(ITEMS, state.findings || {}, state.overrides);
     var t = E.totals(rows);
     var lines = ["[스드메 추가금 점검]"];
@@ -757,16 +888,16 @@
     lines.push("");
     lines.push("출처: 한국소비자원 참가격 2026년 9월 시세 기준 예상치 · 도토리랩 sdm-check");
     var text = lines.join("\n");
+    copyToClipboard(text);
+  }
 
+  /* 클립보드 복사 — 실패하면 직접 선택할 수 있게 안내 */
+  function copyToClipboard(text) {
     function done() {
       var note = $("copy-note");
+      if (!note) return;
       note.hidden = false;
       setTimeout(function () { note.hidden = true; }, 2600);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, fallback);
-    } else {
-      fallback();
     }
     function fallback() {
       var ta = document.createElement("textarea");
@@ -778,6 +909,130 @@
       try { document.execCommand("copy"); done(); } catch (e) { window.prompt("아래 내용을 복사하세요", text); }
       document.body.removeChild(ta);
     }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ------------------------------------------------------------------ *
+   * 결과 PNG 카드
+   * ------------------------------------------------------------------ */
+  function saveCard() {
+    if (!state.analyzed || !state.valid) return;
+    var W = 800, H = 1000;
+    var c = document.createElement("canvas");
+    c.width = W;
+    c.height = H;
+    var g = c.getContext("2d");
+    var FONT = "Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
+
+    function text(str, x, y, size, color, weight) {
+      g.fillStyle = color || "#191F28";
+      g.font = (weight || "400") + " " + size + "px " + FONT;
+      g.fillText(str, x, y);
+    }
+
+    g.fillStyle = "#F9FAFB";
+    g.fillRect(0, 0, W, H);
+    g.fillStyle = "#ffffff";
+    g.fillRect(40, 40, W - 80, H - 160);
+    g.strokeStyle = "#E5E8EB";
+    g.lineWidth = 1;
+    g.strokeRect(40, 40, W - 80, H - 160);
+
+    text("스드메 견적서 추가금 점검", 72, 120, 36, "#191F28", "800");
+    text(new Date().toLocaleDateString("ko-KR") + " 기준 · 2026년 시세", 72, 156, 20, "#8B95A1");
+
+    var y = 230;
+    if (state.baseOnly) {
+      text("기본 견적가", 72, y, 22, "#4E5968", "600");
+      text(E.manwon(state.base), 72, y + 52, 44, "#3182F6", "800");
+      text("총액만 확인된 견적서로, 항목별 추가금은 계산하지 않았습니다.", 72, y + 92, 20, "#4E5968");
+    } else {
+      var rows = E.rows(ITEMS, state.findings || {}, state.overrides);
+      var t = E.totals(rows);
+      if (state.base) {
+        text("기본 견적가", 72, y, 22, "#4E5968", "600");
+        text(E.manwon(state.base), 72, y + 46, 38, "#191F28", "800");
+        text("예상 추가금", 72, y + 96, 22, "#4E5968", "600");
+        text(E.manwonRange(t.min, t.max), 72, y + 138, 38, "#F59F00", "800");
+        text("예상 총액", 72, y + 190, 22, "#4E5968", "600");
+        text(E.manwonRangeShort(state.base + t.min, state.base + t.max), 72, y + 234, 46, "#3182F6", "800");
+        y += 286;
+      } else {
+        text("예상 추가금", 72, y, 22, "#4E5968", "600");
+        text(E.manwonRangeShort(t.min, t.max), 72, y + 52, 46, "#3182F6", "800");
+        y += 110;
+      }
+      text("금액이 큰 항목", 72, y, 22, "#191C28", "700");
+      y += 38;
+      rows.filter(function (r) { return r.counted; })
+        .sort(function (a, b) { return (b.amount != null ? b.amount : b.min) - (a.amount != null ? a.amount : a.min); })
+        .slice(0, 6)
+        .forEach(function (r) {
+          var it = ITEMS.filter(function (x) { return x.id === r.id; })[0];
+          var amt = r.amount != null ? E.manwon(r.amount) : E.manwonRange(r.min, r.max);
+          var tag = r.status === "missing" ? "견적서에 없음" : r.status === "separate" ? "별도" : "금액 기재";
+          text(it.name, 72, y, 21, "#191F28", "600");
+          text(amt + " · " + tag, 470, y, 21, "#4E5968");
+          y += 38;
+        });
+    }
+
+    text("출처: 한국소비자원 참가격 2026년 9월 시세 · 도토리랩", 72, H - 96, 18, "#8B95A1");
+    text("vgpymw5zfv-star.github.io/sdm-check/", 72, H - 66, 18, "#3182F6", "600");
+
+    var name = "dotori-sdm-check-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + ".png";
+    function download(blob) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1200);
+      track("sdm_png", { baseonly: state.baseOnly ? 1 : 0 });
+    }
+    if (c.toBlob) c.toBlob(function (b) { if (b) download(b); }, "image/png");
+    else {
+      var d = document.createElement("a");
+      d.href = c.toDataURL("image/png");
+      d.download = name;
+      d.click();
+    }
+  }
+
+  /* ------------------------------------------------------------------ *
+   * 퍼가기 (?embed=1) — 헤더·안내 문단을 숨기고 부모에 높이를 알린다
+   * ------------------------------------------------------------------ */
+  function initEmbed() {
+    var on = /(\?|&)embed=1(&|$)/.test(window.location.search);
+    if (!on) return;
+    document.documentElement.classList.add("embed-mode");
+    if (document.body) document.body.classList.add("embed-mode");
+
+    var last = 0;
+    function post(force) {
+      var h = Math.ceil(Math.max(
+        document.documentElement.scrollHeight,
+        document.body ? document.body.scrollHeight : 0
+      ));
+      if (!force && Math.abs(h - last) < 1) return;
+      last = h;
+      try {
+        window.parent.postMessage({ type: "dotori-calc-height", height: h }, "*");
+      } catch (e) { /* 부모 없음 */ }
+    }
+    if (typeof ResizeObserver === "function" && document.body) {
+      new ResizeObserver(function () { post(); }).observe(document.body);
+    }
+    window.addEventListener("resize", function () { post(true); });
+    window.addEventListener("load", function () { post(true); });
+    [80, 400, 1200].forEach(function (ms) { setTimeout(function () { post(true); }, ms); });
+    document.addEventListener("click", function () { setTimeout(function () { post(true); }, 120); });
   }
 
   function resetAll() {
@@ -790,6 +1045,10 @@
     state.rawText = "";
     state.valid = true;
     state.verdict = null;
+    state.baseOnly = false;
+    state.thin = 0;
+    var bc = $("basisonly-card");
+    if (bc) bc.hidden = true;
     expanded = {};
     state.files = [];
     var noQuote = $("noquote-card");

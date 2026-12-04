@@ -177,7 +177,7 @@
     <div class="container">
       <section class="page-head">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">더치페이 정산</span></nav>
-        <h1>모임 회비 · 더치페이 정산 계산기</h1>
+        <h1>더치페이, 누가 누구에게 얼마를 보낼까?</h1>
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--src"><span class="page-badge__k">출처</span>당사자 합의에 따른 정산(민법 §105)</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
         <p class="lead">회식 1차는 <b>민수</b>, 2차는 <b>지훈</b>이 계산했고 2차에는 두 명이 빠졌다면 — 누가 누구에게 얼마를 보내야 할까요. 참석자와 차수별 결제액만 넣으면 <b>1인 부담액과 송금 목록</b>이 바로 나오고, 서로 상계해 <b>가장 적은 송금</b>으로 정리해 줍니다.</p>
       </section>
@@ -257,7 +257,10 @@
             <dl class="result-rows" id="dp-transfers" style="margin-top:18px"></dl>
 
             <p class="result-note" id="dp-note">금액을 넣으면 각자 보낼 돈이 여기에 나옵니다.</p>
-          </div>
+                      <div class="grade" data-boost-grade hidden></div>
+            <div data-boost-loss hidden></div>
+            <div data-why></div>
+</div>
 
           <div class="field-group">
             <div class="field-group__title">
@@ -284,6 +287,28 @@
         </div>
         <p class="share-bar__status" role="status" data-share-status></p>
         <p class="share-bar__note">‘모임 회비·더치페이’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
+      </section>
+
+      <section class="section boost" id="dutch-pay-chart" data-boost-section hidden aria-labelledby="dutch-pay-chart-title">
+        <div class="section-head">
+          <h2 id="dutch-pay-chart-title">참석자별 부담과 차수별 결제</h2>
+          <p>차수마다 참석자가 다르면 1인 부담도 달라집니다. 부담액과 실제 결제액을 나눠 보면 송금 목록이 왜 그렇게 나오는지 확인할 수 있습니다.</p>
+        </div>
+        <div class="viz" data-boost-chart></div>
+        <div class="viz" data-boost-chart></div>
+        <h3 class="boost__h3" id="dutch-pay-ab-title">A vs B — 정산 단위 100원 vs 1,000원</h3>
+        <div data-boost-ab></div>
+        <h3 class="boost__h3" id="dutch-pay-insight-title">내 조건에서 확인할 것</h3>
+        <div data-boost-insight></div>
+        <div class="chain-links" data-boost-chain-links hidden></div>
+      </section>
+
+      <section class="section" id="dutch-pay-example" hidden aria-labelledby="dutch-pay-example-title">
+        <div class="section-head">
+          <h2 id="dutch-pay-example-title">실전 예시 — 인원·금액별 1인 부담</h2>
+          <p>모임 규모별 1인 부담과 송금 건수의 대략적인 감을 잡는 표입니다.</p>
+        </div>
+        <div data-boost-examples></div>
       </section>
 
       <div class="ads-slot" data-slot="top" hidden></div>
@@ -395,6 +420,28 @@
           <p><strong>2차만 참석한 사람.</strong> 참석자 칩에서 그 차수의 이름을 꺼 두면 그 차수 부담에서 빠집니다. 1차에 늦게 합류했다가 2차부터 참석한 경우에도 같은 방식으로 처리합니다.</p>
           <p><strong>관리비·인터넷처럼 항목별로 정산할 때.</strong> 이번 달 관리비는 A가, 인터넷은 B가 결제했다면 차수를 항목 수만큼 늘려 넣고 결제자를 바꿔 가며 입력하세요. 각자 부담액과 서로 보낼 돈이 한 번에 정리됩니다.</p>
           <p><strong>정액 회비 모임.</strong> 회비가 정해진 모임이라면 총 결제액과 인원을 넣어 1인 부담이 회비와 맞는지 확인하는 용도로 씁니다. 남은 금액은 다음 모임 이월로 두고, 이 계산기에서는 결제자 부담으로 잡히는 차이만 확인하면 됩니다.</p>
+        </div>
+      </section>
+
+      <section class="section" id="dutch-pay-pitfalls" aria-labelledby="dutch-pay-pitfalls-title">
+        <div class="section-head">
+          <h2 id="dutch-pay-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
+          <p>같은 숫자를 넣어도 기준을 잘못 잡으면 결과가 달라집니다. 아래 세 가지를 먼저 확인하세요.</p>
+        </div>
+        <div class="prose">
+          <h3>자주 틀리는 계산 세 가지</h3>
+          <p><strong>① 결제자를 부담에서 빼고 나눕니다.</strong> 결제자도 그 차수의 참석자라면 자기 몫을 부담합니다. 계산기는 결제자 몫과 끝전을 함께 계산합니다.</p>
+          <p><strong>② 불참자를 그 차수 부담에 넣습니다.</strong> 차수별 참석자를 골라야 합니다. 참석하지 않은 사람은 그 차수 1인 부담에서 빠집니다.</p>
+          <p><strong>③ 끝전을 모두가 나눠 갖습니다.</strong> 1인 부담을 정산 단위로 올림하고 남는 끝전은 결제자가 부담합니다.</p>
+
+          <h3>적용되지 않는 경우</h3>
+          <ul>
+            <li>취소·노쇼 인원이 생긴 차수</li>
+            <li>봉사료·팁이 포함된 결제</li>
+            <li>개인 주류·추가 메뉴를 따로 계산하는 경우</li>
+            <li>송금 수수료(은행·간편송금)</li>
+            <li>상계 후 남는 1원 단위 끝전</li>
+          </ul>
         </div>
       </section>
 

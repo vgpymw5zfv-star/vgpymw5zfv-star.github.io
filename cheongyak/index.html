@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>청약 가점 계산기 · 무주택기간 계산기 (84점) | 도토리 툴즈</title>
-<meta name="description" content="청약 가점 계산기 겸 무주택기간 계산기. 생년월일·혼인신고일·부양가족 수·청약통장 가입일만 넣으면 민영주택 1순위 가점(무주택 32점·부양가족 35점·통장 17점)을 계산합니다. 다음 점수 구간까지 남은 기간과 약한 항목까지. 2026년 12월 기준.">
+<title>청약 가점 계산 — 무주택·부양가족·통장 점수 (2026 84점제) | 도토리 툴즈</title>
+<meta name="description" content="무주택기간 32점·부양가족 35점·청약통장 17점을 합산해 84점 만점 가점을 계산합니다. 다음 구간까지 남은 기간과 2년 후·부양가족 1명 추가 시 점수 변화까지 비교합니다. 2026년 12월 기준.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#F9FAFB">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -21,14 +21,14 @@
 <meta property="og:site_name" content="도토리 툴즈">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="내 청약 가점은 몇 점? 무주택·부양가족·통장 84점 계산">
-<meta property="og:description" content="청약 가점 계산기 겸 무주택기간 계산기. 생년월일·혼인신고일·부양가족 수·청약통장 가입일만 넣으면 민영주택 1순위 가점(무주택 32점·부양가족 35점·통장 17점)을 계산합니다. 다음 점수 구간까지 남은 기간과 약한 항목까지. 2026년 12월 기준.">
+<meta property="og:description" content="무주택기간 32점·부양가족 35점·청약통장 17점을 합산해 84점 만점 가점을 계산합니다. 다음 구간까지 남은 기간과 2년 후·부양가족 1명 추가 시 점수 변화까지 비교합니다. 2026년 12월 기준.">
 <meta property="og:url" content="https://vgpymw5zfv-star.github.io/cheongyak/">
 <meta property="og:image" content="https://vgpymw5zfv-star.github.io/assets/og/cheongyak.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="내 청약 가점은 몇 점? 무주택·부양가족·통장 84점 계산">
-<meta name="twitter:description" content="청약 가점 계산기 겸 무주택기간 계산기. 생년월일·혼인신고일·부양가족 수·청약통장 가입일만 넣으면 민영주택 1순위 가점(무주택 32점·부양가족 35점·통장 17점)을 계산합니다. 다음 점수 구간까지 남은 기간과 약한 항목까지. 2026년 12월 기준.">
+<meta name="twitter:description" content="무주택기간 32점·부양가족 35점·청약통장 17점을 합산해 84점 만점 가점을 계산합니다. 다음 구간까지 남은 기간과 2년 후·부양가족 1명 추가 시 점수 변화까지 비교합니다. 2026년 12월 기준.">
 <meta name="twitter:image" content="https://vgpymw5zfv-star.github.io/assets/og/cheongyak.png">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -43,7 +43,7 @@
       "@type": "WebApplication",
       "name": "청약 가점 계산기",
       "url": "https://vgpymw5zfv-star.github.io/cheongyak/",
-      "description": "청약 가점 계산기 겸 무주택기간 계산기. 생년월일·혼인신고일·부양가족 수·청약통장 가입일만 넣으면 민영주택 1순위 가점(무주택 32점·부양가족 35점·통장 17점)을 계산합니다. 다음 점수 구간까지 남은 기간과 약한 항목까지. 2026년 12월 기준.",
+      "description": "무주택기간 32점·부양가족 35점·청약통장 17점을 합산해 84점 만점 가점을 계산합니다. 다음 구간까지 남은 기간과 2년 후·부양가족 1명 추가 시 점수 변화까지 비교합니다. 2026년 12월 기준.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "browserRequirements": "JavaScript 지원 브라우저",
@@ -185,13 +185,16 @@
     <div class="container">
       <section class="page-head">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">청약 가점</span></nav>
-        <h1>청약 가점 계산기 · 무주택기간 계산 (84점)</h1>
+        <h1>내 청약 가점은 84점 중 몇 점이고, 어디가 약할까?</h1>
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--src"><span class="page-badge__k">출처</span>주택공급에 관한 규칙 §28 · 별표1</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
         <p class="lead">민영주택 일반공급 1순위 가점제는 <b>무주택기간 32점 + 부양가족 35점 + 청약통장 가입기간 17점</b>을 더해 84점 만점으로 매깁니다. 생년월일·혼인신고일·통장 가입일만 넣으면 내 점수와 <b>다음 구간까지 남은 기간</b>이 바로 나옵니다.</p>
       </section>
 
+      <nav class="page-toc" aria-label="이 페이지 목차"><span class="page-toc__label">목차</span><a href="#ck-weak-title">내 점수 어디가 약한가</a><a href="#cheongyak-chart-title">가점 구성과 항목별 남은 점수</a><a href="#cheongyak-example-title">실전 예시 — 프로필별 가점</a><a href="#ck-table-nh">무주택기간 배점표</a><a href="#ck-table-dep">부양가족·청약통장 배점표</a></nav>
+
       <div class="calc-layout">
         <div class="calc-col">
+          <div class="presets" role="group" aria-label="자주 쓰는 값 빠른 설정"><span class="presets__label">빠른 설정</span><button type="button" class="preset" data-preset="[[&quot;ck-birth&quot;,&quot;1997-04-12&quot;],[&quot;ck-join&quot;,&quot;2022-03-01&quot;],[&quot;ck-married&quot;,&quot;no&quot;],[&quot;ck-owned&quot;,&quot;none&quot;],[&quot;ck-dep-self&quot;,&quot;0&quot;],[&quot;ck-dep-child&quot;,&quot;0&quot;]]">사회초년생</button><button type="button" class="preset" data-preset="[[&quot;ck-birth&quot;,&quot;1994-05-20&quot;],[&quot;ck-married&quot;,&quot;yes&quot;],[&quot;ck-marriage&quot;,&quot;2024-03-16&quot;],[&quot;ck-join&quot;,&quot;2018-02-01&quot;],[&quot;ck-dep-child&quot;,&quot;0&quot;]]">신혼 2년</button><button type="button" class="preset" data-preset="[[&quot;ck-birth&quot;,&quot;1986-09-03&quot;],[&quot;ck-join&quot;,&quot;2011-05-10&quot;],[&quot;ck-married&quot;,&quot;no&quot;],[&quot;ck-owned&quot;,&quot;none&quot;]]">40대 무주택</button><button type="button" class="preset" data-preset="[[&quot;ck-married&quot;,&quot;yes&quot;],[&quot;ck-dep-spouse&quot;,&quot;1&quot;],[&quot;ck-spouse-account&quot;,&quot;60&quot;]]">맞벌이</button><button type="button" class="preset" data-preset="[[&quot;ck-owned&quot;,&quot;sold&quot;],[&quot;ck-disposed&quot;,&quot;2024-07-01&quot;]]">소유 후 처분</button><button type="button" class="preset" data-preset="[[&quot;ck-owned&quot;,&quot;own&quot;]]">지금 유주택</button></div>
           <div class="field-group">
             <div class="field-group__title">
               <h2><span class="step-no">1</span>기준일과 생년월일</h2>
@@ -384,6 +387,9 @@
             </dl>
 
             <p class="result-note" id="ck-note">가점은 배점표만으로 계산한 참고값입니다. 실제 가점은 입주자모집공고일 기준으로 청약홈에서 확정됩니다.</p>
+            <div class="grade" data-boost-grade hidden></div>
+                      <div data-boost-loss hidden></div>
+                      <div data-why></div>
           </div>
           <aside class="ts-cta" aria-label="티스토리 도토리사원의 재테크 연구소 관련 글">
             <a class="ts-cta__link" href="https://news67.tistory.com/12" target="_blank" rel="noopener">
@@ -398,7 +404,7 @@
 
           <div class="field-group">
             <div class="field-group__title">
-              <h2>내 점수 어디가 약한가</h2>
+              <h2 id="ck-weak-title">내 점수 어디가 약한가</h2>
             </div>
             <div id="ck-weak" class="mini-list"></div>
           </div>
@@ -418,6 +424,28 @@
         </div>
         <p class="share-bar__status" role="status" data-share-status></p>
         <p class="share-bar__note">‘청약 가점 계산기’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
+      </section>
+
+      <section class="section boost" id="cheongyak-chart" data-boost-section aria-labelledby="cheongyak-chart-title">
+        <div class="section-head">
+          <h2 id="cheongyak-chart-title">가점 구성과 항목별 남은 점수</h2>
+          <p>무주택기간 32점·부양가족 35점·청약통장 17점을 합산해 84점 만점으로 계산합니다. 어느 항목이 비어 있는지 먼저 보세요.</p>
+        </div>
+        <div class="viz" data-boost-chart></div>
+        <div class="viz" data-boost-chart></div>
+        <h3 class="boost__h3" id="cheongyak-ab-title">A vs B — 지금 vs 2년 후</h3>
+        <div data-boost-ab></div>
+        <h3 class="boost__h3" id="cheongyak-insight-title">내 조건에서 확인할 것</h3>
+        <div data-boost-insight></div>
+        <div data-boost-chain-links hidden></div>
+      </section>
+
+      <section class="section" id="cheongyak-example" aria-labelledby="cheongyak-example-title">
+        <div class="section-head">
+          <h2 id="cheongyak-example-title">실전 예시 — 프로필별 가점</h2>
+          <p>같은 기준일에서 생년월일·혼인·통장 가입일만 바꾼 값입니다. 실제 인정 여부는 등본 기준입니다.</p>
+        </div>
+        <div data-boost-examples></div>
       </section>
 
       <div class="ads-slot" data-slot="top" hidden></div>
@@ -636,9 +664,30 @@
         </div>
       </section>
 
+      <section class="section" aria-labelledby="ck-exceptions-title">
+        <div class="section-head">
+          <h2 id="ck-exceptions-title">예외 조건과 자주 틀리는 계산</h2>
+          <p>가점은 배점표로만 계산합니다. 단지·지역에 따라 실제 당락은 달라집니다.</p>
+        </div>
+        <div class="prose">
+          <ul>
+            <li><strong>가점제 비율</strong> — 민영주택 일반공급의 가점제 비율은 지역·면적·투기과열지구 여부에 따라 다릅니다. 나머지는 추첨으로 뽑습니다.</li>
+            <li><strong>특별공급</strong> — 신혼부부·생애최초·다자녀 등은 가점 대신 별도 요건으로 뽑습니다. 가점이 낮아도 신청할 수 있는 문이 따로 있습니다.</li>
+            <li><strong>부양가족 인정</strong> — 3년 이상 같은 주민등록등본에 등재된 직계존속·미혼 자녀가 대상입니다. 배우자는 혼인 중이면 1명으로 셉니다.</li>
+            <li><strong>무주택기간 기산일</strong> — 만 30세가 되는 날, 혼인신고일, 주택 처분일 중 늦은 날부터 셉니다.</li>
+            <li><strong>배우자 통장</strong> — 가입기간의 50%를 인정해 최대 3점까지 더합니다(합계 17점 상한).</li>
+          </ul>
+
+          <h3>자주 틀리는 계산 3가지</h3>
+          <p><strong>① 통장을 해지하고 다시 넣습니다.</strong> 해지하면 가입기간이 6개월 미만(1점)부터 다시 시작합니다. 유지하는 것이 유리합니다.</p>
+          <p><strong>② 만 30세 이전 무주택기간을 셉니다.</strong> 만 30세 미만 미혼은 무주택기간 점수가 0점입니다. 그 전에는 통장 가입기간을 늘리는 쪽이 현실적입니다.</p>
+          <p><strong>③ 유주택인데 가점으로 당첨을 기대합니다.</strong> 유주택은 1순위 가점제 대상이 아닙니다. 추첨제·특별공급 요건을 확인해야 합니다.</p>
+        </div>
+      </section>
+
       <section class="section">
         <div class="section-head">
-          <h2>자주 묻는 질문</h2>
+          <h2 id="ck-faq">자주 묻는 질문</h2>
         </div>
         <div class="faq">
       <details>
@@ -785,6 +834,8 @@
   <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/cheongyak.js"></script>
   <script src="../assets/js/page-cheongyak.js"></script>
+  <script src="../assets/js/dotori-viz.js"></script>
+  <script src="../assets/js/dotori-boost.js"></script>
   <script src="../assets/js/insight-data.js"></script>
   <script src="../assets/js/result-insight.js"></script>
   <script src="../assets/js/dotori-share.js"></script>

@@ -5,7 +5,7 @@
     <link>https://vgpymw5zfv-star.github.io/</link>
     <description>2026년 12월 기준 공식 요율로 계산하는 무료 도구 35종</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 04 Dec 2026 22:32:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 23:10:16 +0900</lastBuildDate>
     <item>
       <title>도토리 툴즈 — 연봉·세금·전세·이사·스드메·생활비 무료 도구 35종</title>
       <link>https://vgpymw5zfv-star.github.io/</link>
@@ -55,10 +55,10 @@
       <description>2026년 4대보험 근로자 요율(국민연금 4.75%·건강보험 3.595%·장기요양 13.14%·고용보험 0.9%)과 간이세액표로 월 실수령액을 계산합니다. 비과세 식대·차량보조, 부양가족·자녀, 원천징수 비율, 중소기업 90% 감면을 반영하고, 월 실수령액에서 연봉을 역산하는 모드도 있습니다.</description>
     </item>
     <item>
-      <title>전세 vs 월세 주거비 손익분기 계산기 · 세액공제·전환율 2026 | 도토리 툴즈</title>
+      <title>전세 3억 vs 월세 70만 — 2년 총액·손익분기 월세 (2026) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/housing/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/housing/</guid>
-      <description>전세 보증금·전세대출 이자·보증금 기회비용과 월세·관리비 차이·월세 세액공제(17%·15%, 연 1,000만원 한도)를 넣어 월 주거비와 2년 총액을 비교하고, 손익분기 월세와 전월세 전환율까지 계산합니다.</description>
+      <description>전세 보증금·대출이자·기회비용과 월세·세액공제를 같은 기간으로 맞춰 비교합니다. 전세 3억 vs 월세 70만이면 2년 누적 차이와 손익분기 월세, 전월세 전환율까지 계산합니다. 2026년 12월 기준.</description>
     </item>
     <item>
       <title>퇴직금 3년 vs 5년 실수령 — 퇴직소득세·IRP 감면 (2026) | 도토리 툴즈</title>
@@ -79,10 +79,10 @@
       <description>퇴직 전 3개월 월급·나이·고용보험 가입기간으로 2026년 실업급여(구직급여) 1일 수급액, 소정급여일수, 총 수령액, 조기재취업수당을 계산합니다. 1일 상한 68,100원·하한 66,048원(8시간) 적용.</description>
     </item>
     <item>
-      <title>대출 이자 계산기 · 체증식·원리금균등 상환 비교 (2026) | 도토리 툴즈</title>
+      <title>주담대 3억 30년 4% — 원리금균등 vs 원금균등 총이자 (2026) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/loan/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/loan/</guid>
-      <description>체증식 계산기 포함. 대출 원금·금리·기간·거치기간을 넣으면 원리금균등·원금균등·체증식·만기일시의 첫 달 납입액과 총 이자를 비교합니다. 주담대 3억·30년·4%, 전세대출 2억·2년, 신용대출 프리셋 지원.</description>
+      <description>3억원을 연 4%로 30년 갚으면 총이자 2억 1,560만원입니다. 원리금균등·원금균등·체증식·만기일시의 첫 달 납입액과 총이자, 연도별 잔액을 나란히 비교합니다. 2026년 12월 기준.</description>
     </item>
     <item>
       <title>운영 소개 · 계산 기준 | 도토리 툴즈</title>
@@ -109,10 +109,10 @@
       <description>도토리 툴즈의 모든 페이지를 한 곳에서 확인하세요. 무료 도구 35종(세금·절세 7, 직장·급여 6, 주거·웨딩 9, 생활·구독 8, 문서·일정 5)과 운영 소개, 개인정보처리방침, 문의 페이지, 검색엔진용 sitemap.xml·robots.txt 안내까지 정리했습니다.</description>
     </item>
     <item>
-      <title>전세·월세 안전 계약 체크리스트 &amp; 특약 복사기 | 도토리 툴즈</title>
+      <title>전세가율 80%·90% 기준 — HUG 가입 가능 여부 점검 (2026) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/lease-check/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/lease-check/</guid>
-      <description>계약 전·당일·잔금 후 3단계 체크리스트와 전세가율·선순위 근저당 위험도 계산, 그대로 붙여 넣는 안전 특약 8종 원클릭 복사. HUG 보증 가입 요건과 안심전세앱 위험도 기준(2026년 12월) 반영.</description>
+      <description>보증금·시세·선순위 채권을 넣으면 전세가율과 부채비율로 안전·주의·위험을 가르고 HUG 전세보증금반환보증 가입 가능성과 보증한도를 계산합니다. 계약 전 36개 체크리스트와 안전 특약 8종도 함께.</description>
     </item>
     <item>
       <title>연말정산 12월 31일 마감 — 12월에 끝내는 절세 7가지 (2026 귀속) | 도토리 툴즈</title>
@@ -151,10 +151,10 @@
       <description>입사일과 기준일로 2026년 근로기준법 기준 연차 일수(1년 미만 최대 11일·1년 15일·2년마다 1일 가산 최대 25일)와 사용기한을 계산하고, 월 통상임금으로 1일 통상임금과 미사용 연차수당을 구합니다.</description>
     </item>
     <item>
-      <title>전용면적 평수 계산기 · ㎡↔평 변환·평당가 | 도토리 툴즈</title>
+      <title>84㎡는 몇 평? 전용률 75% 공급면적·평당가 계산 (2026) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/pyeong/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/pyeong/</guid>
-      <description>전용면적 평수 계산기. ㎡와 평을 서로 바꾸고(1평=3.305785㎡), 전용률로 공급면적·주거공용면적과 평형을 추정합니다. 매매가·전세금으로 공급·전용 기준 평당 가격과 방 크기 감각까지 계산합니다.</description>
+      <description>84㎡는 25.41평입니다. 전용률 75%면 공급면적 112㎡(33.9평)이고, 집값을 넣으면 공급·전용 기준 평당가를 각각 계산합니다. 59·84·101㎡ 평형과 계단식·복도식 전용률 비교. 2026년 12월 기준.</description>
     </item>
     <item>
       <title>프리랜서 3.3% 실수령액 — 8.8% 기타소득과 비교 (2026) | 도토리 툴즈</title>
@@ -169,10 +169,10 @@
       <description>참석자와 차수별 결제액·결제자만 넣으면 1인 부담액과 송금 목록이 바로 나옵니다. 2차만 참석한 사람 제외, 100원 단위 끝전 처리, 서로 상계한 최소 송금, 카톡 정산 문구 복사까지 한 번에.</description>
     </item>
     <item>
-      <title>청약 가점 계산기 · 무주택기간 계산기 (84점) | 도토리 툴즈</title>
+      <title>청약 가점 계산 — 무주택·부양가족·통장 점수 (2026 84점제) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/cheongyak/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/cheongyak/</guid>
-      <description>청약 가점 계산기 겸 무주택기간 계산기. 생년월일·혼인신고일·부양가족 수·청약통장 가입일만 넣으면 민영주택 1순위 가점(무주택 32점·부양가족 35점·통장 17점)을 계산합니다. 다음 점수 구간까지 남은 기간과 약한 항목까지. 2026년 12월 기준.</description>
+      <description>무주택기간 32점·부양가족 35점·청약통장 17점을 합산해 84점 만점 가점을 계산합니다. 다음 구간까지 남은 기간과 2년 후·부양가족 1명 추가 시 점수 변화까지 비교합니다. 2026년 12월 기준.</description>
     </item>
     <item>
       <title>경력 계산기 · 재직기간 계산기 (총 경력·수습 제외) | 도토리 툴즈</title>
@@ -187,10 +187,10 @@
       <description>관리비·통신비·보험료·구독료를 한 표에 모아 월·연 고정비 합계와 월 실수령액 대비 비율을 계산합니다. 3개월·6개월·매년 결제 월 환산, 정리 후보 해지 시 연간 절약액, 카테고리별 비중까지. 입력값은 브라우저에서만 계산합니다.</description>
     </item>
     <item>
-      <title>중도상환수수료 계산기 · 3년 규칙·잔여일수·은행별 요율 2026 | 도토리 툴즈</title>
+      <title>중도상환수수료 3년 규칙 — 잔여일수별 수수료 (2026) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/prepayment-fee/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/prepayment-fee/</guid>
-      <description>중도상환금액 × 수수료율 × 잔여일수 ÷ 대출기간으로 중도상환수수료를 계산합니다. 대출기간이 3년을 넘으면 3년 기준, 면제일(D-day)과 시점별 수수료 표, 지금 갚을지 이자와 비교, 2026년 은행별 공시 요율까지. 2026년 12월 기준.</description>
+      <description>중도상환수수료는 상환금액 × 요율 × 잔여일수 ÷ 부과기간입니다. 계약일부터 3년이 지나면 부과할 수 없어, 상환 시점별 수수료와 지금 갚기·기다리기 차이를 계산합니다. 2026년 12월 기준.</description>
     </item>
     <item>
       <title>2026 최저임금 주휴수당 포함 월급 — 주 15시간 기준 (시급 10,320원) | 도토리 툴즈</title>
@@ -211,10 +211,10 @@
       <description>숫자 금액을 계약서에 그대로 옮길 &#x27;일금 일억이천만원정&#x27; 꼴과 읽는 말, 숫자+단위, 한자 갖은자, 공문서 표기로 바꿉니다. 한글·한자로 적힌 금액을 숫자로 되돌리는 역변환까지. 입력값은 브라우저에서만 처리합니다.</description>
     </item>
     <item>
-      <title>부동산 중개보수(복비) 계산기 · 매매·전세·월세 상한요율 (2026) | 도토리 툴즈</title>
+      <title>6억 매매 복비 240만 — 9억 경계에서 요율이 바뀐다 (2026) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/broker-fee/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/broker-fee/</guid>
-      <description>공인중개사법 시행규칙 상한요율로 매매·전세·월세 중개보수와 부가세 포함 총 지급액을 계산합니다. 월세 환산(×100, 5천만 원 미만 ×70), 주거용 오피스텔 0.5%·0.4%, 상가·토지 0.9% 협의, 한도액과 협의 요율까지. 2026년 12월 기준.</description>
+      <description>6억원 매매 중개보수 상한은 240만원(부가세 포함 264만원)입니다. 구간별 상한요율과 9억원 경계의 요율 변화, 월세 보증금+월차임×100 환산까지 계산합니다. 2026년 12월 기준.</description>
     </item>
     <item>
       <title>야근수당 1.5배 계산 — 연장·야간 겹치면 2배 (2026) | 도토리 툴즈</title>
@@ -223,10 +223,10 @@
       <description>월 통상임금(또는 시급)과 연장·야간·휴일 근로시간으로 2026년 근로기준법 §56 가산수당을 계산합니다. 연장 1.5배, 야간 0.5배 추가, 휴일 8시간 이내 1.5배·초과 2배, 연장 겸 야간 2배. 월 소정근로시간 209시간 환산과 5인 미만 사업장 비교까지.</description>
     </item>
     <item>
-      <title>이사·입주 준비 체크리스트 &amp; 일정 계산기 · 전입신고 14일·확정일자 | 도토리 툴즈</title>
+      <title>전입신고 14일·확정일자 — 이사 D-30 일정 계산 (2026) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/move-in/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/move-in/</guid>
-      <description>이사일을 넣으면 전입신고(14일)·확정일자·주택 임대차 신고(계약일+30일)·우편물 전송 종료일을 날짜로 정리합니다. D-30 준비 일정, 입주 전후 체크리스트, 과태료와 수수료 기준까지. 2026년 12월 기준.</description>
+      <description>이사일만 넣으면 전입신고(이사일+14일)·확정일자·임대차 신고(계약일+30일)·우편물 전송 종료일까지 날짜로 정리합니다. D-30 준비 일정과 입주 전후 체크리스트, 법정 기한까지 남은 날. 2026년 12월 기준.</description>
     </item>
     <item>
       <title>신용카드 vs 체크카드 소득공제 — 총급여 25% 손익분기 (2026) | 도토리 툴즈</title>
