@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>신용카드·체크카드 소득공제 계산기 2026 연말정산 · 300만 한도 | 도토리 툴즈</title>
+<title>신용카드 vs 체크카드 소득공제 — 총급여 25% 손익분기 (2026) | 도토리 툴즈</title>
 <meta name="description" content="총급여와 신용카드·체크카드·현금영수증·전통시장·대중교통 사용액으로 2026년 귀속 연말정산 소득공제액과 예상 절세액을 계산합니다. 최저사용금액 총급여 25%, 공제율 신용 15%·체크 30%·전통시장·대중교통 40%, 기본한도 300만·250만 원과 자녀 가산까지.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#F9FAFB">
@@ -193,14 +193,16 @@
     <div class="container">
       <section class="page-head">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">카드 소득공제</span></nav>
-        <h1>신용카드·체크카드 소득공제 계산기 (2026 연말정산)</h1>
+        <h1>카드값 1,800만원이면 소득공제는 얼마일까?</h1>
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--src"><span class="page-badge__k">출처</span>조세특례제한법 §126의2 · 시행령 §121의2</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
         <p class="lead">총급여와 지난 1년 카드 사용액만 넣으면 <b>2026년 귀속 연말정산 소득공제액</b>과 예상 절세액이 나옵니다.</p>
       </section>
 
+      <nav class="page-toc" aria-label="이 페이지 목차"><span class="page-toc__label">목차</span><a href="#cd-chart-title">결제 수단별 공제액과 공제한도</a><a href="#cd-example-title">실전 예시 — 총급여가 달라지면</a><a href="#cd-detail-title">카드별로 얼마가 공제되나</a><a href="#cd-shift-title">체크카드로 옮기면 얼마나 늘어나나</a><a href="#cd-limit-title">총급여별 최저사용금액과 공제한도</a></nav>
+
       <div class="calc-layout">
         <div class="calc-col">
-          <div class="presets" role="group" aria-label="자주 쓰는 값 빠른 설정"><span class="presets__label">빠른 설정</span><button type="button" class="preset" data-preset="[[&quot;cd-gross&quot;,&quot;3000&quot;]]">총급여 3,000만</button><button type="button" class="preset" data-preset="[[&quot;cd-gross&quot;,&quot;5000&quot;]]">총급여 5,000만</button><button type="button" class="preset" data-preset="[[&quot;cd-gross&quot;,&quot;7000&quot;]]">총급여 7,000만</button></div>
+          <div class="presets" role="group" aria-label="자주 쓰는 값 빠른 설정"><span class="presets__label">빠른 설정</span><button type="button" class="preset" data-preset="[[&quot;cd-gross&quot;,&quot;3000&quot;]]">총급여 3,000만</button><button type="button" class="preset" data-preset="[[&quot;cd-gross&quot;,&quot;5000&quot;]]">총급여 5,000만</button><button type="button" class="preset" data-preset="[[&quot;cd-gross&quot;,&quot;7000&quot;]]">총급여 7,000만</button><button type="button" class="preset" data-preset="[[&quot;cd-children&quot;,&quot;2&quot;]]">자녀 2명</button><button type="button" class="preset" data-preset="[[&quot;cd-credit&quot;,&quot;500&quot;],[&quot;cd-debit&quot;,&quot;1500&quot;]]">체크 위주</button><button type="button" class="preset" data-preset="[[&quot;cd-credit&quot;,&quot;1800&quot;],[&quot;cd-debit&quot;,&quot;300&quot;]]">신용 위주</button></div>
           <div class="field-group">
             <div class="field-group__title">
               <h2><span class="step-no">1</span>총급여와 부양가족</h2>
@@ -317,7 +319,20 @@
             </dl>
 
             <p class="result-note" id="cd-note">소득공제는 과세표준을 줄여 주는 금액입니다. 절세액은 총급여만으로 계산한 간이 추정치입니다.</p>
+            <div class="grade" data-boost-grade hidden></div>
+            <div data-boost-loss hidden></div>
+            <div data-why></div>
           </div>
+          <aside class="ts-cta" aria-label="티스토리 도토리사원의 재테크 연구소 관련 글">
+            <a class="ts-cta__link" href="https://news67.tistory.com/14" target="_blank" rel="noopener">
+              <span class="ts-cta__body">
+                <span class="ts-cta__blog">관련 글 · 도토리사원의 재테크 연구소</span>
+                <span class="ts-cta__lead">카드 공제 한도와 IRP 세액공제 계산</span>
+                <span class="ts-cta__title">2026 연말정산 미리보기: 카드 공제 한도와 IRP 세액공제 계산</span>
+              </span>
+              <span class="ts-cta__go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h13"/><path d="M11.5 5l5 5-5 5"/></svg></span>
+            </a>
+          </aside>
 
           <div class="notice notice--warn" id="cd-warn" style="margin-top:16px" hidden>
             <span class="notice__icon" aria-hidden="true">!</span>
@@ -349,6 +364,27 @@
         </div>
         <p class="share-bar__status" role="status" data-share-status></p>
         <p class="share-bar__note">‘신용카드·체크카드 소득공제’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
+      </section>
+
+            <section class="section boost" id="cd-chart" data-boost-section aria-labelledby="cd-chart-title">
+        <div class="section-head">
+          <h2 id="cd-chart-title">결제 수단별 공제액과 공제한도</h2>
+          <p>입력한 사용액에 공제율을 적용한 값과, 최저사용금액·공제한도가 어디까지 작용했는지 함께 봅니다. 남은 한도와 체크카드 전환 효과가 한눈에 보입니다.</p>
+        </div>
+        <div class="viz" data-boost-chart></div>
+        <div class="viz" data-boost-chart></div>
+        <h3 class="boost__h3" id="cd-ab-title">A vs B — 신용카드 100만원을 체크카드로 옮기면</h3>
+        <div data-boost-ab></div>
+        <h3 class="boost__h3" id="cd-insight-title">지금 조건에서 갈리는 선택</h3>
+        <div data-boost-insight></div>
+        <div data-boost-chain-links hidden></div>
+      </section>
+
+      <section class="section" id="cd-example" aria-labelledby="cd-example-title">
+        <div class="section-head">
+          <h2 id="cd-example-title">실전 예시 — 총급여가 달라지면</h2>
+        </div>
+        <div data-boost-examples></div>
       </section>
 
       <div class="ads-slot" data-slot="top" hidden></div>
@@ -466,9 +502,21 @@
         </div>
       </section>
 
-      <section class="section">
+            <section class="section" aria-labelledby="cd-source-title">
         <div class="section-head">
-          <h2>자주 묻는 질문</h2>
+          <h2 id="cd-source-title">공식 출처</h2>
+        </div>
+        <ul class="source-list">
+          <li><a href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener">조세특례제한법 제126조의2(신용카드 등 사용금액에 대한 소득공제)</a> <span>법제처 국가법령정보센터</span></li>
+          <li><a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청 — 연말정산 신용카드 소득공제 안내(공제율·한도)</a> <span>nts.go.kr</span></li>
+          <li><a href="https://hometax.go.kr" target="_blank" rel="noopener">홈택스 — 연말정산 미리보기·신용카드 사용금액 확인서</a> <span>hometax.go.kr</span></li>
+          <li>블로그 심화편: <a href="https://news67.tistory.com/14" target="_blank" rel="noopener">2026 연말정산 미리보기 — 카드 공제 한도와 IRP 세액공제</a> <span>도토리사원 재테크 연구소</span></li>
+        </ul>
+      </section>
+
+<section class="section">
+        <div class="section-head">
+          <h2 id="cd-faq-title">자주 묻는 질문</h2>
         </div>
         <div class="faq">
       <details>
@@ -619,6 +667,8 @@
   <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/card-deduction.js"></script>
   <script src="../assets/js/page-card-deduction.js"></script>
+  <script src="../assets/js/dotori-viz.js"></script>
+  <script src="../assets/js/dotori-boost.js"></script>
   <script src="../assets/js/insight-data.js"></script>
   <script src="../assets/js/result-insight.js"></script>
   <script src="../assets/js/dotori-share.js"></script>

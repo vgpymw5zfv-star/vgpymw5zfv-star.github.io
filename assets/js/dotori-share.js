@@ -43,18 +43,34 @@
     });
   }
 
+  /*
+   * 공유 URL 스키마 (v2)
+   *   예전: "3:5000"  — 입력 DOM 순서 인덱스 (필드를 하나만 추가해도 뒤 값이 밀린다)
+   *   지금: "#cd-gross:5000" — 입력 id 우선. id 가 없는 요소만 인덱스로 남긴다.
+   *   복원은 두 형식을 모두 받으므로 이미 뿌린 링크도 그대로 동작한다.
+   */
+  function keyOf(el, i) {
+    return el.id ? "#" + el.id : String(i);
+  }
+
+  function fieldByKey(key) {
+    if (key.charAt(0) === "#") return doc.getElementById(key.slice(1));
+    var nodes = fieldNodes();
+    return nodes[Number(key)];
+  }
+
   function encode() {
     var nodes = fieldNodes();
     var segs = segmentNodes();
     var parts = [];
     nodes.forEach(function (el, i) {
       if (el.type === "checkbox") {
-        if (el.checked) parts.push(i + ":1");
+        if (el.checked) parts.push(keyOf(el, i) + ":1");
         return;
       }
       var v = String(el.value || "");
       if (v === "") return; // 빈 값은 기본값과 같으므로 생략
-      parts.push(i + ":" + encodeURIComponent(v));
+      parts.push(keyOf(el, i) + ":" + encodeURIComponent(v));
     });
     segs.forEach(function (g, i) {
       var pressed = $$("button[data-value]", g).filter(function (b) {
@@ -82,12 +98,12 @@
       nodes.forEach(function (el, i) {
         if (el.tagName === "TEXTAREA") return;
         if (el.type === "checkbox") {
-          if (el.checked) parts.push(i + ":1");
+          if (el.checked) parts.push(keyOf(el, i) + ":1");
           return;
         }
         var v = String(el.value || "");
         if (v === "") return;
-        parts.push(i + ":" + encodeURIComponent(v));
+        parts.push(keyOf(el, i) + ":" + encodeURIComponent(v));
       });
       segs.forEach(function (g, i) {
         var btn = $$("button[data-value]", g).filter(function (b) {
@@ -112,7 +128,7 @@
     s.split("~").forEach(function (pair) {
       var at = pair.indexOf(":");
       if (at < 0) return;
-      var key = pair.slice(0, at);
+      var key = decodeURIComponent(pair.slice(0, at));
       var raw = decodeURIComponent(pair.slice(at + 1));
       if (key.charAt(0) === "g") {
         var g = segs[Number(key.slice(1))];
@@ -125,7 +141,7 @@
         }
         return;
       }
-      var el = nodes[Number(key)];
+      var el = fieldByKey(key);
       if (!el) return;
       if (el.type === "checkbox") {
         el.checked = raw === "1";

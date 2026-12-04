@@ -2159,7 +2159,12 @@
           var target = document.getElementById(pair[0]);
           if (!target) return;
           if (/^(INPUT|SELECT|TEXTAREA)$/.test(target.tagName)) {
-            target.value = pair[1];
+            if (target.type === "checkbox" || target.type === "radio") {
+              var on = String(pair[1]) === "1" || String(pair[1]) === "true";
+              if (target.checked !== on) target.checked = on;
+            } else {
+              target.value = pair[1];
+            }
             target.dispatchEvent(new Event("input", { bubbles: true }));
             target.dispatchEvent(new Event("change", { bubbles: true }));
           } else {
@@ -2582,6 +2587,33 @@
     });
   }
 
+  /* ---------------- 앵커 이동 — 접힘 패널 펼치기 (K9-10 목차) ---------------- */
+
+  /*
+   * 목차·본문 링크로 #해시를 따라가면 대상이 <details> 안에 있어 보이지 않는 경우가 있다.
+   * 해시 대상이 접힘 패널 안이면 패널을 먼저 펼친다.
+   */
+  function openDetailsForHash(hash) {
+    var id = String(hash || "").replace(/^#/, "");
+    if (!id) return;
+    var target = document.getElementById(id);
+    if (!target || !target.closest) return;
+    var box = target.closest("details");
+    if (box && !box.open) box.open = true;
+  }
+
+  function initAnchorReveal() {
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      openDetailsForHash(a.getAttribute("href"));
+    });
+    if (location.hash) openDetailsForHash(location.hash);
+    window.addEventListener("hashchange", function () {
+      openDetailsForHash(location.hash);
+    });
+  }
+
   /* ---------------- 시작 ---------------- */
 
   function init() {
@@ -2604,6 +2636,7 @@
     initSegmentThumbs();
     watchResultMeters();
     initFaqMotion();
+    initAnchorReveal();
     watchTableScroll();
     injectAdsense();
     injectGA4();

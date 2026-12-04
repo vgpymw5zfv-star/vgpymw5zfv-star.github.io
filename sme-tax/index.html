@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>중소기업 취업자 소득세 감면 90% 계산기 · 5년 경정청구 환급액 | 도토리 툴즈</title>
+<title>중소기업 청년 소득세 감면 90% — 5년 경정청구 환급액 (2026) | 도토리 툴즈</title>
 <meta name="description" content="청년 90%·고령자 70% 중소기업 취업자 소득세 감면을 연 200만원 한도와 지방소득세까지 반영해 계산하고, 놓친 5년치 경정청구 환급 예상액을 확인하세요. 2026년 12월 기준.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#F9FAFB">
@@ -169,13 +169,16 @@
     <div class="container">
       <section class="page-head">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">소득세 감면</span></nav>
-        <h1>중소기업 취업자 소득세 감면 · 5년 경정청구 계산기</h1>
+        <h1>중소기업에 다니면 5년치 소득세를 얼마나 돌려받을까?</h1>
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--src"><span class="page-badge__k">출처</span>조세특례제한법 §30 · 국세기본법 §45의2</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
         <p class="lead">청년 90%, 고령자·장애인 70%. 연 200만원 한도와 지방소득세까지 반영해 1년 절세액과 5년치 환급액을 계산합니다.</p>
       </section>
 
+      <nav class="page-toc" aria-label="이 페이지 목차"><span class="page-toc__label">목차</span><a href="#sme-chart-title">5년 경정청구 타임라인과 감면 한도</a><a href="#sme-example-title">실전 예시 — 총급여별 1년 감면액</a><a href="#sme-faq-title">자주 묻는 질문</a></nav>
+
       <div class="calc-layout">
         <div class="calc-col">
+          <div class="presets" role="group" aria-label="자주 쓰는 값 빠른 설정"><span class="presets__label">빠른 설정</span><button type="button" class="preset" data-preset="[[&quot;sme-type-youth&quot;,&quot;1&quot;],[&quot;sme-age&quot;,&quot;27&quot;],[&quot;sme-military&quot;,&quot;0&quot;]]">청년 첫 취업</button><button type="button" class="preset" data-preset="[[&quot;sme-type-career&quot;,&quot;1&quot;],[&quot;sme-age&quot;,&quot;38&quot;]]">경력단절 재취업</button><button type="button" class="preset" data-preset="[[&quot;sme-type-senior&quot;,&quot;1&quot;],[&quot;sme-age&quot;,&quot;61&quot;]]">60세 재취업</button><button type="button" class="preset" data-preset="[[&quot;sme-years&quot;,&quot;3&quot;]]">이미 3년 지남</button></div>
           <div class="field-group">
             <div class="field-group__title">
               <h2><span class="step-no">1</span>소득 정보</h2>
@@ -232,7 +235,7 @@
               <span class="field-label">감면 유형</span>
               <div class="choice-group choice-group--two">
                 <label class="choice">
-                  <input type="radio" name="sme-type" value="youth" checked>
+                  <input type="radio" name="sme-type" id="sme-type-youth" value="youth" checked>
                   <span class="choice__box" aria-hidden="true"></span>
                   <span>
                     <span class="choice__label">청년</span>
@@ -240,7 +243,7 @@
                   </span>
                 </label>
                 <label class="choice">
-                  <input type="radio" name="sme-type" value="senior">
+                  <input type="radio" name="sme-type" id="sme-type-senior" value="senior">
                   <span class="choice__box" aria-hidden="true"></span>
                   <span>
                     <span class="choice__label">만 60세 이상</span>
@@ -248,7 +251,7 @@
                   </span>
                 </label>
                 <label class="choice">
-                  <input type="radio" name="sme-type" value="disabled">
+                  <input type="radio" name="sme-type" id="sme-type-disabled" value="disabled">
                   <span class="choice__box" aria-hidden="true"></span>
                   <span>
                     <span class="choice__label">장애인</span>
@@ -256,7 +259,7 @@
                   </span>
                 </label>
                 <label class="choice">
-                  <input type="radio" name="sme-type" value="career">
+                  <input type="radio" name="sme-type" id="sme-type-career" value="career">
                   <span class="choice__box" aria-hidden="true"></span>
                   <span>
                     <span class="choice__label">경력단절여성</span>
@@ -356,6 +359,9 @@
               </div>
             </dl>
             <p class="result-note">실제 환급액은 연도별 총급여·공제·결정세액에 따라 달라집니다. 계산기는 각 연도 총급여가 같다고 가정합니다.</p>
+            <div class="grade" data-boost-grade hidden></div>
+            <div data-boost-loss hidden></div>
+            <div data-why></div>
           </div>
           <aside class="ts-cta" aria-label="티스토리 도토리사원의 재테크 연구소 관련 글">
             <a class="ts-cta__link" href="https://news67.tistory.com/19" target="_blank" rel="noopener">
@@ -404,6 +410,27 @@
         </div>
         <p class="share-bar__status" role="status" data-share-status></p>
         <p class="share-bar__note">‘중소기업 소득세 감면’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
+      </section>
+
+            <section class="section boost" id="sme-chart" data-boost-section aria-labelledby="sme-chart-title">
+        <div class="section-head">
+          <h2 id="sme-chart-title">5년 경정청구 타임라인과 감면 한도</h2>
+          <p>연차별 감면액과 연 200만원 한도 소진 정도를 함께 봅니다. 청년 90%와 70% 유형의 차이도 금액으로 비교합니다.</p>
+        </div>
+        <div class="viz" data-boost-chart></div>
+        <div class="viz" data-boost-chart></div>
+        <h3 class="boost__h3" id="sme-ab-title">A vs B — 청년 90%와 70% 감면</h3>
+        <div data-boost-ab></div>
+        <h3 class="boost__h3" id="sme-insight-title">내 조건에서 확인할 것</h3>
+        <div data-boost-insight></div>
+        <div data-boost-chain-links hidden></div>
+      </section>
+
+      <section class="section" id="sme-example" aria-labelledby="sme-example-title">
+        <div class="section-head">
+          <h2 id="sme-example-title">실전 예시 — 총급여별 1년 감면액</h2>
+        </div>
+        <div data-boost-examples></div>
       </section>
 
       <div class="ads-slot" data-slot="top" hidden></div>
@@ -479,7 +506,7 @@
 
       <section class="section">
         <div class="section-head">
-          <h2>자주 묻는 질문</h2>
+          <h2 id="sme-faq-title">자주 묻는 질문</h2>
         </div>
         <div class="faq">
       <details>
@@ -641,6 +668,8 @@
   <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/sme-tax.js"></script>
   <script src="../assets/js/page-sme.js"></script>
+  <script src="../assets/js/dotori-viz.js"></script>
+  <script src="../assets/js/dotori-boost.js"></script>
   <script src="../assets/js/insight-data.js"></script>
   <script src="../assets/js/result-insight.js"></script>
   <script src="../assets/js/dotori-share.js"></script>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>프리랜서 3.3% 원천징수 계산기 · 실수령액·세전 역산·5월 환급 | 도토리 툴즈</title>
+<title>프리랜서 3.3% 실수령액 — 8.8% 기타소득과 비교 (2026) | 도토리 툴즈</title>
 <meta name="description" content="계약 금액에서 소득세 3%와 지방소득세 0.3%를 뗀 실수령액을 10원 미만 절사까지 계산합니다. 받을 금액에서 세전 금액 역산, 일시적 인적용역 기타소득 8.8% 비교, 연간 수입으로 5월 종합소득세 환급·추납 간이 추정. 2026년 12월 기준.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#F9FAFB">
@@ -185,13 +185,16 @@
     <div class="container">
       <section class="page-head">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">프리랜서 3.3% 원천징수</span></nav>
-        <h1>프리랜서 3.3% 원천징수 · 실수령액 계산기</h1>
+        <h1>3.3% 떼고 나면 실수령액은 얼마일까?</h1>
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--src"><span class="page-badge__k">출처</span>소득세법 §129 · 지방세법 §103의13</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
         <p class="lead">계약서에 <b>100만원</b>이라고 적혔는데 통장에 <b>967,000원</b>이 들어왔다면, 빠진 33,000원이 무엇인지 여기서 확인하세요. 사업소득 <b>3.3%</b>(소득세 3% + 지방소득세 0.3%)와 일시적 인적용역 <b>기타소득 8.8%</b>를 10원 미만 절사까지 그대로 계산하고, 받고 싶은 금액에서 <b>세전 금액을 역산</b>합니다.</p>
       </section>
 
+      <nav class="page-toc" aria-label="이 페이지 목차"><span class="page-toc__label">목차</span><a href="#ft-chart-title">실수령 구성과 원천징수율</a><a href="#ft-example-title">실전 예시 — 지급액별 실수령액</a><a href="#ft-annual-title">5월 종합소득세 — 더 낼까, 돌려받을까</a><a href="#ft-how-title">3.3%는 어떻게 3.3%가 되나</a><a href="#ft-table-title">지급액별 실수령액</a></nav>
+
       <div class="calc-layout">
         <div class="calc-col">
+          <div class="presets" role="group" aria-label="자주 쓰는 값 빠른 설정"><span class="presets__label">빠른 설정</span><button type="button" class="preset" data-preset="[[&quot;ft-type&quot;,&quot;business&quot;],[&quot;ft-amount&quot;,&quot;1,000,000&quot;]]">작가·번역 100만</button><button type="button" class="preset" data-preset="[[&quot;ft-type&quot;,&quot;business&quot;],[&quot;ft-amount&quot;,&quot;3,000,000&quot;]]">1인 미디어 300만</button><button type="button" class="preset" data-preset="[[&quot;ft-type&quot;,&quot;business&quot;],[&quot;ft-amount&quot;,&quot;10,000,000&quot;]]">강의·자문 1,000만</button><button type="button" class="preset" data-preset="[[&quot;ft-type&quot;,&quot;other&quot;]]">기타소득 8.8%</button><button type="button" class="preset" data-preset="[[&quot;ft-mode&quot;,&quot;net&quot;]]">받을 금액으로 역산</button></div>
           <div class="field-group">
             <div class="field-group__title">
               <h2><span class="step-no">1</span>어떤 소득인가요</h2>
@@ -298,6 +301,9 @@
 
             <p class="result-note" id="ft-note">소득세 3%와 그 10%인 지방소득세 0.3%를 합쳐 3.3%를 뗍니다. 두 세금 각각에서 10원 미만은 버립니다.</p>
             <p class="result-note">10원 미만을 버리기 때문에 목표 금액을 만드는 지급액이 여러 개일 수 있습니다. 역산 결과는 <b>가장 작은 지급액</b>입니다.</p>
+            <div class="grade" data-boost-grade hidden></div>
+            <div data-boost-loss hidden></div>
+            <div data-why></div>
           </div>
         </div>
       </div>
@@ -315,6 +321,27 @@
         </div>
         <p class="share-bar__status" role="status" data-share-status></p>
         <p class="share-bar__note">‘프리랜서 3.3% 원천징수’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
+      </section>
+
+            <section class="section boost" id="ft-chart" data-boost-section aria-labelledby="ft-chart-title">
+        <div class="section-head">
+          <h2 id="ft-chart-title">실수령 구성과 원천징수율</h2>
+          <p>지급액에서 소득세·지방소득세가 얼마씩 빠지는지, 같은 금액을 8.8%로 처리하면 어떻게 달라지는지 비교합니다.</p>
+        </div>
+        <div class="viz" data-boost-chart></div>
+        <div class="viz" data-boost-chart></div>
+        <h3 class="boost__h3" id="ft-ab-title">A vs B — 사업소득 3.3%와 기타소득 8.8%</h3>
+        <div data-boost-ab></div>
+        <h3 class="boost__h3" id="ft-insight-title">내 조건에서 확인할 것</h3>
+        <div data-boost-insight></div>
+        <div data-boost-chain-links hidden></div>
+      </section>
+
+      <section class="section" id="ft-example" aria-labelledby="ft-example-title">
+        <div class="section-head">
+          <h2 id="ft-example-title">실전 예시 — 지급액별 실수령액</h2>
+        </div>
+        <div data-boost-examples></div>
       </section>
 
       <div class="ads-slot" data-slot="top" hidden></div>
@@ -714,7 +741,7 @@
 
       <section class="section">
         <div class="section-head">
-          <h2>자주 묻는 질문</h2>
+          <h2 id="ft-faq-title">자주 묻는 질문</h2>
         </div>
         <div class="faq">
       <details>
@@ -876,6 +903,8 @@
   <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/freelance-tax.js"></script>
   <script src="../assets/js/page-freelance-tax.js"></script>
+  <script src="../assets/js/dotori-viz.js"></script>
+  <script src="../assets/js/dotori-boost.js"></script>
   <script src="../assets/js/insight-data.js"></script>
   <script src="../assets/js/result-insight.js"></script>
   <script src="../assets/js/dotori-share.js"></script>

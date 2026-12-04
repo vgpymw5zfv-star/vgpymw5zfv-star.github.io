@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>연말정산 공제·서류 체크리스트 (2026년 귀속) | 도토리 툴즈</title>
+<title>연말정산 12월 31일 마감 — 12월에 끝내는 절세 7가지 (2026 귀속) | 도토리 툴즈</title>
 <meta name="description" content="2026년 귀속 연말정산 — 12월 31일 전에 끝내야 하는 절세 액션(연금저축·IRP, 청약저축, 월세, 고향사랑기부, 카드)과 홈택스 간소화에 안 뜨는 서류를 유형별 체크리스트로 정리했습니다. 완료율과 요약 복사 지원.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#F9FAFB">
@@ -169,10 +169,12 @@
     <div class="container">
       <section class="page-head">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">연말정산</span></nav>
-        <h1>연말정산 공제·서류 체크리스트 (2026년 귀속)</h1>
+        <h1>12월 31일 전에 무엇을 해야 환급이 늘어날까?</h1>
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--src"><span class="page-badge__k">출처</span>국세청 연말정산 간소화 안내</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
         <p class="lead">12월 31일 전에 끝내야 하는 절세 액션과, 홈택스 간소화에 자동으로 뜨지 않아 직접 챙겨야 하는 서류를 한 장으로 정리했습니다. 내 유형을 고르면 해당 항목만 남습니다.</p>
       </section>
+
+      <nav class="page-toc" aria-label="이 페이지 목차"><span class="page-toc__label">목차</span><a href="#yc-check-title">내 유형부터 고르세요</a><a href="#yc-summary-title">내 예상 환급액과 준비도</a><a href="#yc-chart-title">준비도와 항목별 환급액</a><a href="#yc-example-title">실전 예시 — 총급여가 달라지면</a><a href="#yc-action-title">112월 31일 전에 끝내야 하는 액션</a></nav>
 
       <section class="section" aria-labelledby="yc-check-title">
         <div class="section-head">
@@ -182,11 +184,11 @@
 
         <div class="card card--flat">
           <div class="checklist-bar">
-            <div class="segment segment--wrap" role="group" aria-label="유형 필터">
-              <button type="button" data-persona="all" aria-pressed="true">전체 보기</button>
-              <button type="button" data-persona="solo" aria-pressed="false">자취 직장인</button>
-              <button type="button" data-persona="newly" aria-pressed="false">신혼·맞벌이</button>
-              <button type="button" data-persona="move" aria-pressed="false">올해 이직·퇴사</button>
+            <div class="segment segment--wrap" id="yc-persona" role="group" aria-label="유형 필터">
+              <button type="button" data-persona="all" data-value="all" aria-pressed="true">전체 보기</button>
+              <button type="button" data-persona="solo" data-value="solo" aria-pressed="false">자취 직장인</button>
+              <button type="button" data-persona="newly" data-value="newly" aria-pressed="false">신혼·맞벌이</button>
+              <button type="button" data-persona="move" data-value="move" aria-pressed="false">올해 이직·퇴사</button>
             </div>
             <div class="checklist-bar__right">
               <span class="pill pill--blue"><span id="yc-done-count">0</span> / <span id="yc-total-count">0</span> 완료</span>
@@ -204,18 +206,110 @@
         </div>
       </section>
 
-<aside class="ts-cta ts-cta--standalone" aria-label="티스토리 도토리사원의 재테크 연구소 관련 글">
-        <a class="ts-cta__link" href="https://news67.tistory.com/14" target="_blank" rel="noopener">
-          <span class="ts-cta__body">
-            <span class="ts-cta__blog">관련 글 · 도토리사원의 재테크 연구소</span>
-            <span class="ts-cta__lead">카드 공제 한도와 IRP 세액공제</span>
-            <span class="ts-cta__title">2026 연말정산 미리보기: 카드 공제 한도와 IRP 세액공제 계산</span>
-          </span>
-          <span class="ts-cta__go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h13"/><path d="M11.5 5l5 5-5 5"/></svg></span>
-        </a>
-      </aside>
+      <section class="section yc-summary" aria-labelledby="yc-summary-title">
+        <div class="section-head">
+          <h2 id="yc-summary-title">내 예상 환급액과 준비도</h2>
+          <p>총급여를 넣고 금액을 아는 항목만 채우면 체크한 항목의 예상 환급액이 바로 계산됩니다. 금액을 비워 두면 표준 가정값으로 계산합니다.</p>
+        </div>
+        <div class="calc-layout">
+          <div class="calc-col">
+          <div class="presets" role="group" aria-label="자주 쓰는 값 빠른 설정"><span class="presets__label">빠른 설정</span><button type="button" class="preset" data-preset="[[&quot;yc-gross&quot;,&quot;3000&quot;]]">총급여 3,000만</button><button type="button" class="preset" data-preset="[[&quot;yc-gross&quot;,&quot;4000&quot;]]">총급여 4,000만</button><button type="button" class="preset" data-preset="[[&quot;yc-gross&quot;,&quot;5500&quot;]]">총급여 5,500만</button><button type="button" class="preset" data-preset="[[&quot;yc-persona&quot;,&quot;solo&quot;],[&quot;yc-gross&quot;,&quot;4000&quot;]]">사회초년생</button><button type="button" class="preset" data-preset="[[&quot;yc-persona&quot;,&quot;newly&quot;],[&quot;yc-gross&quot;,&quot;5000&quot;]]">신혼·맞벌이</button><button type="button" class="preset" data-preset="[[&quot;yc-persona&quot;,&quot;move&quot;],[&quot;yc-gross&quot;,&quot;4000&quot;]]">올해 이직·퇴사</button></div>
+            <div class="field-group">
+              <div class="field-group__title">
+                <h2><span class="step-no">0</span>기준 소득과 금액</h2>
+                <span class="pill">선택 입력</span>
+              </div>
+              <label class="field" for="yc-gross">
+                <span class="field-label">총급여 <small>원천징수영수증 기준</small></span>
+                <span class="field-control">
+                  <input id="yc-gross" type="number" inputmode="numeric" min="0" max="100000" step="100" value="4000">
+                  <span class="field-unit">만원</span>
+                </span>
+                <span class="field-help">5,500만원 이하면 세액공제율 16.5%, 넘으면 13.2%가 적용됩니다.</span>
+              </label>
 
-      
+              <div class="field-row" style="margin-top:16px">
+                <label class="field" for="yc-pension">
+                  <span class="field-label">연금저축·IRP 납입액</span>
+                  <span class="field-control">
+                    <input id="yc-pension" type="number" inputmode="numeric" min="0" max="900" step="10" placeholder="900">
+                    <span class="field-unit">만원</span>
+                  </span>
+                  <span class="field-help">비우면 한도 900만원 기준</span>
+                </label>
+                <label class="field" for="yc-rent">
+                  <span class="field-label">월세</span>
+                  <span class="field-control">
+                    <input id="yc-rent" type="number" inputmode="numeric" min="0" max="1000" step="1" placeholder="60">
+                    <span class="field-unit">만원</span>
+                  </span>
+                  <span class="field-help">비우면 60만원 기준</span>
+                </label>
+              </div>
+
+              <div class="field-row" style="margin-top:16px">
+                <label class="field" for="yc-medical">
+                  <span class="field-label">연간 의료비 <small>본인부담</small></span>
+                  <span class="field-control">
+                    <input id="yc-medical" type="number" inputmode="numeric" min="0" max="10000" step="10" placeholder="50">
+                    <span class="field-unit">만원</span>
+                  </span>
+                  <span class="field-help">비우면 50만원 기준</span>
+                </label>
+                <label class="field" for="yc-donation">
+                  <span class="field-label">연간 기부금</span>
+                  <span class="field-control">
+                    <input id="yc-donation" type="number" inputmode="numeric" min="0" max="10000" step="1" placeholder="10">
+                    <span class="field-unit">만원</span>
+                  </span>
+                  <span class="field-help">비우면 10만원 기준</span>
+                </label>
+              </div>
+              <p class="field-help" style="margin-top:14px">여기에 넣은 금액은 기기에 저장되지 않습니다. 계산은 브라우저 안에서만 이루어집니다.</p>
+            </div>
+            <div data-boost-chain-links hidden></div>
+          </div>
+
+          <div class="result-col">
+            <div class="result-card" aria-live="polite">
+            <p class="result-empty" data-result-empty hidden aria-live="polite"></p>
+              <p class="result-card__label">체크한 항목의 예상 환급액</p>
+              <p class="result-value"><span id="yc-refund">—</span><small>원</small></p>
+              <p class="result-sub" id="yc-refund-sub">아래 체크리스트에서 항목을 체크하면 금액이 올라갑니다.</p>
+
+              <dl class="result-rows" style="margin-top:22px">
+                <div class="result-row">
+                  <dt>체크한 항목</dt>
+                  <dd id="yc-done-out">—</dd>
+                </div>
+                <div class="result-row">
+                  <dt>금액 환산 항목</dt>
+                  <dd id="yc-amount-out">—</dd>
+                </div>
+                <div class="result-row result-row--strong">
+                  <dt>남은 항목 최대</dt>
+                  <dd id="yc-remain-out">—</dd>
+                </div>
+              </dl>
+
+              <p class="result-note">금액으로 환산되는 6개 항목(연금저축·청약저축·월세·고향사랑기부·의료비·기부금)만 더합니다. 서류·확인 항목은 준비도에만 반영됩니다.</p>
+              <div class="grade" data-boost-grade hidden></div>
+              <div data-boost-loss hidden></div>
+              <div data-why></div>
+            </div>
+            <aside class="ts-cta" aria-label="티스토리 도토리사원의 재테크 연구소 관련 글">
+              <a class="ts-cta__link" href="https://news67.tistory.com/14" target="_blank" rel="noopener">
+                <span class="ts-cta__body">
+                  <span class="ts-cta__blog">관련 글 · 도토리사원의 재테크 연구소</span>
+                  <span class="ts-cta__lead">카드 공제 한도와 IRP 세액공제</span>
+                  <span class="ts-cta__title">2026 연말정산 미리보기: 카드 공제 한도와 IRP 세액공제 계산</span>
+                </span>
+                <span class="ts-cta__go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h13"/><path d="M11.5 5l5 5-5 5"/></svg></span>
+              </a>
+            </aside>
+          </div>
+        </div>
+
       <section class="share-bar" data-share-block aria-labelledby="share-title-year-end-check">
         <div class="share-bar__head">
           <h2 id="share-title-year-end-check">결과 저장 · 공유</h2>
@@ -230,16 +324,32 @@
         <p class="share-bar__status" role="status" data-share-status></p>
         <p class="share-bar__note">‘연말정산 공제·서류 체크’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
       </section>
+      </section>
 
-      <div class="ads-slot" data-slot="top" hidden></div>
+      <section class="section boost" id="yc-chart" data-boost-section aria-labelledby="yc-chart-title">
+        <div class="section-head">
+          <h2 id="yc-chart-title">준비도와 항목별 환급액</h2>
+          <p>체크한 항목은 진하게, 남은 항목은 옅게 표시합니다. 금액이 큰 항목부터 챙기는 순서를 정하는 데 쓰세요.</p>
+        </div>
+        <div class="viz" data-boost-chart></div>
+        <div class="viz" data-boost-chart></div>
+        <h3 class="boost__h3" id="yc-ab-title">A vs B — 지금 체크한 항목과 전부 점검</h3>
+        <div data-boost-ab></div>
+        <h3 class="boost__h3" id="yc-insight-title">12월 31일까지 챙길 순서</h3>
+        <div data-boost-insight></div>
+        <div data-boost-chain-links hidden></div>
+      </section>
+
+      <section class="section" id="yc-example" aria-labelledby="yc-example-title">
+        <div class="section-head">
+          <h2 id="yc-example-title">실전 예시 — 총급여가 달라지면</h2>
+        </div>
+        <div data-boost-examples></div>
+      </section>
+
 
       <div data-blog-banner hidden></div>
 
-      <details class="more-panel" data-more-panel>
-        <summary class="more-panel__summary">
-          <span class="more-panel__text"><span class="more-panel__title">계산 기준 · 자주 묻는 질문 자세히 보기</span><span class="more-panel__hint">표·설명·주의사항·FAQ</span></span><svg class="more-panel__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
-        </summary>
-        <div class="more-panel__body">
       <section class="section" aria-labelledby="yc-action-title">
         <div class="section-head">
           <h2 id="yc-action-title"><span class="step-no">1</span>12월 31일 전에 끝내야 하는 액션</h2>
@@ -476,6 +586,13 @@
         </label>
       </section>
 
+      <div class="ads-slot" data-slot="top" hidden></div>
+
+      <details class="more-panel" data-more-panel>
+        <summary class="more-panel__summary">
+          <span class="more-panel__text"><span class="more-panel__title">계산 기준 · 자주 묻는 질문 자세히 보기</span><span class="more-panel__hint">표·설명·주의사항·FAQ</span></span><svg class="more-panel__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+        </summary>
+        <div class="more-panel__body">
       <section class="section" aria-labelledby="yc-rule-title">
         <div class="section-head">
           <h2 id="yc-rule-title">2026년 귀속, 무엇이 달라졌나</h2>
@@ -538,7 +655,7 @@
 
       <section class="section">
         <div class="section-head">
-          <h2>자주 묻는 질문</h2>
+          <h2 id="yc-faq-title">자주 묻는 질문</h2>
         </div>
         <div class="faq">
       <details>
@@ -698,6 +815,8 @@
   <script src="../assets/js/dotori-core.js"></script>
   <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/page-year-end-check.js"></script>
+  <script src="../assets/js/dotori-viz.js"></script>
+  <script src="../assets/js/dotori-boost.js"></script>
   <script src="../assets/js/insight-data.js"></script>
   <script src="../assets/js/result-insight.js"></script>
   <script src="../assets/js/dotori-share.js"></script>

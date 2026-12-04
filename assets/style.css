@@ -6419,3 +6419,501 @@ body.embed-mode .pwa-install {
 body.calc-empty .result-col > *:not(.result-card) {
   display: none !important;
 }
+
+/* ==========================================================================
+   배치 1 — 세금·절세 7종 고도화 (K0 산출 근거 · K3 차트 · A/B · K4 인사이트)
+   ========================================================================== */
+
+/* --- 산출 근거 패널 (결과 카드 안) --- */
+.why {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 4px;
+}
+
+.why summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 0;
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  list-style: none;
+}
+
+.why summary::-webkit-details-marker {
+  display: none;
+}
+
+.why summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-left: 2px;
+  border-right: 1.6px solid var(--muted);
+  border-bottom: 1.6px solid var(--muted);
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.18s ease;
+}
+
+.why[open] summary::after {
+  transform: rotate(225deg) translateY(-1px);
+}
+
+.why table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+}
+
+.why th,
+.why td {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: left;
+  vertical-align: top;
+}
+
+.why th {
+  width: 38%;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.why td {
+  color: var(--ink);
+}
+
+.why__expr {
+  display: block;
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
+}
+
+.why__value {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.why__note {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* --- 차트 --- */
+.viz {
+  margin: 0;
+}
+
+.viz + .viz {
+  margin-top: 22px;
+}
+
+.viz svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  overflow: visible;
+  font-family: var(--font);
+}
+
+.viz.is-donut svg {
+  max-width: 220px;
+  margin: 0 auto;
+}
+
+.viz__caption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.viz__empty {
+  padding: 22px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* --- A/B 비교 표 --- */
+.ab-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.ab-table th,
+.ab-table td {
+  padding: 11px 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+  text-align: right;
+}
+
+.ab-table thead th {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.ab-table th[scope="row"],
+.ab-table thead th:first-child {
+  text-align: left;
+  color: var(--sub);
+  font-weight: 600;
+}
+
+.ab-table tbody th[scope="row"] {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.ab-table .is-diff {
+  color: var(--blue-dark);
+  font-weight: 700;
+}
+
+.ab-table .is-best {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.ab-note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ab-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ab-switch__label {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+/* --- 인사이트 --- */
+.insight-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.insight-list li {
+  position: relative;
+  padding: 13px 15px 13px 38px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--sub);
+  font-size: 13.5px;
+  line-height: 1.6;
+  letter-spacing: -0.012em;
+}
+
+.insight-list li b {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.insight-list li::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 19px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 3px rgba(49, 130, 246, 0.1);
+}
+
+.insight-list li[data-tone="warn"]::before {
+  background: var(--warn);
+  box-shadow: 0 0 0 3px rgba(245, 159, 0, 0.12);
+}
+
+.insight-list li[data-tone="ok"]::before {
+  background: var(--green);
+  box-shadow: 0 0 0 3px rgba(0, 168, 107, 0.12);
+}
+
+/* --- 손실 회피 한 줄 (중립) --- */
+.loss-line {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid #dbe9ff;
+  border-radius: 12px;
+  background: #f5f9ff;
+  color: var(--blue-dark);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.55;
+}
+
+/* --- 등급 배지 --- */
+.grade {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.grade__badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--blue-soft);
+  color: var(--blue-dark);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.grade[data-tone="ok"] .grade__badge {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.grade[data-tone="warn"] .grade__badge {
+  background: var(--warn-soft);
+  color: #b07a00;
+}
+
+.grade__body {
+  min-width: 0;
+}
+
+.grade__label {
+  display: block;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.grade__note {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* --- 도구 간 값 이어받기 칩 --- */
+.chain-chip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 10px 13px;
+  border: 1px solid #dbe9ff;
+  border-radius: 12px;
+  background: #f5f9ff;
+  color: var(--blue-dark);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.chain-chip button {
+  height: 28px;
+  margin-left: auto;
+  padding: 0 10px;
+  border: 1px solid #c7ddfb;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--sub);
+  font-size: 11.5px;
+  font-weight: 650;
+}
+
+.chain-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.chain-links__label {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.chain-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--sub);
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.chain-links a:hover {
+  border-color: #bcd9ff;
+  color: var(--blue-dark);
+}
+
+/* --- 목차 --- */
+.page-toc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 18px 0 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.page-toc__label {
+  margin-right: 3px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.page-toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--sub);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.page-toc a:hover {
+  background: var(--blue-soft);
+  color: var(--blue-dark);
+}
+
+@media (max-width: 720px) {
+  .ab-table thead {
+    display: none;
+  }
+
+  .ab-table,
+  .ab-table tbody,
+  .ab-table tr,
+  .ab-table th,
+  .ab-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .ab-table tr {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ab-table th[scope="row"] {
+    padding: 0 0 6px;
+    border: 0;
+    text-align: left;
+  }
+
+  .ab-table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 0;
+    border: 0;
+    text-align: right;
+  }
+
+  .ab-table td::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .grade {
+    align-items: flex-start;
+  }
+
+  .chain-links a {
+    min-height: 38px;
+  }
+}
+
+/* 배치 1 — 차트 섹션 소제목 */
+.boost {
+  padding-top: 8px;
+}
+
+.boost__h3 {
+  margin: 34px 0 14px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  scroll-margin-top: 80px;
+}
+
+.boost .viz {
+  margin-top: 18px;
+}
+
+.boost .viz:first-of-type {
+  margin-top: 6px;
+}
+
+.yc-summary .result-col {
+  position: static;
+}
+
+@media (max-width: 720px) {
+  .boost__h3 {
+    margin-top: 28px;
+  }
+}
+
+/* 목차·해시 이동 시 고정 헤더에 제목이 가리지 않도록 */
+.section h2[id],
+.section h3[id],
+main h2[id] {
+  scroll-margin-top: 84px;
+}

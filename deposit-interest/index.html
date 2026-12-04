@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>예금·적금 이자 계산기 · 세후 만기 수령액·단리·월복리 (2026) | 도토리 툴즈</title>
+<title>예금 1,000만원 3% 1년 이자 — 세후 15.4% 공제 (2026) | 도토리 툴즈</title>
 <meta name="description" content="예금(거치식)·적금(적립식) 금액·기간·연이율로 세전 이자, 이자소득세 15.4%, 세후 이자와 만기 수령액을 계산합니다. 단리·월복리, 비과세, 기간별·예금 대비 적금 이자 차이, 금융소득종합과세·예금자보호 1억원 안내까지. 2026년 12월 기준.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#F9FAFB">
@@ -193,14 +193,16 @@
     <div class="container">
       <section class="page-head">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">예금·적금 이자</span></nav>
-        <h1>예금·적금 이자 계산기 · 세후 만기 수령액</h1>
+        <h1>1,000만원을 3% 예금에 넣으면 세후 얼마 받을까?</h1>
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--src"><span class="page-badge__k">출처</span>소득세법 §129 · 지방세법 §103의13</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
         <p class="lead">예금(거치식)과 적금(적립식)을 골라 금액·기간·연이율만 넣으면 <b>세후 이자와 만기 수령액</b>이 바로 나옵니다. 이자소득세 <b>15.4%</b>(소득세 14% + 지방소득세 1.4%)를 떼고 남는 금액으로, <b>단리와 월복리</b>를 비교합니다.</p>
       </section>
 
+      <nav class="page-toc" aria-label="이 페이지 목차"><span class="page-toc__label">목차</span><a href="#di-chart-title">단리·월복리와 기간별 만기 수령액</a><a href="#di-example-title">실전 예시 — 원금·기간별 세후 수령액</a><a href="#di-period-title">기간별 만기 수령액</a><a href="#di-compare-title">예금과 적금, 같은 금리면 얼마나 차이?</a><a href="#di-tax-table-title">이자에 붙는 세금과 보호 한도</a></nav>
+
       <div class="calc-layout">
         <div class="calc-col">
-          <div class="presets" role="group" aria-label="자주 쓰는 값 빠른 설정"><span class="presets__label">빠른 설정</span><button type="button" class="preset" data-preset="[[&quot;di-amount&quot;,&quot;5000000&quot;]]">500만</button><button type="button" class="preset" data-preset="[[&quot;di-amount&quot;,&quot;10000000&quot;]]">1,000만</button><button type="button" class="preset" data-preset="[[&quot;di-amount&quot;,&quot;30000000&quot;]]">3,000만</button></div>
+          <div class="presets" role="group" aria-label="자주 쓰는 값 빠른 설정"><span class="presets__label">빠른 설정</span><button type="button" class="preset" data-preset="[[&quot;di-amount&quot;,&quot;5000000&quot;],[&quot;di-months&quot;,&quot;12&quot;]]">500만 · 1년</button><button type="button" class="preset" data-preset="[[&quot;di-amount&quot;,&quot;10000000&quot;],[&quot;di-months&quot;,&quot;24&quot;]]">1,000만 · 2년</button><button type="button" class="preset" data-preset="[[&quot;di-amount&quot;,&quot;30000000&quot;],[&quot;di-months&quot;,&quot;36&quot;]]">3,000만 · 3년</button><button type="button" class="preset" data-preset="[[&quot;di-type&quot;,&quot;savings&quot;],[&quot;di-amount&quot;,&quot;500000&quot;],[&quot;di-months&quot;,&quot;24&quot;]]">적금 월 50만</button><button type="button" class="preset" data-preset="[[&quot;di-tax&quot;,&quot;none&quot;]]">비과세 상품</button></div>
           <div class="field-group">
             <div class="field-group__title">
               <h2><span class="step-no">1</span>상품 유형과 이자 방식</h2>
@@ -302,6 +304,9 @@
             </dl>
 
             <p class="result-note" id="di-note">이자소득세는 소득세 14%와 지방소득세 1.4%를 합한 15.4%이며, 각각 원 단위 미만을 절사합니다.</p>
+            <div class="grade" data-boost-grade hidden></div>
+            <div data-boost-loss hidden></div>
+            <div data-why></div>
           </div>
 
           <div class="notice notice--warn" id="di-warn" style="margin-top:16px" hidden>
@@ -334,6 +339,27 @@
         </div>
         <p class="share-bar__status" role="status" data-share-status></p>
         <p class="share-bar__note">‘예금·적금 이자 계산기’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
+      </section>
+
+            <section class="section boost" id="di-chart" data-boost-section aria-labelledby="di-chart-title">
+        <div class="section-head">
+          <h2 id="di-chart-title">단리·월복리와 기간별 만기 수령액</h2>
+          <p>이자 계산 방식과 과세 방식이 만기 수령액을 얼마나 바꾸는지, 기간을 늘리면 어떻게 달라지는지 봅니다.</p>
+        </div>
+        <div class="viz" data-boost-chart></div>
+        <div class="viz" data-boost-chart></div>
+        <h3 class="boost__h3" id="di-ab-title">A vs B — 일반과세와 비과세</h3>
+        <div data-boost-ab></div>
+        <h3 class="boost__h3" id="di-insight-title">내 조건에서 확인할 것</h3>
+        <div data-boost-insight></div>
+        <div data-boost-chain-links hidden></div>
+      </section>
+
+      <section class="section" id="di-example" aria-labelledby="di-example-title">
+        <div class="section-head">
+          <h2 id="di-example-title">실전 예시 — 원금·기간별 세후 수령액</h2>
+        </div>
+        <div data-boost-examples></div>
       </section>
 
       <div class="ads-slot" data-slot="top" hidden></div>
@@ -436,9 +462,21 @@
         </div>
       </section>
 
-      <section class="section">
+            <section class="section" aria-labelledby="di-source-title">
         <div class="section-head">
-          <h2>자주 묻는 질문</h2>
+          <h2 id="di-source-title">공식 출처</h2>
+        </div>
+        <ul class="source-list">
+          <li><a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">소득세법 제129조(원천징수세율) — 이자소득 14%</a> <span>법제처 국가법령정보센터</span></li>
+          <li><a href="https://www.law.go.kr/법령/지방세법" target="_blank" rel="noopener">지방세법 제103조의13(원천징수) — 소득세의 10%</a> <span>법제처 국가법령정보센터</span></li>
+          <li><a href="https://www.kdic.or.kr" target="_blank" rel="noopener">예금보험공사 — 예금자보호 한도 1억원(2025년 9월 1일부터)</a> <span>kdic.or.kr</span></li>
+          <li><a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청 — 이자소득 원천징수와 금융소득종합과세 기준</a> <span>nts.go.kr</span></li>
+        </ul>
+      </section>
+
+<section class="section">
+        <div class="section-head">
+          <h2 id="di-faq-title">자주 묻는 질문</h2>
         </div>
         <div class="faq">
       <details>
@@ -598,6 +636,8 @@
   <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/deposit-interest.js"></script>
   <script src="../assets/js/page-deposit-interest.js"></script>
+  <script src="../assets/js/dotori-viz.js"></script>
+  <script src="../assets/js/dotori-boost.js"></script>
   <script src="../assets/js/insight-data.js"></script>
   <script src="../assets/js/result-insight.js"></script>
   <script src="../assets/js/dotori-share.js"></script>
