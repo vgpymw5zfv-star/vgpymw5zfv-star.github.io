@@ -49,6 +49,11 @@
    *   지금: "#cd-gross:5000" — 입력 id 우선. id 가 없는 요소만 인덱스로 남긴다.
    *   복원은 두 형식을 모두 받으므로 이미 뿌린 링크도 그대로 동작한다.
    */
+  /* 값 안의 구분자(~·:)만 안전하게 바꾼다. 전체 인코딩은 URLSearchParams 가 한 번 더 한다. */
+  function encodeVal(v) {
+    return String(v).replace(/~/g, "%7E").replace(/:/g, "%3A").replace(/#/g, "%23");
+  }
+
   function keyOf(el, i) {
     return el.id ? "#" + el.id : String(i);
   }
@@ -70,7 +75,7 @@
       }
       var v = String(el.value || "");
       if (v === "") return; // 빈 값은 기본값과 같으므로 생략
-      parts.push(keyOf(el, i) + ":" + encodeURIComponent(v));
+      parts.push(keyOf(el, i) + ":" + encodeVal(v));
     });
     segs.forEach(function (g, i) {
       var pressed = $$("button[data-value]", g).filter(function (b) {
@@ -103,7 +108,7 @@
         }
         var v = String(el.value || "");
         if (v === "") return;
-        parts.push(keyOf(el, i) + ":" + encodeURIComponent(v));
+        parts.push(keyOf(el, i) + ":" + encodeVal(v));
       });
       segs.forEach(function (g, i) {
         var btn = $$("button[data-value]", g).filter(function (b) {
