@@ -437,9 +437,10 @@
             diff: "+" + won(a10.after.total - a6.after.total)
           },
           {
-            label: "하루 1시간당",
+            label: "시간당 차이",
             a: "—",
-            b: won((a10.after.total - a6.after.total) / 4)
+            b: "—",
+            diff: "+" + won((a10.after.total - a6.after.total) / 4) + " /시간"
           }
         ],
         note: "구간이 바뀌면 기본요금까지 함께 오르므로, 추가 사용량 × 단가보다 차이가 커질 수 있습니다."
@@ -2521,9 +2522,9 @@
         caption: "앞말에 따른 표기 비교",
         heads: ["A · " + prefix, "B · " + (prefix === "일금" ? "금" : "일금")],
         rows: [
-          { label: "표기", a: c.contract, b: prefix === "일금" ? geum.contract : A.convert(n, { prefix: "일금", allIl: allIl }).contract, diff: "—" },
+          { label: "계약서 표기", a: c.contract, b: prefix === "일금" ? geum.contract : A.convert(n, { prefix: "일금", allIl: allIl }).contract, diff: "—" },
           { label: "글자수", a: c.contract.length + "자", b: (prefix === "일금" ? geum.contract : A.convert(n, { prefix: "일금", allIl: allIl }).contract).length + "자", diff: "—" },
-          { label: "‘일’ 표기", a: allIl ? "모두 적기" : "맨 앞만", b: lead.contract, diff: "—" }
+          { label: "‘일’ 모두 적기", a: A.convert(n, { prefix: prefix, allIl: true }).contract, b: lead.contract, diff: "—" }
         ],
         note: "계약서는 ‘일금’, 공문서는 ‘금’을 많이 씁니다. 금액을 고쳐 쓰지 못하게 하려면 ‘일’을 모두 적으세요."
       };
