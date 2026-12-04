@@ -15,12 +15,14 @@
     return (ctx || doc).querySelector(sel);
   }
 
-  function scriptRoot() {
+  /* 스크립트가 실행되는 순간의 src 를 기억한다 — DOMContentLoaded 뒤에는
+     document.currentScript 가 null 이라 하위 경로 배포에서 루트를 잘못 잡는다. */
+  var SCRIPT_ROOT = (function () {
     var s = doc.currentScript;
-    if (!s) return "/";
+    if (!s || !s.src) return "/";
     var m = /^(.*?)assets\/js\/dotori-pwa\.js/.exec(s.src);
     return m ? m[1] : "/";
-  }
+  })();
 
   function slug() {
     return (doc.body && doc.body.getAttribute("data-slug")) || "";
@@ -159,7 +161,7 @@
     var https = root.location.protocol === "https:";
     var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(root.location.hostname);
     if (!https && !local) return;
-    navigator.serviceWorker.register(scriptRoot() + "sw.js").catch(function () {
+    navigator.serviceWorker.register(SCRIPT_ROOT + "sw.js").catch(function () {
       /* 등록 실패는 조용히 무시 — 계산 기능에는 영향 없음 */
     });
   }
