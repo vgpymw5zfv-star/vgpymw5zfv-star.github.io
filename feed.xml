@@ -5,7 +5,7 @@
     <link>https://vgpymw5zfv-star.github.io/</link>
     <description>2026년 12월 기준 공식 요율로 계산하는 무료 도구 35종</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 04 Dec 2026 23:10:16 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 23:30:32 +0900</lastBuildDate>
     <item>
       <title>도토리 툴즈 — 연봉·세금·전세·이사·스드메·생활비 무료 도구 35종</title>
       <link>https://vgpymw5zfv-star.github.io/</link>
@@ -19,16 +19,16 @@
       <description>청년 90%·고령자 70% 중소기업 취업자 소득세 감면을 연 200만원 한도와 지방소득세까지 반영해 계산하고, 놓친 5년치 경정청구 환급 예상액을 확인하세요. 2026년 12월 기준.</description>
     </item>
     <item>
-      <title>우리집 전기세 · 누진제 계산기 · 원룸(저압)·아파트(고압) 2026 | 도토리 툴즈</title>
+      <title>300kWh 전기요금 — 400 넘으면 1kWh 307.3원 (2026 주택용 누진제) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/electricity/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/electricity/</guid>
-      <description>2026년 한국전력 주택용 저압(120/214.6/307.3원)과 고압(105/174/242.3원) 누진제를 평수·전용면적·가전별로 계산합니다. 하계 300/450kWh 구간, 슈퍼유저, 기후환경요금·연료비조정요금·부가세·전력산업기반기금 2.7%까지 반영.</description>
+      <description>이번 달 사용량(kWh)으로 주택용 전기요금을 계산합니다. 200/400kWh(하계 300/450) 누진 구간과 기본요금, 기후환경·연료비조정요금, 부가세·기금까지 반영하고 20kWh 절감 차이와 계절 비교 차트를 함께 보여 줍니다. 2026년 12월 한국전력 요금표 기준.</description>
     </item>
     <item>
-      <title>K-패스 vs 기후동행카드 계산기 · 교통비 손익분기 2026 | 도토리 툴즈</title>
+      <title>K-패스 vs 기후동행카드 — 월 50회에서 유불리가 바뀐다 (2026) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/transit/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/transit/</guid>
-      <description>월 교통비 원금과 K-패스 환급(일반 20%·청년 30%·다자녀 50%·저소득 53%), 기후동행카드 월정액(62,000·65,000원, 청년 55,000·58,000원)을 비교해 유리한 카드와 월·연 절약액을 계산합니다.</description>
+      <description>출퇴근 일수와 1회 요금으로 월 이용 횟수를 구해 K-패스 환급 후 실부담과 기후동행카드 월정액을 비교합니다. 이용 횟수별 손익분기와 30회·44회 비교를 표와 차트로 보여 줍니다.</description>
     </item>
     <item>
       <title>월세 세액공제 17% vs 현금영수증 30% — 5년 누가 유리 (2026) | 도토리 툴즈</title>
@@ -37,16 +37,16 @@
       <description>총급여 5,500만원 이하 17%, 8,000만원 이하 15% 월세 세액공제와 월세액 30% 현금영수증 소득공제를 실제 절세액으로 비교하고, 5년 경정청구 환급액까지 계산합니다.</description>
     </item>
     <item>
-      <title>직장인 AI 구독 조합 가성비 계산기 · ChatGPT·Gemini·Claude 요금 | 도토리 툴즈</title>
+      <title>ChatGPT Plus vs Claude Pro — 둘 다 쓰면 월 얼마 (2026) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/ai-cost/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/ai-cost/</guid>
-      <description>ChatGPT(무료·Go 13,000원·Plus 29,000원), Gemini(무료·Plus 7,500원), Claude Pro $22, Perplexity Pro $20을 환율까지 반영해 조합별 월·연 구독료와 절약액을 계산합니다.</description>
+      <description>ChatGPT·Gemini·Claude·Perplexity 플랜을 고르면 월·연 구독료를 계산합니다. 조합별 비용과 기능 중복, 가장 적게 내는 유료 구독을 무료로 내렸을 때의 차이를 함께 보여 줍니다.</description>
     </item>
     <item>
-      <title>겨울 난방비 계산기 · 도시가스·지역난방 (2026년 12월 요율) | 도토리 툴즈</title>
+      <title>도시가스 20평 12월 난방비 — 1℃ 낮추면 얼마 (2026 요율) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/heating/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/heating/</guid>
-      <description>2026년 12월 기준 도시가스 주택용(서울 22.5268·경기 22.6226·인천 22.5084원/MJ)과 한국지역난방공사 요금(52.40원/㎡·112.32원/Mcal)으로 이번 달 난방비와 겨울 4개월 예상액을 계산합니다. 사용열량(MJ·Mcal)·계량기(㎥)·평수 입력 지원.</description>
+      <description>도시가스(MJ)·지역난방(Mcal) 사용열량으로 이번 달 난방비와 겨울 4개월 예상액을 계산합니다. 기본요금·부가세와 1℃ 절감(약 7%) 차이, 사용량 변화 시나리오를 함께 보여 줍니다. 2026년 12월 공급사 요금표 기준.</description>
     </item>
     <item>
       <title>2026 연봉 실수령액 — 비과세 식대 반영·실수령 300만이면 연봉 얼마 | 도토리 툴즈</title>
@@ -67,10 +67,10 @@
       <description>입사일·퇴사일과 월급으로 퇴직금(1일 평균임금×30일×근속일수/365), 미사용 연차수당, 퇴직소득세·지방소득세를 뺀 실수령액을 계산합니다. IRP 연금 수령 시 30~40% 감면 절세액까지 비교. 2026년 12월 기준.</description>
     </item>
     <item>
-      <title>내 차 유지비 계산기 · 자동차세·기름값 vs K-패스 대중교통 (2026) | 도토리 툴즈</title>
+      <title>중형차 월 유지비 46만 — 대중교통과 5년 누적 차이 (2026) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/car-cost/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/car-cost/</guid>
-      <description>배기량·차령·주행거리·유가·보험·정비·주차비로 내 차의 월 유지비를 계산하고, K-패스 환급(20~53%)을 반영한 대중교통비와 월·연·5년 차이를 비교합니다. 2026년 자동차세와 오피넷 전국 평균 유가 기준.</description>
+      <description>기름값·자동차세(연납 공제)·보험·정비·주차비를 합친 월 유지비와 K-패스 환급 후 대중교통비를 비교합니다. 주행거리별 차이와 5년 누적 차이, km당 비용을 함께 보여 줍니다.</description>
     </item>
     <item>
       <title>실업급여 1일 66,048~68,100원 — 3년 가입 총액 (2026) | 도토리 툴즈</title>
@@ -121,28 +121,28 @@
       <description>2026년 귀속 연말정산 — 12월 31일 전에 끝내야 하는 절세 액션(연금저축·IRP, 청약저축, 월세, 고향사랑기부, 카드)과 홈택스 간소화에 안 뜨는 서류를 유형별 체크리스트로 정리했습니다. 완료율과 요약 복사 지원.</description>
     </item>
     <item>
-      <title>글자수 세기 · 바이트 계산기 · SMS 90B·LMS 2,000B·200자 원고지 | 도토리 툴즈</title>
+      <title>SMS 90바이트 몇 자 — 한글 45자·LMS 2,000B (2026) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/text-counter/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/text-counter/</guid>
-      <description>자기소개서·문자 메시지·블로그 원고의 글자수(공백 포함·제외)와 UTF-8·EUC-KR 바이트, 200자 원고지 매수, 단어·문장 수, 예상 읽기 시간을 실시간으로 계산합니다. SMS 90B·LMS 2,000B 기준 확인과 연속 공백·빈 줄·줄바꿈 원클릭 정리까지 한 페이지에.</description>
+      <description>붙여넣은 글의 글자수(공백 포함·제외), UTF-8·EUC-KR 바이트, 200자 원고지 매수, SMS 90B·LMS 2,000B 규격을 계산합니다. 줄별 길이와 SMS로 줄이는 데 필요한 글자수도 보여 줍니다.</description>
     </item>
     <item>
-      <title>D-day 계산기 · 근무일(공휴일 제외)·100일·1주년 기념일 | 도토리 툴즈</title>
+      <title>2026년 12월 남은 근무일 — 공휴일 뺀 일수와 D-day | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/dday/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/dday/</guid>
-      <description>기준일과 목표일로 D-day·총 일수·주·개월을 계산하고, 2026·2027년 법정공휴일과 대체공휴일을 제외한 실제 근무일 수를 구합니다. 100일·200일·500일·1주년·3주년 기념일 날짜와 다가오는 공휴일까지 한 페이지에.</description>
+      <description>기준일과 목표일로 D-day, 총 일수·주·개월, 주말과 공휴일(대체공휴일 포함)을 뺀 근무일을 계산합니다. 앞으로 4개월 근무일과 기념일 날짜도 함께 보여 줍니다.</description>
     </item>
     <item>
-      <title>단위가격 · 1+1 실구매가 비교기 · 100g·100ml·1개당 단가 | 도토리 툴즈</title>
+      <title>1+1이 더 비쌀 때 — 100g·100ml당 단가 비교 (2026) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/unit-price/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/unit-price/</guid>
-      <description>마트·쿠팡·올리브영 상품 최대 4개의 100g·100ml·1개당 실제 단가를 비교합니다. 용량(g·kg·ml·L·개·매), 1+1 구성 수량, 쿠폰·카드 적립 할인을 반영한 실구매가와 최저 단가 배지, 2등 대비 절약률까지. 2026년 12월 기준.</description>
+      <description>상품 4개까지 100g·100ml·1개당 단가를 비교합니다. 1+1 구성 수량, 쿠폰·카드 적립까지 반영한 실구매가 기준이며, 같은 용량을 살 때 실제 결제액 차이를 표와 차트로 보여 줍니다.</description>
     </item>
     <item>
-      <title>실무 문자·메일 템플릿 생성기 · 수리·연차·퇴사·환불 11종 | 도토리 툴즈</title>
+      <title>퇴사 통보 문자·메일 예시 — 30일 전에 보내는 문구 | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/msg-template/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/msg-template/</guid>
-      <description>집주인 수리 요청, 월세·관리비 확인, 임대차 갱신 거절, 연차·병가 신청, 일정 리마인드, 정중한 거절, 퇴사 의사, 인수인계, 경력증명서 요청, 오배송 교환, 청약철회 환불까지 11가지 상황의 문자·메일 문구를 30초에 완성합니다. 정중한 업무용·부드러운 카톡용 전환과 원클릭 복사, 2026년 12월 법령 기준 기한 안내.</description>
+      <description>집주인 수리 요청부터 연차·퇴사·환불까지 11가지 문구를 호칭·날짜만 넣어 완성합니다. 완성된 문구의 글자수와 SMS 90B·LMS 2,000B 규격, 말투별 길이 차이를 함께 확인합니다.</description>
     </item>
     <item>
       <title>2026 연차 15일 — 미사용 연차수당·소멸일 계산 (퇴사 정산) | 도토리 툴즈</title>
@@ -163,10 +163,10 @@
       <description>계약 금액에서 소득세 3%와 지방소득세 0.3%를 뗀 실수령액을 10원 미만 절사까지 계산합니다. 받을 금액에서 세전 금액 역산, 일시적 인적용역 기타소득 8.8% 비교, 연간 수입으로 5월 종합소득세 환급·추납 간이 추정. 2026년 12월 기준.</description>
     </item>
     <item>
-      <title>더치페이 계산기 · 모임 회비·N빵 정산·카톡 문구 | 도토리 툴즈</title>
+      <title>6명 회식 38만원 더치페이 — 1인 부담과 최소 송금 건수 | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/dutch-pay/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/dutch-pay/</guid>
-      <description>참석자와 차수별 결제액·결제자만 넣으면 1인 부담액과 송금 목록이 바로 나옵니다. 2차만 참석한 사람 제외, 100원 단위 끝전 처리, 서로 상계한 최소 송금, 카톡 정산 문구 복사까지 한 번에.</description>
+      <description>차수별 결제자와 참석자만 넣으면 1인 부담과 송금 목록을 계산합니다. 서로 상계해 최소 송금으로 정리하고, 정산 단위(100원·1,000원)에 따른 끝전 부담 차이와 카톡 문구까지 제공합니다.</description>
     </item>
     <item>
       <title>청약 가점 계산 — 무주택·부양가족·통장 점수 (2026 84점제) | 도토리 툴즈</title>
@@ -175,16 +175,16 @@
       <description>무주택기간 32점·부양가족 35점·청약통장 17점을 합산해 84점 만점 가점을 계산합니다. 다음 구간까지 남은 기간과 2년 후·부양가족 1명 추가 시 점수 변화까지 비교합니다. 2026년 12월 기준.</description>
     </item>
     <item>
-      <title>경력 계산기 · 재직기간 계산기 (총 경력·수습 제외) | 도토리 툴즈</title>
+      <title>경력 3년 2개월 — 겹친 기간 빼고 계산 (이력서용) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/career/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/career/</guid>
-      <description>경력 계산기·재직기간 계산기. 회사별 입사일·퇴사일만 넣으면 총 경력(년·월)과 회사별 재직기간이 바로 나옵니다. 겹친 경력 중복 제거, 재직 중 기준일까지, 수습 제외 인정 경력, 경력 산정 기준과 이력서용 요약 복사까지.</description>
+      <description>회사별 입사일·퇴사일로 경력별 기간과 총 경력을 계산합니다. 겹친 기간은 한 번만 세고 수습 제외·재직 중 기준일까지 반영하며, 중복 제거와 단순 합산의 차이를 표로 보여 줍니다.</description>
     </item>
     <item>
-      <title>고정비·구독료 진단기 · 월·연 합산·소득 대비 비율 | 도토리 툴즈</title>
+      <title>월 실수령 300만·고정비 29만 — 적정선 50%와 비교 (2026) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/subscription-audit/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/subscription-audit/</guid>
-      <description>관리비·통신비·보험료·구독료를 한 표에 모아 월·연 고정비 합계와 월 실수령액 대비 비율을 계산합니다. 3개월·6개월·매년 결제 월 환산, 정리 후보 해지 시 연간 절약액, 카테고리별 비중까지. 입력값은 브라우저에서만 계산합니다.</description>
+      <description>관리비·통신비·보험·구독료를 한 표에 모아 월·연 고정비와 월 실수령 대비 비율을 계산합니다. 3·6개월·매년 결제를 월로 환산하고, 50/30/20 기준선과 정리 후보 해지 효과를 함께 보여 줍니다.</description>
     </item>
     <item>
       <title>중도상환수수료 3년 규칙 — 잔여일수별 수수료 (2026) | 도토리 툴즈</title>
@@ -205,10 +205,10 @@
       <description>예금(거치식)·적금(적립식) 금액·기간·연이율로 세전 이자, 이자소득세 15.4%, 세후 이자와 만기 수령액을 계산합니다. 단리·월복리, 비과세, 기간별·예금 대비 적금 이자 차이, 금융소득종합과세·예금자보호 1억원 안내까지. 2026년 12월 기준.</description>
     </item>
     <item>
-      <title>금액 한글 변환기 · 계약서 &#x27;일금 ○○원정&#x27;·갖은자 (2026) | 도토리 툴즈</title>
+      <title>계약서 금액 갖은자 — 일금 壹億원정 쓰는 법 (2026) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/amount-korean/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/amount-korean/</guid>
-      <description>숫자 금액을 계약서에 그대로 옮길 &#x27;일금 일억이천만원정&#x27; 꼴과 읽는 말, 숫자+단위, 한자 갖은자, 공문서 표기로 바꿉니다. 한글·한자로 적힌 금액을 숫자로 되돌리는 역변환까지. 입력값은 브라우저에서만 처리합니다.</description>
+      <description>숫자 금액을 계약서 표기(일금 ○○원정), 읽는 말, 숫자+단위 혼용, 한자 갖은자, 공문서 표기로 바꿉니다. 표기별 길이와 자릿수 분해를 함께 보여 주고 한글 금액을 숫자로 되돌릴 수도 있습니다.</description>
     </item>
     <item>
       <title>6억 매매 복비 240만 — 9억 경계에서 요율이 바뀐다 (2026) | 도토리 툴즈</title>

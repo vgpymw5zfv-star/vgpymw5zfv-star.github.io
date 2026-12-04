@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>D-day 계산기 · 근무일(공휴일 제외)·100일·1주년 기념일 | 도토리 툴즈</title>
-<meta name="description" content="기준일과 목표일로 D-day·총 일수·주·개월을 계산하고, 2026·2027년 법정공휴일과 대체공휴일을 제외한 실제 근무일 수를 구합니다. 100일·200일·500일·1주년·3주년 기념일 날짜와 다가오는 공휴일까지 한 페이지에.">
+<title>2026년 12월 남은 근무일 — 공휴일 뺀 일수와 D-day | 도토리 툴즈</title>
+<meta name="description" content="기준일과 목표일로 D-day, 총 일수·주·개월, 주말과 공휴일(대체공휴일 포함)을 뺀 근무일을 계산합니다. 앞으로 4개월 근무일과 기념일 날짜도 함께 보여 줍니다.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#F9FAFB">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,15 +20,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="도토리 툴즈">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="D-day · 근무일 · 기념일 계산">
-<meta property="og:description" content="기준일과 목표일로 D-day·총 일수·주·개월을 계산하고, 2026·2027년 법정공휴일과 대체공휴일을 제외한 실제 근무일 수를 구합니다. 100일·200일·500일·1주년·3주년 기념일 날짜와 다가오는 공휴일까지 한 페이지에.">
+<meta property="og:title" content="12월 남은 근무일 · D-day">
+<meta property="og:description" content="기준일과 목표일로 D-day, 총 일수·주·개월, 주말과 공휴일(대체공휴일 포함)을 뺀 근무일을 계산합니다. 앞으로 4개월 근무일과 기념일 날짜도 함께 보여 줍니다.">
 <meta property="og:url" content="https://vgpymw5zfv-star.github.io/dday/">
 <meta property="og:image" content="https://vgpymw5zfv-star.github.io/assets/og/dday.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="D-day · 근무일 · 기념일 계산">
-<meta name="twitter:description" content="기준일과 목표일로 D-day·총 일수·주·개월을 계산하고, 2026·2027년 법정공휴일과 대체공휴일을 제외한 실제 근무일 수를 구합니다. 100일·200일·500일·1주년·3주년 기념일 날짜와 다가오는 공휴일까지 한 페이지에.">
+<meta name="twitter:title" content="12월 남은 근무일 · D-day">
+<meta name="twitter:description" content="기준일과 목표일로 D-day, 총 일수·주·개월, 주말과 공휴일(대체공휴일 포함)을 뺀 근무일을 계산합니다. 앞으로 4개월 근무일과 기념일 날짜도 함께 보여 줍니다.">
 <meta name="twitter:image" content="https://vgpymw5zfv-star.github.io/assets/og/dday.png">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -43,7 +43,7 @@
       "@type": "WebApplication",
       "name": "D-day · 근무일 · 기념일 계산기",
       "url": "https://vgpymw5zfv-star.github.io/dday/",
-      "description": "기준일과 목표일로 D-day·총 일수·주·개월을 계산하고, 2026·2027년 법정공휴일과 대체공휴일을 제외한 실제 근무일 수를 구합니다. 100일·200일·500일·1주년·3주년 기념일 날짜와 다가오는 공휴일까지 한 페이지에.",
+      "description": "기준일과 목표일로 D-day, 총 일수·주·개월, 주말과 공휴일(대체공휴일 포함)을 뺀 근무일을 계산합니다. 앞으로 4개월 근무일과 기념일 날짜도 함께 보여 줍니다.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "browserRequirements": "JavaScript 지원 브라우저",
@@ -177,13 +177,16 @@
     <div class="container">
       <section class="page-head">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">D-day · 근무일</span></nav>
-        <h1>D-day · 근무일(공휴일 제외) · 기념일 계산기</h1>
+        <h1>D-day와 남은 근무일, 며칠일까?</h1>
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--src"><span class="page-badge__k">출처</span>공휴일에 관한 규정 · 월력요항</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
         <p class="lead">기준일과 목표일을 넣으면 D-day와 총 일수·주·개월이 바로 나오고, 주말과 법정공휴일(대체공휴일 포함)을 뺀 실제 근무일 수도 함께 계산합니다. 100일·200일·500일, 1주년·3주년 같은 기념일 날짜도 찾아 드립니다.</p>
       </section>
 
+      <nav class="page-toc" aria-label="이 페이지 목차"><span class="page-toc__label">목차</span><a href="#dday-chart-title">남은 날을 어떻게 나눠 볼까</a><a href="#dday-example-title">실전 예시 — 기준일에서 N일 뒤</a><a href="#dd-anniv-title">기념일 날짜 찾기 — 100일·200일·1주년</a><a href="#dd-holiday-title">2026년·2027년 공휴일</a><a href="#dd-upcoming-title">기준일 이후 다가오는 공휴일</a></nav>
+
       <div class="calc-layout">
         <div class="calc-col">
+          <div class="presets" role="group" aria-label="자주 쓰는 값 빠른 설정"><span class="presets__label">빠른 설정</span><button type="button" class="preset" data-preset="[[&quot;dd-base&quot;,&quot;2026-12-04&quot;],[&quot;dd-target&quot;,&quot;2026-12-31&quot;]]">12월 마감</button><button type="button" class="preset" data-preset="[[&quot;dd-base&quot;,&quot;2026-12-04&quot;],[&quot;dd-target&quot;,&quot;2027-11-18&quot;]]">수능 D-100</button><button type="button" class="preset" data-preset="[[&quot;dd-base&quot;,&quot;2026-12-04&quot;],[&quot;dd-target&quot;,&quot;2026-12-18&quot;]]">프로젝트 2주</button><button type="button" class="preset" data-preset="[[&quot;dd-start&quot;,&quot;2025-12-04&quot;],[&quot;dd-base&quot;,&quot;2026-12-04&quot;],[&quot;dd-target&quot;,&quot;2026-12-04&quot;]]">입사 1주년</button></div>
           <div class="field-group">
             <div class="field-group__title">
               <h2><span class="step-no">1</span>날짜 넣기</h2>
@@ -260,7 +263,10 @@
               <span class="notice__icon" aria-hidden="true">!</span>
               <span>공휴일 데이터는 <b>2026·2027년</b>만 반영되어 있습니다. 이 기간을 벗어난 날짜는 평일로 계산되므로 근무일 수가 실제와 다를 수 있습니다.</span>
             </div>
-          </div>
+                      <div class="grade" data-boost-grade hidden></div>
+            <div data-boost-loss hidden></div>
+            <div data-why></div>
+</div>
         </div>
       </div>
 
@@ -277,6 +283,28 @@
         </div>
         <p class="share-bar__status" role="status" data-share-status></p>
         <p class="share-bar__note">‘D-day·근무일·기념일’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
+      </section>
+
+      <section class="section boost" id="dday-chart" data-boost-section hidden aria-labelledby="dday-chart-title">
+        <div class="section-head">
+          <h2 id="dday-chart-title">남은 날을 어떻게 나눠 볼까</h2>
+          <p>총 일수·주·개월과 주말·공휴일을 뺀 근무일을 함께 봅니다. 마감이 있는 일은 근무일 기준으로 계획해야 실제와 맞습니다.</p>
+        </div>
+        <div class="viz" data-boost-chart></div>
+        <div class="viz" data-boost-chart></div>
+        <h3 class="boost__h3" id="dday-ab-title">A vs B — 목표일 그대로 vs 2주 미루기</h3>
+        <div data-boost-ab></div>
+        <h3 class="boost__h3" id="dday-insight-title">내 조건에서 확인할 것</h3>
+        <div data-boost-insight></div>
+        <div class="chain-links" data-boost-chain-links hidden></div>
+      </section>
+
+      <section class="section" id="dday-example" hidden aria-labelledby="dday-example-title">
+        <div class="section-head">
+          <h2 id="dday-example-title">실전 예시 — 기준일에서 N일 뒤</h2>
+          <p>기준일을 고정하고 목표일만 바꿨을 때 날짜와 근무일이 어떻게 달라지는지 보여 줍니다.</p>
+        </div>
+        <div data-boost-examples></div>
       </section>
 
       <div class="ads-slot" data-slot="top" hidden></div>
@@ -449,6 +477,28 @@
         </div>
       </section>
 
+      <section class="section" id="dday-pitfalls" aria-labelledby="dday-pitfalls-title">
+        <div class="section-head">
+          <h2 id="dday-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
+          <p>같은 숫자를 넣어도 기준을 잘못 잡으면 결과가 달라집니다. 아래 세 가지를 먼저 확인하세요.</p>
+        </div>
+        <div class="prose">
+          <h3>자주 틀리는 계산 세 가지</h3>
+          <p><strong>① 기준일을 1일째로 세는지 착각합니다.</strong> 기준일은 세지 않고 목표일까지 남은 날을 셉니다. 오늘부터 30일 뒤는 D-30입니다.</p>
+          <p><strong>② 주말만 빼고 공휴일을 빼지 않습니다.</strong> 근무일은 주말과 법정공휴일을 함께 뺍니다. 2026년은 노동절·제헌절이 포함됩니다.</p>
+          <p><strong>③ D-day를 총 일수로 착각합니다.</strong> D-day는 남은 일수, 총 일수는 기간 전체입니다. 주·개월 단위도 함께 표시합니다.</p>
+
+          <h3>적용되지 않는 경우</h3>
+          <ul>
+            <li>회사 자체 휴무·연차·재택근무</li>
+            <li>대체공휴일 지정</li>
+            <li>임시공휴일</li>
+            <li>해외 시간대(UTC 기준 계산)</li>
+            <li>2028년 이후 공휴일 미반영</li>
+          </ul>
+        </div>
+      </section>
+
       <section class="section">
         <div class="section-head">
           <h2>자주 묻는 질문</h2>
@@ -608,6 +658,8 @@
   <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/dday.js"></script>
   <script src="../assets/js/page-dday.js"></script>
+  <script src="../assets/js/dotori-viz.js"></script>
+  <script src="../assets/js/dotori-boost-b4.js"></script>
   <script src="../assets/js/insight-data.js"></script>
   <script src="../assets/js/result-insight.js"></script>
   <script src="../assets/js/dotori-share.js"></script>

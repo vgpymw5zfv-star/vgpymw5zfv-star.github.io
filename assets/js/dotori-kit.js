@@ -424,6 +424,52 @@
       fields: [["bf-price", "거래금액"]],
       msg: "거래금액을 입력하면 중개보수가 계산됩니다"
     },
+    "subscription-audit": {
+      fn: function () {
+        var rows = doc.querySelectorAll('#sa-list [data-row="1"] [data-k="amount"]');
+        var any = false;
+        for (var i = 0; i < rows.length; i += 1) {
+          if (valueOf(rows[i]) > 0) any = true;
+        }
+        if (any) return { ok: true };
+        return { ok: false, msg: "항목 금액을 넣으면 월·연 고정비가 계산됩니다" };
+      }
+    },
+    "dutch-pay": {
+      fn: function () {
+        var names = doc.querySelectorAll("#dp-people input");
+        if (names.length < 2) return { ok: false, msg: "참석자를 두 명 이상 넣으면 정산이 시작됩니다" };
+        var rounds = doc.querySelectorAll("#dp-rounds input");
+        var any = false;
+        for (var i = 0; i < rounds.length; i += 1) {
+          if (valueOf(rounds[i]) > 0) any = true;
+        }
+        if (any) return { ok: true };
+        return { ok: false, msg: "차수별 결제액을 넣으면 1인 부담과 송금 목록이 계산됩니다" };
+      }
+    },
+    "dday": {
+      fn: function () {
+        var b = doc.getElementById("dd-base");
+        var t = doc.getElementById("dd-target");
+        if (!b || !b.value) return { ok: false, msg: "기준일을 넣으면 D-day가 계산됩니다" };
+        if (!t || !t.value) return { ok: false, msg: "목표일을 넣으면 남은 날과 근무일이 계산됩니다" };
+        return { ok: true };
+      }
+    },
+    "career": {
+      fn: function () {
+        var base = doc.getElementById("cr-base");
+        if (!base || !base.value) return { ok: false, msg: "기준일을 넣으면 총 경력이 계산됩니다" };
+        var hires = doc.querySelectorAll('#cr-list [data-row="1"] [data-k="hire"]');
+        var any = false;
+        for (var i = 0; i < hires.length; i += 1) {
+          if (hires[i].value) any = true;
+        }
+        if (any) return { ok: true };
+        return { ok: false, msg: "회사별 입사일을 넣으면 경력이 계산됩니다" };
+      }
+    },
     "unit-price": {
       fn: function () {
         var price = valueOf(doc.getElementById("up1-price"));

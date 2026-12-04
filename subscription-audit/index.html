@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>고정비·구독료 진단기 · 월·연 합산·소득 대비 비율 | 도토리 툴즈</title>
-<meta name="description" content="관리비·통신비·보험료·구독료를 한 표에 모아 월·연 고정비 합계와 월 실수령액 대비 비율을 계산합니다. 3개월·6개월·매년 결제 월 환산, 정리 후보 해지 시 연간 절약액, 카테고리별 비중까지. 입력값은 브라우저에서만 계산합니다.">
+<title>월 실수령 300만·고정비 29만 — 적정선 50%와 비교 (2026) | 도토리 툴즈</title>
+<meta name="description" content="관리비·통신비·보험·구독료를 한 표에 모아 월·연 고정비와 월 실수령 대비 비율을 계산합니다. 3·6개월·매년 결제를 월로 환산하고, 50/30/20 기준선과 정리 후보 해지 효과를 함께 보여 줍니다.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#F9FAFB">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,15 +20,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="도토리 툴즈">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="내 고정비는 월 얼마, 연 얼마? 한 표로 정리">
-<meta property="og:description" content="관리비·통신비·보험료·구독료를 한 표에 모아 월·연 고정비 합계와 월 실수령액 대비 비율을 계산합니다. 3개월·6개월·매년 결제 월 환산, 정리 후보 해지 시 연간 절약액, 카테고리별 비중까지. 입력값은 브라우저에서만 계산합니다.">
+<meta property="og:title" content="고정비 41% · 적정선 50%와 비교">
+<meta property="og:description" content="관리비·통신비·보험·구독료를 한 표에 모아 월·연 고정비와 월 실수령 대비 비율을 계산합니다. 3·6개월·매년 결제를 월로 환산하고, 50/30/20 기준선과 정리 후보 해지 효과를 함께 보여 줍니다.">
 <meta property="og:url" content="https://vgpymw5zfv-star.github.io/subscription-audit/">
 <meta property="og:image" content="https://vgpymw5zfv-star.github.io/assets/og/subscription-audit.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="내 고정비는 월 얼마, 연 얼마? 한 표로 정리">
-<meta name="twitter:description" content="관리비·통신비·보험료·구독료를 한 표에 모아 월·연 고정비 합계와 월 실수령액 대비 비율을 계산합니다. 3개월·6개월·매년 결제 월 환산, 정리 후보 해지 시 연간 절약액, 카테고리별 비중까지. 입력값은 브라우저에서만 계산합니다.">
+<meta name="twitter:title" content="고정비 41% · 적정선 50%와 비교">
+<meta name="twitter:description" content="관리비·통신비·보험·구독료를 한 표에 모아 월·연 고정비와 월 실수령 대비 비율을 계산합니다. 3·6개월·매년 결제를 월로 환산하고, 50/30/20 기준선과 정리 후보 해지 효과를 함께 보여 줍니다.">
 <meta name="twitter:image" content="https://vgpymw5zfv-star.github.io/assets/og/subscription-audit.png">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -43,7 +43,7 @@
       "@type": "WebApplication",
       "name": "고정비·구독료 연간 합산 진단기",
       "url": "https://vgpymw5zfv-star.github.io/subscription-audit/",
-      "description": "관리비·통신비·보험료·구독료를 한 표에 모아 월·연 고정비 합계와 월 실수령액 대비 비율을 계산합니다. 3개월·6개월·매년 결제 월 환산, 정리 후보 해지 시 연간 절약액, 카테고리별 비중까지. 입력값은 브라우저에서만 계산합니다.",
+      "description": "관리비·통신비·보험·구독료를 한 표에 모아 월·연 고정비와 월 실수령 대비 비율을 계산합니다. 3·6개월·매년 결제를 월로 환산하고, 50/30/20 기준선과 정리 후보 해지 효과를 함께 보여 줍니다.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "browserRequirements": "JavaScript 지원 브라우저",
@@ -185,13 +185,16 @@
     <div class="container">
       <section class="page-head">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">고정비·구독료 진단</span></nav>
-        <h1>고정비·구독료 진단기 · 월·연 고정비 한 번에</h1>
+        <h1>내 고정비 비율, 적정선 50% 안에 들어올까?</h1>
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--src"><span class="page-badge__k">출처</span>50/30/20 법칙 · 신한카드 빅데이터연구소</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
         <p class="lead">관리비·통신비·보험료·구독료처럼 <b>매달 자동으로 빠져나가는 돈</b>을 한 표에 모으면 월 합계와 연 합계, <b>월 실수령액 대비 비율</b>이 바로 나옵니다. 정리할 항목을 체크하면 해지했을 때 월·연으로 얼마가 남는지도 계산합니다.</p>
       </section>
 
+      <nav class="page-toc" aria-label="이 페이지 목차"><span class="page-toc__label">목차</span><a href="#subscription-audit-chart-title">고정비는 어디에 몰려 있나</a><a href="#subscription-audit-example-title">실전 예시 — 실수령 대비 고정비 상한</a><a href="#sa-table-title">항목별 월 환산·연간 금액</a><a href="#sa-bench-title">내 고정비는 평균보다 많을까</a><a href="#sa-rule-title">고정비는 소득의 몇 %가 적당할까</a></nav>
+
       <div class="calc-layout">
         <div class="calc-col">
+          <div class="presets" role="group" aria-label="자주 쓰는 값 빠른 설정"><span class="presets__label">빠른 설정</span><button type="button" class="preset" data-preset="[[&quot;sa-income&quot;,&quot;2500000&quot;]]">실수령 250만</button><button type="button" class="preset" data-preset="[[&quot;sa-income&quot;,&quot;3000000&quot;]]">실수령 300만</button><button type="button" class="preset" data-preset="[[&quot;sa-income&quot;,&quot;4000000&quot;]]">실수령 400만</button><button type="button" class="preset" data-preset="[[&quot;sa-income&quot;,&quot;5000000&quot;]]">실수령 500만</button></div>
           <div class="field-group">
             <div class="field-group__title">
               <h2><span class="step-no">1</span>월 실수령액 <small>선택</small></h2>
@@ -268,7 +271,10 @@
             </div>
 
             <p class="result-note" id="sa-note">고정비는 매달 거의 같은 금액으로 나가는 지출입니다. 구독료처럼 해지로 끊을 수 있는 항목은 정리 후보로 표시해 두면 연간 절약액이 바로 보입니다.</p>
-          </div>
+                      <div class="grade" data-boost-grade hidden></div>
+            <div data-boost-loss hidden></div>
+            <div data-why></div>
+</div>
           <aside class="ts-cta" aria-label="티스토리 도토리사원의 재테크 연구소 관련 글">
             <a class="ts-cta__link" href="https://news67.tistory.com/28" target="_blank" rel="noopener">
               <span class="ts-cta__body">
@@ -305,6 +311,28 @@
         </div>
         <p class="share-bar__status" role="status" data-share-status></p>
         <p class="share-bar__note">‘고정비·구독료 진단’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
+      </section>
+
+      <section class="section boost" id="subscription-audit-chart" data-boost-section hidden aria-labelledby="subscription-audit-chart-title">
+        <div class="section-head">
+          <h2 id="subscription-audit-chart-title">고정비는 어디에 몰려 있나</h2>
+          <p>월 실수령액 대비 고정비 비율과 분류별 비중을 함께 봅니다. 50/30/20 법칙의 필수 지출 권장선은 50%입니다.</p>
+        </div>
+        <div class="viz" data-boost-chart></div>
+        <div class="viz" data-boost-chart></div>
+        <h3 class="boost__h3" id="subscription-audit-ab-title">A vs B — 정리 후보 해지 vs 유지</h3>
+        <div data-boost-ab></div>
+        <h3 class="boost__h3" id="subscription-audit-insight-title">내 조건에서 확인할 것</h3>
+        <div data-boost-insight></div>
+        <div class="chain-links" data-boost-chain-links hidden></div>
+      </section>
+
+      <section class="section" id="subscription-audit-example" hidden aria-labelledby="subscription-audit-example-title">
+        <div class="section-head">
+          <h2 id="subscription-audit-example-title">실전 예시 — 실수령 대비 고정비 상한</h2>
+          <p>실수령액의 30·40·50·60%를 고정비 상한으로 두고 지금 고정비와 비교한 표입니다.</p>
+        </div>
+        <div data-boost-examples></div>
       </section>
 
       <div class="ads-slot" data-slot="top" hidden></div>
@@ -420,11 +448,33 @@
         </div>
         <div class="prose">
           <p><strong>1. 안 쓰는 구독부터 끊습니다.</strong> 해지 한 번으로 다음 달부터 바로 줄어드는 유일한 항목입니다. 월 1만원짜리 하나가 연 12만원입니다. 해지한 뒤에는 첫 결제일에 카드·통장 내역을 확인해 실제로 멈췄는지 보세요.</p>
-          <p><strong>2. 통신비를 약정·결합 기준으로 다시 봅니다.</strong> 같은 요금제라도 약정 할인, 가족 결합, 알뜰폰 이동에 따라 월 2~3만원 차이가 납니다. 남은 약정 기간과 위약금을 먼저 확인해야 손해가 없습니다.</p>
+          <p><strong>2. 통신비를 약정·결합 기준으로 다시 봅니다.</strong> 같은 요금제라도 약정 할인, 가족 결합, 알뜰폰 이동에 따라 월 2~3만원 차이가 납니다. 남은 약정 기간과 위약금을 먼저 확인해야 유리한 쪽을 고를 수 있습니다.</p>
           <p><strong>3. 보험은 중복 특약을 정리합니다.</strong> 여러 개에 나눠 든 실손·운전자·치아 보험은 보장이 겹치는 경우가 많습니다. 해지는 신중하게, 갱신일 전에 비교하세요.</p>
           <p><strong>4. 대출은 갈아타기 전에 중도상환수수료를 먼저 계산합니다.</strong> 금리가 낮은 대출로 바꿔도 기존 대출의 중도상환수수료가 이자 절감액보다 크면 손해입니다. <a href="../prepayment-fee/">중도상환수수료 계산기</a>로 갚을 시점과 면제일을 먼저 확인하세요.</p>
           <p><strong>5. 전기·가스는 사용량에서 줄입니다.</strong> 누진 구간을 넘겼는지, 계약 종별이 저압인지 고압인지에 따라 같은 사용량도 요금이 달라집니다. <a href="../electricity/">전기세 누진제 계산기</a>와 <a href="../heating/">겨울 난방비 계산기</a>로 이번 달 예상액을 확인할 수 있습니다.</p>
           <p><strong>구독 서비스가 AI 쪽이라면</strong> <a href="../ai-cost/" >AI 구독 조합 계산기</a>에서 어떤 서비스를 남기고 어떤 서비스를 무료로 내릴지 먼저 비교해 보세요. 이 진단기는 AI를 포함한 전체 고정비의 합계와 비율을 봅니다.</p>
+        </div>
+      </section>
+
+      <section class="section" id="subscription-audit-pitfalls" aria-labelledby="subscription-audit-pitfalls-title">
+        <div class="section-head">
+          <h2 id="subscription-audit-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
+          <p>같은 숫자를 넣어도 기준을 잘못 잡으면 결과가 달라집니다. 아래 세 가지를 먼저 확인하세요.</p>
+        </div>
+        <div class="prose">
+          <h3>자주 틀리는 계산 세 가지</h3>
+          <p><strong>① 연간 결제액을 월 금액으로 착각합니다.</strong> 연 12만원짜리 구독은 월 1만원입니다. 계산기는 결제 주기를 12개월 기준으로 나눠 월 금액을 만듭니다.</p>
+          <p><strong>② 현금·계좌이체로 내는 항목을 빼놓습니다.</strong> 카드 정기결제만 모으면 실제 고정비보다 적게 나옵니다. 월세·관리비·보험처럼 계좌이체 항목도 넣으세요.</p>
+          <p><strong>③ 세전 월급으로 비율을 계산합니다.</strong> 기준은 실수령액입니다. 4대보험·소득세를 뺀 통장 입금액으로 나눠야 50/30/20 기준과 맞습니다.</p>
+
+          <h3>적용되지 않는 경우</h3>
+          <ul>
+            <li>연체·할부 수수료가 붙은 달</li>
+            <li>해지 위약금이 남아 있는 구독</li>
+            <li>관리비·통신비처럼 매달 달라지는 항목</li>
+            <li>부가세를 별도로 청구하는 서비스</li>
+            <li>가족 명의로 결제되는 항목</li>
+          </ul>
         </div>
       </section>
 
@@ -577,6 +627,8 @@
   <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/subscription-audit.js"></script>
   <script src="../assets/js/page-subscription-audit.js"></script>
+  <script src="../assets/js/dotori-viz.js"></script>
+  <script src="../assets/js/dotori-boost-b4.js"></script>
   <script src="../assets/js/insight-data.js"></script>
   <script src="../assets/js/result-insight.js"></script>
   <script src="../assets/js/dotori-share.js"></script>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>우리집 전기세 · 누진제 계산기 · 원룸(저압)·아파트(고압) 2026 | 도토리 툴즈</title>
-<meta name="description" content="2026년 한국전력 주택용 저압(120/214.6/307.3원)과 고압(105/174/242.3원) 누진제를 평수·전용면적·가전별로 계산합니다. 하계 300/450kWh 구간, 슈퍼유저, 기후환경요금·연료비조정요금·부가세·전력산업기반기금 2.7%까지 반영.">
+<title>300kWh 전기요금 — 400 넘으면 1kWh 307.3원 (2026 주택용 누진제) | 도토리 툴즈</title>
+<meta name="description" content="이번 달 사용량(kWh)으로 주택용 전기요금을 계산합니다. 200/400kWh(하계 300/450) 누진 구간과 기본요금, 기후환경·연료비조정요금, 부가세·기금까지 반영하고 20kWh 절감 차이와 계절 비교 차트를 함께 보여 줍니다. 2026년 12월 한국전력 요금표 기준.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#F9FAFB">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,15 +20,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="도토리 툴즈">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="우리집 전기세 · 누진제 계산기">
-<meta property="og:description" content="2026년 한국전력 주택용 저압(120/214.6/307.3원)과 고압(105/174/242.3원) 누진제를 평수·전용면적·가전별로 계산합니다. 하계 300/450kWh 구간, 슈퍼유저, 기후환경요금·연료비조정요금·부가세·전력산업기반기금 2.7%까지 반영.">
+<meta property="og:title" content="300kWh 전기요금 · 400 넘으면 1kWh 307.3원">
+<meta property="og:description" content="이번 달 사용량(kWh)으로 주택용 전기요금을 계산합니다. 200/400kWh(하계 300/450) 누진 구간과 기본요금, 기후환경·연료비조정요금, 부가세·기금까지 반영하고 20kWh 절감 차이와 계절 비교 차트를 함께 보여 줍니다. 2026년 12월 한국전력 요금표 기준.">
 <meta property="og:url" content="https://vgpymw5zfv-star.github.io/electricity/">
 <meta property="og:image" content="https://vgpymw5zfv-star.github.io/assets/og/electricity.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="우리집 전기세 · 누진제 계산기">
-<meta name="twitter:description" content="2026년 한국전력 주택용 저압(120/214.6/307.3원)과 고압(105/174/242.3원) 누진제를 평수·전용면적·가전별로 계산합니다. 하계 300/450kWh 구간, 슈퍼유저, 기후환경요금·연료비조정요금·부가세·전력산업기반기금 2.7%까지 반영.">
+<meta name="twitter:title" content="300kWh 전기요금 · 400 넘으면 1kWh 307.3원">
+<meta name="twitter:description" content="이번 달 사용량(kWh)으로 주택용 전기요금을 계산합니다. 200/400kWh(하계 300/450) 누진 구간과 기본요금, 기후환경·연료비조정요금, 부가세·기금까지 반영하고 20kWh 절감 차이와 계절 비교 차트를 함께 보여 줍니다. 2026년 12월 한국전력 요금표 기준.">
 <meta name="twitter:image" content="https://vgpymw5zfv-star.github.io/assets/og/electricity.png">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -43,7 +43,7 @@
       "@type": "WebApplication",
       "name": "우리집 전기세 누진제 계산기",
       "url": "https://vgpymw5zfv-star.github.io/electricity/",
-      "description": "2026년 한국전력 주택용 저압(120/214.6/307.3원)과 고압(105/174/242.3원) 누진제를 평수·전용면적·가전별로 계산합니다. 하계 300/450kWh 구간, 슈퍼유저, 기후환경요금·연료비조정요금·부가세·전력산업기반기금 2.7%까지 반영.",
+      "description": "이번 달 사용량(kWh)으로 주택용 전기요금을 계산합니다. 200/400kWh(하계 300/450) 누진 구간과 기본요금, 기후환경·연료비조정요금, 부가세·기금까지 반영하고 20kWh 절감 차이와 계절 비교 차트를 함께 보여 줍니다. 2026년 12월 한국전력 요금표 기준.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "browserRequirements": "JavaScript 지원 브라우저",
@@ -185,13 +185,16 @@
     <div class="container">
       <section class="page-head">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">전기세 누진제</span></nav>
-        <h1>우리집 전기세 · 누진제 계산기</h1>
+        <h1>이번 달 전기요금, 300kWh면 얼마일까?</h1>
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--src"><span class="page-badge__k">출처</span>한국전력 주택용 요금표(2026)</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
         <p class="lead">이번 달 총 사용량(kWh)만 넣으면 예상 전기요금이 바로 나옵니다 — 평수·전용면적, 청구 금액, 가전별 사용량으로도 계산합니다.</p>
       </section>
 
+      <nav class="page-toc" aria-label="이 페이지 목차"><span class="page-toc__label">목차</span><a href="#electricity-chart-title">누진 구간과 계절이 요금을 어떻게 바꾸나</a><a href="#electricity-example-title">실전 예시 — 월 사용량별 예상 청구액</a><a href="#electricity-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</a></nav>
+
       <div class="calc-layout">
         <div class="calc-col">
+          <div class="presets" role="group" aria-label="자주 쓰는 값 빠른 설정"><span class="presets__label">빠른 설정</span><button type="button" class="preset" data-preset="[[&quot;elec-mode&quot;,&quot;kwh&quot;],[&quot;elec-usage&quot;,&quot;150&quot;]]">150kWh</button><button type="button" class="preset" data-preset="[[&quot;elec-mode&quot;,&quot;kwh&quot;],[&quot;elec-usage&quot;,&quot;250&quot;]]">250kWh</button><button type="button" class="preset" data-preset="[[&quot;elec-mode&quot;,&quot;kwh&quot;],[&quot;elec-usage&quot;,&quot;350&quot;]]">350kWh</button><button type="button" class="preset" data-preset="[[&quot;elec-mode&quot;,&quot;kwh&quot;],[&quot;elec-usage&quot;,&quot;450&quot;]]">450kWh</button><button type="button" class="preset" data-preset="[[&quot;elec-mode&quot;,&quot;area&quot;],[&quot;elec-area-m2&quot;,&quot;20&quot;],[&quot;elec-persons&quot;,&quot;1&quot;]]">원룸 1인</button><button type="button" class="preset" data-preset="[[&quot;elec-mode&quot;,&quot;area&quot;],[&quot;elec-area-m2&quot;,&quot;84&quot;],[&quot;elec-persons&quot;,&quot;4&quot;]]">84㎡ 4인</button><button type="button" class="preset" data-preset="[[&quot;elec-watts&quot;,&quot;1800&quot;],[&quot;elec-hours&quot;,&quot;6&quot;],[&quot;elec-days&quot;,&quot;30&quot;]]">에어컨 6시간</button></div>
           <div class="field-group">
             <div class="field-group__title">
               <h2><span class="step-no">1</span>계약 종별 · 계절</h2>
@@ -240,7 +243,7 @@
                 <span>입력 방식</span>
                 <small>사용량(kWh) / 평수·전용면적 / 청구 금액</small>
               </div>
-              <div class="segment segment--wrap" data-segment="usage-mode" role="group" aria-label="사용량 입력 방식">
+              <div class="segment segment--wrap" data-segment="usage-mode" id="elec-mode" role="group" aria-label="사용량 입력 방식">
                 <button type="button" data-value="kwh" aria-pressed="true">사용량(kWh)</button>
                 <button type="button" data-value="area" aria-pressed="false">평수·전용면적</button>
                 <button type="button" data-value="bill" aria-pressed="false">청구서 금액(원)</button>
@@ -400,7 +403,9 @@
               </div>
             </dl>
             <p class="result-note" id="elec-result-note">주택용 저압 · 일반(3~6·9~12월) 기준 · 기본요금 + 전력량요금 + 기후환경요금 9원 + 연료비조정요금 5원 + 부가세 10% + 전력산업기반기금 2.7%</p>
-            <div id="elec-why" data-why-block></div>
+            <div id="elec-why" data-why-block data-why></div>
+            <div class="grade" data-boost-grade hidden></div>
+            <div data-boost-loss hidden></div>
           </div>
 
           <div class="summary">
@@ -441,6 +446,28 @@
         </div>
         <p class="share-bar__status" role="status" data-share-status></p>
         <p class="share-bar__note">‘우리집 전기세·누진제’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
+      </section>
+
+      <section class="section boost" id="electricity-chart" data-boost-section hidden aria-labelledby="electricity-chart-title">
+        <div class="section-head">
+          <h2 id="electricity-chart-title">누진 구간과 계절이 요금을 어떻게 바꾸나</h2>
+          <p>같은 사용량이라도 구간을 넘으면 기본요금과 단가가 함께 오르고, 하계(7~8월)에는 경계가 300/450kWh로 넓어집니다. 아래 두 차트에서 지금 위치와 다음 구간까지의 차이를 함께 봅니다.</p>
+        </div>
+        <div class="viz" data-boost-chart></div>
+        <div class="viz" data-boost-chart></div>
+        <h3 class="boost__h3" id="electricity-ab-title">A vs B — 에어컨 하루 6시간 vs 10시간</h3>
+        <div data-boost-ab></div>
+        <h3 class="boost__h3" id="electricity-insight-title">내 조건에서 확인할 것</h3>
+        <div data-boost-insight></div>
+        <div class="chain-links" data-boost-chain-links hidden></div>
+      </section>
+
+      <section class="section" id="electricity-example" hidden aria-labelledby="electricity-example-title">
+        <div class="section-head">
+          <h2 id="electricity-example-title">실전 예시 — 월 사용량별 예상 청구액</h2>
+          <p>지금 선택한 계약 종별·계절을 그대로 두고 사용량만 바꾼 값입니다. 기본요금 구간 점프까지 반영했습니다.</p>
+        </div>
+        <div data-boost-examples></div>
       </section>
 
       <div class="ads-slot" data-slot="top" hidden></div>
@@ -543,6 +570,28 @@
             </thead>
             <tbody id="elec-example-table"></tbody>
           </table>
+        </div>
+      </section>
+
+      <section class="section" id="electricity-pitfalls" aria-labelledby="electricity-pitfalls-title">
+        <div class="section-head">
+          <h2 id="electricity-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
+          <p>같은 숫자를 넣어도 기준을 잘못 잡으면 결과가 달라집니다. 아래 세 가지를 먼저 확인하세요.</p>
+        </div>
+        <div class="prose">
+          <h3>자주 틀리는 계산 세 가지</h3>
+          <p><strong>① 사용량 전부에 3구간 단가를 곱합니다.</strong> 전력량요금은 구간별로 나눠 곱합니다. 350kWh라면 200kWh×120원 + 150kWh×214.6원입니다. 기본요금은 마지막 사용량이 속한 구간의 금액이 붙습니다.</p>
+          <p><strong>② 고지서의 ‘청구금액’을 사용량처럼 넣습니다.</strong> 금액은 사용량이 아닙니다. 청구서 금액으로 계산하려면 입력 방식을 ‘청구서 금액(원)’으로 바꿔 역산해야 합니다.</p>
+          <p><strong>③ TV수신료·연체료까지 전기요금으로 봅니다.</strong> 계산기는 전기요금만 계산합니다. 수신료와 연체료는 별도 항목이라 청구서 합계와 차이가 납니다.</p>
+
+          <h3>적용되지 않는 경우</h3>
+          <ul>
+            <li>복지할인 대상(장애인·대가족·생명유지장치)이면 청구서가 더 낮습니다.</li>
+            <li>아파트 공용 전기료가 관리비에 함께 붙는 경우</li>
+            <li>계약종별이 주택용이 아닌 사업용·산업용 계약</li>
+            <li>연료비조정요금이 월별로 바뀌는 달</li>
+            <li>1,000kWh를 넘겨 슈퍼유저 요금이 붙는 구간</li>
+          </ul>
         </div>
       </section>
 
@@ -706,6 +755,8 @@
   <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/electricity.js"></script>
   <script src="../assets/js/page-elec.js"></script>
+  <script src="../assets/js/dotori-viz.js"></script>
+  <script src="../assets/js/dotori-boost-b4.js"></script>
   <script src="../assets/js/insight-data.js"></script>
   <script src="../assets/js/result-insight.js"></script>
   <script src="../assets/js/dotori-share.js"></script>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>금액 한글 변환기 · 계약서 '일금 ○○원정'·갖은자 (2026) | 도토리 툴즈</title>
-<meta name="description" content="숫자 금액을 계약서에 그대로 옮길 '일금 일억이천만원정' 꼴과 읽는 말, 숫자+단위, 한자 갖은자, 공문서 표기로 바꿉니다. 한글·한자로 적힌 금액을 숫자로 되돌리는 역변환까지. 입력값은 브라우저에서만 처리합니다.">
+<title>계약서 금액 갖은자 — 일금 壹億원정 쓰는 법 (2026) | 도토리 툴즈</title>
+<meta name="description" content="숫자 금액을 계약서 표기(일금 ○○원정), 읽는 말, 숫자+단위 혼용, 한자 갖은자, 공문서 표기로 바꿉니다. 표기별 길이와 자릿수 분해를 함께 보여 주고 한글 금액을 숫자로 되돌릴 수도 있습니다.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#F9FAFB">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,15 +20,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="도토리 툴즈">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="1억 2,000만원을 계약서 표기로 — 일금 일억이천만원정">
-<meta property="og:description" content="숫자 금액을 계약서에 그대로 옮길 '일금 일억이천만원정' 꼴과 읽는 말, 숫자+단위, 한자 갖은자, 공문서 표기로 바꿉니다. 한글·한자로 적힌 금액을 숫자로 되돌리는 역변환까지. 입력값은 브라우저에서만 처리합니다.">
+<meta property="og:title" content="계약서 금액 · 일금 壹億원정">
+<meta property="og:description" content="숫자 금액을 계약서 표기(일금 ○○원정), 읽는 말, 숫자+단위 혼용, 한자 갖은자, 공문서 표기로 바꿉니다. 표기별 길이와 자릿수 분해를 함께 보여 주고 한글 금액을 숫자로 되돌릴 수도 있습니다.">
 <meta property="og:url" content="https://vgpymw5zfv-star.github.io/amount-korean/">
 <meta property="og:image" content="https://vgpymw5zfv-star.github.io/assets/og/amount-korean.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="1억 2,000만원을 계약서 표기로 — 일금 일억이천만원정">
-<meta name="twitter:description" content="숫자 금액을 계약서에 그대로 옮길 '일금 일억이천만원정' 꼴과 읽는 말, 숫자+단위, 한자 갖은자, 공문서 표기로 바꿉니다. 한글·한자로 적힌 금액을 숫자로 되돌리는 역변환까지. 입력값은 브라우저에서만 처리합니다.">
+<meta name="twitter:title" content="계약서 금액 · 일금 壹億원정">
+<meta name="twitter:description" content="숫자 금액을 계약서 표기(일금 ○○원정), 읽는 말, 숫자+단위 혼용, 한자 갖은자, 공문서 표기로 바꿉니다. 표기별 길이와 자릿수 분해를 함께 보여 주고 한글 금액을 숫자로 되돌릴 수도 있습니다.">
 <meta name="twitter:image" content="https://vgpymw5zfv-star.github.io/assets/og/amount-korean.png">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -43,7 +43,7 @@
       "@type": "WebApplication",
       "name": "금액 한글 변환기",
       "url": "https://vgpymw5zfv-star.github.io/amount-korean/",
-      "description": "숫자 금액을 계약서에 그대로 옮길 '일금 일억이천만원정' 꼴과 읽는 말, 숫자+단위, 한자 갖은자, 공문서 표기로 바꿉니다. 한글·한자로 적힌 금액을 숫자로 되돌리는 역변환까지. 입력값은 브라우저에서만 처리합니다.",
+      "description": "숫자 금액을 계약서 표기(일금 ○○원정), 읽는 말, 숫자+단위 혼용, 한자 갖은자, 공문서 표기로 바꿉니다. 표기별 길이와 자릿수 분해를 함께 보여 주고 한글 금액을 숫자로 되돌릴 수도 있습니다.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "browserRequirements": "JavaScript 지원 브라우저",
@@ -185,13 +185,16 @@
     <div class="container">
       <section class="page-head">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">금액 한글 변환</span></nav>
-        <h1>금액 한글 변환기 · 계약서 '일금 ○○원정'</h1>
+        <h1>계약서 금액, 일금 몇 원정으로 적을까?</h1>
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--src"><span class="page-badge__k">출처</span>한글 맞춤법 §43·§44 · 행정업무규정 시행규칙 §2</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
         <p class="lead">숫자로 된 금액을 <b>계약서에 그대로 옮겨 쓸 한글 표기</b>로 바꿉니다. <b>일금 일억이천만원정</b>처럼 앞뒤를 막은 계약서 꼴과 읽는 말, 숫자+단위 혼용, 한자 갖은자, 공문서 표기까지 한 번에 보여 줍니다.</p>
       </section>
 
+      <nav class="page-toc" aria-label="이 페이지 목차"><span class="page-toc__label">목차</span><a href="#ak-rev-title">받은 서류 확인 — 한글 금액을 숫자로</a><a href="#amount-korean-chart-title">같은 금액을 어떻게 적어야 하나</a><a href="#amount-korean-example-title">실전 예시 — 자주 쓰는 금액의 계약서 표기</a><a href="#ak-ex-title">자주 쓰는 금액 표기 예</a><a href="#ak-rule-title">금액을 한글로 적는 규칙 세 가지</a></nav>
+
       <div class="calc-layout">
         <div class="calc-col">
+          <div class="presets" role="group" aria-label="자주 쓰는 값 빠른 설정"><span class="presets__label">빠른 설정</span><button type="button" class="preset" data-preset="[[&quot;ak-amount&quot;,&quot;1000000&quot;]]">100만</button><button type="button" class="preset" data-preset="[[&quot;ak-amount&quot;,&quot;12000000&quot;]]">1,200만</button><button type="button" class="preset" data-preset="[[&quot;ak-amount&quot;,&quot;120000000&quot;]]">1억 2,000만</button><button type="button" class="preset" data-preset="[[&quot;ak-amount&quot;,&quot;350000000&quot;]]">3억 5,000만</button></div>
           <div class="field-group">
             <div class="field-group__title">
               <h2><span class="step-no">1</span>금액</h2>
@@ -270,7 +273,10 @@
             </dl>
 
             <p class="result-note" id="ak-note">금액을 넣으면 계약서에 그대로 옮겨 쓸 표기가 나옵니다.</p>
-          </div>
+                      <div class="grade" data-boost-grade hidden></div>
+            <div data-boost-loss hidden></div>
+            <div data-why></div>
+</div>
 
           <div class="notice" id="ak-warn" style="margin-top:16px" hidden>
             <span class="notice__icon" aria-hidden="true">!</span>
@@ -334,6 +340,28 @@
         </div>
       </section>
 
+
+      <section class="section boost" id="amount-korean-chart" data-boost-section hidden aria-labelledby="amount-korean-chart-title">
+        <div class="section-head">
+          <h2 id="amount-korean-chart-title">같은 금액을 어떻게 적어야 하나</h2>
+          <p>계약서 표기·읽는 말·갖은자·공문서 표기의 길이와 쓰임이 다릅니다. 자릿수를 잘못 읽지 않도록 숫자와 한글을 나란히 적는 것이 안전합니다.</p>
+        </div>
+        <div class="viz" data-boost-chart></div>
+        <div class="viz" data-boost-chart></div>
+        <h3 class="boost__h3" id="amount-korean-ab-title">A vs B — ‘일금’ 표기 vs ‘금’ 표기</h3>
+        <div data-boost-ab></div>
+        <h3 class="boost__h3" id="amount-korean-insight-title">내 조건에서 확인할 것</h3>
+        <div data-boost-insight></div>
+        <div class="chain-links" data-boost-chain-links hidden></div>
+      </section>
+
+      <section class="section" id="amount-korean-example" hidden aria-labelledby="amount-korean-example-title">
+        <div class="section-head">
+          <h2 id="amount-korean-example-title">실전 예시 — 자주 쓰는 금액의 계약서 표기</h2>
+          <p>지금 선택한 앞말과 ‘일’ 표기 방식을 그대로 적용한 표입니다.</p>
+        </div>
+        <div data-boost-examples></div>
+      </section>
 
       <div class="ads-slot" data-slot="top" hidden></div>
 
@@ -414,6 +442,28 @@
           <p><strong>② 계약서 금액은 붙여 씁니다.</strong> 한글 맞춤법 제44항은 수를 만 단위로 띄어 쓰도록 하면서, 금액을 적을 때는 변조를 막으려고 붙여 쓰는 것이 관례라고 설명합니다. 그래서 ‘삼억 오천만 원’이 아니라 ‘일금 삼억오천만원정’으로 적습니다.</p>
           <p><strong>③ ‘일’을 살려 적습니다.</strong> ‘백만 원’은 앞에 ‘삼’ 한 글자만 끼워 ‘삼백만 원’으로 고칠 수 있습니다. 그래서 금액 칸에는 ‘일백만 원’처럼 맨 앞의 ‘일’을 적습니다. 중간 자리의 ‘일(일천일백)’까지 모두 적는 서식과 맨 앞만 적는 서식이 함께 쓰이므로, 문서를 받는 곳의 양식에 맞추세요.</p>
           <p><strong>공문서는 규칙이 따로 있습니다.</strong> 「행정업무의 운영 및 혁신에 관한 규정 시행규칙」 제2조는 금액을 아라비아 숫자로 쓰고 괄호 안에 한글을 적도록 하며, ‘금113,560원(금일십일만삼천오백육십원)’을 예시로 듭니다. 공문서에는 ‘원정’을 붙이지 않습니다.</p>
+        </div>
+      </section>
+
+      <section class="section" id="amount-korean-pitfalls" aria-labelledby="amount-korean-pitfalls-title">
+        <div class="section-head">
+          <h2 id="amount-korean-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
+          <p>같은 숫자를 넣어도 기준을 잘못 잡으면 결과가 달라집니다. 아래 세 가지를 먼저 확인하세요.</p>
+        </div>
+        <div class="prose">
+          <h3>자주 틀리는 계산 세 가지</h3>
+          <p><strong>① ‘일’을 빼먹어 자릿수를 잘못 읽게 합니다.</strong> 계약서에는 ‘일천·일백’처럼 ‘일’을 모두 적는 쪽이 안전합니다.</p>
+          <p><strong>② 만·억 단위를 한 칸 밀려 씁니다.</strong> 4자리씩 끊어 읽습니다. 1억 2,000만은 120,000,000원입니다.</p>
+          <p><strong>③ 숫자와 한글 금액을 다르게 적습니다.</strong> 두 표기를 나란히 적으면 서로를 검증하는 장치가 됩니다.</p>
+
+          <h3>적용되지 않는 경우</h3>
+          <ul>
+            <li>외화·전자금융 표기 규칙</li>
+            <li>공문서의 ‘금’ 표기</li>
+            <li>0원 표기</li>
+            <li>1경 이상 금액</li>
+            <li>갖은자를 지원하지 않는 글꼴</li>
+          </ul>
         </div>
       </section>
 
@@ -566,6 +616,8 @@
   <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/amount-korean.js"></script>
   <script src="../assets/js/page-amount-korean.js"></script>
+  <script src="../assets/js/dotori-viz.js"></script>
+  <script src="../assets/js/dotori-boost-b4.js"></script>
   <script src="../assets/js/insight-data.js"></script>
   <script src="../assets/js/result-insight.js"></script>
   <script src="../assets/js/dotori-share.js"></script>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>내 차 유지비 계산기 · 자동차세·기름값 vs K-패스 대중교통 (2026) | 도토리 툴즈</title>
-<meta name="description" content="배기량·차령·주행거리·유가·보험·정비·주차비로 내 차의 월 유지비를 계산하고, K-패스 환급(20~53%)을 반영한 대중교통비와 월·연·5년 차이를 비교합니다. 2026년 자동차세와 오피넷 전국 평균 유가 기준.">
+<title>중형차 월 유지비 46만 — 대중교통과 5년 누적 차이 (2026) | 도토리 툴즈</title>
+<meta name="description" content="기름값·자동차세(연납 공제)·보험·정비·주차비를 합친 월 유지비와 K-패스 환급 후 대중교통비를 비교합니다. 주행거리별 차이와 5년 누적 차이, km당 비용을 함께 보여 줍니다.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#F9FAFB">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,15 +20,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="도토리 툴즈">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="내 차 유지비 vs 대중교통, 어느 쪽이 쌀까">
-<meta property="og:description" content="배기량·차령·주행거리·유가·보험·정비·주차비로 내 차의 월 유지비를 계산하고, K-패스 환급(20~53%)을 반영한 대중교통비와 월·연·5년 차이를 비교합니다. 2026년 자동차세와 오피넷 전국 평균 유가 기준.">
+<meta property="og:title" content="차 유지비 vs 대중교통 · 5년 차이">
+<meta property="og:description" content="기름값·자동차세(연납 공제)·보험·정비·주차비를 합친 월 유지비와 K-패스 환급 후 대중교통비를 비교합니다. 주행거리별 차이와 5년 누적 차이, km당 비용을 함께 보여 줍니다.">
 <meta property="og:url" content="https://vgpymw5zfv-star.github.io/car-cost/">
 <meta property="og:image" content="https://vgpymw5zfv-star.github.io/assets/og/car-cost.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="내 차 유지비 vs 대중교통, 어느 쪽이 쌀까">
-<meta name="twitter:description" content="배기량·차령·주행거리·유가·보험·정비·주차비로 내 차의 월 유지비를 계산하고, K-패스 환급(20~53%)을 반영한 대중교통비와 월·연·5년 차이를 비교합니다. 2026년 자동차세와 오피넷 전국 평균 유가 기준.">
+<meta name="twitter:title" content="차 유지비 vs 대중교통 · 5년 차이">
+<meta name="twitter:description" content="기름값·자동차세(연납 공제)·보험·정비·주차비를 합친 월 유지비와 K-패스 환급 후 대중교통비를 비교합니다. 주행거리별 차이와 5년 누적 차이, km당 비용을 함께 보여 줍니다.">
 <meta name="twitter:image" content="https://vgpymw5zfv-star.github.io/assets/og/car-cost.png">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -43,7 +43,7 @@
       "@type": "WebApplication",
       "name": "내 차 유지비 · 대중교통 비교 계산기",
       "url": "https://vgpymw5zfv-star.github.io/car-cost/",
-      "description": "배기량·차령·주행거리·유가·보험·정비·주차비로 내 차의 월 유지비를 계산하고, K-패스 환급(20~53%)을 반영한 대중교통비와 월·연·5년 차이를 비교합니다. 2026년 자동차세와 오피넷 전국 평균 유가 기준.",
+      "description": "기름값·자동차세(연납 공제)·보험·정비·주차비를 합친 월 유지비와 K-패스 환급 후 대중교통비를 비교합니다. 주행거리별 차이와 5년 누적 차이, km당 비용을 함께 보여 줍니다.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "browserRequirements": "JavaScript 지원 브라우저",
@@ -185,13 +185,16 @@
     <div class="container">
       <section class="page-head">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">차 유지비</span></nav>
-        <h1>내 차 유지비 vs 대중교통 계산기</h1>
+        <h1>내 차 유지비와 대중교통비, 5년 뒤 차이는?</h1>
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--src"><span class="page-badge__k">출처</span>지방세법 §127·§128 · 오피넷 유가</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
         <p class="lead">기름값·자동차세·보험·정비·주차비를 모두 넣어 내 차의 월 유지비를 구하고, K-패스 환급을 반영한 대중교통비와 나란히 비교합니다.</p>
       </section>
 
+      <nav class="page-toc" aria-label="이 페이지 목차"><span class="page-toc__label">목차</span><a href="#car-cost-chart-title">차에 매달 얼마가 들어가나</a><a href="#car-cost-example-title">실전 예시 — 주행거리별 월 비용 차이</a><a href="#car-cost-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</a></nav>
+
       <div class="calc-layout">
         <div class="calc-col">
+          <div class="presets" role="group" aria-label="자주 쓰는 값 빠른 설정"><span class="presets__label">빠른 설정</span><button type="button" class="preset" data-preset="[[&quot;car-cc&quot;,&quot;998&quot;],[&quot;car-age&quot;,&quot;2&quot;],[&quot;car-eff&quot;,&quot;16&quot;],[&quot;car-km&quot;,&quot;900&quot;]]">경차 출퇴근</button><button type="button" class="preset" data-preset="[[&quot;car-cc&quot;,&quot;1998&quot;],[&quot;car-eff&quot;,&quot;12&quot;],[&quot;car-km&quot;,&quot;1200&quot;]]">중형 주말</button><button type="button" class="preset" data-preset="[[&quot;car-cc&quot;,&quot;2199&quot;],[&quot;car-eff&quot;,&quot;10&quot;],[&quot;car-km&quot;,&quot;2500&quot;]]">SUV 장거리</button><button type="button" class="preset" data-preset="[[&quot;car-km&quot;,&quot;2000&quot;]]">월 2,000km</button><button type="button" class="preset" data-preset="[[&quot;car-prepay&quot;,&quot;jan&quot;]]">1월 연납</button></div>
           <div class="field-group">
             <div class="field-group__title">
               <h2><span class="step-no">1</span>차량 정보</h2>
@@ -430,7 +433,10 @@
               </dl>
             </details>
             <p class="result-note">차를 처분하고 대중교통으로 바꾸면 남는 돈으로 택시를 월 <strong id="car-taxi-rides">0회</strong>까지 탈 수 있는 금액입니다.</p>
-          </div>
+                      <div class="grade" data-boost-grade hidden></div>
+            <div data-boost-loss hidden></div>
+            <div data-why></div>
+</div>
           <aside class="ts-cta" aria-label="티스토리 도토리사원의 재테크 연구소 관련 글">
             <a class="ts-cta__link" href="https://news67.tistory.com/29" target="_blank" rel="noopener">
               <span class="ts-cta__body">
@@ -492,6 +498,28 @@
         </div>
         <p class="share-bar__status" role="status" data-share-status></p>
         <p class="share-bar__note">‘내 차 유지비 vs 대중교통’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
+      </section>
+
+      <section class="section boost" id="car-cost-chart" data-boost-section hidden aria-labelledby="car-cost-chart-title">
+        <div class="section-head">
+          <h2 id="car-cost-chart-title">차에 매달 얼마가 들어가나</h2>
+          <p>연료·세금·보험·정비·주차를 합친 월 비용과, 같은 돈으로 대중교통을 이용했을 때를 비교합니다. 주행거리가 늘면 연료비만 늘어납니다.</p>
+        </div>
+        <div class="viz" data-boost-chart></div>
+        <div class="viz" data-boost-chart></div>
+        <h3 class="boost__h3" id="car-cost-ab-title">A vs B — 월 1,000km vs 1,500km</h3>
+        <div data-boost-ab></div>
+        <h3 class="boost__h3" id="car-cost-insight-title">내 조건에서 확인할 것</h3>
+        <div data-boost-insight></div>
+        <div class="chain-links" data-boost-chain-links hidden></div>
+      </section>
+
+      <section class="section" id="car-cost-example" hidden aria-labelledby="car-cost-example-title">
+        <div class="section-head">
+          <h2 id="car-cost-example-title">실전 예시 — 주행거리별 월 비용 차이</h2>
+          <p>지금 입력한 차·보험·정비 조건을 그대로 두고 주행거리만 바꾼 값입니다.</p>
+        </div>
+        <div data-boost-examples></div>
       </section>
 
       <div class="ads-slot" data-slot="top" hidden></div>
@@ -564,6 +592,28 @@
             </thead>
             <tbody id="car-km-table"></tbody>
           </table>
+        </div>
+      </section>
+
+      <section class="section" id="car-cost-pitfalls" aria-labelledby="car-cost-pitfalls-title">
+        <div class="section-head">
+          <h2 id="car-cost-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
+          <p>같은 숫자를 넣어도 기준을 잘못 잡으면 결과가 달라집니다. 아래 세 가지를 먼저 확인하세요.</p>
+        </div>
+        <div class="prose">
+          <h3>자주 틀리는 계산 세 가지</h3>
+          <p><strong>① 감가상각을 빼고 대중교통과 비교합니다.</strong> 계산기는 기름값·세금·보험·정비·주차만 넣습니다. 실제 차량 비용에는 연 차값의 10% 안팎 감가상각이 더해집니다.</p>
+          <p><strong>② 자동차세 연납 공제를 빼먹습니다.</strong> 1월 연납이면 4.58%, 3월 3.76%가 공제됩니다. 선택하지 않으면 1년치를 그대로 냅니다.</p>
+          <p><strong>③ 보험료를 월 납입액으로 착각합니다.</strong> 입력은 연 보험료입니다. 12로 나눠 월 비용으로 반영합니다.</p>
+
+          <h3>적용되지 않는 경우</h3>
+          <ul>
+            <li>취득세·등록비 같은 일회성 비용</li>
+            <li>보험 할인·할증(무사고·연령)</li>
+            <li>범칙금·과태료</li>
+            <li>리스·렌트의 잔존가치 조건</li>
+            <li>회사 유류비·통행료 지원</li>
+          </ul>
         </div>
       </section>
 
@@ -728,6 +778,8 @@
   <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/car-cost.js"></script>
   <script src="../assets/js/page-car.js"></script>
+  <script src="../assets/js/dotori-viz.js"></script>
+  <script src="../assets/js/dotori-boost-b4.js"></script>
   <script src="../assets/js/insight-data.js"></script>
   <script src="../assets/js/result-insight.js"></script>
   <script src="../assets/js/dotori-share.js"></script>

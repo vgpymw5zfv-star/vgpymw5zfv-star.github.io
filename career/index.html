@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>경력 계산기 · 재직기간 계산기 (총 경력·수습 제외) | 도토리 툴즈</title>
-<meta name="description" content="경력 계산기·재직기간 계산기. 회사별 입사일·퇴사일만 넣으면 총 경력(년·월)과 회사별 재직기간이 바로 나옵니다. 겹친 경력 중복 제거, 재직 중 기준일까지, 수습 제외 인정 경력, 경력 산정 기준과 이력서용 요약 복사까지.">
+<title>경력 3년 2개월 — 겹친 기간 빼고 계산 (이력서용) | 도토리 툴즈</title>
+<meta name="description" content="회사별 입사일·퇴사일로 경력별 기간과 총 경력을 계산합니다. 겹친 기간은 한 번만 세고 수습 제외·재직 중 기준일까지 반영하며, 중복 제거와 단순 합산의 차이를 표로 보여 줍니다.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#F9FAFB">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,15 +20,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="도토리 툴즈">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="경력 3년? 내 총 경력을 개월 단위로 정확하게">
-<meta property="og:description" content="경력 계산기·재직기간 계산기. 회사별 입사일·퇴사일만 넣으면 총 경력(년·월)과 회사별 재직기간이 바로 나옵니다. 겹친 경력 중복 제거, 재직 중 기준일까지, 수습 제외 인정 경력, 경력 산정 기준과 이력서용 요약 복사까지.">
+<meta property="og:title" content="경력 3년 2개월 · 중복 제거">
+<meta property="og:description" content="회사별 입사일·퇴사일로 경력별 기간과 총 경력을 계산합니다. 겹친 기간은 한 번만 세고 수습 제외·재직 중 기준일까지 반영하며, 중복 제거와 단순 합산의 차이를 표로 보여 줍니다.">
 <meta property="og:url" content="https://vgpymw5zfv-star.github.io/career/">
 <meta property="og:image" content="https://vgpymw5zfv-star.github.io/assets/og/career.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="경력 3년? 내 총 경력을 개월 단위로 정확하게">
-<meta name="twitter:description" content="경력 계산기·재직기간 계산기. 회사별 입사일·퇴사일만 넣으면 총 경력(년·월)과 회사별 재직기간이 바로 나옵니다. 겹친 경력 중복 제거, 재직 중 기준일까지, 수습 제외 인정 경력, 경력 산정 기준과 이력서용 요약 복사까지.">
+<meta name="twitter:title" content="경력 3년 2개월 · 중복 제거">
+<meta name="twitter:description" content="회사별 입사일·퇴사일로 경력별 기간과 총 경력을 계산합니다. 겹친 기간은 한 번만 세고 수습 제외·재직 중 기준일까지 반영하며, 중복 제거와 단순 합산의 차이를 표로 보여 줍니다.">
 <meta name="twitter:image" content="https://vgpymw5zfv-star.github.io/assets/og/career.png">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -43,7 +43,7 @@
       "@type": "WebApplication",
       "name": "경력 계산기 · 재직기간 계산기",
       "url": "https://vgpymw5zfv-star.github.io/career/",
-      "description": "경력 계산기·재직기간 계산기. 회사별 입사일·퇴사일만 넣으면 총 경력(년·월)과 회사별 재직기간이 바로 나옵니다. 겹친 경력 중복 제거, 재직 중 기준일까지, 수습 제외 인정 경력, 경력 산정 기준과 이력서용 요약 복사까지.",
+      "description": "회사별 입사일·퇴사일로 경력별 기간과 총 경력을 계산합니다. 겹친 기간은 한 번만 세고 수습 제외·재직 중 기준일까지 반영하며, 중복 제거와 단순 합산의 차이를 표로 보여 줍니다.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "browserRequirements": "JavaScript 지원 브라우저",
@@ -185,13 +185,16 @@
     <div class="container">
       <section class="page-head">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">경력기간</span></nav>
-        <h1>경력 계산기 · 재직기간 계산기 — 총 경력·이직 서류용 기간 산정</h1>
+        <h1>겹친 기간을 빼면 총 경력은 몇 개월일까?</h1>
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--src"><span class="page-badge__k">출처</span>인사 실무 관행(1개월=30일)</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
         <p class="lead">회사마다 입사일·퇴사일을 넣으면 <b>경력별 기간과 총 경력</b>이 바로 나옵니다. 다른 회사에 겹쳐 다닌 기간은 한 번만 세고, 재직 중인 회사는 기준일까지, 수습기간은 뺀 인정 경력까지 따로 보여 줍니다.</p>
       </section>
 
+      <nav class="page-toc" aria-label="이 페이지 목차"><span class="page-toc__label">목차</span><a href="#career-chart-title">경력을 어떻게 합산해야 하나</a><a href="#career-example-title">실전 예시 — 경력별 인정 기간</a><a href="#cr-table-title">경력별 기간</a><a href="#cr-how">경력기간은 이렇게 셉니다</a><a href="#cr-tips">이력서에 쓸 때 확인할 것</a></nav>
+
       <div class="calc-layout">
         <div class="calc-col">
+          <div class="presets" role="group" aria-label="자주 쓰는 값 빠른 설정"><span class="presets__label">빠른 설정</span><button type="button" class="preset" data-preset="[[&quot;cr-mode&quot;,&quot;merge&quot;]]">중복 제거</button><button type="button" class="preset" data-preset="[[&quot;cr-mode&quot;,&quot;sum&quot;]]">단순 합산</button><button type="button" class="preset" data-preset="[[&quot;cr-add&quot;,&quot;__click__&quot;]]">경력 추가</button><button type="button" class="preset" data-preset="[[&quot;cr-base&quot;,&quot;2026-12-04&quot;]]">기준일 오늘</button></div>
           <div class="field-group">
             <div class="field-group__title">
               <h2><span class="step-no">1</span>기준일과 합산 방식</h2>
@@ -250,7 +253,10 @@
             </dl>
 
             <p class="result-note" id="cr-note">기간 합산은 1개월을 30일로 보는 인사 실무 관행을 따릅니다. 회사·기관마다 만 1개월 미만을 절사하기도 하므로, 지원하는 곳의 기준을 한 번 더 확인하세요.</p>
-          </div>
+                      <div class="grade" data-boost-grade hidden></div>
+            <div data-boost-loss hidden></div>
+            <div data-why></div>
+</div>
 
           <div class="field-group">
             <div class="field-group__title">
@@ -277,6 +283,28 @@
         </div>
         <p class="share-bar__status" role="status" data-share-status></p>
         <p class="share-bar__note">‘경력기간 계산기’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
+      </section>
+
+      <section class="section boost" id="career-chart" data-boost-section hidden aria-labelledby="career-chart-title">
+        <div class="section-head">
+          <h2 id="career-chart-title">경력을 어떻게 합산해야 하나</h2>
+          <p>경력별 인정 기간과 합산 방식(중복 제거·단순 합산)에 따른 차이를 함께 봅니다. 이력서에는 보통 중복을 제거한 기간을 적습니다.</p>
+        </div>
+        <div class="viz" data-boost-chart></div>
+        <div class="viz" data-boost-chart></div>
+        <h3 class="boost__h3" id="career-ab-title">A vs B — 중복 제거 vs 단순 합산</h3>
+        <div data-boost-ab></div>
+        <h3 class="boost__h3" id="career-insight-title">내 조건에서 확인할 것</h3>
+        <div data-boost-insight></div>
+        <div class="chain-links" data-boost-chain-links hidden></div>
+      </section>
+
+      <section class="section" id="career-example" hidden aria-labelledby="career-example-title">
+        <div class="section-head">
+          <h2 id="career-example-title">실전 예시 — 경력별 인정 기간</h2>
+          <p>입력한 경력을 이력서에 옮길 형태로 정리한 표입니다.</p>
+        </div>
+        <div data-boost-examples></div>
       </section>
 
       <div class="ads-slot" data-slot="top" hidden></div>
@@ -361,6 +389,28 @@
           <p><strong>겸직·프리랜서 기간은 겹칠 수 있습니다.</strong> 2023년에 회사에 다니면서 프리랜서 일을 병행했다면 두 경력이 같은 기간에 겹칩니다. 단순히 더하면 1년이 실제보다 길어 보일 수 있어, 채용 담당자는 겹친 기간을 한 번만 세는 경우가 많습니다.</p>
           <p><strong>휴직·병가 기간은 회사 규정에 따라 다릅니다.</strong> 육아휴직은 근속기간에 포함되지만, 경력 산정에서 제외하는 회사도 있습니다. 지원하는 회사의 인사규정이나 공고문에 기준이 적혀 있는지 확인하세요.</p>
           <p><strong>표기는 월 단위로 통일하세요.</strong> "2021.03 ~ 2023.08 (2년 6개월)"처럼 월 단위로 쓰면 계산 차이를 줄일 수 있습니다. 일 단위까지 쓰면 서류 확인 과정에서 근무기간 증명서와 어긋나기 쉽습니다.</p>
+        </div>
+      </section>
+
+      <section class="section" id="career-pitfalls" aria-labelledby="career-pitfalls-title">
+        <div class="section-head">
+          <h2 id="career-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
+          <p>같은 숫자를 넣어도 기준을 잘못 잡으면 결과가 달라집니다. 아래 세 가지를 먼저 확인하세요.</p>
+        </div>
+        <div class="prose">
+          <h3>자주 틀리는 계산 세 가지</h3>
+          <p><strong>① 겹친 기간을 그대로 더합니다.</strong> 다른 회사에 겹쳐 다닌 기간은 한 번만 인정하는 것이 보통입니다. 계산기는 중복을 제거합니다.</p>
+          <p><strong>② 수습 기간을 인정 경력에 포함합니다.</strong> 수습 제외를 선택하면 시작일을 미뤄 인정 경력을 따로 계산합니다.</p>
+          <p><strong>③ 퇴사일을 근무일수에서 뺍니다.</strong> 입사일부터 퇴사일까지의 기간으로 계산합니다. 퇴사일이 입사일보다 빠르면 계산하지 않습니다.</p>
+
+          <h3>적용되지 않는 경우</h3>
+          <ul>
+            <li>인사 규정상 만 1개월 미만 절사</li>
+            <li>프리랜서·용역 경력 인정 여부</li>
+            <li>휴직·병가 기간</li>
+            <li>해외 근무 기간</li>
+            <li>인턴·아르바이트 경력 인정 기준</li>
+          </ul>
         </div>
       </section>
 
@@ -513,6 +563,8 @@
   <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/career.js"></script>
   <script src="../assets/js/page-career.js"></script>
+  <script src="../assets/js/dotori-viz.js"></script>
+  <script src="../assets/js/dotori-boost-b4.js"></script>
   <script src="../assets/js/insight-data.js"></script>
   <script src="../assets/js/result-insight.js"></script>
   <script src="../assets/js/dotori-share.js"></script>

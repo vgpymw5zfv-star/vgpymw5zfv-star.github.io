@@ -2158,6 +2158,10 @@
         pairs.forEach(function (pair) {
           var target = document.getElementById(pair[0]);
           if (!target) return;
+          if (String(pair[1]) === "__click__") {
+            if (typeof target.click === "function") target.click();
+            return;
+          }
           if (/^(INPUT|SELECT|TEXTAREA)$/.test(target.tagName)) {
             if (target.type === "checkbox" || target.type === "radio") {
               var on = String(pair[1]) === "1" || String(pair[1]) === "true";
@@ -2168,7 +2172,13 @@
             target.dispatchEvent(new Event("input", { bubbles: true }));
             target.dispatchEvent(new Event("change", { bubbles: true }));
           } else {
-            var segBtn = $('button[data-value="' + pair[1] + '"]', target);
+            var val = String(pair[1]);
+            var segBtn =
+              $('button[data-value="' + val + '"]', target) ||
+              $('button[data-unit="' + val + '"]', target) ||
+              $('button[data-tone="' + val + '"]', target) ||
+              $('button[data-amount="' + val + '"]', target) ||
+              $('button[data-fare="' + val + '"]', target);
             if (segBtn) segBtn.click();
           }
         });
