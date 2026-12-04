@@ -352,8 +352,9 @@
         {
           label: "기본요금 + 전력량요금",
           expr:
-            "기본 " + Core.comma(b.base) + "원 + 사용 " + Core.comma(b.kwh) +
-            "kWh × " + (b.parts && b.parts.length ? "구간별 단가 " + b.parts.map(function (p) { return p.kwh + "kWh×" + p.rate + "원"; }).join(" + ") : ""),
+            "전력량요금 " + (b.parts && b.parts.length
+              ? b.parts.map(function (p) { return p.kwh + "kWh × " + p.rate + "원"; }).join(" + ")
+              : "0원") + " + 기본요금 " + Core.comma(b.base) + "원",
           value: Core.won(b.energy + b.base)
         },
         {
