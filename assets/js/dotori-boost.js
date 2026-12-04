@@ -1139,10 +1139,12 @@
       var considered = rows.length;
       var ratio = achievable > 0 ? earned / achievable : 0;
       var checkedAmountItems = rows.filter(function (r) { return r.checked; }).length;
-      setText("yc-refund", comma(earned));
+      setText("yc-refund", checkedAmountItems > 0 ? comma(earned) : "—");
       setText(
         "yc-refund-sub",
-        "체크 " + done + " / " + total + "개 · 금액 환산 " + checkedAmountItems + " / " + considered + "개 · 총급여 " + comma(gross) + "만원 기준"
+        checkedAmountItems > 0
+          ? "체크 " + done + " / " + total + "개 · 금액 환산 " + checkedAmountItems + " / " + considered + "개 · 총급여 " + comma(gross) + "만원 기준"
+          : "금액 항목을 체크하면 예상 환급액이 계산됩니다 · 총급여 " + comma(gross) + "만원 기준"
       );
       setText("yc-done-out", done + " / " + total + "개");
       setText("yc-amount-out", won(earned) + " / " + won(achievable));
