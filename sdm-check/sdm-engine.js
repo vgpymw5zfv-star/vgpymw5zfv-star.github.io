@@ -237,6 +237,64 @@
     return { base: base, findings: findings, lines: lines.length };
   }
 
+  /* ---------- 견적서 유효성 검증 ----------
+   * 아무 사진이나 올렸을 때 항목을 하나도 못 찾아도 시세 기본값만으로 금액을 계산해 버리는
+   * 문제를 막는다. 스드메·웨딩 문맥 키워드와 항목·금액 매칭이 최소 기준을 넘을 때만
+   * '스드메 견적서'로 인정한다.
+   */
+  var CORE_WORDS = ["스드메", "스튜디오", "드레스", "드래스", "메이크업", "메이크 업", "본식",
+    "신부", "신랑", "부케", "부토니에", "혼주", "예복", "턱시도", "스냅", "가봉", "피팅",
+    "웨딩드레스", "웨딩슈즈", "얼리스타트", "얼리 스타트"];
+  var CTX_WORDS = ["웨딩", "예식", "결혼", "견적", "계약", "촬영", "헬퍼", "앨범", "액자",
+    "원본", "수정본", "보정", "작가", "실장", "패키지", "예산", "대여", "수선", "피로연",
+    "청첩장", "예물"];
+
+  /**
+   * validate(text, items)
+   * → { ok, itemHits, core, ctx, amounts, chars }
+   */
+  function validate(text, items) {
+    var raw = String(text || "");
+    var c = compact(raw);
+    var list = items || [];
+    var core = 0;
+    var ctx = 0;
+    var i;
+
+    for (i = 0; i < CORE_WORDS.length; i++) {
+      if (c.indexOf(compact(CORE_WORDS[i])) !== -1) core++;
+    }
+    for (i = 0; i < CTX_WORDS.length; i++) {
+      if (c.indexOf(compact(CTX_WORDS[i])) !== -1) ctx++;
+    }
+
+    var hitIds = {};
+    var amounts = 0;
+    var lines = raw.split(/\r?\n/);
+    for (var li = 0; li < lines.length; li++) {
+      amounts += parseAmounts(lines[li]).length;
+      var cc = compact(lines[li]);
+      for (var k = 0; k < list.length; k++) {
+        if (hitIds[list[k].id]) continue;
+        for (var q = 0; q < list[k].keys.length; q++) {
+          var key = compact(list[k].keys[q]);
+          if (key && cc.indexOf(key) !== -1) { hitIds[list[k].id] = true; break; }
+        }
+      }
+    }
+
+    var itemHits = Object.keys(hitIds).length;
+    var chars = c.replace(/[^가-힣a-zA-Z0-9]/g, "").length;
+    var ok = false;
+
+    if (chars >= 6) {
+      if (core >= 1 && (itemHits >= 1 || ctx >= 1)) ok = true;   // 스드메 단어 + 항목 또는 견적 문맥
+      else if (itemHits >= 3 && ctx >= 2) ok = true;             // 스드메 단어 없이도 항목 여러 개 + 견적 문맥
+    }
+
+    return { ok: ok, itemHits: itemHits, core: core, ctx: ctx, amounts: amounts, chars: chars };
+  }
+
   /* 항목의 기본 '계산에 포함' 여부 — 견적서에 포함으로 적혔으면 빼고, 별도·금액이 있으면 넣는다 */
   function defaultCounted(item, finding) {
     if (!finding) return !!item.dc;
@@ -319,6 +377,7 @@
 
   root.SDM_ENGINE = {
     analyze: analyze,
+    validate: validate,
     rows: rows,
     totals: totals,
     defaultCounted: defaultCounted,

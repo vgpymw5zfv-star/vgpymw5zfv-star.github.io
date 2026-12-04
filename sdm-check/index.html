@@ -216,6 +216,18 @@
       </p>
     </div>
 
+    <div class="card tips" id="noquote-card" role="alert" hidden>
+      <h2>스드메 견적서 내용을 찾지 못했습니다</h2>
+      <p>올린 사진에서 스드메 견적서로 볼 만한 항목과 금액을 찾지 못해 <strong>금액을 계산하지 않았습니다.</strong>
+        글자가 선명한 견적서/계약서 사진을 올리거나, ‘빠른 체크’ 탭에서 직접 선택해 주세요.</p>
+      <p class="note" id="noquote-detail" hidden></p>
+      <div class="result-actions">
+        <button class="btn btn--primary btn--block" type="button" id="noquote-photo">견적서 사진 다시 올리기</button>
+        <button class="btn btn--ghost btn--block" type="button" id="noquote-quick">빠른 체크로 10개 항목 점검하기</button>
+        <button class="btn btn--ghost btn--block" type="button" id="noquote-text">견적서 글자를 직접 붙여넣기</button>
+      </div>
+    </div>
+
     <details class="card ocr-text" id="ocr-text-box" hidden>
       <summary>인식된 견적서 글자 보기 · 고쳐서 다시 분석</summary>
       <textarea id="ocr-text" class="textarea" rows="8" aria-label="인식된 견적서 텍스트"></textarea>

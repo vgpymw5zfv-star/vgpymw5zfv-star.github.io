@@ -25,7 +25,9 @@
     base: null,
     baseByUser: false,
     rawText: "",
-    analyzed: false
+    analyzed: false,
+    valid: true,
+    verdict: null
   };
   var expanded = {};
 
@@ -240,6 +242,27 @@
       state.rawText = text;
       analyzeWith(text, "ocr");
     });
+
+    /* 견적서를 찾지 못했을 때 안내 카드의 이동 버튼 */
+    var nqPhoto = $("noquote-photo");
+    if (nqPhoto) nqPhoto.addEventListener("click", function () {
+      state.files = [];
+      renderThumbs();
+      setMode("photo");
+      $("input-section").scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(function () { $("drop").focus(); }, 260);
+    });
+    var nqQuick = $("noquote-quick");
+    if (nqQuick) nqQuick.addEventListener("click", function () {
+      setMode("quick");
+      $("btn-quick").click();
+    });
+    var nqText = $("noquote-text");
+    if (nqText) nqText.addEventListener("click", function () {
+      setMode("text");
+      $("input-section").scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(function () { $("text-input").focus(); }, 260);
+    });
   }
 
   /* 리틀리 CTA — sdm-data.js 의 SDM_DATA.cta.url 만 바꾸면 열립니다 */
@@ -345,8 +368,24 @@
       })
       .catch(function (err) {
         $("progress-section").hidden = true;
+        if (err && err.message === "empty") { handleUnreadablePhoto(); return; }
         showError(err);
       });
+  }
+
+  /* 사진에서 글자를 거의 읽지 못했을 때 — 금액을 계산하지 않고 안내 카드로 보낸다 */
+  function handleUnreadablePhoto() {
+    state.findings = {};
+    state.source = "ocr";
+    state.analyzed = true;
+    state.valid = false;
+    state.verdict = E.validate("", ITEMS);
+    $("ocr-text-box").hidden = true;
+    renderNoQuote("사진에서 글자를 거의 읽지 못했습니다. 견적서가 아닌 사진이거나 흐리거나 기울어진 사진일 수 있어요.");
+    setResultVisibility(false);
+    track("sdm_analyze", { mode: "ocr", found: 0, valid: 0 });
+    $("result-section").hidden = false;
+    $("result-section").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   /* 사진 전처리 — 너무 크면 줄이고, 흐린 사진은 대비를 올린다 */
@@ -444,6 +483,30 @@
     state.analyzed = true;
     state.rawText = text || "";
 
+    /* 스드메 견적서가 아닌 글자(무관한 사진·영수증 등)에는 금액을 계산하지 않는다 */
+    state.verdict = E.validate ? E.validate(text || "", ITEMS) : null;
+    state.valid = source === "quick" || !state.verdict || state.verdict.ok;
+
+    if (!state.valid) {
+      renderNoQuote();
+      var ocrBoxInvalid = $("ocr-text-box");
+      if (source === "ocr") {
+        ocrBoxInvalid.hidden = false;
+        $("ocr-text").value = text || "";
+      } else {
+        ocrBoxInvalid.hidden = true;
+      }
+      setResultVisibility(false);
+      track("sdm_analyze", { mode: source, found: Object.keys(result.findings).length, valid: 0 });
+      $("result-section").hidden = false;
+      $("result-section").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    var noQuote = $("noquote-card");
+    if (noQuote) noQuote.hidden = true;
+    setResultVisibility(true);
+
     if (result.base && !state.baseByUser) {
       state.base = result.base;
       var input = $("base-input");
@@ -467,7 +530,43 @@
     $("result-section").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+  /* 결과 영역 전환 — 견적서로 확인되면 숫자 카드, 아니면 안내 카드만 */
+  function setResultVisibility(numeric) {
+    var summary = document.querySelector("#result-section .summary");
+    if (summary) summary.hidden = !numeric;
+    var head = document.querySelector("#result-section .result-head");
+    if (head) head.hidden = !numeric;
+    var groups = $("groups");
+    if (groups) groups.hidden = !numeric;
+    var copyBtn = $("btn-copy");
+    if (copyBtn && copyBtn.parentNode) copyBtn.parentNode.hidden = !numeric;
+  }
+
+  /* 견적서로 볼 수 없을 때 보여 주는 안내 카드 */
+  function renderNoQuote(msg) {
+    var card = $("noquote-card");
+    if (!card) return;
+    card.hidden = false;
+    var detail = $("noquote-detail");
+    if (!detail) return;
+    if (msg) {
+      detail.hidden = false;
+      detail.textContent = msg;
+      return;
+    }
+    var v = state.verdict || {};
+    if (state.source === "text") {
+      detail.hidden = true;
+      detail.textContent = "";
+      return;
+    }
+    detail.hidden = false;
+    detail.textContent = "인식된 글자 " + (v.chars || 0) + "자에서 스드메 항목 " + (v.itemHits || 0) +
+      "개, 금액 " + (v.amounts || 0) + "건만 확인되었습니다. 사진이 흐리거나 기울었으면 다시 찍어 주세요.";
+  }
+
   function renderResult() {
+    if (!state.valid) return;
     if (!state.findings && state.source !== "quick") return;
     var rows = E.rows(ITEMS, state.findings || {}, state.overrides);
     var t = E.totals(rows);
@@ -689,8 +788,13 @@
     state.base = null;
     state.baseByUser = false;
     state.rawText = "";
+    state.valid = true;
+    state.verdict = null;
     expanded = {};
     state.files = [];
+    var noQuote = $("noquote-card");
+    if (noQuote) noQuote.hidden = true;
+    setResultVisibility(true);
     $("base-input").value = "";
     $("text-input").value = "";
     $("result-section").hidden = true;
