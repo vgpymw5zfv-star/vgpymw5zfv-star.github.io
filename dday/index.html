@@ -177,7 +177,7 @@
     <div class="container">
       <section class="page-head">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">D-day · 근무일</span></nav>
-        <h1>D-day와 남은 근무일, 며칠일까?</h1>
+        <h1>D-day · 근무일(공휴일 제외) · 기념일 계산기</h1>
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--src"><span class="page-badge__k">출처</span>공휴일에 관한 규정 · 월력요항</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
         <p class="lead">기준일과 목표일을 넣으면 D-day와 총 일수·주·개월이 바로 나오고, 주말과 법정공휴일(대체공휴일 포함)을 뺀 실제 근무일 수도 함께 계산합니다. 100일·200일·500일, 1주년·3주년 같은 기념일 날짜도 찾아 드립니다.</p>
       </section>
@@ -260,10 +260,7 @@
               <span class="notice__icon" aria-hidden="true">!</span>
               <span>공휴일 데이터는 <b>2026·2027년</b>만 반영되어 있습니다. 이 기간을 벗어난 날짜는 평일로 계산되므로 근무일 수가 실제와 다를 수 있습니다.</span>
             </div>
-                      <div class="grade" data-boost-grade hidden></div>
-            <div data-boost-loss hidden></div>
-            <div data-why></div>
-</div>
+          </div>
         </div>
       </div>
 
@@ -280,28 +277,6 @@
         </div>
         <p class="share-bar__status" role="status" data-share-status></p>
         <p class="share-bar__note">‘D-day·근무일·기념일’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
-      </section>
-
-      <section class="section boost" id="dday-chart" data-boost-section hidden aria-labelledby="dday-chart-title">
-        <div class="section-head">
-          <h2 id="dday-chart-title">남은 날을 어떻게 나눠 볼까</h2>
-          <p>총 일수·주·개월과 주말·공휴일을 뺀 근무일을 함께 봅니다. 마감이 있는 일은 근무일 기준으로 계획해야 실제와 맞습니다.</p>
-        </div>
-        <div class="viz" data-boost-chart></div>
-        <div class="viz" data-boost-chart></div>
-        <h3 class="boost__h3" id="dday-ab-title">A vs B — 목표일 그대로 vs 2주 미루기</h3>
-        <div data-boost-ab></div>
-        <h3 class="boost__h3" id="dday-insight-title">내 조건에서 확인할 것</h3>
-        <div data-boost-insight></div>
-        <div class="chain-links" data-boost-chain-links hidden></div>
-      </section>
-
-      <section class="section" id="dday-example" hidden aria-labelledby="dday-example-title">
-        <div class="section-head">
-          <h2 id="dday-example-title">실전 예시 — 기준일에서 N일 뒤</h2>
-          <p>기준일을 고정하고 목표일만 바꿨을 때 날짜와 근무일이 어떻게 달라지는지 보여 줍니다.</p>
-        </div>
-        <div data-boost-examples></div>
       </section>
 
       <div class="ads-slot" data-slot="top" hidden></div>
@@ -471,28 +446,6 @@
           <p>근무일은 <strong>기준일 다음 날부터 목표일까지</strong>의 날 중 토요일·일요일과 법정공휴일을 뺀 날입니다. 공휴일이 주말과 겹치면 주말로 한 번만 세고, 대체공휴일은 따로 근무일에서 제외합니다. 예를 들어 8월 15일 광복절이 토요일이면 8월 15일은 주말로, 8월 17일 대체공휴일은 공휴일로 빠집니다.</p>
           <p>2026년은 개정으로 <strong>노동절(5월 1일)과 제헌절(7월 17일)</strong>이 새로 공휴일이 되었고, 3·1절·부처님오신날·광복절·개천절이 주말과 겹쳐 대체공휴일이 네 번 생겼습니다. 6월 3일은 제9회 전국동시지방선거일로 공휴일입니다. 2027년은 설날(2월 7일)이 일요일이라 2월 9일이 대체공휴일이고, 노동절·제헌절·한글날·성탄절이 토요일에 걸려 모두 월요일로 대체됩니다.</p>
           <p><strong>계산에 들어가지 않는 것</strong>이 있습니다. 회사가 정한 창립기념일·근로자의 날 대체 휴무, 연차·반차, 재택근무, 교대 근무, 탄력근무제는 반영하지 않습니다. 근태나 급여 계산에 쓸 때는 이 숫자를 참고값으로만 쓰고, 회사 규정과 근로계약을 기준으로 확인하세요.</p>
-        </div>
-      </section>
-
-      <section class="section" id="dday-pitfalls" aria-labelledby="dday-pitfalls-title">
-        <div class="section-head">
-          <h2 id="dday-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
-          <p>같은 숫자를 넣어도 기준을 잘못 잡으면 결과가 달라집니다. 아래 세 가지를 먼저 확인하세요.</p>
-        </div>
-        <div class="prose">
-          <h3>자주 틀리는 계산 세 가지</h3>
-          <p><strong>① 기준일을 1일째로 세는지 착각합니다.</strong> 기준일은 세지 않고 목표일까지 남은 날을 셉니다. 오늘부터 30일 뒤는 D-30입니다.</p>
-          <p><strong>② 주말만 빼고 공휴일을 빼지 않습니다.</strong> 근무일은 주말과 법정공휴일을 함께 뺍니다. 2026년은 노동절·제헌절이 포함됩니다.</p>
-          <p><strong>③ D-day를 총 일수로 착각합니다.</strong> D-day는 남은 일수, 총 일수는 기간 전체입니다. 주·개월 단위도 함께 표시합니다.</p>
-
-          <h3>적용되지 않는 경우</h3>
-          <ul>
-            <li>회사 자체 휴무·연차·재택근무</li>
-            <li>대체공휴일 지정</li>
-            <li>임시공휴일</li>
-            <li>해외 시간대(UTC 기준 계산)</li>
-            <li>2028년 이후 공휴일 미반영</li>
-          </ul>
         </div>
       </section>
 
