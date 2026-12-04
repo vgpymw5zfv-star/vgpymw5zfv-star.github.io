@@ -2438,6 +2438,150 @@
     );
   }
 
+  /* ---------------- 홈 시안 B — 전체 도구 인덱스 검색 ---------------- */
+
+  /*
+   * 홈 인덱스(35종)를 이름·요약·동의어로 즉시 필터한다.
+   * 검색어는 data-search 속성에 미리 소문자로 들어 있어 35개를 훑어도 가볍다.
+   * 분야 그룹은 남은 항목이 없으면 통째로 숨기고, 개수 배지는 결과 수로 바꾼다.
+   */
+  function initHomeIndex() {
+    var root = $("[data-home-index]");
+    if (!root) return;
+    var input = $("[data-home-index-input]", root);
+    var clearBtn = $("[data-home-index-clear]", root);
+    var countEl = $("[data-home-index-count]", root);
+    var empty = $("[data-home-index-empty]", root);
+    var items = $$("[data-home-item]", root);
+    var groups = $$("[data-home-group]", root);
+    var total = items.length;
+    var timer = null;
+
+    function apply() {
+      var q = (input && input.value ? input.value : "").trim().toLowerCase();
+      var words = q ? q.split(/\s+/).filter(Boolean) : [];
+      var shown = 0;
+
+      items.forEach(function (li) {
+        var hay = li.getAttribute("data-search") || "";
+        var ok = true;
+        for (var i = 0; i < words.length; i += 1) {
+          if (hay.indexOf(words[i]) === -1) {
+            ok = false;
+            break;
+          }
+        }
+        li.hidden = !ok;
+        if (ok) shown += 1;
+      });
+
+      groups.forEach(function (g) {
+        var left = g.querySelectorAll("[data-home-item]:not([hidden])").length;
+        g.hidden = left === 0;
+        var badge = g.querySelector("[data-home-group-count]");
+        if (badge) badge.textContent = String(left);
+      });
+
+      if (countEl) countEl.textContent = String(q ? shown : total);
+      if (empty) empty.hidden = !(q && shown === 0);
+      if (clearBtn) clearBtn.hidden = !q;
+      root.classList.toggle("is-filtering", Boolean(q));
+    }
+
+    function schedule() {
+      if (timer) window.clearTimeout(timer);
+      timer = window.setTimeout(apply, 40);
+    }
+
+    if (input) {
+      input.addEventListener("input", schedule);
+      input.addEventListener("search", schedule);
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && input.value) {
+          e.preventDefault();
+          input.value = "";
+          apply();
+        }
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener("click", function () {
+        if (!input) return;
+        input.value = "";
+        apply();
+        input.focus();
+      });
+    }
+
+    /* 검색어가 없으면 처음 상태 그대로 둔다(초기 개수 35). */
+    apply();
+  }
+
+  /* ---------------- 퍼가기 코드 복사 ---------------- */
+
+  /*
+   * 도구 하단 '퍼가기' 블록의 복사 버튼.
+   * 클립보드는 보안 컨텍스트(https)에서만 동작하므로 실패하면 textarea 선택 + execCommand로
+   * 대체하고, 버튼 라벨을 잠깐 '복사됨'으로 바꿔 결과를 알린다.
+   */
+  function initCopyTargets() {
+    var buttons = $$("[data-copy-target], [data-copy-text]");
+    if (!buttons.length) return;
+
+    function fallbackCopy(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "readonly");
+      ta.style.cssText = "position:fixed;top:-1000px;left:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function flash(btn) {
+      var done = btn.getAttribute("data-copy-done") || "복사됨";
+      var original = btn.getAttribute("data-copy-original") || btn.textContent;
+      btn.setAttribute("data-copy-original", original);
+      btn.textContent = done;
+      btn.classList.add("is-copied");
+      window.setTimeout(function () {
+        btn.textContent = original;
+        btn.classList.remove("is-copied");
+      }, 1800);
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var text = btn.getAttribute("data-copy-text") || "";
+        if (!text) {
+          var sel = btn.getAttribute("data-copy-target");
+          var field = sel ? document.querySelector(sel) : null;
+          if (field) {
+            text = field.value;
+            if (!text) return;
+            field.select();
+          }
+        }
+        if (!text) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { flash(btn); }, function () {
+            if (fallbackCopy(text)) flash(btn);
+          });
+        } else if (fallbackCopy(text)) {
+          flash(btn);
+        }
+      });
+    });
+  }
+
   /* ---------------- 시작 ---------------- */
 
   function init() {
@@ -2455,6 +2599,8 @@
     renderBanner();
     bindResultActions();
     initFilters();
+    initHomeIndex();
+    initCopyTargets();
     initSegmentThumbs();
     watchResultMeters();
     initFaqMotion();
