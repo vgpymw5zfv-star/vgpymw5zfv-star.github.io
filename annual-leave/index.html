@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>연차 일수 계산기 2026 · 미사용 연차수당·통상임금 | 도토리 툴즈</title>
+<title>2026 연차 15일 — 미사용 연차수당·소멸일 계산 (퇴사 정산) | 도토리 툴즈</title>
 <meta name="description" content="입사일과 기준일로 2026년 근로기준법 기준 연차 일수(1년 미만 최대 11일·1년 15일·2년마다 1일 가산 최대 25일)와 사용기한을 계산하고, 월 통상임금으로 1일 통상임금과 미사용 연차수당을 구합니다.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#F9FAFB">
@@ -20,14 +20,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="도토리 툴즈">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="연차 며칠인지, 남은 연차수당은 얼마인지">
+<meta property="og:title" content="남은 연차 8일, 수당은 얼마?">
 <meta property="og:description" content="입사일과 기준일로 2026년 근로기준법 기준 연차 일수(1년 미만 최대 11일·1년 15일·2년마다 1일 가산 최대 25일)와 사용기한을 계산하고, 월 통상임금으로 1일 통상임금과 미사용 연차수당을 구합니다.">
 <meta property="og:url" content="https://vgpymw5zfv-star.github.io/annual-leave/">
 <meta property="og:image" content="https://vgpymw5zfv-star.github.io/assets/og/annual-leave.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="연차 며칠인지, 남은 연차수당은 얼마인지">
+<meta name="twitter:title" content="남은 연차 8일, 수당은 얼마?">
 <meta name="twitter:description" content="입사일과 기준일로 2026년 근로기준법 기준 연차 일수(1년 미만 최대 11일·1년 15일·2년마다 1일 가산 최대 25일)와 사용기한을 계산하고, 월 통상임금으로 1일 통상임금과 미사용 연차수당을 구합니다.">
 <meta name="twitter:image" content="https://vgpymw5zfv-star.github.io/assets/og/annual-leave.png">
 <link rel="icon" href="../favicon.ico" sizes="any">
@@ -185,13 +185,16 @@
     <div class="container">
       <section class="page-head">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">연차 일수·수당</span></nav>
-        <h1>연차 일수 · 미사용 연차수당 계산기</h1>
+        <h1>남은 연차는 며칠이고, 수당은 얼마일까?</h1>
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--src"><span class="page-badge__k">출처</span>근로기준법 §60 · 시행령 §6</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
         <p class="lead">입사일과 기준일을 넣으면 2026년 근로기준법 기준으로 <b>이번 연차 연도에 며칠이 생기는지</b>와 사용기한이 바로 나옵니다. 월 통상임금과 사용한 연차 일수를 넣으면 남은 연차와 <b>미사용 연차수당</b>까지 계산하고, 카톡·메모에 붙여 넣을 요약도 만들 수 있습니다.</p>
       </section>
 
+      <nav class="page-toc" aria-label="이 페이지 목차"><span class="page-toc__label">목차</span><a href="#al-chart-title">근속이 길어지면 연차가 늘어나는 속도</a><a href="#al-example-title">실전 예시 — 월급별 미사용 연차수당</a><a href="#al-table-title">근속 연수별 연차 일수 (2026년 기준)</a><a href="#al-pay-title">월 통상임금별 연차수당</a></nav>
+
       <div class="calc-layout">
         <div class="calc-col">
+          <div class="presets" role="group" aria-label="자주 쓰는 값 빠른 설정"><span class="presets__label">빠른 설정</span><button type="button" class="preset" data-preset="[[&quot;al-hire&quot;,&quot;2025-12-01&quot;],[&quot;al-base&quot;,&quot;2026-12-31&quot;]]">1년차</button><button type="button" class="preset" data-preset="[[&quot;al-hire&quot;,&quot;2023-12-01&quot;],[&quot;al-base&quot;,&quot;2026-12-31&quot;]]">3년차</button><button type="button" class="preset" data-preset="[[&quot;al-hire&quot;,&quot;2021-12-01&quot;],[&quot;al-base&quot;,&quot;2026-12-31&quot;]]">5년차</button><button type="button" class="preset" data-preset="[[&quot;al-base&quot;,&quot;2026-12-31&quot;],[&quot;al-used&quot;,&quot;8&quot;]]">퇴사 정산</button><button type="button" class="preset" data-preset="[[&quot;al-hire&quot;,&quot;2026-06-01&quot;],[&quot;al-base&quot;,&quot;2026-12-31&quot;],[&quot;al-used&quot;,&quot;0&quot;]]">1년 미만</button></div>
           <div class="field-group">
             <div class="field-group__title">
               <h2><span class="step-no">1</span>입사일과 기준일</h2>
@@ -313,7 +316,20 @@
 
             <p class="result-note" id="al-hint">통상임금은 기본급과 매달 고정으로 지급되는 수당을 합한 금액입니다. 성과급·연장근로수당은 포함하지 않습니다.</p>
             <p class="result-note">1일 통상임금 = 월 통상임금 ÷ 월 소정근로시간 × 8시간(고용노동부 1350 상담 기준). 남은 연차가 0일이면 수당도 0원입니다.</p>
+            <div class="grade" data-boost-grade hidden></div>
+            <div data-boost-loss hidden></div>
+            <div data-why></div>
           </div>
+          <aside class="ts-cta" aria-label="티스토리 도토리사원의 재테크 연구소 관련 글">
+            <a class="ts-cta__link" href="https://news67.tistory.com/34" target="_blank" rel="noopener">
+              <span class="ts-cta__body">
+                <span class="ts-cta__blog">관련 글 · 도토리사원의 재테크 연구소</span>
+                <span class="ts-cta__lead">12월 31일 연차 소멸·미사용 수당</span>
+                <span class="ts-cta__title">12월 31일 연차 소멸, 하루 114,833원씩 사라집니다</span>
+              </span>
+              <span class="ts-cta__go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h13"/><path d="M11.5 5l5 5-5 5"/></svg></span>
+            </a>
+          </aside>
         </div>
       </div>
 
@@ -330,6 +346,27 @@
         </div>
         <p class="share-bar__status" role="status" data-share-status></p>
         <p class="share-bar__note">‘연차 일수·연차수당’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
+      </section>
+
+      <section class="section boost" id="al-chart" data-boost-section aria-labelledby="al-chart-title">
+        <div class="section-head">
+          <h2 id="al-chart-title">근속이 길어지면 연차가 늘어나는 속도</h2>
+          <p>1년 15일에서 시작해 2년마다 1일씩 늘고 25일에서 멈춥니다. 남은 연차를 쓰지 않으면 그만큼이 수당으로 정산됩니다.</p>
+        </div>
+        <div class="viz" data-boost-chart></div>
+        <div class="viz" data-boost-chart></div>
+        <h3 class="boost__h3" id="al-ab-title">A vs B — 5일 사용과 10일 사용</h3>
+        <div data-boost-ab></div>
+        <h3 class="boost__h3" id="al-insight-title">내 조건에서 확인할 것</h3>
+        <div data-boost-insight></div>
+        <div data-boost-chain-links hidden></div>
+      </section>
+
+      <section class="section" id="al-example" aria-labelledby="al-example-title">
+        <div class="section-head">
+          <h2 id="al-example-title">실전 예시 — 월급별 미사용 연차수당</h2>
+        </div>
+        <div data-boost-examples></div>
       </section>
 
       <div class="ads-slot" data-slot="top" hidden></div>
@@ -646,6 +683,8 @@
   <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/annual-leave.js"></script>
   <script src="../assets/js/page-annual-leave.js"></script>
+  <script src="../assets/js/dotori-viz.js"></script>
+  <script src="../assets/js/dotori-boost.js"></script>
   <script src="../assets/js/insight-data.js"></script>
   <script src="../assets/js/result-insight.js"></script>
   <script src="../assets/js/dotori-share.js"></script>

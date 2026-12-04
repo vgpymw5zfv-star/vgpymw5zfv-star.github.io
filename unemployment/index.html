@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>2026 실업급여 계산기 · 구직급여 상한 68,100원·하한 66,048원 | 도토리 툴즈</title>
+<title>실업급여 1일 66,048~68,100원 — 3년 가입 총액 (2026) | 도토리 툴즈</title>
 <meta name="description" content="퇴직 전 3개월 월급·나이·고용보험 가입기간으로 2026년 실업급여(구직급여) 1일 수급액, 소정급여일수, 총 수령액, 조기재취업수당을 계산합니다. 1일 상한 68,100원·하한 66,048원(8시간) 적용.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#F9FAFB">
@@ -20,14 +20,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="도토리 툴즈">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="2026 실업급여(구직급여) 계산">
+<meta property="og:title" content="실업급여 하루 얼마, 총 얼마 받을까?">
 <meta property="og:description" content="퇴직 전 3개월 월급·나이·고용보험 가입기간으로 2026년 실업급여(구직급여) 1일 수급액, 소정급여일수, 총 수령액, 조기재취업수당을 계산합니다. 1일 상한 68,100원·하한 66,048원(8시간) 적용.">
 <meta property="og:url" content="https://vgpymw5zfv-star.github.io/unemployment/">
 <meta property="og:image" content="https://vgpymw5zfv-star.github.io/assets/og/unemployment.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="2026 실업급여(구직급여) 계산">
+<meta name="twitter:title" content="실업급여 하루 얼마, 총 얼마 받을까?">
 <meta name="twitter:description" content="퇴직 전 3개월 월급·나이·고용보험 가입기간으로 2026년 실업급여(구직급여) 1일 수급액, 소정급여일수, 총 수령액, 조기재취업수당을 계산합니다. 1일 상한 68,100원·하한 66,048원(8시간) 적용.">
 <meta name="twitter:image" content="https://vgpymw5zfv-star.github.io/assets/og/unemployment.png">
 <link rel="icon" href="../favicon.ico" sizes="any">
@@ -185,13 +185,16 @@
     <div class="container">
       <section class="page-head">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">실업급여</span></nav>
-        <h1>2026 실업급여(구직급여) 계산기</h1>
+        <h1>퇴사 후 실업급여는 하루 얼마, 총 얼마일까?</h1>
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--src"><span class="page-badge__k">출처</span>고용보험법 §45~§50 · 시행령 별표1</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
         <p class="lead">퇴직 전 3개월 월급·나이·고용보험 가입기간만 넣으면 2026년 상한액 68,100원, 하한액 66,048원을 적용한 1일 수급액과 총 수령액이 바로 나옵니다.</p>
       </section>
 
+      <nav class="page-toc" aria-label="이 페이지 목차"><span class="page-toc__label">목차</span><a href="#un-chart-title">월급이 달라도 받는 금액이 거의 같다</a><a href="#un-example-title">실전 예시 — 가입기간별 총 수령액</a></nav>
+
       <div class="calc-layout">
         <div class="calc-col">
+          <div class="presets" role="group" aria-label="자주 쓰는 값 빠른 설정"><span class="presets__label">빠른 설정</span><button type="button" class="preset" data-preset="[[&quot;un-insured&quot;,&quot;lt1&quot;]]">1년 미만</button><button type="button" class="preset" data-preset="[[&quot;un-insured&quot;,&quot;1to3&quot;],[&quot;un-age&quot;,&quot;under50&quot;]]">3년·30대</button><button type="button" class="preset" data-preset="[[&quot;un-insured&quot;,&quot;gte10&quot;],[&quot;un-age&quot;,&quot;over50&quot;]]">10년·50대</button><button type="button" class="preset" data-preset="[[&quot;un-monthly-pay&quot;,&quot;400&quot;]]">월급 400만</button><button type="button" class="preset" data-preset="[[&quot;un-hours&quot;,&quot;4&quot;]]">반일제 4시간</button></div>
           <div class="field-group">
             <div class="field-group__title">
               <h2><span class="step-no">1</span>근로 조건</h2>
@@ -216,7 +219,7 @@
                 <span>퇴직 당시 나이</span>
                 <small>만 나이 기준</small>
               </div>
-              <div class="segment" data-segment="un-age" role="group" aria-label="퇴직 당시 나이">
+              <div class="segment" id="un-age" data-segment="un-age" role="group" aria-label="퇴직 당시 나이">
                 <button type="button" data-value="under50" aria-pressed="true">만 50세 미만</button>
                 <button type="button" data-value="over50" aria-pressed="false">만 50세 이상·장애인</button>
               </div>
@@ -308,7 +311,9 @@
               </dl>
             </details>
             <p class="result-note">구직급여는 소득세·4대보험료가 붙지 않는 비과세 소득입니다. 실업인정일에 출석해야 지급됩니다.</p>
-            <div id="un-why" data-why-block></div>
+            <div class="grade" data-boost-grade hidden></div>
+            <div data-boost-loss hidden></div>
+            <div data-why></div>
           </div>
           <aside class="ts-cta" aria-label="티스토리 도토리사원의 재테크 연구소 관련 글">
             <a class="ts-cta__link" href="https://news67.tistory.com/16" target="_blank" rel="noopener">
@@ -356,6 +361,27 @@
         </div>
         <p class="share-bar__status" role="status" data-share-status></p>
         <p class="share-bar__note">‘2026 실업급여’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
+      </section>
+
+      <section class="section boost" id="un-chart" data-boost-section aria-labelledby="un-chart-title">
+        <div class="section-head">
+          <h2 id="un-chart-title">월급이 달라도 받는 금액이 거의 같다</h2>
+          <p>2026년에는 하한액과 상한액 차이가 하루 2,052원입니다. 월급보다 나이와 가입기간이 총액을 바꿉니다.</p>
+        </div>
+        <div class="viz" data-boost-chart></div>
+        <div class="viz" data-boost-chart></div>
+        <h3 class="boost__h3" id="un-ab-title">A vs B — 50세 전후</h3>
+        <div data-boost-ab></div>
+        <h3 class="boost__h3" id="un-insight-title">내 조건에서 확인할 것</h3>
+        <div data-boost-insight></div>
+        <div data-boost-chain-links hidden></div>
+      </section>
+
+      <section class="section" id="un-example" aria-labelledby="un-example-title">
+        <div class="section-head">
+          <h2 id="un-example-title">실전 예시 — 가입기간별 총 수령액</h2>
+        </div>
+        <div data-boost-examples></div>
       </section>
 
       <div class="ads-slot" data-slot="top" hidden></div>
@@ -592,6 +618,8 @@
   <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/unemployment.js"></script>
   <script src="../assets/js/page-unemployment.js"></script>
+  <script src="../assets/js/dotori-viz.js"></script>
+  <script src="../assets/js/dotori-boost.js"></script>
   <script src="../assets/js/insight-data.js"></script>
   <script src="../assets/js/result-insight.js"></script>
   <script src="../assets/js/dotori-share.js"></script>

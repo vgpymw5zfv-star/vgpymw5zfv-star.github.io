@@ -233,7 +233,14 @@
     [el.salary, el.hourly].forEach(function (input) {
       if (!input) return;
       input.addEventListener("change", function () {
-        var raw = String(input.value || "").replace(/[^0-9]/g, "");
+        var typed = String(input.value || "");
+        /* 음수는 0으로 바꾸지 않고 비운다 — 음수를 양수로 바꾸면 가짜 결과가 나온다 */
+        if (/^\s*-/.test(typed)) {
+          input.value = "";
+          paint();
+          return;
+        }
+        var raw = typed.replace(/[^0-9]/g, "");
         if (raw === "") {
           paint();
           return;

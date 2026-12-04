@@ -311,20 +311,30 @@
     // x 눈금
     var ticks = spec.xTicks || [];
     ticks.forEach(function (t) {
-      out += '<text x="' + px(t.index).toFixed(1) + '" y="' + (padT + plotH + 16) + '" font-size="10" ' +
-        'fill="#8b95a1" text-anchor="middle">' + esc(t.label) + "</text>";
+      var idx = typeof t.index === "number" ? t.index : 0;
+      var anchor = idx === 0 ? "start" : idx === n - 1 ? "end" : "middle";
+      out += '<text x="' + px(idx).toFixed(1) + '" y="' + (padT + plotH + 16) + '" font-size="10" ' +
+        'fill="#8b95a1" text-anchor="' + anchor + '">' + esc(t.label) + "</text>";
     });
-    // 점 위 값 (첫·마지막·마커)
+    // 점 위 값 (첫·마지막·마커) — 가까운 점끼리 겹치지 않게 고른다
     if (spec.labels !== false) {
+      var show = {};
+      if (n > 0) show[n - 1] = true;
+      var mi = spec.marker && typeof spec.marker.index === "number" ? spec.marker.index : -1;
+      if (mi >= 0 && mi < n) show[mi] = true;
+      if (n > 2) show[0] = true;
+      /* 서로 2칸 이내면 겹치므로 마커·마지막을 남기고 첫점 라벨을 뺀다 */
+      if (mi >= 0 && mi <= 1) delete show[0];
+      if (mi >= 0 && mi >= n - 2 && mi !== n - 1) delete show[mi];
       series.forEach(function (s) {
-        var idxs = [n - 1];
-        if (spec.marker && typeof spec.marker.index === "number") idxs.push(spec.marker.index);
-        idxs.forEach(function (i) {
-          if (i < 0 || i >= n) return;
+        Object.keys(show).forEach(function (k) {
+          var i = Number(k);
+          if (i < 0) return;
           var p = s.points[i];
           if (!p) return;
+          var anchor = i === 0 ? "start" : i === n - 1 ? "end" : "middle";
           out += '<text x="' + px(i).toFixed(1) + '" y="' + (py(p.y) - 8).toFixed(1) + '" font-size="10.5" ' +
-            'font-weight="700" fill="' + (TONE[s.tone] || TONE.blue) + '" text-anchor="middle">' +
+            'font-weight="700" fill="' + (TONE[s.tone] || TONE.blue) + '" text-anchor="' + anchor + '">' +
             esc(spec.yFormat ? spec.yFormat(p.y) : wonShort(p.y)) + "</text>";
         });
       });

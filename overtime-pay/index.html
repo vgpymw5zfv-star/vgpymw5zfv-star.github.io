@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>연장·야간·휴일 가산수당 계산기 2026 · 1.5배·2배 (야근수당) | 도토리 툴즈</title>
+<title>야근수당 1.5배 계산 — 연장·야간 겹치면 2배 (2026) | 도토리 툴즈</title>
 <meta name="description" content="월 통상임금(또는 시급)과 연장·야간·휴일 근로시간으로 2026년 근로기준법 §56 가산수당을 계산합니다. 연장 1.5배, 야간 0.5배 추가, 휴일 8시간 이내 1.5배·초과 2배, 연장 겸 야간 2배. 월 소정근로시간 209시간 환산과 5인 미만 사업장 비교까지.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#F9FAFB">
@@ -20,14 +20,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="도토리 툴즈">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="야근수당 1.5배, 휴일 8시간 넘으면 2배 — 이번 달 얼마?">
+<meta property="og:title" content="야근 20시간이면 얼마? 연장·야간·휴일 가산">
 <meta property="og:description" content="월 통상임금(또는 시급)과 연장·야간·휴일 근로시간으로 2026년 근로기준법 §56 가산수당을 계산합니다. 연장 1.5배, 야간 0.5배 추가, 휴일 8시간 이내 1.5배·초과 2배, 연장 겸 야간 2배. 월 소정근로시간 209시간 환산과 5인 미만 사업장 비교까지.">
 <meta property="og:url" content="https://vgpymw5zfv-star.github.io/overtime-pay/">
 <meta property="og:image" content="https://vgpymw5zfv-star.github.io/assets/og/overtime-pay.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="야근수당 1.5배, 휴일 8시간 넘으면 2배 — 이번 달 얼마?">
+<meta name="twitter:title" content="야근 20시간이면 얼마? 연장·야간·휴일 가산">
 <meta name="twitter:description" content="월 통상임금(또는 시급)과 연장·야간·휴일 근로시간으로 2026년 근로기준법 §56 가산수당을 계산합니다. 연장 1.5배, 야간 0.5배 추가, 휴일 8시간 이내 1.5배·초과 2배, 연장 겸 야간 2배. 월 소정근로시간 209시간 환산과 5인 미만 사업장 비교까지.">
 <meta name="twitter:image" content="https://vgpymw5zfv-star.github.io/assets/og/overtime-pay.png">
 <link rel="icon" href="../favicon.ico" sizes="any">
@@ -185,13 +185,16 @@
     <div class="container">
       <section class="page-head">
         <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">야근·휴일수당</span></nav>
-        <h1>연장·야간·휴일 가산수당 계산기 · 2026 (1.5배·2배)</h1>
+        <h1>연장·야간·휴일이 겹치면 가산수당은 몇 배일까?</h1>
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--src"><span class="page-badge__k">출처</span>근로기준법 §56 · 시행령 §6</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
         <p class="lead">월 통상임금(또는 시급)과 이번 달 <b>연장·야간·휴일 근로시간</b>을 넣으면 근로기준법 §56의 가산율(연장 50%·야간 50%·휴일 8시간 초과 100%)을 적용한 <b>추가 지급액</b>이 바로 나옵니다. 야근수당이 1.5배인지 2배인지 헷갈릴 때, 급여명세서와 대조할 때 쓰세요.</p>
       </section>
 
+      <nav class="page-toc" aria-label="이 페이지 목차"><span class="page-toc__label">목차</span><a href="#ot-chart-title">어느 시간이 단가가 높은지</a><a href="#ot-example-title">실전 예시 — 근무 조합별 세전 총액</a><a href="#ot-rate-title">근로 유형별 1시간 단가</a><a href="#ot-ex-title">자주 나오는 조합 금액</a><a href="#ot-tip-title">금액이 안 맞을 때 확인할 것</a></nav>
+
       <div class="calc-layout">
         <div class="calc-col">
+          <div class="presets" role="group" aria-label="자주 쓰는 값 빠른 설정"><span class="presets__label">빠른 설정</span><button type="button" class="preset" data-preset="[[&quot;ot-ext&quot;,&quot;12&quot;],[&quot;ot-night-ext&quot;,&quot;4&quot;]]">IT 야근 주 3회</button><button type="button" class="preset" data-preset="[[&quot;ot-night-reg&quot;,&quot;40&quot;]]">제조 2교대 야간</button><button type="button" class="preset" data-preset="[[&quot;ot-hol&quot;,&quot;8&quot;]]">주말 근무 8시간</button><button type="button" class="preset" data-preset="[[&quot;ot-ext&quot;,&quot;20&quot;],[&quot;ot-night-ext&quot;,&quot;0&quot;]]">야근 20시간</button><button type="button" class="preset" data-preset="[[&quot;ot-size&quot;,&quot;small&quot;]]">5인 미만</button></div>
           <div class="field-group">
             <div class="field-group__title">
               <h2><span class="step-no">1</span>급여 기준</h2>
@@ -345,6 +348,9 @@
             </dl>
 
             <p class="result-note" id="ot-note">월급제는 월 통상임금 ÷ 209시간으로 통상시급을 구하고, 연장·휴일은 1.5배(8시간 초과 2배), 야간은 0.5배를 더합니다.</p>
+            <div class="grade" data-boost-grade hidden></div>
+            <div data-boost-loss hidden></div>
+            <div data-why></div>
           </div>
           <aside class="ts-cta" aria-label="티스토리 도토리사원의 재테크 연구소 관련 글">
             <a class="ts-cta__link" href="https://news67.tistory.com/34" target="_blank" rel="noopener">
@@ -387,6 +393,27 @@
         </div>
         <p class="share-bar__status" role="status" data-share-status></p>
         <p class="share-bar__note">‘연장·야간·휴일 가산수당’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
+      </section>
+
+      <section class="section boost" id="ot-chart" data-boost-section aria-labelledby="ot-chart-title">
+        <div class="section-head">
+          <h2 id="ot-chart-title">어느 시간이 단가가 높은지</h2>
+          <p>같은 1시간이라도 연장인지, 야간인지, 휴일인지에 따라 단가가 달라집니다. 이번 달 추가 지급액을 구성별로 나눠 봤습니다.</p>
+        </div>
+        <div class="viz" data-boost-chart></div>
+        <div class="viz" data-boost-chart></div>
+        <h3 class="boost__h3" id="ot-ab-title">A vs B — 야근 10시간과 20시간</h3>
+        <div data-boost-ab></div>
+        <h3 class="boost__h3" id="ot-insight-title">내 조건에서 확인할 것</h3>
+        <div data-boost-insight></div>
+        <div data-boost-chain-links hidden></div>
+      </section>
+
+      <section class="section" id="ot-example" aria-labelledby="ot-example-title">
+        <div class="section-head">
+          <h2 id="ot-example-title">실전 예시 — 근무 조합별 세전 총액</h2>
+        </div>
+        <div data-boost-examples></div>
       </section>
 
       <div class="ads-slot" data-slot="top" hidden></div>
@@ -455,6 +482,18 @@
           <p><strong>4. 포괄임금제라면.</strong> 계약서에 ‘연장수당 포함’으로 정했더라도, 실제 연장시간이 계약에 반영된 시간보다 많으면 차액을 청구할 수 있습니다. 근무일지·출퇴근 기록을 남겨 두세요.</p>
           <p><strong>5. 청구 기한은 3년입니다.</strong> 임금채권 소멸시효는 3년(근로기준법 §49)이라, 지난 3년치까지 정산을 요구할 수 있습니다. 회사가 계산을 거부하면 고용노동부 진정(1350)으로 확인하세요.</p>
         </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>공식 출처</h2>
+        </div>
+        <ul class="source-list">
+          <li><a href="https://www.law.go.kr/법령/근로기준법" target="_blank" rel="noopener">근로기준법 제56조 — 연장·야간·휴일 근로의 가산임금</a> <span>법제처 국가법령정보센터</span></li>
+          <li><a href="https://www.law.go.kr/법령/근로기준법시행령" target="_blank" rel="noopener">근로기준법 시행령 제6조 — 통상임금의 범위</a> <span>법제처 국가법령정보센터</span></li>
+          <li><a href="https://www.moel.go.kr" target="_blank" rel="noopener">고용노동부 — 가산수당·연장근로 한도 안내</a> <span>moel.go.kr</span></li>
+          <li><a href="https://www.moel.go.kr" target="_blank" rel="noopener">고용노동부 고객상담센터 1350 — 임금 체불 진정</a> <span>moel.go.kr</span></li>
+        </ul>
       </section>
 
       <section class="section">
@@ -606,6 +645,8 @@
   <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/overtime-pay.js"></script>
   <script src="../assets/js/page-overtime-pay.js"></script>
+  <script src="../assets/js/dotori-viz.js"></script>
+  <script src="../assets/js/dotori-boost.js"></script>
   <script src="../assets/js/insight-data.js"></script>
   <script src="../assets/js/result-insight.js"></script>
   <script src="../assets/js/dotori-share.js"></script>

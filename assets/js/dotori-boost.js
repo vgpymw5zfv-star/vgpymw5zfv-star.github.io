@@ -1253,6 +1253,1111 @@
     }
   };
 
+  /* ================================================================
+     배치 2 — 직장·급여 6종
+     salary · min-wage · overtime-pay · severance · annual-leave · unemployment
+     ================================================================ */
+
+  /* 계산 결과를 다음 렌더(연쇄 링크)에서도 쓸 수 있게 남긴다 */
+  var LAST = {};
+
+  /* ========== 1) 연봉 실수령액 (역산 포함) ========== */
+  TOOLS["salary"] = {
+    run: function () {
+      var D = root.DotoriSalary;
+      if (!D) return null;
+      var flow = seg("salary-flow") || "net";
+      var mode = seg("salary-mode") || "annual";
+      var severance = seg("salary-severance") || "separate";
+      var amount = num("salary-amount");
+      if (amount === null || amount <= 0) return null;
+
+      var nontax = num("salary-nontax");
+      if (nontax === null || nontax < 0) nontax = 0;
+      var depNode = el("salary-dependents");
+      var chNode = el("salary-children");
+      var dependents = depNode ? Number(depNode.value) : 1;
+      var children = chNode ? Number(chNode.value) : 0;
+      var withholding = Number(seg("salary-withhold") || 100);
+      var sme = checked("salary-sme");
+
+      var base = {
+        severance: severance,
+        nonTaxableWon: nontax,
+        dependents: dependents,
+        children: children,
+        withholding: withholding,
+        sme: sme
+      };
+
+      function calcAt(annualMan) {
+        var b = {};
+        for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) b[k] = base[k];
+        b.mode = "annual";
+        b.annualMan = annualMan;
+        return D.compute(b);
+      }
+      function netOf(x) {
+        return x.smeApplied ? x.smeNet : x.net;
+      }
+
+      var r;
+      var target = null;
+      var foundMan = null;
+      var hitDiff = 0;
+
+      if (flow === "reverse") {
+        target = amount; /* 원 */
+        var lo = 1;
+        var hi = 1000000;
+        while (lo < hi) {
+          var mid = Math.floor((lo + hi) / 2);
+          if (netOf(calcAt(mid)) < target) lo = mid + 1;
+          else hi = mid;
+        }
+        foundMan = lo;
+        r = calcAt(foundMan);
+        hitDiff = netOf(r) - target;
+      } else {
+        var input = {};
+        for (var k2 in base) if (Object.prototype.hasOwnProperty.call(base, k2)) input[k2] = base[k2];
+        input.mode = mode;
+        if (mode === "monthly") input.monthlyMan = amount;
+        else input.annualMan = amount;
+        r = D.compute(input);
+        foundMan = Math.round(r.annualGross / 10000);
+      }
+
+      var smeOn = r.smeApplied;
+      var heroNet = smeOn ? r.smeNet : r.net;
+      var heroTax = smeOn ? r.smeIncomeTax : r.incomeTax;
+      var heroLocal = smeOn ? r.smeLocalTax : r.localTax;
+      var heroDeduction = smeOn ? r.smeTotalDeduction : r.deduction;
+      var rate = r.grossMonthly > 0 ? (heroDeduction / r.grossMonthly) * 100 : 0;
+      var insRate = r.grossMonthly > 0 ? (r.insuranceTotal / r.grossMonthly) * 100 : 0;
+      var taxRate = Math.max(0, rate - insRate);
+      var reverse = flow === "reverse";
+
+      LAST.salary = {
+        annualMan: reverse ? foundMan : mode === "monthly" ? r.grossMonthly * 12 / 10000 : amount,
+        monthlyMan: r.grossMonthly / 10000,
+        net: heroNet
+      };
+
+      /* ---- 산출 근거 ---- */
+      var why = [];
+      if (reverse) {
+        why.push({ label: "목표 월 실수령액", expr: "입력값", value: won(target) });
+        why.push({
+          label: "연봉 역산",
+          expr: "같은 4대보험·간이세액표로 1만원 단위 탐색 → 실수령이 목표에 가장 가까운 연봉",
+          value: comma(foundMan) + "만원"
+        });
+        why.push({
+          label: "목표와의 차이",
+          expr: "계산 실수령 " + won(heroNet) + " − 목표 " + won(target),
+          value: (hitDiff >= 0 ? "+" : "−") + won(Math.abs(hitDiff))
+        });
+      }
+      why.push({ label: "세전 월급", expr: "연봉 " + comma(Math.round(r.annualGross / 10000)) + "만원 ÷ " + r.divisor, value: won(r.grossMonthly) });
+      why.push({
+        label: "과세 월급여",
+        expr: "세전 월급 " + won(r.grossMonthly) + " − 비과세 " + won(r.nonTaxableUsed),
+        value: won(r.taxableMonthly)
+      });
+      why.push({
+        label: "4대보험 (근로자)",
+        expr: "국민연금 " + won(r.pension) + " + 건강 " + won(r.health) + " + 장기요양 " + won(r.ltc) + " + 고용 " + won(r.employment),
+        value: won(r.insuranceTotal)
+      });
+      why.push({
+        label: "소득세 (간이세액표)",
+        expr: "부양가족 " + r.dependents + "명 · 자녀 " + r.children + "명 · 원천징수 " + r.withholding + "%",
+        value: won(heroTax)
+      });
+      why.push({ label: "지방소득세", expr: "소득세 × 10%", value: won(heroLocal) });
+      why.push({ label: "공제 합계", expr: "4대보험 + 소득세 + 지방소득세", value: won(heroDeduction) });
+      why.push({ label: "월 실수령액", expr: "세전 월급 − 공제 합계", value: won(heroNet) });
+
+      /* ---- 등급 배지 (공제율) ---- */
+      var grade = {
+        grade: pct1(rate) + "%",
+        tone: rate >= 22 ? "warn" : "info",
+        label: reverse ? "목표 연봉의 공제율" : "월급에서 빠지는 비율",
+        note: "4대보험 " + pct1(insRate) + "% · 소득세·지방세 " + pct1(taxRate) + "%"
+      };
+
+      /* ---- 비과세 미적용 차이 ---- */
+      var loss = "";
+      if (nontax > 0) {
+        var noNontax = calcAt(reverse ? foundMan : Math.round(r.annualGross / 10000));
+        var noNontaxNet = netOf(noNontax);
+        var gap = heroNet - noNontaxNet;
+        if (gap > 0) {
+          loss =
+            "비과세 " + won(r.nonTaxableUsed) + "을 적용하지 않으면 월 <b>" + won(gap) +
+            "</b> 만큼 더 공제됩니다.";
+        }
+      }
+
+      /* ---- 차트 2종 ---- */
+      var chartStack = {
+        type: "stack",
+        caption: "월 세전급여 구성",
+        note: "세전 월급 " + won(r.grossMonthly) + "을 실수령·4대보험·세금으로 나눈 값입니다.",
+        segments: [
+          { label: "실수령", value: heroNet, tone: "blue", text: won(heroNet) },
+          { label: "4대보험", value: r.insuranceTotal, tone: "amber", text: won(r.insuranceTotal) },
+          { label: "소득세·지방세", value: heroTax + heroLocal, tone: "red", text: won(heroTax + heroLocal) }
+        ]
+      };
+
+      var ticks = [3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000];
+      var points = ticks.map(function (t) {
+        return { y: netOf(calcAt(t)) };
+      });
+      var markerIdx = 0;
+      var best = Infinity;
+      ticks.forEach(function (t, i) {
+        var d = Math.abs(t - LAST.salary.annualMan);
+        if (d < best) { best = d; markerIdx = i; }
+      });
+      var chartLine = {
+        type: "line",
+        caption: "연봉별 월 실수령액",
+        note: "지금 입력한 비과세·부양가족·자녀·원천징수 조건을 그대로 두고 연봉만 바꾼 값입니다.",
+        series: [{ name: "월 실수령", points: points, tone: "blue" }],
+        marker: { index: markerIdx },
+        xTicks: ticks.map(function (t, i) { return { index: i, label: comma(t / 100) + "천" }; }),
+        yFormat: function (v) { return V.wonShort(v); }
+      };
+
+      /* ---- A/B ---- */
+      var curNet = heroNet;
+      var upR = calcAt(Math.round(LAST.salary.annualMan) + 300);
+      var nontaxUp = (function () {
+        var b = {};
+        for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) b[k] = base[k];
+        b.mode = "annual";
+        b.annualMan = Math.round(LAST.salary.annualMan);
+        b.nonTaxableWon = Math.min(nontax + 200000, 400000);
+        return D.compute(b);
+      })();
+      var upNet = netOf(upR);
+      var nontaxNet = netOf(nontaxUp);
+      var ab = {
+        caption: "연봉 300만원 인상과 비과세 20만원 인상 비교",
+        heads: ["A · 연봉 +300만", "B · 비과세 +20만"],
+        rows: [
+          { label: "세전 월급", a: won(upR.grossMonthly), b: won(nontaxUp.grossMonthly) },
+          { label: "공제 합계", a: won(upR.smeApplied ? upR.smeTotalDeduction : upR.deduction), b: won(nontaxUp.smeApplied ? nontaxUp.smeTotalDeduction : nontaxUp.deduction) },
+          {
+            label: "월 실수령액",
+            a: won(upNet),
+            b: won(nontaxNet),
+            diff: "A +" + won(upNet - curNet) + " · B +" + won(nontaxNet - curNet)
+          },
+          { label: "현재 대비 연 증가", a: "+" + won((upNet - curNet) * 12), b: "+" + won((nontaxNet - curNet) * 12) }
+        ],
+        note:
+          "비과세는 한도(식대 월 20만원)까지가 대상입니다. 이미 비과세 20만원을 받고 있다면 B는 늘어나지 않습니다."
+      };
+
+      /* ---- 인사이트 ---- */
+      var insights = [];
+      insights.push(
+        "월급 " + won(r.grossMonthly) + " 중 <b>" + pct1(rate) + "%</b>인 " + won(heroDeduction) +
+          "이 4대보험·세금으로 빠집니다."
+      );
+      if (reverse) {
+        insights.push(
+          "월 실수령 <b>" + won(target) + "</b>을 받으려면 연봉이 <b>" + comma(foundMan) + "만원</b> 필요합니다. 이 연봉의 실수령은 " + won(heroNet) + "입니다."
+        );
+      }
+      if (nontax < 200000) {
+        var fill = (function () {
+          var b = {};
+          for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) b[k] = base[k];
+          b.mode = "annual";
+          b.annualMan = Math.round(LAST.salary.annualMan);
+          b.nonTaxableWon = 200000;
+          return D.compute(b);
+        })();
+        var fillGap = netOf(fill) - heroNet;
+        if (fillGap > 0) {
+          insights.push({
+            tone: "info",
+            text: "식대 20만원을 비과세로 받으면 월 <b>" + won(fillGap) + "</b>, 연 <b>" + won(fillGap * 12) + "</b> 차이가 납니다."
+          });
+        }
+      }
+      if (r.pensionBase >= D.CONST.PENSION_MAX_BASE) {
+        insights.push({
+          tone: "warn",
+          text: "국민연금은 기준소득월액 상한 659만원이 적용되어, 그 이상 소득에서는 보험료가 늘지 않습니다."
+        });
+      }
+      if (children > 0) {
+        insights.push("자녀 " + children + "명 세액공제가 소득세에 반영되어 있습니다. 부양가족 수에 자녀가 포함되어 있는지 확인하세요.");
+      }
+      if (smeOn) {
+        insights.push({
+          tone: "ok",
+          text: "중소기업 90% 감면 반영 — 월 <b>" + won(r.smeSaving) + "</b>, 연 <b>" + won(r.smeSavingAnnual) + "</b> 실수령이 늘어납니다."
+        });
+      }
+      if (r.dependents <= 1) {
+        insights.push("부양가족 1명(본인만)으로 계산했습니다. 배우자·자녀가 있으면 부양가족 수를 늘려야 소득세가 줄어듭니다.");
+      }
+
+      /* ---- 실전 예시 ---- */
+      var exRows = [3000, 4000, 5000, 7000].map(function (g) {
+        var t = calcAt(g);
+        var n = netOf(t);
+        var ded = t.smeApplied ? t.smeTotalDeduction : t.deduction;
+        return [
+          comma(g) + "만원",
+          won(t.grossMonthly),
+          won(ded),
+          won(n),
+          pct1((ded / (t.grossMonthly || 1)) * 100) + "%"
+        ];
+      });
+
+      return {
+        why: why,
+        whyNote: "간이세액표 구조를 따르지만 표준세액공제 13만원, 연금계좌·의료비·교육비 공제, 건강보험 정산은 반영하지 않아 급여명세서와 월 1만원 안팎 차이가 날 수 있습니다.",
+        grade: grade,
+        loss: loss,
+        charts: [chartStack, chartLine],
+        ab: ab,
+        insights: insights,
+        examples: {
+          caption: "연봉별 월 실수령액 (부양가족 1명 · 식대 비과세 20만원 · 원천징수 100%)",
+          head: ["연봉", "세전 월급", "공제 합계", "월 실수령", "공제율"],
+          rows: exRows,
+          note: "퇴직금은 연봉에 포함되지 않은 계약(연봉÷12)으로 계산했습니다."
+        }
+      };
+    }
+  };
+
+  /* ========== 2) 최저임금·주휴수당 ========== */
+  TOOLS["min-wage"] = {
+    run: function () {
+      var D = root.DotoriMinWage;
+      if (!D) return null;
+      var year = seg("mw-year") || "2026";
+      var day = num("mw-day");
+      var days = num("mw-days");
+      var rate = num("mw-rate");
+      if (rate === null || rate <= 0) return null;
+      if (day === null || days === null || day <= 0 || days <= 0) return null;
+      var attend = (seg("mw-attend") || "full") === "full";
+      var mode = seg("mw-mode") || "hourly";
+      var r = D.calc({ year: year, dayHours: day, days: days, attend: attend, mode: mode, rate: rate });
+      if (!r || !(r.weeklyHours > 0)) return null;
+
+      var hh = r.holidayHours;
+      var weekly = r.weeklyHours;
+      var baseRate = r.baseRate;
+      var holidayPay = r.holidayPay;
+      var monthNoHoliday = weekly * (D.MONTHLY_HOURS / 48) * baseRate;
+      var judge = r.judge;
+
+      LAST.minwage = {
+        annualMan: r.annualPay / 10000,
+        monthlyMan: r.monthlyPay / 10000,
+        hourly: baseRate
+      };
+
+      var why = [
+        { label: "주 소정근로시간", expr: "1일 " + day + "시간 × 주 " + days + "일", value: weekly + "시간" },
+        {
+          label: "주휴시간",
+          expr: attend
+            ? weekly >= 15
+              ? "주 15시간 이상 · min(8, " + weekly + " ÷ 5)"
+              : "주 15시간 미만 → 0시간"
+            : "소정근로일 결근 → 이번 주 0시간",
+          value: hh + "시간"
+        },
+        mode === "package"
+          ? { label: "기본시급", expr: "포함 시급 " + won(r.inputRate) + " × " + weekly + " ÷ (" + weekly + " + " + hh + ")", value: won(baseRate) }
+          : { label: "기본시급", expr: "입력값", value: won(baseRate) },
+        { label: "주휴수당", expr: hh + "시간 × " + won(baseRate), value: won(holidayPay) },
+        { label: "주급", expr: "(" + weekly + " + " + hh + ") × " + won(baseRate), value: won(r.weeklyPay) },
+        { label: "월 환산시간", expr: "(" + weekly + " + " + hh + ") × 209 ÷ 48", value: pct1(r.monthlyHours) + "시간" },
+        { label: "월급 (주휴 포함)", expr: pct1(r.monthlyHours) + "시간 × " + won(baseRate), value: won(r.monthlyPay) }
+      ];
+
+      var grade = judge.ok
+        ? {
+            grade: "충족",
+            tone: "ok",
+            label: year + "년 최저임금 " + won(judge.minHourly),
+            note: judge.gap > 0 ? "기본시급이 시간당 " + won(Math.abs(judge.gap)) + " 높습니다." : "최저임금과 같은 시급입니다."
+          }
+        : {
+            grade: "미달",
+            tone: "warn",
+            label: year + "년 최저임금 " + won(judge.minHourly),
+            note: "시간당 " + won(Math.abs(judge.gap)) + " 부족 · 월 " + won(judge.shortMonthly) + " 부족"
+          };
+
+      var loss = "";
+      if (r.holidayOk && holidayPay > 0) {
+        loss =
+          "주휴수당을 빼면 월 <b>" + won(r.monthlyPay - monthNoHoliday) + "</b> 적습니다(주 15시간 미만과 같은 조건).";
+      } else if (attend && weekly > 0 && weekly < 15) {
+        var near = D.monthlyPay(baseRate, 15);
+        loss = "주 15시간까지 " + pct1(15 - weekly) + "시간 남았습니다. 넘기면 월 <b>" + won(near - r.monthlyPay) + "</b>이 늘어납니다.";
+      }
+
+      var chartStack = {
+        type: "stack",
+        caption: "주급 구성",
+        note: "주 " + weekly + "시간 근로분과 주휴 " + hh + "시간분을 나눈 값입니다.",
+        segments: [
+          { label: "근로분", value: weekly * baseRate, tone: "blue", text: won(weekly * baseRate) },
+          { label: "주휴수당", value: holidayPay, tone: "sky", text: won(holidayPay) }
+        ]
+      };
+
+      var hoursList = [14, 15, 16, 20, 25, 30, 35, 40];
+      var points = hoursList.map(function (h) {
+        return { y: D.monthlyPay(baseRate, h) };
+      });
+      var markerIdx = 0;
+      var best = Infinity;
+      hoursList.forEach(function (h, i) {
+        var d = Math.abs(h - weekly);
+        if (d < best) { best = d; markerIdx = i; }
+      });
+      var chartLine = {
+        type: "line",
+        caption: "주 근무시간별 월급 (주휴 포함)",
+        note: "같은 시급 " + won(baseRate) + " 기준입니다. 주 15시간에서 선이 한 번 꺾입니다.",
+        series: [{ name: "월급", points: points, tone: "blue" }],
+        marker: { index: markerIdx },
+        xTicks: hoursList.map(function (h, i) { return { index: i, label: h + "h" }; }),
+        yFormat: function (v) { return V.wonShort(v); }
+      };
+
+      var m15 = D.monthlyPay(baseRate, 15);
+      var m16 = D.monthlyPay(baseRate, 16);
+      var ab = {
+        caption: "주 15시간과 16시간 비교",
+        heads: ["A · 주 15시간", "B · 주 16시간"],
+        rows: [
+          { label: "주휴시간", a: D.holidayHours(15) + "시간", b: D.holidayHours(16) + "시간" },
+          { label: "주급", a: won(D.weeklyPay(baseRate, 15)), b: won(D.weeklyPay(baseRate, 16)) },
+          { label: "월급 (주휴 포함)", a: won(m15), b: won(m16), diff: "+" + won(m16 - m15) }
+        ],
+        note: "주 15시간이 주휴수당이 생기는 최소 조건입니다. 14시간과 15시간의 차이가 더 큽니다."
+      };
+
+      var insights = [];
+      insights.push(
+        "주 " + weekly + "시간 · 주휴 " + hh + "시간 → 월 <b>" + won(r.monthlyPay) + "</b>(주휴 포함, 세전)입니다."
+      );
+      if (r.mode === "package") {
+        insights.push({
+          tone: "warn",
+          text: "공고의 ‘주휴 포함 시급’ " + won(r.inputRate) + "은 기본시급 <b>" + won(baseRate) + "</b>입니다. 최저임금과 비교할 때는 이 기본시급을 봐야 합니다."
+        });
+      }
+      if (!judge.ok) {
+        insights.push({
+          tone: "warn",
+          text: "최저임금에 시간당 <b>" + won(Math.abs(judge.gap)) + "</b> 미달합니다. 수습 3개월 감액(10%)이 적용되는 경우가 아니면 최저임금법 제6조 위반 소지가 있습니다."
+        });
+      } else {
+        insights.push(year + "년 최저임금 " + won(judge.minHourly) + "을 충족합니다. 주휴 포함 월 환산액은 " + won(judge.minMonthly) + "입니다.");
+      }
+      if (!attend) {
+        insights.push({ tone: "warn", text: "결근이 있는 주에는 주휴수당이 발생하지 않습니다. 그 주를 개근했을 때와 비교해 보세요." });
+      }
+      if (weekly < 15) {
+        insights.push("주 15시간 미만은 주휴수당 대상이 아닙니다. 4주 평균으로 따지므로 한 주만 넘겨도 인정되지 않습니다.");
+      }
+      insights.push(
+        "월 환산 " + pct1(r.monthlyHours) + "시간 · 연봉 환산 <b>" + won(r.annualPay) + "</b>입니다. 연봉으로 비교할 때는 주휴 포함 금액을 기준으로 보세요."
+      );
+
+      var exRows = [15, 20, 25, 40].map(function (h) {
+        var hp = D.holidayPay(10320, h);
+        var wk = D.weeklyPay(10320, h);
+        var mo = D.monthlyPay(10320, h);
+        return [h + "시간", D.holidayHours(h) + "시간", won(hp), won(wk), won(mo)];
+      });
+      return {
+        why: why,
+        whyNote: "월 환산은 고용노동부 최저임금 월 환산액과 같은 비례((주 소정근로 + 주휴) × 209 ÷ 48)입니다. 주 40시간이면 209시간입니다.",
+        grade: grade,
+        loss: loss,
+        charts: [chartStack, chartLine],
+        ab: ab,
+        insights: insights,
+        examples: {
+          caption: "2026년 최저임금 10,320원 기준 주 근무시간별 급여",
+          head: ["주 소정근로", "주휴시간", "주휴수당", "주급", "월급 (주휴 포함)"],
+          rows: exRows,
+          note: "주 40시간 미만은 (주 소정근로 + 주휴)에 209÷48을 곱해 월급을 구합니다."
+        }
+      };
+    }
+  };
+
+  /* ========== 3) 연장·야간·휴일 가산수당 ========== */
+  TOOLS["overtime-pay"] = {
+    run: function () {
+      var D = root.DotoriOvertime;
+      if (!D) return null;
+      var mode = seg("ot-mode") || "monthly";
+      var salary = num("ot-salary");
+      var hourly = num("ot-hourly");
+      if (mode === "monthly" && (salary === null || salary <= 0)) return null;
+      if (mode === "hourly" && (hourly === null || hourly <= 0)) return null;
+      var week = num("ot-week");
+      if (week === null || week <= 0) return null;
+
+      var ext = num("ot-ext");
+      var nightExt = num("ot-night-ext");
+      var hol = num("ot-hol");
+      var holOver = num("ot-hol-over");
+      var nightHol = num("ot-night-hol");
+      var nightReg = num("ot-night-reg");
+      var size5 = (seg("ot-size") || "five") === "five";
+      if ((ext || 0) + (hol || 0) + (holOver || 0) + (nightReg || 0) <= 0) return null;
+
+      var r = D.calc({
+        mode: mode,
+        salary: salary || 0,
+        hourly: hourly || 0,
+        weekHours: week,
+        size5: size5,
+        ext: ext || 0,
+        nightExt: nightExt || 0,
+        hol: hol || 0,
+        holOver: holOver || 0,
+        nightHol: nightHol || 0,
+        nightReg: nightReg || 0
+      });
+
+      LAST.overtime = { hourly: r.hourlyOut, total: r.total };
+
+      var why = [
+        {
+          label: "통상시급",
+          expr:
+            mode === "monthly"
+              ? "월 통상임금 " + won(r.salary) + " ÷ 월 소정근로 " + r.monthHours + "시간"
+              : "입력한 시급",
+          value: won(r.hourlyOut)
+        },
+        {
+          label: "연장근로수당",
+          expr: (ext || 0) + "시간 × " + won(r.hourlyOut) + " × " + (size5 ? "1.5" : "1.0"),
+          value: won(r.extPay)
+        },
+        {
+          label: "휴일근로수당",
+          expr: (hol || 0) + "시간 × 1.5" + ((holOver || 0) > 0 ? " + " + holOver + "시간 × 2.0" : "") + " × " + won(r.hourlyOut),
+          value: won(r.holPay)
+        },
+        {
+          label: "야간 가산",
+          expr: "(" + ((nightExt || 0) + (nightHol || 0) + (nightReg || 0)) + "시간) × " + won(r.hourlyOut) + " × 0.5",
+          value: won(r.nightPay)
+        },
+        { label: "세전 추가 지급액", expr: "연장 + 휴일 + 야간", value: won(r.total) },
+        { label: "그중 가산금", expr: "총액 − 기본 임금 " + won(r.baseTotal), value: won(r.premium) }
+      ];
+
+      var grade = size5
+        ? { grade: "가산 적용", tone: "ok", label: "상시 5인 이상", note: "연장·휴일 50%, 야간 50% 추가(근로기준법 §56)" }
+        : { grade: "가산 없음", tone: "warn", label: "상시 5인 미만", note: "§56이 적용되지 않아 모두 1배입니다." };
+
+      var loss = "";
+      if (size5 && (ext || 0) >= 4) {
+        var shift = Math.floor(4 * r.hourly * 0.5);
+        loss = "연장 4시간을 22시 이후로 옮기면 야간 가산이 붙어 <b>+" + won(shift) + "</b> 늘어납니다.";
+      } else if (size5 && (hol || 0) > 0) {
+        loss = "휴일 8시간을 넘긴 시간은 2배입니다. 초과분 1시간당 " + won(Math.floor(r.hourly * 2)) + "입니다.";
+      } else if (!size5) {
+        loss = "5인 미만이면 같은 시간을 일해도 가산이 붙지 않아 1배로 계산됩니다.";
+      }
+
+      var chartStack = {
+        type: "stack",
+        caption: "추가 지급액 구성",
+        note: "이번 달 추가 지급액 " + won(r.total) + "을 연장·휴일·야간으로 나눈 값입니다.",
+        segments: [
+          { label: "연장근로", value: r.extPay, tone: "blue", text: won(r.extPay) },
+          { label: "휴일근로", value: r.holPay, tone: "sky", text: won(r.holPay) },
+          { label: "야간 가산", value: r.nightPay, tone: "amber", text: won(r.nightPay) }
+        ]
+      };
+
+      var rateRows = D.rateTable(r.hourly, size5);
+      var chartBars = {
+        type: "bars",
+        caption: "근로 유형별 1시간 단가",
+        note: "통상시급 " + won(r.hourlyOut) + " 기준입니다. 5인 미만은 모두 1배입니다.",
+        rows: rateRows.map(function (x, i) {
+          return {
+            label: ["연장", "야간만", "연장야간", "휴일", "휴일초과", "휴일야간", "초과야간"][i] + " " + x.mult + "배",
+            value: x.unit,
+            text: won(x.unit),
+            tone: i === 2 || i === 4 ? "amber" : "blue"
+          };
+        })
+      };
+
+      var extA = 10;
+      var extB = 20;
+      var baseOther = {
+        mode: mode, salary: salary || 0, hourly: hourly || 0, weekHours: week, size5: size5,
+        nightExt: 0, hol: hol || 0, holOver: holOver || 0, nightHol: nightHol || 0, nightReg: nightReg || 0
+      };
+      var rA = D.calc(Object.assign({}, baseOther, { ext: extA }));
+      var rB = D.calc(Object.assign({}, baseOther, { ext: extB }));
+      var ab = {
+        caption: "야근 10시간과 20시간 비교 (야간 시간 제외)",
+        heads: ["A · 연장 10시간", "B · 연장 20시간"],
+        rows: [
+          { label: "연장근로수당", a: won(rA.extPay), b: won(rB.extPay) },
+          { label: "추가 지급액 합계", a: won(rA.total), b: won(rB.total), diff: "+" + won(rB.total - rA.total) }
+        ],
+        note: "주 12시간(월 약 52시간)을 넘는 연장은 근로기준법 §53 한도를 넘습니다. 금액과 별개로 한도 위반 여부를 확인하세요."
+      };
+
+      var insights = [];
+      insights.push(
+        "통상시급 <b>" + won(r.hourlyOut) + "</b> 기준으로 이번 달 추가 지급액은 <b>" + won(r.total) + "</b>입니다."
+      );
+      if ((nightExt || 0) > 0) {
+        insights.push("연장 + 야간이 겹친 " + nightExt + "시간은 2배(" + won(Math.floor(r.hourly * 2)) + "/시간)가 적용됩니다.");
+      }
+      if (r.overLimit) {
+        insights.push({
+          tone: "warn",
+          text: "연장근로가 월 " + Math.round(r.monthExtLimit) + "시간(주 12시간)을 넘습니다. 초과분은 근로기준법 §53 위반 소지가 있습니다."
+        });
+      }
+      if (!size5) {
+        insights.push({ tone: "warn", text: "5인 미만 사업장은 가산 규정이 적용되지 않아 1배로 계산했습니다. 회사 규정이 더 유리하면 그쪽이 우선합니다." });
+      }
+      insights.push("임금채권 소멸시효는 3년입니다(근로기준법 §49). 지난 3년치 미지급분도 정산을 요구할 수 있습니다.");
+      insights.push(
+        "통상임금이 높아지면 가산수당도 같이 올라갑니다. 기본급 외에 매달 고정으로 나오는 수당이 통상임금에 들어가는지 급여명세서로 확인하세요."
+      );
+
+      var exRows = [
+        { label: "연장 10시간", ext: 10, nightExt: 0, hol: 0, holOver: 0, nightHol: 0, nightReg: 0 },
+        { label: "연장 10 + 야간 4", ext: 10, nightExt: 4, hol: 0, holOver: 0, nightHol: 0, nightReg: 0 },
+        { label: "휴일 8시간", ext: 0, nightExt: 0, hol: 8, holOver: 0, nightHol: 0, nightReg: 0 },
+        { label: "휴일 8 + 야간 2", ext: 0, nightExt: 0, hol: 8, holOver: 0, nightHol: 2, nightReg: 0 }
+      ].map(function (c) {
+        var x = D.calc(Object.assign({}, baseOther, c));
+        return [c.label, won(x.baseTotal) + " + 가산 " + won(x.premium), won(x.total)];
+      });
+
+      return {
+        why: why,
+        whyNote: "가산은 ‘이상’이라 회사 규정·취업규칙이 더 높으면 그쪽을 적용합니다. 상시 5인 미만은 §56이 적용되지 않습니다.",
+        grade: grade,
+        loss: loss,
+        charts: [chartStack, chartBars],
+        ab: ab,
+        insights: insights,
+        examples: {
+          caption: "근무 조합별 세전 추가 지급액 (기본 임금 + 가산)",
+          head: ["근무", "구성", "합계"],
+          rows: exRows,
+          note: "야간은 22시~06시, 휴일 초과는 8시간을 넘긴 시간부터 2배입니다."
+        }
+      };
+    }
+  };
+
+  /* ========== 4) 퇴직금·퇴직소득세 ========== */
+  TOOLS["severance"] = {
+    run: function () {
+      var D = root.DotoriSeverance;
+      if (!D) return null;
+      var mode = seg("sev-mode") || "dates";
+      var startNode = el("sev-start");
+      var endNode = el("sev-end");
+      if (mode === "dates") {
+        if (!startNode || !endNode || !startNode.value || !endNode.value) return null;
+        var s = D.parseDate(startNode.value);
+        var e = D.parseDate(endNode.value);
+        if (!s || !e) return null;
+        if (e.stamp < s.stamp) return null; /* 날짜 역전은 페이지가 경고로 안내 */
+      }
+      var base = num("sev-base");
+      if (base === null || base <= 0) return null;
+      var allow = num("sev-allow");
+      var bonus = num("sev-bonus");
+      var nontax = num("sev-nontax");
+      var avgDays = num("sev-avg-days");
+      var leaveDays = num("sev-leave-days");
+      var irpTerm = seg("sev-irp") || "under10";
+      var includeNonTax = checked("sev-include-nontax");
+      var includeLeaveInAvg = checked("sev-leave-in-avg");
+
+      var r = D.compute({
+        mode: mode,
+        startDate: startNode ? startNode.value : "",
+        endDate: endNode ? endNode.value : "",
+        years: num("sev-years") || 0,
+        months: num("sev-months") || 0,
+        baseMan: base,
+        allowMan: allow || 0,
+        bonusMan: bonus || 0,
+        nonTaxWon: nontax || 0,
+        includeNonTax: includeNonTax,
+        avgDays: avgDays || 91,
+        leaveDays: leaveDays || 0,
+        includeLeaveInAvg: includeLeaveInAvg,
+        irpTerm: irpTerm
+      });
+
+      LAST.severance = { baseMan: base, pay: r.pay, net: r.net };
+
+      var why = [
+        {
+          label: "3개월 임금총액",
+          expr:
+            "월 임금총액 " + won(r.monthlyWage) + " × 3개월" +
+            ((r.leaveInAvg || 0) > 0 ? " + 연차수당 3/12 " + won(r.leaveInAvg) : ""),
+          value: won(r.threeMonthWage + (r.leaveInAvg || 0))
+        },
+        {
+          label: "1일 평균임금",
+          expr: "3개월 임금총액 " + won(r.threeMonthWage + (r.leaveInAvg || 0)) + " ÷ " + r.avgDays + "일",
+          value: won(r.dailyAvg)
+        },
+        {
+          label: "퇴직금",
+          expr: "1일 평균임금 " + won(r.dailyAvg) + " × 30일 × " + r.serviceDays + "일 ÷ 365",
+          value: won(r.pay)
+        },
+        { label: "근속연수공제", expr: "근속 " + r.tax.years + "년 기준", value: "−" + won(r.tax.serviceDeduction) },
+        { label: "환산급여", expr: "(퇴직금 − 근속연수공제) × 12 ÷ " + r.tax.years, value: won(r.tax.converted) },
+        { label: "환산급여공제", expr: "환산급여 구간별 공제", value: "−" + won(r.tax.convertedDeduction) },
+        { label: "퇴직소득세", expr: "환산 과세표준에 기본세율 적용 후 근속연수로 환산", value: won(r.tax.incomeTax) },
+        { label: "지방소득세", expr: "퇴직소득세 × 10%", value: won(r.tax.localTax) }
+      ];
+
+      var grade = !r.eligible
+        ? { grade: "대상 아님", tone: "warn", label: "계속근로 1년 미만", note: "퇴직금은 365일 이상 근로해야 발생합니다(근로자퇴직급여보장법 §8)." }
+        : {
+            grade: pct1(r.tax.effectiveRate * 100) + "%",
+            tone: "info",
+            label: "퇴직소득 실효세율",
+            note: "근속 " + r.serviceLabel + " · 세법상 " + r.tax.years + "년 환산"
+          };
+
+      var loss = "";
+      if (r.eligible && r.irp && r.irp.saving > 0) {
+        loss = "일시금으로 받으면 세금 " + won(r.tax.total) + "이 부과됩니다. IRP 연금으로 받으면 <b>" + won(r.irp.saving) + "</b> 적습니다.";
+      }
+
+      var chartStack = {
+        type: "stack",
+        caption: "퇴직금 구성",
+        note: r.eligible
+          ? "퇴직금 " + won(r.pay) + "에서 세금을 뺀 실수령 구조입니다."
+          : "1년 미만이라 퇴직금은 발생하지 않습니다. 세금은 1년 가정 예시입니다.",
+        segments: [
+          { label: "실수령", value: Math.max(0, r.net), tone: "blue", text: won(r.net) },
+          { label: "퇴직소득세", value: r.tax.incomeTax, tone: "amber", text: won(r.tax.incomeTax) },
+          { label: "지방소득세", value: r.tax.localTax, tone: "red", text: won(r.tax.localTax) }
+        ]
+      };
+
+      var yearsList = [1, 3, 5, 7, 10, 15, 20];
+      var cmp = D.compareByYears(
+        { baseMan: base, allowMan: allow || 0, bonusMan: bonus || 0, nonTaxWon: nontax || 0, includeNonTax: includeNonTax, avgDays: avgDays || 91 },
+        yearsList
+      );
+      var points = cmp.map(function (x) { return { y: x.rate * 100 }; });
+      var markerIdx = 0;
+      var best = Infinity;
+      yearsList.forEach(function (y, i) {
+        var d = Math.abs(y - (r.serviceMonths / 12));
+        if (d < best) { best = d; markerIdx = i; }
+      });
+      var chartLine = {
+        type: "line",
+        caption: "근속연수별 퇴직소득 실효세율",
+        note: "같은 월급 기준입니다. 근속이 길수록 근속연수공제가 커져 실효세율이 낮아집니다.",
+        series: [{ name: "실효세율", points: points, tone: "blue" }],
+        marker: { index: markerIdx },
+        xTicks: yearsList.map(function (y, i) { return { index: i, label: y + "년" }; }),
+        yFormat: function (v) { return pct1(v) + "%"; }
+      };
+
+      var irpSel = r.irp;
+      var ab = {
+        caption: "일시금과 IRP 연금 수령 비교",
+        heads: ["A · 일시금", irpTerm === "over10" ? "B · 연금 11년차 이후" : "B · 연금 10년 이내"],
+        rows: [
+          { label: "퇴직소득세", a: won(r.tax.incomeTax), b: won(irpSel.incomeTax) },
+          { label: "지방소득세", a: won(r.tax.localTax), b: won(irpSel.localTax) },
+          { label: "세금 합계", a: won(r.tax.total), b: won(irpSel.total), diff: "−" + won(Math.max(0, r.tax.total - irpSel.total)) },
+          { label: "실수령액", a: won(Math.max(0, r.pay - r.tax.total)), b: won(irpSel.net) }
+        ],
+        note: "감면은 IRP·연금저축에서 연금수령한도 안에서 연금으로 받을 때만 적용됩니다. 중도 인출하면 퇴직소득세가 그대로 부과됩니다."
+      };
+
+      var insights = [];
+      if (!r.eligible) {
+        insights.push({
+          tone: "warn",
+          text: "계속근로일수가 " + r.serviceDays + "일로 1년(365일) 미만이라 퇴직금이 발생하지 않습니다. 미사용 연차수당은 별도로 정산받아야 합니다."
+        });
+      } else {
+        insights.push(
+          "퇴직금 <b>" + won(r.pay) + "</b>에서 세금 " + won(r.tax.total) + "을 빼면 실수령 <b>" + won(r.net) + "</b>입니다."
+        );
+      }
+      insights.push(
+        "IRP로 옮겨 연금으로 받으면 퇴직소득세가 " + (irpTerm === "over10" ? "40%" : "30%") + " 감면되어 세금이 <b>" + won(irpSel.saving) + "</b> 줄어듭니다."
+      );
+      if ((r.leaveAllowance || 0) > 0) {
+        insights.push(
+          "미사용 연차 " + r.leaveDays + "일 수당 " + won(r.leaveAllowance) + "은 근로소득으로 과세되어 위 퇴직소득세에 포함되지 않습니다."
+        );
+      }
+      insights.push("퇴직금은 퇴직일부터 14일 이내에 지급해야 합니다(근로자퇴직급여보장법 §9).");
+
+      var exRows = [3, 5, 10].map(function (y) {
+        var x = D.compute({
+          mode: "period", years: y, months: 0,
+          baseMan: base, allowMan: allow || 0, bonusMan: bonus || 0,
+          nonTaxWon: nontax || 0, includeNonTax: includeNonTax,
+          leaveDays: 0, avgDays: avgDays || 91, irpTerm: "under10"
+        });
+        return [y + "년", won(x.pay), won(x.tax.total), won(Math.max(0, x.pay - x.tax.total))];
+      });
+
+      return {
+        why: why,
+        whyNote: "2023년 1월 1일 이후 퇴직자부터 상향된 근속연수공제를 적용합니다. 퇴직금에 포함된 연차수당은 근로소득으로 따로 과세됩니다.",
+        grade: grade,
+        loss: loss,
+        charts: [chartStack, chartLine],
+        ab: ab,
+        insights: insights,
+        examples: {
+          caption: "근속연수별 퇴직금과 세금 (같은 월급 조건)",
+          head: ["근속", "퇴직금", "퇴직소득세", "실수령"],
+          rows: exRows,
+          note: "미사용 연차수당은 제외한 값입니다."
+        }
+      };
+    }
+  };
+
+  /* ========== 5) 실업급여 ========== */
+  TOOLS["unemployment"] = {
+    run: function () {
+      var D = root.DotoriUnemployment;
+      if (!D) return null;
+      var monthly = num("un-monthly-pay");
+      if (monthly === null || monthly <= 0) return null;
+      var hoursNode = el("un-hours");
+      var insNode = el("un-insured");
+      var daysNode = el("un-days3m");
+      var r = D.compute({
+        hours: hoursNode ? Number(hoursNode.value) : 8,
+        ageGroup: seg("un-age") || "under50",
+        insured: insNode ? insNode.value : "1to3",
+        monthlyMan: monthly,
+        days3m: daysNode ? Number(daysNode.value) : 91
+      });
+
+      LAST.unemployment = { monthlyMan: monthly };
+
+      var appliedLabel = { cap: "상한액 적용", floor: "하한액 적용", normal: "평균임금 60% 적용" }[r.applied] || "";
+
+      var why = [
+        { label: "3개월 임금총액", expr: "월 평균임금 " + won(r.monthlyMan * 10000) + " × 3개월", value: won(r.threeMonthWon) },
+        { label: "1일 평균임금", expr: won(r.threeMonthWon) + " ÷ " + r.days3m + "일", value: won(r.dailyAvg) },
+        { label: "평균임금의 60%", expr: won(r.dailyAvg) + " × 60%", value: won(r.candidate) },
+        {
+          label: "상·하한 적용",
+          expr: "하한 " + won(r.floor) + " · 상한 " + won(r.cap),
+          value: appliedLabel + " " + won(r.daily)
+        },
+        { label: "소정급여일수", expr: r.ageLabel + " · " + r.insuredLabel, value: r.benefitDays + "일" },
+        { label: "총 예상 수령액", expr: won(r.daily) + " × " + r.benefitDays + "일", value: won(r.total) }
+      ];
+
+      var grade = {
+        grade: appliedLabel.replace(" 적용", ""),
+        tone: r.applied === "normal" ? "info" : "warn",
+        label: "1일 " + won(r.daily),
+        note: "하한 " + won(r.floor) + " · 상한 " + won(r.cap) + " (8시간 기준)"
+      };
+
+      var loss = "";
+      if (r.ageGroup === "under50") {
+        var over = D.compute({
+          hours: r.hours, ageGroup: "over50", insured: r.insured,
+          monthlyMan: monthly, days3m: r.days3m
+        });
+        var diff = over.total - r.total;
+        if (diff > 0) {
+          loss = "만 50세 이상이면 소정급여일수가 " + (over.benefitDays - r.benefitDays) + "일 길어 총 <b>" + won(diff) + "</b> 차이가 납니다.";
+        }
+      }
+
+      var wageList = [216, 250, 300, 350, 400, 500];
+      var chartBars = {
+        type: "bars",
+        caption: "월급별 1일 구직급여 (8시간 기준)",
+        note: "2026년 하한 66,048원 · 상한 68,100원. 월급이 216만원 아래면 하한, 약 340만원 위면 상한이 적용됩니다.",
+        rows: wageList.map(function (w) {
+          var x = D.compute({ hours: 8, ageGroup: "under50", insured: "1to3", monthlyMan: w, days3m: 91 });
+          return {
+            label: comma(w) + "만",
+            value: x.daily,
+            text: won(x.daily),
+            tone: x.applied === "cap" ? "amber" : x.applied === "floor" ? "sky" : "blue"
+          };
+        })
+      };
+
+      var months = Math.ceil(r.benefitDays / 30);
+      var cum = 0;
+      var left = r.benefitDays;
+      var cumPoints = [{ y: 0 }];
+      var cumTicks = [{ index: 0, label: "시작" }];
+      for (var m = 0; m < months; m += 1) {
+        var d = Math.min(30, left);
+        cum += d * r.daily;
+        cumPoints.push({ y: cum });
+        cumTicks.push({ index: m + 1, label: (m + 1) * 30 + "일" });
+        left -= d;
+      }
+      if (!left) {
+        /* 마지막 달이 30일을 못 채우면 마지막 눈금을 실제 일수로 고친다 */
+        cumTicks[cumTicks.length - 1].label = r.benefitDays + "일";
+      }
+      var chartLine = {
+        type: "line",
+        caption: "누적 수령액 타임라인",
+        note: "소정급여일수 " + r.benefitDays + "일을 30일 단위로 나눈 누적 금액입니다. 실제 지급은 실업인정일 단위로 이뤄집니다.",
+        series: [{ name: "누적 수령액", points: cumPoints, tone: "blue" }],
+        xTicks: cumTicks.length > 10 ? cumTicks.filter(function (t, i) { return i % 2 === 0 || i === cumTicks.length - 1; }) : cumTicks,
+        yFormat: function (v) { return V.wonShort(v); }
+      };
+
+      var over50 = D.compute({ hours: r.hours, ageGroup: "over50", insured: r.insured, monthlyMan: monthly, days3m: r.days3m });
+      var under50 = D.compute({ hours: r.hours, ageGroup: "under50", insured: r.insured, monthlyMan: monthly, days3m: r.days3m });
+      var ab = {
+        caption: "만 50세 전후 비교 (같은 월급·가입기간)",
+        heads: ["A · 50세 미만", "B · 50세 이상"],
+        rows: [
+          { label: "소정급여일수", a: under50.benefitDays + "일", b: over50.benefitDays + "일" },
+          { label: "총 수령액", a: won(under50.total), b: won(over50.total), diff: "+" + won(over50.total - under50.total) }
+        ],
+        note: "50세 이상 또는 장애인은 가입기간 구간마다 소정급여일수가 30일 깁니다(고용보험법 별표 1)."
+      };
+
+      var insights = [];
+      insights.push(
+        "1일 <b>" + won(r.daily) + "</b> × " + r.benefitDays + "일 = 총 <b>" + won(r.total) + "</b>입니다."
+      );
+      if (r.applied === "floor") {
+        insights.push("평균임금의 60%(" + won(r.candidate) + ")가 하한액보다 낮아 하한액을 적용했습니다. 월급이 낮아도 받는 금액은 크게 줄지 않습니다.");
+      }
+      if (r.applied === "cap") {
+        insights.push("평균임금의 60%(" + won(r.candidate) + ")가 상한을 넘어 68,100원까지만 지급됩니다.");
+      }
+      if (r.insured === "lt1") {
+        insights.push({
+          tone: "warn",
+          text: "수급 자격에는 피보험단위기간 180일 이상이 필요합니다. 1년 미만이라도 주 5일 근무 기준 약 8개월을 채워야 합니다."
+        });
+      }
+      insights.push("수급 중 잔여일수의 1/2 이상을 남기고 재취업해 12개월 이상 근무하면 조기재취업수당(잔여 급여의 50%)을 받을 수 있습니다.");
+
+      var exRows = [216, 300, 400].map(function (w) {
+        var x = D.compute({ hours: 8, ageGroup: "under50", insured: "1to3", monthlyMan: w, days3m: 91 });
+        return [comma(w) + "만원", won(x.dailyAvg), won(x.daily), x.benefitDays + "일", won(x.total)];
+      });
+
+      return {
+        why: why,
+        whyNote: "2026년 9월 발표된 ‘주 6일 지급·상한 연동’ 개편안은 법률·시행령 개정 전이라 2026년 12월 현행 기준(주 7일 산정)으로 계산합니다.",
+        grade: grade,
+        loss: loss,
+        charts: [chartBars, chartLine],
+        ab: ab,
+        insights: insights,
+        examples: {
+          caption: "월급별 1일 구직급여와 총액 (50세 미만 · 가입 1~3년)",
+          head: ["월급", "1일 평균임금", "1일 구직급여", "소정급여일수", "총 수령액"],
+          rows: exRows,
+          note: "3개월 91일 가정, 하루 8시간 기준입니다."
+        }
+      };
+    }
+  };
+
+  /* ========== 6) 연차·미사용 연차수당 ========== */
+  TOOLS["annual-leave"] = {
+    run: function () {
+      var D = root.DotoriAnnualLeave;
+      if (!D) return null;
+      var hireNode = el("al-hire");
+      var baseNode = el("al-base");
+      if (!hireNode || !hireNode.value) return null;
+      var baseText = (baseNode && baseNode.value) || D.toISO(new Date());
+      var ent = D.entitlement(hireNode.value, baseText);
+      if (!ent || !ent.ok) return null;
+      var wage = num("al-wage");
+      if (wage === null || wage <= 0) return null;
+      var hoursNode = el("al-hours");
+      var hours = hoursNode ? Number(hoursNode.value) : 209;
+      var used = num("al-used");
+      if (used === null || used < 0) used = 0;
+      var remain = Math.max(0, ent.days - used);
+      var pay = D.leavePay(wage, hours, remain);
+      var baseDate = D.parseISO(baseText);
+
+      LAST.annual = { wageMan: wage / 10000, days: ent.days, remain: remain };
+
+      var why = [
+        {
+          label: "근속기간",
+          expr: hireNode.value + " ~ " + baseText,
+          value: ent.tenureText
+        },
+        {
+          label: "이번 연차 연도 발생 일수",
+          expr: ent.underOneYear
+            ? "1개월 개근마다 1일(최대 11일) · " + ent.tenure.months + "개월"
+            : "1년 이상 15일 + 2년마다 1일 가산(최대 25일)",
+          value: ent.days + "일"
+        },
+        {
+          label: "남은 연차",
+          expr: "발생 " + ent.days + "일 − 사용 " + used + "일",
+          value: remain + "일"
+        },
+        {
+          label: "1일 통상임금",
+          expr: "월 통상임금 " + won(wage) + " ÷ " + pay.hours + "시간 × 8시간",
+          value: won(Math.round(pay.daily))
+        },
+        {
+          label: "미사용 연차수당",
+          expr: "1일 통상임금 " + won(Math.round(pay.daily)) + " × " + remain + "일",
+          value: won(pay.total)
+        }
+      ];
+
+      var grade = {
+        grade: remain + "일",
+        tone: remain > 0 ? "info" : "ok",
+        label: remain > 0 ? "남은 연차" : "모두 사용",
+        note: "발생 " + ent.days + "일 · 사용 " + used + "일 · " + (ent.rule || "")
+      };
+
+      var loss = "";
+      if (remain > 0) {
+        loss = "남은 " + remain + "일을 쓰지 않으면 세전 <b>" + won(pay.total) + "</b>이 연차수당으로 정산됩니다.";
+      }
+
+      var chartDonut = {
+        type: "donut",
+        caption: "연차 사용률",
+        value: Math.min(used, ent.days),
+        max: ent.days || 1,
+        center: ent.days > 0 ? Math.round((Math.min(used, ent.days) / ent.days) * 100) + "%" : "—",
+        sub: remain + "일 남음",
+        tone: remain > 0 ? "blue" : "mint"
+      };
+
+      var yearsList = [1, 3, 5, 10, 15, 20, 21];
+      var chartBars = {
+        type: "bars",
+        caption: "근속연수별 연차 일수",
+        note: "1년 미만은 최대 11일, 1년 이상 15일에서 2년마다 1일씩 늘어 25일에서 멈춥니다.",
+        rows: yearsList.map(function (y) {
+          return {
+            label: y + "년",
+            value: D.daysForYears(y),
+            text: D.daysForYears(y) + "일",
+            tone: Math.abs(y - Math.floor(ent.tenure.years)) < 0.6 ? "blue" : "pale"
+          };
+        })
+      };
+
+      var pay5 = D.leavePay(wage, hours, Math.max(0, ent.days - 5)).total;
+      var pay10 = D.leavePay(wage, hours, Math.max(0, ent.days - 10)).total;
+      var ab = {
+        caption: "연차 5일 사용과 10일 사용",
+        heads: ["A · 5일 사용", "B · 10일 사용"],
+        rows: [
+          { label: "남은 연차", a: Math.max(0, ent.days - 5) + "일", b: Math.max(0, ent.days - 10) + "일" },
+          { label: "미사용 연차수당", a: won(pay5), b: won(pay10), diff: "−" + won(Math.max(0, pay5 - pay10)) }
+        ],
+        note: "연차를 쓰면 그만큼 수당은 줄지만, 하루를 쉬는 값이 1일 통상임금 " + won(Math.round(pay.daily)) + "입니다."
+      };
+
+      var insights = [];
+      insights.push(
+        "근속 " + ent.tenureText + " → 이번 연차 연도 <b>" + ent.days + "일</b> 발생, " + used + "일 사용으로 <b>" + remain + "일</b> 남았습니다."
+      );
+      if (remain > 0) {
+        insights.push("남은 연차수당은 세전 <b>" + won(pay.total) + "</b>입니다(1일 " + won(Math.round(pay.daily)) + ").");
+      }
+      if (ent.expiry) {
+        insights.push("사용기한은 " + D.toISO(ent.expiry) + "입니다. 지나면 수당 청구권으로 바뀌고 소멸시효는 3년입니다.");
+      }
+      if (pay.belowMinWage) {
+        insights.push({ tone: "warn", text: "월 통상임금을 월 소정근로시간으로 나눈 시급이 2026년 최저임금 10,320원보다 낮습니다. 통상임금 범위를 확인하세요." });
+      }
+      if (ent.nextIncrease) {
+        insights.push("근속 " + ent.nextIncrease.years + "년이 되면 연차가 " + ent.nextIncrease.days + "일로 늘어납니다(" + D.toISO(ent.nextIncrease.date) + ").");
+      }
+
+      var exRows = [250, 300, 400].map(function (w) {
+        var p = D.leavePay(w * 10000, hours, 1);
+        return [
+          comma(w) + "만원",
+          won(Math.round(p.daily)),
+          won(Math.round(p.daily * 5)),
+          won(Math.round(p.daily * 10))
+        ];
+      });
+
+      return {
+        why: why,
+        whyNote: "1일 통상임금은 고용노동부 상담 기준(월 통상임금 ÷ 월 소정근로시간 × 8)입니다. 회계연도 기준으로 운영하는 회사는 첫해가 비례 계산될 수 있습니다.",
+        grade: grade,
+        loss: loss,
+        charts: [chartDonut, chartBars],
+        ab: ab,
+        insights: insights,
+        examples: {
+          caption: "월 통상임금별 미사용 연차수당 (주 40시간 · 209시간 기준)",
+          head: ["월 통상임금", "1일 통상임금", "5일 남음", "10일 남음"],
+          rows: exRows,
+          note: "세전 금액입니다. 실제 지급액은 소득세·4대보험료 공제 후 금액입니다."
+        }
+      };
+    }
+  };
+
   /* ---------------- 도구 간 값 이어받기 (K9-3) ---------------- */
 
   var CHAIN = {
@@ -1303,6 +2408,82 @@
           { href: "../card-deduction/?gross=" + g, label: "카드 소득공제" },
           { href: "../rent-tax/?salary=" + g, label: "월세 세액공제" },
           { href: "../sme-tax/?gross=" + g, label: "중소기업 감면" }
+        ];
+      }
+    },
+    /* 배치 2 — 직장·급여 */
+    "salary": {
+      gross: "salary-amount",
+      salary: "salary-amount",
+      links: function () {
+        var x = LAST.salary;
+        if (!x || !(x.annualMan > 0)) return [];
+        var annual = Math.round(x.annualMan);
+        var monthlyMan = Math.round(x.monthlyMan);
+        return [
+          { href: "../card-deduction/?gross=" + annual, label: "카드 소득공제" },
+          { href: "../rent-tax/?salary=" + annual, label: "월세 세액공제" },
+          { href: "../sme-tax/?gross=" + annual, label: "중소기업 감면" },
+          { href: "../year-end-check/?gross=" + annual, label: "연말정산 체크" },
+          { href: "../severance/?pay=" + monthlyMan, label: "퇴직금" }
+        ];
+      }
+    },
+    "min-wage": {
+      links: function () {
+        var x = LAST.minwage;
+        if (!x) return [];
+        var out = [];
+        if (x.annualMan > 0) {
+          out.push({ href: "../salary/?salary=" + Math.round(x.annualMan), label: "연봉 실수령" });
+        }
+        out.push({ href: "../overtime-pay/", label: "연장·야간수당" });
+        return out;
+      }
+    },
+    "overtime-pay": {
+      links: function () {
+        var x = LAST.overtime;
+        if (!x || !(x.hourly > 0)) return [];
+        var annual = Math.round((x.hourly * 209 * 12) / 10000);
+        return [
+          { href: "../salary/?salary=" + annual, label: "연봉 실수령" },
+          { href: "../min-wage/", label: "최저임금·주휴" }
+        ];
+      }
+    },
+    "severance": {
+      pay: "sev-base",
+      links: function () {
+        var x = LAST.severance;
+        if (!x || !(x.baseMan > 0)) return [];
+        var m = Math.round(x.baseMan);
+        return [
+          { href: "../salary/?salary=" + m * 12, label: "연봉 실수령" },
+          { href: "../unemployment/?pay=" + m, label: "실업급여" }
+        ];
+      }
+    },
+    "unemployment": {
+      pay: "un-monthly-pay",
+      links: function () {
+        var x = LAST.unemployment;
+        if (!x || !(x.monthlyMan > 0)) return [];
+        var m = Math.round(x.monthlyMan);
+        return [
+          { href: "../severance/?pay=" + m, label: "퇴직금" },
+          { href: "../salary/?salary=" + m * 12, label: "연봉 실수령" }
+        ];
+      }
+    },
+    "annual-leave": {
+      links: function () {
+        var x = LAST.annual;
+        if (!x || !(x.wageMan > 0)) return [];
+        var m = Math.round(x.wageMan);
+        return [
+          { href: "../severance/?pay=" + m, label: "퇴직금 정산" },
+          { href: "../salary/?salary=" + m * 12, label: "연봉 실수령" }
         ];
       }
     }

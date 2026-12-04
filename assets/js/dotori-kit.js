@@ -245,12 +245,37 @@
      ------------------------------------------------------ */
   var SPEC = {
     severance: {
-      fields: [["sev-base", "월 기본급"]],
-      msg: "월 기본급을 입력하면 퇴직금이 계산됩니다"
+      fn: function () {
+        var base = doc.getElementById("sev-base");
+        if (!(valueOf(base) > 0)) return { ok: false, msg: "월 기본급을 입력하면 퇴직금이 계산됩니다" };
+        var mode = doc.querySelector('[data-segment="sev-mode"]');
+        var dates = mode && mode.querySelector('button[aria-pressed="true"]');
+        var start = doc.getElementById("sev-start");
+        var end = doc.getElementById("sev-end");
+        if (dates && dates.getAttribute("data-value") === "dates" && start && end && start.value && end.value) {
+          if (end.value < start.value) {
+            return { ok: false, msg: "퇴사일이 입사일보다 빠릅니다. 날짜를 확인해 주세요" };
+          }
+        }
+        return { ok: true };
+      }
     },
-    unemployment: {
+    "unemployment": {
       fields: [["un-monthly-pay", "퇴사 전 1개월 임금"]],
       msg: "퇴사 전 1개월 임금을 입력하면 실업급여가 계산됩니다"
+    },
+    "annual-leave": {
+      fn: function () {
+        var hire = doc.getElementById("al-hire");
+        var base = doc.getElementById("al-base");
+        var wage = doc.getElementById("al-wage");
+        if (!hire || !hire.value) return { ok: false, msg: "입사일을 입력하면 연차 일수가 계산됩니다" };
+        if (base && base.value && base.value < hire.value) {
+          return { ok: false, msg: "기준일이 입사일보다 빠릅니다. 날짜를 확인해 주세요" };
+        }
+        if (!(valueOf(wage) > 0)) return { ok: false, msg: "월 통상임금을 입력하면 미사용 연차수당이 계산됩니다" };
+        return { ok: true };
+      }
     },
     housing: {
       fn: function () {
@@ -286,8 +311,18 @@
       }
     },
     salary: {
-      fields: [["salary-amount", "연봉"]],
-      msg: "연봉을 입력하면 월 실수령액이 계산됩니다"
+      fn: function () {
+        var flow = doc.querySelector('[data-segment="salary-flow"]');
+        var btn = flow && flow.querySelector('button[aria-pressed="true"]');
+        var amount = doc.getElementById("salary-amount");
+        var v = valueOf(amount);
+        if (btn && btn.getAttribute("data-value") === "reverse") {
+          if (!(v > 0)) return { ok: false, msg: "목표 월 실수령액을 입력하면 필요한 연봉을 계산합니다" };
+          return { ok: true };
+        }
+        if (!(v > 0)) return { ok: false, msg: "연봉을 입력하면 월 실수령액이 계산됩니다" };
+        return { ok: true };
+      }
     },
     "min-wage": {
       fields: [["mw-rate", "시급"]],

@@ -5,7 +5,7 @@
     <link>https://vgpymw5zfv-star.github.io/</link>
     <description>2026년 12월 기준 공식 요율로 계산하는 무료 도구 35종</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 04 Dec 2026 21:47:17 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 22:20:59 +0900</lastBuildDate>
     <item>
       <title>도토리 툴즈 — 연봉·세금·전세·이사·스드메·생활비 무료 도구 35종</title>
       <link>https://vgpymw5zfv-star.github.io/</link>
@@ -49,10 +49,10 @@
       <description>2026년 12월 기준 도시가스 주택용(서울 22.5268·경기 22.6226·인천 22.5084원/MJ)과 한국지역난방공사 요금(52.40원/㎡·112.32원/Mcal)으로 이번 달 난방비와 겨울 4개월 예상액을 계산합니다. 사용열량(MJ·Mcal)·계량기(㎥)·평수 입력 지원.</description>
     </item>
     <item>
-      <title>2026 연봉 실수령액 계산기 · 4대보험·소득세·중소기업 감면 | 도토리 툴즈</title>
+      <title>2026 연봉 실수령액 — 비과세 식대 반영·실수령 300만이면 연봉 얼마 | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/salary/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/salary/</guid>
-      <description>2026년 4대보험 근로자 요율(국민연금 4.75%·건강보험 3.595%·장기요양 13.14%·고용보험 0.9%)과 간이세액표로 연봉·비과세·부양가족·자녀·원천징수 비율을 반영한 월 실수령액을 계산합니다. 중소기업 90% 감면 반영.</description>
+      <description>2026년 4대보험 근로자 요율(국민연금 4.75%·건강보험 3.595%·장기요양 13.14%·고용보험 0.9%)과 간이세액표로 월 실수령액을 계산합니다. 비과세 식대·차량보조, 부양가족·자녀, 원천징수 비율, 중소기업 90% 감면을 반영하고, 월 실수령액에서 연봉을 역산하는 모드도 있습니다.</description>
     </item>
     <item>
       <title>전세 vs 월세 주거비 손익분기 계산기 · 세액공제·전환율 2026 | 도토리 툴즈</title>
@@ -61,7 +61,7 @@
       <description>전세 보증금·전세대출 이자·보증금 기회비용과 월세·관리비 차이·월세 세액공제(17%·15%, 연 1,000만원 한도)를 넣어 월 주거비와 2년 총액을 비교하고, 손익분기 월세와 전월세 전환율까지 계산합니다.</description>
     </item>
     <item>
-      <title>퇴직금 계산기 · 퇴직소득세 실수령액·연차수당 (2026) | 도토리 툴즈</title>
+      <title>퇴직금 3년 vs 5년 실수령 — 퇴직소득세·IRP 감면 (2026) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/severance/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/severance/</guid>
       <description>입사일·퇴사일과 월급으로 퇴직금(1일 평균임금×30일×근속일수/365), 미사용 연차수당, 퇴직소득세·지방소득세를 뺀 실수령액을 계산합니다. IRP 연금 수령 시 30~40% 감면 절세액까지 비교. 2026년 12월 기준.</description>
@@ -73,7 +73,7 @@
       <description>배기량·차령·주행거리·유가·보험·정비·주차비로 내 차의 월 유지비를 계산하고, K-패스 환급(20~53%)을 반영한 대중교통비와 월·연·5년 차이를 비교합니다. 2026년 자동차세와 오피넷 전국 평균 유가 기준.</description>
     </item>
     <item>
-      <title>2026 실업급여 계산기 · 구직급여 상한 68,100원·하한 66,048원 | 도토리 툴즈</title>
+      <title>실업급여 1일 66,048~68,100원 — 3년 가입 총액 (2026) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/unemployment/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/unemployment/</guid>
       <description>퇴직 전 3개월 월급·나이·고용보험 가입기간으로 2026년 실업급여(구직급여) 1일 수급액, 소정급여일수, 총 수령액, 조기재취업수당을 계산합니다. 1일 상한 68,100원·하한 66,048원(8시간) 적용.</description>
@@ -145,7 +145,7 @@
       <description>집주인 수리 요청, 월세·관리비 확인, 임대차 갱신 거절, 연차·병가 신청, 일정 리마인드, 정중한 거절, 퇴사 의사, 인수인계, 경력증명서 요청, 오배송 교환, 청약철회 환불까지 11가지 상황의 문자·메일 문구를 30초에 완성합니다. 정중한 업무용·부드러운 카톡용 전환과 원클릭 복사, 2026년 12월 법령 기준 기한 안내.</description>
     </item>
     <item>
-      <title>연차 일수 계산기 2026 · 미사용 연차수당·통상임금 | 도토리 툴즈</title>
+      <title>2026 연차 15일 — 미사용 연차수당·소멸일 계산 (퇴사 정산) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/annual-leave/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/annual-leave/</guid>
       <description>입사일과 기준일로 2026년 근로기준법 기준 연차 일수(1년 미만 최대 11일·1년 15일·2년마다 1일 가산 최대 25일)와 사용기한을 계산하고, 월 통상임금으로 1일 통상임금과 미사용 연차수당을 구합니다.</description>
@@ -193,7 +193,7 @@
       <description>중도상환금액 × 수수료율 × 잔여일수 ÷ 대출기간으로 중도상환수수료를 계산합니다. 대출기간이 3년을 넘으면 3년 기준, 면제일(D-day)과 시점별 수수료 표, 지금 갚을지 이자와 비교, 2026년 은행별 공시 요율까지. 2026년 12월 기준.</description>
     </item>
     <item>
-      <title>2026 최저임금 계산기 · 주휴수당·시급→월급 (2027 10,700원) | 도토리 툴즈</title>
+      <title>2026 최저임금 주휴수당 포함 월급 — 주 15시간 기준 (시급 10,320원) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/min-wage/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/min-wage/</guid>
       <description>2026년 최저임금 시급 10,320원(월 2,156,880원), 2027년 10,700원(월 2,236,300원) 기준으로 1일 근무시간·주 근무일수만 넣으면 주휴수당·주급·월급·연봉이 바로 나옵니다. 최저임금 미달 여부와 부족액, ‘주휴수당 포함 시급’의 실제 기본시급까지 계산합니다.</description>
@@ -217,7 +217,7 @@
       <description>공인중개사법 시행규칙 상한요율로 매매·전세·월세 중개보수와 부가세 포함 총 지급액을 계산합니다. 월세 환산(×100, 5천만 원 미만 ×70), 주거용 오피스텔 0.5%·0.4%, 상가·토지 0.9% 협의, 한도액과 협의 요율까지. 2026년 12월 기준.</description>
     </item>
     <item>
-      <title>연장·야간·휴일 가산수당 계산기 2026 · 1.5배·2배 (야근수당) | 도토리 툴즈</title>
+      <title>야근수당 1.5배 계산 — 연장·야간 겹치면 2배 (2026) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/overtime-pay/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/overtime-pay/</guid>
       <description>월 통상임금(또는 시급)과 연장·야간·휴일 근로시간으로 2026년 근로기준법 §56 가산수당을 계산합니다. 연장 1.5배, 야간 0.5배 추가, 휴일 8시간 이내 1.5배·초과 2배, 연장 겸 야간 2배. 월 소정근로시간 209시간 환산과 5인 미만 사업장 비교까지.</description>

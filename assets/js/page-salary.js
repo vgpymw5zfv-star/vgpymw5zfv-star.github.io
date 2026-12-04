@@ -11,6 +11,10 @@
       mode: document.querySelector('[data-segment="salary-mode"]'),
       severance: document.querySelector('[data-segment="salary-severance"]'),
       withhold: document.querySelector('[data-segment="salary-withhold"]'),
+      flow: document.querySelector('[data-segment="salary-flow"]'),
+      modeField: document.getElementById("salary-mode-field"),
+      amountUnit: document.getElementById("salary-amount-unit"),
+      amountHelp: document.getElementById("salary-amount-help"),
       amount: document.getElementById("salary-amount"),
       amountLabel: document.getElementById("salary-amount-label"),
       nontax: document.getElementById("salary-nontax"),
@@ -34,8 +38,10 @@
           input.value = "";
           return;
         }
+        var hi = input.getAttribute("max");
+        var maxNow = hi === null ? max : Number(hi);
         if (v < min) input.value = String(min);
-        else if (v > max) input.value = String(max);
+        else if (v > maxNow) input.value = String(maxNow);
       }
       input.addEventListener("change", fix);
       input.addEventListener("blur", fix);
@@ -46,6 +52,46 @@
     function currentMode() {
       return UI.segmentValue(el.mode) || "annual";
     }
+
+    function currentFlow() {
+      return UI.segmentValue(el.flow) || "net";
+    }
+
+    /* 계산 방향에 따라 입력칸의 단위·라벨을 바꾼다 (실수령→연봉은 원 단위 입력) */
+    function updateFlowUI(flow) {
+      var reverse = flow === "reverse";
+      if (el.modeField) el.modeField.hidden = reverse;
+      if (el.amount) {
+        var prev = Number(el.amount.value) || 0;
+        if (reverse) {
+          el.amount.max = "10000000";
+          el.amount.step = "10000";
+          if (prev > 0 && prev < 100000) {
+            el.amount.value = String(Math.round((prev * 10000) / 10000) * 10000);
+          }
+          if (el.amountLabel) el.amountLabel.innerHTML = "월 실수령액 <small>통장에 들어오는 금액</small>";
+          if (el.amountUnit) el.amountUnit.textContent = "원";
+          if (el.amountHelp) el.amountHelp.textContent = "예: 3,000,000원. 목표 금액을 넣으면 그 금액이 나오는 연봉을 역산합니다.";
+        } else {
+          el.amount.step = "100";
+          if (prev >= 100000) el.amount.value = String(Math.round(prev / 10000));
+          if (currentMode() === "monthly") {
+            el.amount.max = "100000";
+            if (el.amountLabel) el.amountLabel.innerHTML = "월급 <small>세전 · 비과세 포함</small>";
+          } else {
+            el.amount.max = "1000000";
+            if (el.amountLabel) el.amountLabel.innerHTML = "연봉 <small>세전 · 계약서상 금액</small>";
+          }
+          if (el.amountUnit) el.amountUnit.textContent = "만원";
+          if (el.amountHelp) el.amountHelp.textContent = "성과급·수당을 포함한 총액으로 넣으면 실제와 가깝습니다.";
+        }
+      }
+    }
+
+    UI.bindSegment(el.flow, function (value) {
+      updateFlowUI(value);
+      render();
+    });
 
     function currentSeverance() {
       return UI.segmentValue(el.severance) || "separate";
@@ -127,8 +173,43 @@
     }
 
     function render() {
+      var flow = currentFlow();
+      if (document.body) document.body.classList.toggle("salary-reverse", flow === "reverse");
       var input = readInput();
-      var r = Salary.compute(input);
+      var r;
+      var reverseTarget = null;
+      var reverseMan = 0;
+      var reverseDiff = 0;
+
+      if (flow === "reverse") {
+        reverseTarget = UI.toNumber(el.amount, 0);
+        if (!(reverseTarget > 0)) return;
+        var baseInput = {
+          mode: "annual",
+          severance: input.severance,
+          nonTaxableWon: input.nonTaxableWon,
+          dependents: input.dependents,
+          children: input.children,
+          withholding: input.withholding,
+          sme: input.sme
+        };
+        var lo = 1;
+        var hi = 1000000;
+        while (lo < hi) {
+          var mid = Math.floor((lo + hi) / 2);
+          baseInput.annualMan = mid;
+          var t = Salary.compute(baseInput);
+          if ((t.smeApplied ? t.smeNet : t.net) < reverseTarget) lo = mid + 1;
+          else hi = mid;
+        }
+        reverseMan = lo;
+        baseInput.annualMan = reverseMan;
+        r = Salary.compute(baseInput);
+        reverseDiff = (r.smeApplied ? r.smeNet : r.net) - reverseTarget;
+      } else {
+        r = Salary.compute(input);
+      }
+
       var showSme = r.smeApplied;
       var heroNet = showSme ? r.smeNet : r.net;
       var heroTax = showSme ? r.smeIncomeTax : r.incomeTax;
@@ -137,17 +218,33 @@
 
       UI.setText(
         "salary-hero-label",
-        showSme ? "월 실수령액 · 중소기업 90% 감면 반영" : "월 실수령액"
+        flow === "reverse"
+          ? "필요 연봉 (세전)"
+          : showSme
+          ? "월 실수령액 · 중소기업 90% 감면 반영"
+          : "월 실수령액"
       );
-      UI.countTo("salary-net", heroNet, Core.comma);
-      UI.setText(
-        "salary-sub",
-        "세전 월급 " + won(r.grossMonthly) + " · 공제 " + won(heroDeduction) +
-          " (" + Math.round((heroDeduction / (r.grossMonthly || 1)) * 1000) / 10 + "%)"
-      );
+      if (flow === "reverse") {
+        UI.setText("salary-net", Core.comma(reverseMan) + "만");
+        var small = document.querySelector(".result-card .result-value small");
+        if (small) small.textContent = "원";
+        UI.setText(
+          "salary-sub",
+          "목표 월 실수령 " + won(reverseTarget) + " · 세전 월급 " + won(r.grossMonthly) + " · 공제 " + won(heroDeduction)
+        );
+      } else {
+        UI.countTo("salary-net", heroNet, Core.comma);
+        UI.setText(
+          "salary-sub",
+          "세전 월급 " + won(r.grossMonthly) + " · 공제 " + won(heroDeduction) +
+            " (" + Math.round((heroDeduction / (r.grossMonthly || 1)) * 1000) / 10 + "%)"
+        );
+      }
 
       var pillText;
-      if (r.mode === "monthly") {
+      if (flow === "reverse") {
+        pillText = "목표 " + Core.comma(reverseTarget) + "원 → 연봉 " + Core.comma(reverseMan) + "만원";
+      } else if (r.mode === "monthly") {
         pillText = "월급 " + Core.comma(r.grossMonthly) + "원 · 비과세 " + Core.comma(r.nonTaxableUsed) + "원";
       } else {
         pillText =
@@ -220,6 +317,14 @@
       /* 경고 · 안내 */
       if (el.warnings) {
         var warns = [];
+        if (flow === "reverse" && Math.abs(reverseDiff) >= 10000) {
+          warns.push(
+            "1만원 단위로 찾은 연봉에서는 실수령이 목표보다 " + won(Math.abs(reverseDiff)) + (reverseDiff > 0 ? " 많습니다" : " 적습니다") + ". 목표 금액을 정확히 맞추려면 원 단위로 조정해 보세요."
+          );
+        }
+        if (flow === "reverse" && reverseMan >= 1000000) {
+          warns.push("연봉 상한(1,000,000만원)에서도 목표 실수령액에 닿지 않습니다. 목표 금액을 낮춰 주세요.");
+        }
         if (r.grossMonthly <= 0) {
           warns.push("연봉(월급)이 0이라 계산할 금액이 없습니다. 금액을 입력해 주세요.");
         }
@@ -267,6 +372,7 @@
 
     UI.onInput([el.amount, el.nontax, el.dependents, el.children, el.sme], render, 60);
     if (el.sme) el.sme.addEventListener("change", render);
+    updateFlowUI(currentFlow());
 
     render();
   }

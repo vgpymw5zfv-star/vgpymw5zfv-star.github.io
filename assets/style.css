@@ -6934,3 +6934,8 @@ main h2[id] {
     gap: 8px;
   }
 }
+
+/* 연봉 역산 모드 — 히어로가 '연봉(만원)'이라 단위가 다른 구성 비율 바는 숨긴다 */
+body.salary-reverse [data-insight] {
+  display: none !important;
+}
