@@ -8015,3 +8015,10 @@ body:has(.pwa-install) { padding-bottom: 96px; }
   .h-card__d { margin-top: 4px; font-size: 13.5px; }
   .h-card__n { margin-top: 10px; font-size: 12.5px; }
 }
+
+/* 34) 결과 카드 '상세 내역' 구분선 — 점선 대신 다른 행과 같은 실선 */
+.result-more { margin-top: 6px; border-top: 1px solid var(--line); }
+
+/* 35) 임베드 모드 — 계산기와 결과만, 더 알아보기는 접어 둔다 */
+body.embed-mode .more-card { display: none !important; }
+body.embed-mode .page-head h1 { margin-top: 2px; }
