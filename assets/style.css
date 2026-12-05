@@ -7681,3 +7681,14 @@ th, td, caption, figcaption, .viz__caption, .viz caption, .ab-note, .table-scrol
   box-shadow: inset 0 0 0 1px var(--line), 0 1px 2px rgba(23, 32, 45, 0.04);
 }
 .segment .tab[aria-selected="false"] { background: none; color: var(--sub); }
+
+/* 홈 '자주 찾는' — 라벨 한 줄, 링크 한 줄 */
+.h-quick { display: block; margin-top: 10px; }
+.h-quick__label { display: block; padding: 0; margin-bottom: 2px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.h-quick__row { display: flex; flex-wrap: wrap; gap: 12px; }
+.h-quick__row a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; margin-left: -12px; border-radius: 10px; font-size: 15px; font-weight: 600; color: var(--sub); }
+.h-quick__row a:first-child { margin-left: 0; }
+.h-quick__row a:hover { background: var(--surface-2); color: var(--ink); }
+
+/* 홈 '자주 찾는' 링크 — 음수 여백 제거(간격 12px 보장) */
+.h-quick__row a { margin-left: 0; padding: 0 4px; }

@@ -336,15 +336,17 @@
           <form class="h-search" role="search" data-home-search-form onsubmit="return false">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
             <label class="sr-only" for="home-search">도구 검색</label>
-            <input id="home-search" type="search" placeholder="연봉 4000, 전세 보증금 3억, 주휴수당…" autocomplete="off" spellcheck="false" data-home-index-input>
+            <input id="home-search" type="search" placeholder="예: 연봉 4000, 주휴수당" autocomplete="off" spellcheck="false" data-home-index-input>
             <button class="h-search__go" type="submit">찾기</button>
           </form>
 
           <div class="h-quick">
             <span class="h-quick__label">자주 찾는</span>
-            <a href="salary/">연봉 실수령액</a>
-            <a href="year-end-check/">연말정산</a>
-            <a href="housing/">전세 vs 월세</a>
+            <div class="h-quick__row">
+              <a href="salary/">연봉 실수령액</a>
+              <a href="year-end-check/">연말정산</a>
+              <a href="housing/">전세 vs 월세</a>
+            </div>
           </div>
         </section>
 
