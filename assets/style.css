@@ -8023,3 +8023,25 @@ body:has(.pwa-install) { padding-bottom: 96px; }
 /* 35) 임베드 모드 — 계산기와 결과만, 더 알아보기는 접어 둔다 */
 body.embed-mode .more-card { display: none !important; }
 body.embed-mode .page-head h1 { margin-top: 2px; }
+
+/* 36) PC 접힘 본문 — 한 줄이 너무 길어지지 않게 읽기 폭 제한 */
+@media (min-width: 901px) {
+  .more-card .fold__body .prose,
+  .more-card .fold__body .section-head p,
+  .more-card .fold__body .faq details p,
+  .more-card .fold__body .source-list { max-width: 640px; }
+}
+
+/* 37) 결과 부제 — 390px 에서 한 줄에 들어오도록 살짝 조인다 */
+@media (max-width: 560px) {
+  .result-sub { font-size: 14.5px; letter-spacing: -0.02em; }
+}
+
+/* 38) 계산기 안 '계산 기준' 안내 — 파란 알림 대신 조용한 회색 상자 */
+.calc-col .notice:not(.notice--good):not(.notice--warn) {
+  border-color: var(--line);
+  background: var(--surface-2);
+  color: var(--sub);
+  font-weight: 500;
+}
+.calc-col .notice:not(.notice--good):not(.notice--warn) b { color: var(--ink); font-weight: 700; }
