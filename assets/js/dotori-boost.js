@@ -1100,10 +1100,10 @@
       if (donation <= 0) { donation = 10; assumed.push("기부 10만원"); }
 
       var amounts = {
-        a1: Math.min(pension, 900) * 10000 * creditRate * 1.1,
+        a1: Math.min(pension, 900) * 10000 * creditRate,
         a2: (C.deductionSaving ? C.deductionSaving(120, gross).total : 0) * 10000,
         a3: Math.min(rent * 12, 1000) * 10000 * rentRate * 1.1,
-        a4: 100000 * 1.1,
+        a4: 100000,
         a8: Math.max(0, medical - gross * 0.03) * 10000 * 0.15 * 1.1,
         a9: donation * 10000 * 0.15 * 1.1
       };
@@ -1187,14 +1187,14 @@
         why: [
           { label: "기준 총급여", expr: "입력값", value: comma(gross) + "만원" },
           { label: "세액공제율", expr: gross <= 5500 ? "5,500만원 이하 16.5%" : "5,500만원 초과 13.2%", value: pct1(creditRate * 100) + "%" },
-          { label: "연금계좌", expr: "min(납입 " + comma(pension) + "만원, 900만원) × " + pct1(creditRate * 100) + "% × 1.1", value: won(amounts.a1) },
+          { label: "연금계좌", expr: "min(납입 " + comma(pension) + "만원, 900만원) × " + pct1(creditRate * 100) + "%", value: won(amounts.a1) },
           { label: "월세 세액공제", expr: "min(월세 " + comma(rent) + "만 × 12, 1,000만원) × " + Math.round(rentRate * 100) + "% × 1.1", value: won(amounts.a3) },
           { label: "의료비", expr: "(의료비 " + comma(medical) + "만 − 총급여 3% " + pct1(gross * 0.03) + "만) × 15% × 1.1", value: won(amounts.a8) },
           { label: "기부금·고향사랑", expr: "기부 " + comma(donation) + "만 × 15% + 고향사랑 10만원 전액", value: won(amounts.a9 + amounts.a4) },
           { label: "예상 환급액 합계", expr: "체크한 금액 항목의 합", value: won(earned) }
         ],
         whyNote:
-          "세액공제는 소득세에서 직접 빼 주고 지방소득세도 10% 함께 줄어 1.1을 곱했습니다. 실제 환급액은 다른 공제·감면과 결정세액에 따라 달라집니다.",
+          "연금계좌 공제율(16.5%·13.2%)과 고향사랑기부 10만원(100,000원)은 지방소득세까지 포함한 금액입니다. 월세·의료비·기부금은 국세율에 지방소득세 10%를 더해 1.1을 곱했습니다. 실제 환급액은 다른 공제·감면과 결정세액에 따라 달라집니다.",
         grade: grade,
         loss: achievable - earned > 0 ? "체크하지 않은 항목을 그대로 두면 최대 " + won(achievable - earned) + " 차이입니다." : "",
         charts: [
@@ -1241,10 +1241,10 @@
           rows: [3000, 4000, 5500, 7000].map(function (g) {
             var cr = g <= 5500 ? 0.165 : 0.132;
             var rr = g <= 5500 ? 0.17 : g <= 8000 ? 0.15 : 0;
-            var p1 = Math.round(Math.min(900, 900) * 10000 * cr * 1.1);
+            var p1 = Math.round(Math.min(900, 900) * 10000 * cr);
             var p3 = Math.round(Math.min(720, 1000) * 10000 * rr * 1.1);
             var p8 = Math.round(Math.max(0, 50 - g * 0.03) * 10000 * 0.15 * 1.1);
-            var p9 = Math.round(10 * 10000 * 0.15 * 1.1 + 100000 * 1.1);
+            var p9 = Math.round(10 * 10000 * 0.15 * 1.1 + 100000);
             return [comma(g) + "만원", wonMan(p1), wonMan(p3), wonMan(p8 + p9)];
           }),
           note: "청약저축 소득공제(최대 120만원)는 한계세율에 따라 달라 별도 표시하지 않았습니다."
