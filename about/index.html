@@ -103,8 +103,10 @@
           <p>연말정산 시즌이 되면 같은 계산을 여러 번 합니다. 중소기업 감면을 받을 수 있는지, 월세 세액공제와 현금영수증 중 무엇이 유리한지, 여름에 에어컨을 켜면 전기요금이 얼마나 오르는지. 대부분은 <strong>공식 요율과 내 숫자 몇 개</strong>만 있으면 답이 나오는데, 계산기마다 기준 연도가 다르고 광고가 먼저 보입니다.</p>
           <p>그래서 숫자를 한눈에 크게 보여주고, <strong>어떤 근거로 그 숫자가 나왔는지</strong>를 같은 페이지에 남기는 방식으로 계산기·체크·문서·일정 도구 35종을 만들었습니다. 로그인도, 앱 설치도, 개인정보 입력도 필요 없습니다.</p>
 
-          <h2>계산 기준과 출처</h2>
-          <ul>
+          <details class="fold fold--about">
+            <summary><span class="fold__t">계산 근거 · 출처 22개 항목</span><span class="fold__meta">펼쳐 보기</span></summary>
+            <div class="fold__body">
+<ul class="source-list">
             <li><strong>중소기업 취업자 소득세 감면</strong> — 조세특례제한법 제30조, 소득세법 제55조(기본세율), 국세기본법 제45조의2(경정청구 5년). 감면율 청년 90%·그 외 70%, 연 200만원 한도, 지방소득세 10% 포함.</li>
             <li><strong>전기요금 누진제</strong> — 한국전력공사 주택용 요금표. 2026년 12월 기준 저압 전력량요금 120.0 / 214.6 / 307.3원·기본요금 910 / 1,600 / 7,300원, 고압 105.0 / 174.0 / 242.3원·730 / 1,260 / 6,060원. 누진 경계는 일반 계절 200 / 400kWh, 하계 300 / 450kWh이며 1,000kWh 초과분은 슈퍼유저 요금(저압 736.2원·고압 593.3원)이 적용됩니다. 기후환경요금 9원, 연료비조정요금 5원, 부가세 10%, 전력산업기반기금 2.7%(2025.7.1 인하), 10원 미만 절사.</li>
             <li><strong>K-패스·기후동행카드</strong> — 국토교통부 K-패스 환급률(일반 20%·청년 30%·다자녀 2자녀 30%·3자녀 50%·저소득 53%, 월 15회 이상·60회 한도), 서울시 기후동행카드 요금(62,000·65,000원, 청년 55,000·58,000원).</li>
@@ -128,6 +130,8 @@
             <li><strong>중도상환수수료</strong> — 은행연합회·금융감독원 안내 산식 ‘중도상환금액 × 수수료율 × 대출잔여일수 ÷ 대출기간’을 적용하고, 대출기간이 3년을 넘으면 부과기간(3년)을 대출기간으로 봅니다(은행 약관 공통). 부과 근거는 금융소비자 보호에 관한 법률 제20조제1항제4호나목(계약 성립일부터 3년 이내 상환에만 부과), 실비용 범위는 같은 법 감독규정 제14조제6항제9호입니다. 2026년 은행별 수수료율은 전국은행연합회 소비자포털 공시(가계, 기준연도 2026)를 그대로 옮겼고, 원 미만은 절사합니다.</li>
             <li><strong>평수·전용면적</strong> — 1평 = 400/121㎡(3.305785㎡), 1㎡ = 0.3025평입니다. 전용률은 전용면적 ÷ 공급면적 × 100이며, 공급면적은 전용면적에 주거공용면적(계단·복도·엘리베이터 홀)을 더한 값, 계약면적은 여기에 기타공용면적을 더한 값입니다(주택공급에 관한 규칙·계량에 관한 법률). 평은 법정 계량단위가 아니므로 거래·광고에는 ㎡를 씁니다. 전용면적별 공급면적은 단지·타입에 따라 달라지는 예시값입니다.</li>
           </ul>
+            </div>
+          </details>
 
           <h2>정확성의 한계</h2>
           <p>세금 계산은 <strong>부양가족 수, 4대보험료, 연금계좌·보험료 공제, 다른 감면</strong>을 반영하지 않은 간이 추정입니다. 실제 결정세액은 사람마다 다르므로, 원천징수영수증의 결정세액을 직접 입력하는 방식을 함께 제공합니다. 전기요금은 계약 종별(저압·고압)과 계절 구간을 선택해 반영하지만, 복지할인·TV수신료·연체료·공용 전기료는 포함하지 않습니다.</p>
@@ -191,7 +195,7 @@
         <span class="search-modal__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
         <label class="sr-only" for="search-modal-input">도구 검색</label>
         <input id="search-modal-input" class="search-modal__input" type="search" data-search-modal-input
-          placeholder="찾고 싶은 계산기를 검색하세요 (예: 주휴수당, 예금 이자)"
+          placeholder="계산기 검색 (예: 주휴수당)"
           autocomplete="off" spellcheck="false" aria-controls="search-modal-results"
           aria-expanded="false" role="combobox" aria-autocomplete="list">
         <button type="button" class="search-modal__close" data-search-modal-close aria-label="검색 닫기">닫기</button>

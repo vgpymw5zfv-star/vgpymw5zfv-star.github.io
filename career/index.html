@@ -251,26 +251,47 @@
               <button type="button" class="btn-ghost" id="cr-copy">요약 복사</button>
             </div>
             <label class="sr-only" for="cr-text">이력서에 붙여 넣을 경력 요약</label>
-            <textarea id="cr-text" class="text-box" rows="7" spellcheck="false"></textarea>
+            <textarea id="cr-text" class="text-box" rows="7" spellcheck="false" placeholder="계산하면 여기에 경력 기간 요약이 채워집니다. 이력서에 그대로 옮겨 쓰세요."></textarea>
             <p class="field-help" id="cr-status" role="status" aria-live="polite" style="margin-top:11px">경력을 넣으면 요약 문구가 만들어집니다.</p>
           </div>
         </div>
-      </div><details class="fold"><summary><span class="fold__t">결과 저장 · 공유</span><span class="fold__meta">링크 · PNG</span></summary><div class="fold__body">
-<section class="share-bar" data-share-block aria-labelledby="share-title-career">
-        <div class="share-bar__head">
-          <h2 id="share-title-career">결과 저장 · 공유</h2>
-          <p>입력값은 링크에만 담깁니다. 서버로 전송하지 않습니다.</p>
+      </div>
+      <section class="more-card" aria-label="더 알아보기">
+        <details class="fold fold--group"><summary><span class="fold__t">계산 근거 · 주의할 점</span></summary><div class="fold__body">
+<section class="section" aria-labelledby="cr-tips">
+        <div class="section-head">
+          <h2 id="cr-tips">이력서에 쓸 때 확인할 것</h2>
         </div>
-        <div class="share-bar__actions">
-          <button type="button" class="btn-ghost" data-share-action="link">결과 링크 복사</button>
-          <button type="button" class="btn-ghost" data-share-action="summary">요약 복사</button>
-          <button type="button" class="btn-ghost" data-share-action="png">결과 카드 PNG</button>
-          <button type="button" class="btn-ghost" data-share-action="native">카톡·SNS 공유</button>
+        <div class="prose">
+          <p><strong>수습기간은 원칙적으로 근속기간에 포함됩니다.</strong> 근로계약을 맺고 실제로 일한 기간이므로 퇴직금·연차 산정에서는 빠지지 않습니다. 다만 채용 공고가 "수습기간 제외"를 명시했다면 그만큼 뺀 인정 경력을 써야 하므로, 이 계산기에서 수습 제외를 골라 두 값을 함께 확인하세요.</p>
+          <p><strong>겸직·프리랜서 기간은 겹칠 수 있습니다.</strong> 2023년에 회사에 다니면서 프리랜서 일을 병행했다면 두 경력이 같은 기간에 겹칩니다. 단순히 더하면 1년이 실제보다 길어 보일 수 있어, 채용 담당자는 겹친 기간을 한 번만 세는 경우가 많습니다.</p>
+          <p><strong>휴직·병가 기간은 회사 규정에 따라 다릅니다.</strong> 육아휴직은 근속기간에 포함되지만, 경력 산정에서 제외하는 회사도 있습니다. 지원하는 회사의 인사규정이나 공고문에 기준이 적혀 있는지 확인하세요.</p>
+          <p><strong>표기는 월 단위로 통일하세요.</strong> "2021.03 ~ 2023.08 (2년 6개월)"처럼 월 단위로 쓰면 계산 차이를 줄일 수 있습니다. 일 단위까지 쓰면 서류 확인 과정에서 근무기간 증명서와 어긋나기 쉽습니다.</p>
         </div>
-        <p class="share-bar__status" role="status" data-share-status></p>
-        <p class="share-bar__note">‘경력기간 계산기’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">그래프 · A vs B 비교</span></summary><div class="fold__body">
+<section class="section" id="career-pitfalls" aria-labelledby="career-pitfalls-title">
+        <div class="section-head">
+          <h2 id="career-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
+          <p>같은 숫자를 넣어도 기준을 잘못 잡으면 결과가 달라집니다. 아래 세 가지를 먼저 확인하세요.</p>
+        </div>
+        <div class="prose">
+          <h3>자주 틀리는 계산 세 가지</h3>
+          <p><strong>① 겹친 기간을 그대로 더합니다.</strong> 다른 회사에 겹쳐 다닌 기간은 한 번만 인정하는 것이 보통입니다. 계산기는 중복을 제거합니다.</p>
+          <p><strong>② 수습 기간을 인정 경력에 포함합니다.</strong> 수습 제외를 선택하면 시작일을 미뤄 인정 경력을 따로 계산합니다.</p>
+          <p><strong>③ 퇴사일을 근무일수에서 뺍니다.</strong> 입사일부터 퇴사일까지의 기간으로 계산합니다. 퇴사일이 입사일보다 빠르면 계산하지 않습니다.</p>
+
+          <h3>적용되지 않는 경우</h3>
+          <ul>
+            <li>인사 규정상 만 1개월 미만 절사</li>
+            <li>프리랜서·용역 경력 인정 여부</li>
+            <li>휴직·병가 기간</li>
+            <li>해외 근무 기간</li>
+            <li>인턴·아르바이트 경력 인정 기준</li>
+          </ul>
+        </div>
+      </section>
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">표 · 그래프로 비교</span></summary><div class="fold__body">
 <section class="section boost" id="career-chart" data-boost-section hidden aria-labelledby="career-chart-title">
         <div class="section-head">
           <h2 id="career-chart-title">경력을 어떻게 합산해야 하나</h2>
@@ -284,7 +305,8 @@
         <div data-boost-insight></div>
         <div class="chain-links" data-boost-chain-links hidden></div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">실전 예시</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">실전 예시</span></summary><div class="fold__body">
 <section class="section" id="career-example" hidden aria-labelledby="career-example-title">
         <div class="section-head">
           <h2 id="career-example-title">실전 예시 — 경력별 인정 기간</h2>
@@ -292,35 +314,6 @@
         </div>
         <div data-boost-examples></div>
       </section>
-</div></details>
-
-      <div class="ads-slot" data-slot="top" hidden></div>
-
-      <div data-blog-banner hidden></div>
-
-      <details class="fold"><summary><span class="fold__t">경력별 기간</span></summary><div class="fold__body">
-<section class="section" aria-labelledby="cr-table-title">
-        <div class="section-head">
-          <h2 id="cr-table-title">경력별 기간</h2>
-          <p>인정 경력은 수습 제외와 기준일까지 계산을 반영한 값입니다. 겹치는 기간은 비고에 표시됩니다.</p>
-        </div>
-        <div class="table-wrap">
-          <table class="data table--stack" id="cr-table">
-            <caption>경력별 입사·퇴사 기간과 인정 개월 — 입력값을 바꾸면 바로 갱신됩니다.</caption>
-            <thead>
-              <tr>
-                <th scope="col">경력</th>
-                <th scope="col">기간</th>
-                <th scope="col">개월</th>
-                <th scope="col">인정 개월</th>
-                <th scope="col">비고</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">실전 예시</span></summary><div class="fold__body">
 <section class="section" aria-labelledby="cr-how">
         <div class="section-head">
           <h2 id="cr-how">경력기간은 이렇게 셉니다</h2>
@@ -362,41 +355,31 @@
         </div>
         <p class="result-note" style="margin:16px 0 0">채용 공고의 <b>경력 3년 이상</b> 같은 요건은 보통 개월 수로 환산해 판단합니다. 3년이면 36개월이고, 이 계산기의 <b>총 경력 개월</b> 값과 비교하면 됩니다.</p>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">이력서에 쓸 때 확인할 것</span></summary><div class="fold__body">
-<section class="section" aria-labelledby="cr-tips">
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">더 알아보기</span></summary><div class="fold__body">
+<section class="section" aria-labelledby="cr-table-title">
         <div class="section-head">
-          <h2 id="cr-tips">이력서에 쓸 때 확인할 것</h2>
+          <h2 id="cr-table-title">경력별 기간</h2>
+          <p>인정 경력은 수습 제외와 기준일까지 계산을 반영한 값입니다. 겹치는 기간은 비고에 표시됩니다.</p>
         </div>
-        <div class="prose">
-          <p><strong>수습기간은 원칙적으로 근속기간에 포함됩니다.</strong> 근로계약을 맺고 실제로 일한 기간이므로 퇴직금·연차 산정에서는 빠지지 않습니다. 다만 채용 공고가 "수습기간 제외"를 명시했다면 그만큼 뺀 인정 경력을 써야 하므로, 이 계산기에서 수습 제외를 골라 두 값을 함께 확인하세요.</p>
-          <p><strong>겸직·프리랜서 기간은 겹칠 수 있습니다.</strong> 2023년에 회사에 다니면서 프리랜서 일을 병행했다면 두 경력이 같은 기간에 겹칩니다. 단순히 더하면 1년이 실제보다 길어 보일 수 있어, 채용 담당자는 겹친 기간을 한 번만 세는 경우가 많습니다.</p>
-          <p><strong>휴직·병가 기간은 회사 규정에 따라 다릅니다.</strong> 육아휴직은 근속기간에 포함되지만, 경력 산정에서 제외하는 회사도 있습니다. 지원하는 회사의 인사규정이나 공고문에 기준이 적혀 있는지 확인하세요.</p>
-          <p><strong>표기는 월 단위로 통일하세요.</strong> "2021.03 ~ 2023.08 (2년 6개월)"처럼 월 단위로 쓰면 계산 차이를 줄일 수 있습니다. 일 단위까지 쓰면 서류 확인 과정에서 근무기간 증명서와 어긋나기 쉽습니다.</p>
+        <div class="table-wrap">
+          <table class="data table--stack" id="cr-table">
+            <caption>경력별 입사·퇴사 기간과 인정 개월 — 입력값을 바꾸면 바로 갱신됩니다.</caption>
+            <thead>
+              <tr>
+                <th scope="col">경력</th>
+                <th scope="col">기간</th>
+                <th scope="col">개월</th>
+                <th scope="col">인정 개월</th>
+                <th scope="col">비고</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
         </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">자주 틀리는 계산과 적용되지 않는 경우</span></summary><div class="fold__body">
-<section class="section" id="career-pitfalls" aria-labelledby="career-pitfalls-title">
-        <div class="section-head">
-          <h2 id="career-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
-          <p>같은 숫자를 넣어도 기준을 잘못 잡으면 결과가 달라집니다. 아래 세 가지를 먼저 확인하세요.</p>
-        </div>
-        <div class="prose">
-          <h3>자주 틀리는 계산 세 가지</h3>
-          <p><strong>① 겹친 기간을 그대로 더합니다.</strong> 다른 회사에 겹쳐 다닌 기간은 한 번만 인정하는 것이 보통입니다. 계산기는 중복을 제거합니다.</p>
-          <p><strong>② 수습 기간을 인정 경력에 포함합니다.</strong> 수습 제외를 선택하면 시작일을 미뤄 인정 경력을 따로 계산합니다.</p>
-          <p><strong>③ 퇴사일을 근무일수에서 뺍니다.</strong> 입사일부터 퇴사일까지의 기간으로 계산합니다. 퇴사일이 입사일보다 빠르면 계산하지 않습니다.</p>
-
-          <h3>적용되지 않는 경우</h3>
-          <ul>
-            <li>인사 규정상 만 1개월 미만 절사</li>
-            <li>프리랜서·용역 경력 인정 여부</li>
-            <li>휴직·병가 기간</li>
-            <li>해외 근무 기간</li>
-            <li>인턴·아르바이트 경력 인정 기준</li>
-          </ul>
-        </div>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">8개</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">8개</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>자주 묻는 질문</h2>
@@ -436,7 +419,8 @@
       </details>
     </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">함께 쓰면 좋은 도구</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">관련 도구 · 퍼가기</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>함께 쓰면 좋은 도구</h2>
@@ -481,11 +465,6 @@
       </div>
       <p class="related-all"><a href="../sitemap/">도구 35종 전체 목록 보기</a></p>
       </section>
-</div></details>
-
-      <div class="ads-slot" data-slot="bottom" hidden></div>
-
-      <details class="fold"><summary><span class="fold__t">이 계산기 퍼가기</span><span class="fold__meta">iframe 코드</span></summary><div class="fold__body">
 <section class="section embed-share" data-embed-share>
         <div class="section-head">
           <h2>이 계산기 퍼가기</h2>
@@ -503,6 +482,8 @@
         </div>
       </section>
 </div></details>
+      </section>
+
       <div class="embed-footer"><a href="https://vgpymw5zfv-star.github.io/career/" target="_blank" rel="noopener">도토리랩 전체 보기 ↗</a></div>
     </div>
   </main>
@@ -532,7 +513,7 @@
         <span class="search-modal__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
         <label class="sr-only" for="search-modal-input">도구 검색</label>
         <input id="search-modal-input" class="search-modal__input" type="search" data-search-modal-input
-          placeholder="찾고 싶은 계산기를 검색하세요 (예: 주휴수당, 예금 이자)"
+          placeholder="계산기 검색 (예: 주휴수당)"
           autocomplete="off" spellcheck="false" aria-controls="search-modal-results"
           aria-expanded="false" role="combobox" aria-autocomplete="list">
         <button type="button" class="search-modal__close" data-search-modal-close aria-label="검색 닫기">닫기</button>

@@ -239,7 +239,7 @@
             <p class="field-help" id="msg-subject" style="margin-bottom:11px">메일 제목: [수리 요청] 101동 502호 욕실 천장에서 물이 새고 곰…</p>
 
             <label class="sr-only" for="msg-out">완성된 메시지</label>
-            <textarea id="msg-out" class="text-box" rows="14" spellcheck="false" style="min-height:300px"></textarea>
+            <textarea id="msg-out" class="text-box" rows="14" spellcheck="false" style="min-height:300px" placeholder="계산하면 여기에 보낼 문자가 채워집니다. 상황을 고르고 내용을 확인한 뒤 복사하세요."></textarea>
 
             <div class="tool-bar" style="margin-top:14px">
               <button type="button" class="btn-ghost" id="msg-copy">결과 복사</button>
@@ -259,22 +259,43 @@
             </div>
           </div>
         </div>
-      </div><details class="fold"><summary><span class="fold__t">결과 저장 · 공유</span><span class="fold__meta">링크 · PNG</span></summary><div class="fold__body">
-<section class="share-bar" data-share-block aria-labelledby="share-title-msg-template">
-        <div class="share-bar__head">
-          <h2 id="share-title-msg-template">결과 저장 · 공유</h2>
-          <p>입력값은 링크에만 담깁니다. 서버로 전송하지 않습니다.</p>
+      </div>
+      <section class="more-card" aria-label="더 알아보기">
+        <details class="fold fold--group"><summary><span class="fold__t">계산 근거 · 주의할 점</span></summary><div class="fold__body">
+<section class="section" id="msg-template-pitfalls" aria-labelledby="msg-template-pitfalls-title">
+        <div class="section-head">
+          <h2 id="msg-template-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
+          <p>같은 숫자를 넣어도 기준을 잘못 잡으면 결과가 달라집니다. 아래 세 가지를 먼저 확인하세요.</p>
         </div>
-        <div class="share-bar__actions">
-          <button type="button" class="btn-ghost" data-share-action="link">결과 링크 복사</button>
-          <button type="button" class="btn-ghost" data-share-action="summary">요약 복사</button>
-          <button type="button" class="btn-ghost" data-share-action="png">결과 카드 PNG</button>
-          <button type="button" class="btn-ghost" data-share-action="native">카톡·SNS 공유</button>
+        <div class="prose">
+          <h3>자주 틀리는 계산 세 가지</h3>
+          <p><strong>① 통지 기한을 놓칩니다.</strong> 갱신 거절은 만기 6개월 전~2개월 전, 퇴사는 30일 전이 관행입니다. 기한을 넘기면 효력이 달라집니다.</p>
+          <p><strong>② 감정적 표현으로 분쟁을 키웁니다.</strong> 사실과 날짜, 요구 사항만 적는 편이 답을 받기 쉽습니다.</p>
+          <p><strong>③ 법 조항을 첫 메시지에 앞세웁니다.</strong> 첫 메시지는 요청과 기한만 담고, 상대가 응하지 않을 때 근거를 꺼내는 편이 좋습니다.</p>
+
+          <h3>적용되지 않는 경우</h3>
+          <ul>
+            <li>내용증명·문자 발송 증빙이 필요한 경우</li>
+            <li>임대인·회사 내부 규정이 다른 경우</li>
+            <li>대리인이 보내는 통지</li>
+            <li>언어·어투가 다른 상대</li>
+            <li>첨부 파일 용량 제한</li>
+          </ul>
         </div>
-        <p class="share-bar__status" role="status" data-share-status></p>
-        <p class="share-bar__note">‘실무 문자·메일 템플릿’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">그래프 · A vs B 비교</span></summary><div class="fold__body">
+<section class="section">
+        <div class="section-head">
+          <h2>공식 출처</h2>
+        </div>
+        <ul class="source-list">
+          <li><a href="https://www.easylaw.go.kr/CSP/CnpClsMainBtr.laf?ccfNo=4&amp;cciNo=4&amp;cnpClsNo=1&amp;csmSeq=629" target="_blank" rel="noopener">임대차계약 갱신 — 묵시적 갱신·계약갱신요구권</a> <span>법제처 찾기쉬운 생활법령정보</span></li>
+          <li><a href="https://www.ftc.go.kr/www/contents.do?key=703" target="_blank" rel="noopener">전자상거래에서 소비자 보호 — 청약철회 기간·환급</a> <span>공정거래위원회</span></li>
+          <li><a href="https://easylaw.go.kr/CSP/CnpClsMain.laf?ccfNo=6&amp;cciNo=1&amp;cnpClsNo=1&amp;csmSeq=514" target="_blank" rel="noopener">사용증명서(경력증명서) 발급 의무</a> <span>법제처 찾기쉬운 생활법령정보</span></li>
+          <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">주택임대차보호법·근로기준법·소득세법 원문</a> <span>법제처 국가법령정보센터</span></li>
+        </ul>
+      </section>
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">표 · 그래프로 비교</span></summary><div class="fold__body">
 <section class="section boost" id="msg-template-chart" data-boost-section hidden aria-labelledby="msg-template-chart-title">
         <div class="section-head">
           <h2 id="msg-template-chart-title">이 문구는 문자 한 건에 들어갈까</h2>
@@ -288,7 +309,8 @@
         <div data-boost-insight></div>
         <div class="chain-links" data-boost-chain-links hidden></div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">실전 예시</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">실전 예시</span></summary><div class="fold__body">
 <section class="section" id="msg-template-example" hidden aria-labelledby="msg-template-example-title">
         <div class="section-head">
           <h2 id="msg-template-example-title">실전 예시 — 상황별 템플릿과 규격</h2>
@@ -297,12 +319,7 @@
         <div data-boost-examples></div>
       </section>
 </div></details>
-
-      <div class="ads-slot" data-slot="top" hidden></div>
-
-      <div data-blog-banner hidden></div>
-
-      <details class="fold"><summary><span class="fold__t">상황별 법·실무 체크 포인트</span></summary><div class="fold__body">
+        <details class="fold fold--group"><summary><span class="fold__t">더 알아보기</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>상황별 법·실무 체크 포인트</h2>
@@ -378,7 +395,6 @@
           </table>
         </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">보내기 전 3분 점검</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>보내기 전 3분 점검</h2>
@@ -389,29 +405,8 @@
           <p><strong>3. 법 조항은 마지막 카드.</strong> 첫 메시지에 법 조항을 앞세우면 대화가 분쟁으로 바뀝니다. 이 페이지의 템플릿은 요청과 기한만 담고, 근거는 위 표에 정리해 두었습니다. 상대가 계속 응하지 않을 때 근거를 꺼내고, 그때도 “법상 …로 알고 있습니다. 확인 부탁드립니다”처럼 확인을 구하는 형태가 낫습니다. 금액이 크거나 다툼이 길어지면 대한법률구조공단(132)이나 주택임대차분쟁조정위원회 상담을 권합니다.</p>
         </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">자주 틀리는 계산과 적용되지 않는 경우</span></summary><div class="fold__body">
-<section class="section" id="msg-template-pitfalls" aria-labelledby="msg-template-pitfalls-title">
-        <div class="section-head">
-          <h2 id="msg-template-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
-          <p>같은 숫자를 넣어도 기준을 잘못 잡으면 결과가 달라집니다. 아래 세 가지를 먼저 확인하세요.</p>
-        </div>
-        <div class="prose">
-          <h3>자주 틀리는 계산 세 가지</h3>
-          <p><strong>① 통지 기한을 놓칩니다.</strong> 갱신 거절은 만기 6개월 전~2개월 전, 퇴사는 30일 전이 관행입니다. 기한을 넘기면 효력이 달라집니다.</p>
-          <p><strong>② 감정적 표현으로 분쟁을 키웁니다.</strong> 사실과 날짜, 요구 사항만 적는 편이 답을 받기 쉽습니다.</p>
-          <p><strong>③ 법 조항을 첫 메시지에 앞세웁니다.</strong> 첫 메시지는 요청과 기한만 담고, 상대가 응하지 않을 때 근거를 꺼내는 편이 좋습니다.</p>
-
-          <h3>적용되지 않는 경우</h3>
-          <ul>
-            <li>내용증명·문자 발송 증빙이 필요한 경우</li>
-            <li>임대인·회사 내부 규정이 다른 경우</li>
-            <li>대리인이 보내는 통지</li>
-            <li>언어·어투가 다른 상대</li>
-            <li>첨부 파일 용량 제한</li>
-          </ul>
-        </div>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">7개</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">7개</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>자주 묻는 질문</h2>
@@ -447,19 +442,8 @@
       </details>
     </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">계산 기준 · 출처</span></summary><div class="fold__body">
-<section class="section">
-        <div class="section-head">
-          <h2>공식 출처</h2>
-        </div>
-        <ul class="source-list">
-          <li><a href="https://www.easylaw.go.kr/CSP/CnpClsMainBtr.laf?ccfNo=4&amp;cciNo=4&amp;cnpClsNo=1&amp;csmSeq=629" target="_blank" rel="noopener">임대차계약 갱신 — 묵시적 갱신·계약갱신요구권</a> <span>법제처 찾기쉬운 생활법령정보</span></li>
-          <li><a href="https://www.ftc.go.kr/www/contents.do?key=703" target="_blank" rel="noopener">전자상거래에서 소비자 보호 — 청약철회 기간·환급</a> <span>공정거래위원회</span></li>
-          <li><a href="https://easylaw.go.kr/CSP/CnpClsMain.laf?ccfNo=6&amp;cciNo=1&amp;cnpClsNo=1&amp;csmSeq=514" target="_blank" rel="noopener">사용증명서(경력증명서) 발급 의무</a> <span>법제처 찾기쉬운 생활법령정보</span></li>
-          <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">주택임대차보호법·근로기준법·소득세법 원문</a> <span>법제처 국가법령정보센터</span></li>
-        </ul>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">함께 쓰면 좋은 도구</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">관련 도구 · 퍼가기</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>함께 쓰면 좋은 도구</h2>
@@ -504,11 +488,6 @@
       </div>
       <p class="related-all"><a href="../sitemap/">도구 35종 전체 목록 보기</a></p>
       </section>
-</div></details>
-
-      <div class="ads-slot" data-slot="bottom" hidden></div>
-
-      <details class="fold"><summary><span class="fold__t">이 계산기 퍼가기</span><span class="fold__meta">iframe 코드</span></summary><div class="fold__body">
 <section class="section embed-share" data-embed-share>
         <div class="section-head">
           <h2>이 계산기 퍼가기</h2>
@@ -526,6 +505,8 @@
         </div>
       </section>
 </div></details>
+      </section>
+
       <div class="embed-footer"><a href="https://vgpymw5zfv-star.github.io/msg-template/" target="_blank" rel="noopener">도토리랩 전체 보기 ↗</a></div>
     </div>
   </main>
@@ -555,7 +536,7 @@
         <span class="search-modal__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
         <label class="sr-only" for="search-modal-input">도구 검색</label>
         <input id="search-modal-input" class="search-modal__input" type="search" data-search-modal-input
-          placeholder="찾고 싶은 계산기를 검색하세요 (예: 주휴수당, 예금 이자)"
+          placeholder="계산기 검색 (예: 주휴수당)"
           autocomplete="off" spellcheck="false" aria-controls="search-modal-results"
           aria-expanded="false" role="combobox" aria-autocomplete="list">
         <button type="button" class="search-modal__close" data-search-modal-close aria-label="검색 닫기">닫기</button>

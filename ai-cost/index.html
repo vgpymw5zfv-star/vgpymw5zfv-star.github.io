@@ -270,34 +270,46 @@
             <div data-why></div>
 </div>
 
-          <details class="fold fold--inner"><summary><span class="fold__t">서비스별 내역</span></summary><div class="fold__body"><div class="summary">
-            <h3>서비스별 내역</h3>
-            <div class="table-wrap" style="border:0">
-              <table class="data" style="min-width:0;font-size:13.5px">
-                <thead>
-                  <tr><th scope="col">서비스</th><th scope="col" class="is-text">플랜</th><th scope="col">월</th></tr>
-                </thead>
-                <tbody id="ai-items"></tbody>
-              </table>
-            </div>
-          </div></div></details>
+          
         </div>
-      </div><details class="fold"><summary><span class="fold__t">결과 저장 · 공유</span><span class="fold__meta">링크 · PNG</span></summary><div class="fold__body">
-<section class="share-bar" data-share-block aria-labelledby="share-title-ai-cost">
-        <div class="share-bar__head">
-          <h2 id="share-title-ai-cost">결과 저장 · 공유</h2>
-          <p>입력값은 링크에만 담깁니다. 서버로 전송하지 않습니다.</p>
+      </div>
+      <section class="more-card" aria-label="더 알아보기">
+        <details class="fold fold--group"><summary><span class="fold__t">계산 근거 · 주의할 점</span></summary><div class="fold__body">
+<section class="section" id="ai-cost-pitfalls" aria-labelledby="ai-cost-pitfalls-title">
+        <div class="section-head">
+          <h2 id="ai-cost-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
+          <p>같은 숫자를 넣어도 기준을 잘못 잡으면 결과가 달라집니다. 아래 세 가지를 먼저 확인하세요.</p>
         </div>
-        <div class="share-bar__actions">
-          <button type="button" class="btn-ghost" data-share-action="link">결과 링크 복사</button>
-          <button type="button" class="btn-ghost" data-share-action="summary">요약 복사</button>
-          <button type="button" class="btn-ghost" data-share-action="png">결과 카드 PNG</button>
-          <button type="button" class="btn-ghost" data-share-action="native">카톡·SNS 공유</button>
+        <div class="prose">
+          <h3>자주 틀리는 계산 세 가지</h3>
+          <p><strong>① 달러 요금을 원화로 착각합니다.</strong> Claude Pro $22, Perplexity Pro $20은 달러 결제입니다. 환율을 곱해야 원화 청구액이 나옵니다.</p>
+          <p><strong>② 연간 할인가를 월 비용으로 봅니다.</strong> 연간 결제는 한 번에 1년치를 냅니다. 월 결제와 총액이 다르므로 같은 기준으로 비교해야 합니다.</p>
+          <p><strong>③ 부가세·해외이용수수료를 빼고 계산합니다.</strong> 원화 표시 상품은 부가세가 포함되어 있지만, 달러 결제에는 카드 해외이용수수료가 1~2% 붙습니다.</p>
+
+          <h3>적용되지 않는 경우</h3>
+          <ul>
+            <li>팀·교육용 할인 요금</li>
+            <li>첫 달 프로모션 가격</li>
+            <li>연간 결제의 환불 규정</li>
+            <li>세금계산서 발급 가능 여부</li>
+            <li>계정 공유·가족 요금제 정책</li>
+          </ul>
         </div>
-        <p class="share-bar__status" role="status" data-share-status></p>
-        <p class="share-bar__note">‘AI 구독 조합 가성비’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">그래프 · A vs B 비교</span></summary><div class="fold__body">
+<section class="section">
+        <div class="section-head">
+          <h2>공식 출처</h2>
+        </div>
+        <ul class="source-list">
+          <li><a href="https://openai.com/chatgpt/pricing/" target="_blank" rel="noopener">OpenAI — ChatGPT 요금제</a> <span>openai.com</span></li>
+          <li><a href="https://one.google.com/about/plans" target="_blank" rel="noopener">Google — Google AI 플랜 요금</a> <span>one.google.com</span></li>
+          <li><a href="https://www.anthropic.com/pricing" target="_blank" rel="noopener">Anthropic — Claude 요금제</a> <span>anthropic.com</span></li>
+          <li><a href="https://www.perplexity.ai/pro" target="_blank" rel="noopener">Perplexity — Pro 요금제</a> <span>perplexity.ai</span></li>
+          <li>블로그 심화편: <a href="https://blog.naver.com/dotorisawon/224480453599" target="_blank" rel="noopener">무료 AI 4대장 한도·조합, 유료 결제 전 볼 2026년 12월 기준</a> <span>도토리노트 1호</span></li>
+        </ul>
+      </section>
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">표 · 그래프로 비교</span></summary><div class="fold__body">
 <section class="section boost" id="ai-cost-chart" data-boost-section hidden aria-labelledby="ai-cost-chart-title">
         <div class="section-head">
           <h2 id="ai-cost-chart-title">조합을 바꾸면 월 얼마가 되나</h2>
@@ -311,7 +323,38 @@
         <div data-boost-insight></div>
         <div class="chain-links" data-boost-chain-links hidden></div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">실전 예시</span></summary><div class="fold__body">
+<section class="section">
+        <div class="section-head">
+          <h2>조합별 월 비용 비교</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data">
+            <caption>환율 1,400원 기준 · 부가세·해외이용수수료 제외</caption>
+            <thead>
+              <tr>
+                <th scope="col">조합</th>
+                <th scope="col" class="is-text">구성</th>
+                <th scope="col">월</th>
+                <th scope="col">연</th>
+              </tr>
+            </thead>
+            <tbody id="ai-example-table"></tbody>
+          </table>
+        </div>
+      </section>
+<div class="summary">
+            <h3>서비스별 내역</h3>
+            <div class="table-wrap" style="border:0">
+              <table class="data" style="min-width:0;font-size:13.5px">
+                <thead>
+                  <tr><th scope="col">서비스</th><th scope="col" class="is-text">플랜</th><th scope="col">월</th></tr>
+                </thead>
+                <tbody id="ai-items"></tbody>
+              </table>
+            </div>
+          </div>
+</div></details>
+        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">실전 예시</span></summary><div class="fold__body">
 <section class="section" id="ai-cost-example" hidden aria-labelledby="ai-cost-example-title">
         <div class="section-head">
           <h2 id="ai-cost-example-title">실전 예시 — 조합별 월·연 비용</h2>
@@ -320,12 +363,7 @@
         <div data-boost-examples></div>
       </section>
 </div></details>
-
-      <div class="ads-slot" data-slot="top" hidden></div>
-
-      <div data-blog-banner hidden></div>
-
-      <details class="fold"><summary><span class="fold__t">AI 구독, 조합부터 정리하면 절반이 줄어듭니다</span></summary><div class="fold__body">
+        <details class="fold fold--group"><summary><span class="fold__t">더 알아보기</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>AI 구독, 조합부터 정리하면 절반이 줄어듭니다</h2>
@@ -349,49 +387,8 @@
           <p>연간 결제 할인이 있는 서비스도 있지만, 한 번에 1년치를 내면 중간에 안 쓰게 되어도 환불이 어렵습니다. 직장인이라면 <strong>월 결제 + 분기별 점검</strong>이 안전합니다.</p>
         </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">조합별 월 비용 비교</span></summary><div class="fold__body">
-<section class="section">
-        <div class="section-head">
-          <h2>조합별 월 비용 비교</h2>
-        </div>
-        <div class="table-wrap">
-          <table class="data">
-            <caption>환율 1,400원 기준 · 부가세·해외이용수수료 제외</caption>
-            <thead>
-              <tr>
-                <th scope="col">조합</th>
-                <th scope="col" class="is-text">구성</th>
-                <th scope="col">월</th>
-                <th scope="col">연</th>
-              </tr>
-            </thead>
-            <tbody id="ai-example-table"></tbody>
-          </table>
-        </div>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">자주 틀리는 계산과 적용되지 않는 경우</span></summary><div class="fold__body">
-<section class="section" id="ai-cost-pitfalls" aria-labelledby="ai-cost-pitfalls-title">
-        <div class="section-head">
-          <h2 id="ai-cost-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
-          <p>같은 숫자를 넣어도 기준을 잘못 잡으면 결과가 달라집니다. 아래 세 가지를 먼저 확인하세요.</p>
-        </div>
-        <div class="prose">
-          <h3>자주 틀리는 계산 세 가지</h3>
-          <p><strong>① 달러 요금을 원화로 착각합니다.</strong> Claude Pro $22, Perplexity Pro $20은 달러 결제입니다. 환율을 곱해야 원화 청구액이 나옵니다.</p>
-          <p><strong>② 연간 할인가를 월 비용으로 봅니다.</strong> 연간 결제는 한 번에 1년치를 냅니다. 월 결제와 총액이 다르므로 같은 기준으로 비교해야 합니다.</p>
-          <p><strong>③ 부가세·해외이용수수료를 빼고 계산합니다.</strong> 원화 표시 상품은 부가세가 포함되어 있지만, 달러 결제에는 카드 해외이용수수료가 1~2% 붙습니다.</p>
-
-          <h3>적용되지 않는 경우</h3>
-          <ul>
-            <li>팀·교육용 할인 요금</li>
-            <li>첫 달 프로모션 가격</li>
-            <li>연간 결제의 환불 규정</li>
-            <li>세금계산서 발급 가능 여부</li>
-            <li>계정 공유·가족 요금제 정책</li>
-          </ul>
-        </div>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">7개</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">7개</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>자주 묻는 질문</h2>
@@ -427,20 +424,8 @@
       </details>
     </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">계산 기준 · 출처</span></summary><div class="fold__body">
-<section class="section">
-        <div class="section-head">
-          <h2>공식 출처</h2>
-        </div>
-        <ul class="source-list">
-          <li><a href="https://openai.com/chatgpt/pricing/" target="_blank" rel="noopener">OpenAI — ChatGPT 요금제</a> <span>openai.com</span></li>
-          <li><a href="https://one.google.com/about/plans" target="_blank" rel="noopener">Google — Google AI 플랜 요금</a> <span>one.google.com</span></li>
-          <li><a href="https://www.anthropic.com/pricing" target="_blank" rel="noopener">Anthropic — Claude 요금제</a> <span>anthropic.com</span></li>
-          <li><a href="https://www.perplexity.ai/pro" target="_blank" rel="noopener">Perplexity — Pro 요금제</a> <span>perplexity.ai</span></li>
-          <li>블로그 심화편: <a href="https://blog.naver.com/dotorisawon/224480453599" target="_blank" rel="noopener">무료 AI 4대장 한도·조합, 유료 결제 전 볼 2026년 12월 기준</a> <span>도토리노트 1호</span></li>
-        </ul>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">함께 쓰면 좋은 도구</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">관련 도구 · 퍼가기</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>함께 쓰면 좋은 도구</h2>
@@ -485,11 +470,6 @@
       </div>
       <p class="related-all"><a href="../sitemap/">도구 35종 전체 목록 보기</a></p>
       </section>
-</div></details>
-
-      <div class="ads-slot" data-slot="bottom" hidden></div>
-
-      <details class="fold"><summary><span class="fold__t">이 계산기 퍼가기</span><span class="fold__meta">iframe 코드</span></summary><div class="fold__body">
 <section class="section embed-share" data-embed-share>
         <div class="section-head">
           <h2>이 계산기 퍼가기</h2>
@@ -507,6 +487,8 @@
         </div>
       </section>
 </div></details>
+      </section>
+
       <div class="embed-footer"><a href="https://vgpymw5zfv-star.github.io/ai-cost/" target="_blank" rel="noopener">도토리랩 전체 보기 ↗</a></div>
     </div>
   </main>
@@ -536,7 +518,7 @@
         <span class="search-modal__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
         <label class="sr-only" for="search-modal-input">도구 검색</label>
         <input id="search-modal-input" class="search-modal__input" type="search" data-search-modal-input
-          placeholder="찾고 싶은 계산기를 검색하세요 (예: 주휴수당, 예금 이자)"
+          placeholder="계산기 검색 (예: 주휴수당)"
           autocomplete="off" spellcheck="false" aria-controls="search-modal-results"
           aria-expanded="false" role="combobox" aria-autocomplete="list">
         <button type="button" class="search-modal__close" data-search-modal-close aria-label="검색 닫기">닫기</button>

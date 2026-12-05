@@ -280,52 +280,32 @@
             </p>
           </div>
         </div>
-      </div><details class="fold"><summary><span class="fold__t">결과 저장 · 공유</span><span class="fold__meta">링크 · PNG</span></summary><div class="fold__body">
-<section class="share-bar" data-share-block aria-labelledby="share-title-amount-korean">
-        <div class="share-bar__head">
-          <h2 id="share-title-amount-korean">결과 저장 · 공유</h2>
-          <p>입력값은 링크에만 담깁니다. 서버로 전송하지 않습니다.</p>
-        </div>
-        <div class="share-bar__actions">
-          <button type="button" class="btn-ghost" data-share-action="link">결과 링크 복사</button>
-          <button type="button" class="btn-ghost" data-share-action="summary">요약 복사</button>
-          <button type="button" class="btn-ghost" data-share-action="png">결과 카드 PNG</button>
-          <button type="button" class="btn-ghost" data-share-action="native">카톡·SNS 공유</button>
-        </div>
-        <p class="share-bar__status" role="status" data-share-status></p>
-        <p class="share-bar__note">‘금액 한글 변환’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">받은 서류 확인 — 한글 금액을 숫자로</span></summary><div class="fold__body">
-<section class="section" aria-labelledby="ak-rev-title">
+      </div>
+      <section class="more-card" aria-label="더 알아보기">
+        <details class="fold fold--group"><summary><span class="fold__t">계산 근거 · 주의할 점</span></summary><div class="fold__body">
+<section class="section" id="amount-korean-pitfalls" aria-labelledby="amount-korean-pitfalls-title">
         <div class="section-head">
-          <h2 id="ak-rev-title">받은 서류 확인 — 한글 금액을 숫자로</h2>
-          <p>계약서·영수증에 적힌 한글 금액이 숫자 표기와 같은지 맞춰 볼 때 씁니다. 한자 갖은자와 ‘3억 5천만’ 같은 혼용 표기도 읽습니다.</p>
+          <h2 id="amount-korean-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
+          <p>같은 숫자를 넣어도 기준을 잘못 잡으면 결과가 달라집니다. 아래 세 가지를 먼저 확인하세요.</p>
         </div>
-        <div class="calc-layout">
-          <div class="calc-col">
-            <div class="field-group">
-              <div class="field-group__title">
-                <h2>한글·한자 금액</h2>
-              </div>
-              <label class="sr-only" for="ak-rev">한글 금액</label>
-              <textarea id="ak-rev" class="text-box" rows="3" spellcheck="false" placeholder="예: 일금 일억이천만원정"></textarea>
-              <p class="field-help" id="ak-rev-note" style="margin-top:11px">예: 일금 일억이천만원정 · 3억 5천만 · 1.5억</p>
-            </div>
-          </div>
-          <div class="calc-col">
-            <div class="field-group">
-              <div class="field-group__title">
-                <h2>숫자로 바꾼 금액</h2>
-                <button type="button" class="btn-ghost" id="ak-rev-copy">숫자 복사</button>
-              </div>
-              <label class="sr-only" for="ak-rev-out">숫자 금액</label>
-              <textarea id="ak-rev-out" class="text-box" rows="3" spellcheck="false" readonly></textarea>
-              <p class="field-help" id="ak-rev-status" role="status" aria-live="polite" style="margin-top:11px">금액을 읽으면 숫자로 바꿔 보여 줍니다.</p>
-            </div>
-          </div>
+        <div class="prose">
+          <h3>자주 틀리는 계산 세 가지</h3>
+          <p><strong>① ‘일’을 빼먹어 자릿수를 잘못 읽게 합니다.</strong> 계약서에는 ‘일천·일백’처럼 ‘일’을 모두 적는 쪽이 안전합니다.</p>
+          <p><strong>② 만·억 단위를 한 칸 밀려 씁니다.</strong> 4자리씩 끊어 읽습니다. 1억 2,000만은 120,000,000원입니다.</p>
+          <p><strong>③ 숫자와 한글 금액을 다르게 적습니다.</strong> 두 표기를 나란히 적으면 서로를 검증하는 장치가 됩니다.</p>
+
+          <h3>적용되지 않는 경우</h3>
+          <ul>
+            <li>외화·전자금융 표기 규칙</li>
+            <li>공문서의 ‘금’ 표기</li>
+            <li>0원 표기</li>
+            <li>1경 이상 금액</li>
+            <li>갖은자를 지원하지 않는 글꼴</li>
+          </ul>
         </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">그래프 · A vs B 비교</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">표 · 그래프로 비교</span></summary><div class="fold__body">
 <section class="section boost" id="amount-korean-chart" data-boost-section hidden aria-labelledby="amount-korean-chart-title">
         <div class="section-head">
           <h2 id="amount-korean-chart-title">같은 금액을 어떻게 적어야 하나</h2>
@@ -339,21 +319,6 @@
         <div data-boost-insight></div>
         <div class="chain-links" data-boost-chain-links hidden></div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">실전 예시</span></summary><div class="fold__body">
-<section class="section" id="amount-korean-example" hidden aria-labelledby="amount-korean-example-title">
-        <div class="section-head">
-          <h2 id="amount-korean-example-title">실전 예시 — 자주 쓰는 금액의 계약서 표기</h2>
-          <p>지금 선택한 앞말과 ‘일’ 표기 방식을 그대로 적용한 표입니다.</p>
-        </div>
-        <div data-boost-examples></div>
-      </section>
-</div></details>
-
-      <div class="ads-slot" data-slot="top" hidden></div>
-
-      <div data-blog-banner hidden></div>
-
-      <details class="fold"><summary><span class="fold__t">자주 쓰는 금액 표기 예</span></summary><div class="fold__body">
 <section class="section" aria-labelledby="ak-ex-title">
         <div class="section-head">
           <h2 id="ak-ex-title">자주 쓰는 금액 표기 예</h2>
@@ -414,7 +379,46 @@
           </table>
         </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">금액을 한글로 적는 규칙 세 가지</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">실전 예시</span></summary><div class="fold__body">
+<section class="section" id="amount-korean-example" hidden aria-labelledby="amount-korean-example-title">
+        <div class="section-head">
+          <h2 id="amount-korean-example-title">실전 예시 — 자주 쓰는 금액의 계약서 표기</h2>
+          <p>지금 선택한 앞말과 ‘일’ 표기 방식을 그대로 적용한 표입니다.</p>
+        </div>
+        <div data-boost-examples></div>
+      </section>
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">더 알아보기</span></summary><div class="fold__body">
+<section class="section" aria-labelledby="ak-rev-title">
+        <div class="section-head">
+          <h2 id="ak-rev-title">받은 서류 확인 — 한글 금액을 숫자로</h2>
+          <p>계약서·영수증에 적힌 한글 금액이 숫자 표기와 같은지 맞춰 볼 때 씁니다. 한자 갖은자와 ‘3억 5천만’ 같은 혼용 표기도 읽습니다.</p>
+        </div>
+        <div class="calc-layout">
+          <div class="calc-col">
+            <div class="field-group">
+              <div class="field-group__title">
+                <h2>한글·한자 금액</h2>
+              </div>
+              <label class="sr-only" for="ak-rev">한글 금액</label>
+              <textarea id="ak-rev" class="text-box" rows="3" spellcheck="false" placeholder="예: 일금 일억이천만원정"></textarea>
+              <p class="field-help" id="ak-rev-note" style="margin-top:11px">예: 일금 일억이천만원정 · 3억 5천만 · 1.5억</p>
+            </div>
+          </div>
+          <div class="calc-col">
+            <div class="field-group">
+              <div class="field-group__title">
+                <h2>숫자로 바꾼 금액</h2>
+                <button type="button" class="btn-ghost" id="ak-rev-copy">숫자 복사</button>
+              </div>
+              <label class="sr-only" for="ak-rev-out">숫자 금액</label>
+              <textarea id="ak-rev-out" class="text-box" rows="3" spellcheck="false" readonly placeholder="숫자를 넣으면 한글 금액이 여기에 표시됩니다."></textarea>
+              <p class="field-help" id="ak-rev-status" role="status" aria-live="polite" style="margin-top:11px">금액을 읽으면 숫자로 바꿔 보여 줍니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 <section class="section" aria-labelledby="ak-rule-title">
         <div class="section-head">
           <h2 id="ak-rule-title">금액을 한글로 적는 규칙 세 가지</h2>
@@ -426,29 +430,8 @@
           <p><strong>공문서는 규칙이 따로 있습니다.</strong> 「행정업무의 운영 및 혁신에 관한 규정 시행규칙」 제2조는 금액을 아라비아 숫자로 쓰고 괄호 안에 한글을 적도록 하며, ‘금113,560원(금일십일만삼천오백육십원)’을 예시로 듭니다. 공문서에는 ‘원정’을 붙이지 않습니다.</p>
         </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">자주 틀리는 계산과 적용되지 않는 경우</span></summary><div class="fold__body">
-<section class="section" id="amount-korean-pitfalls" aria-labelledby="amount-korean-pitfalls-title">
-        <div class="section-head">
-          <h2 id="amount-korean-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
-          <p>같은 숫자를 넣어도 기준을 잘못 잡으면 결과가 달라집니다. 아래 세 가지를 먼저 확인하세요.</p>
-        </div>
-        <div class="prose">
-          <h3>자주 틀리는 계산 세 가지</h3>
-          <p><strong>① ‘일’을 빼먹어 자릿수를 잘못 읽게 합니다.</strong> 계약서에는 ‘일천·일백’처럼 ‘일’을 모두 적는 쪽이 안전합니다.</p>
-          <p><strong>② 만·억 단위를 한 칸 밀려 씁니다.</strong> 4자리씩 끊어 읽습니다. 1억 2,000만은 120,000,000원입니다.</p>
-          <p><strong>③ 숫자와 한글 금액을 다르게 적습니다.</strong> 두 표기를 나란히 적으면 서로를 검증하는 장치가 됩니다.</p>
-
-          <h3>적용되지 않는 경우</h3>
-          <ul>
-            <li>외화·전자금융 표기 규칙</li>
-            <li>공문서의 ‘금’ 표기</li>
-            <li>0원 표기</li>
-            <li>1경 이상 금액</li>
-            <li>갖은자를 지원하지 않는 글꼴</li>
-          </ul>
-        </div>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">8개</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">8개</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>자주 묻는 질문</h2>
@@ -488,7 +471,8 @@
       </details>
     </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">함께 쓰면 좋은 도구</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">관련 도구 · 퍼가기</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>함께 쓰면 좋은 도구</h2>
@@ -533,11 +517,6 @@
       </div>
       <p class="related-all"><a href="../sitemap/">도구 35종 전체 목록 보기</a></p>
       </section>
-</div></details>
-
-      <div class="ads-slot" data-slot="bottom" hidden></div>
-
-      <details class="fold"><summary><span class="fold__t">이 계산기 퍼가기</span><span class="fold__meta">iframe 코드</span></summary><div class="fold__body">
 <section class="section embed-share" data-embed-share>
         <div class="section-head">
           <h2>이 계산기 퍼가기</h2>
@@ -555,6 +534,8 @@
         </div>
       </section>
 </div></details>
+      </section>
+
       <div class="embed-footer"><a href="https://vgpymw5zfv-star.github.io/amount-korean/" target="_blank" rel="noopener">도토리랩 전체 보기 ↗</a></div>
     </div>
   </main>
@@ -584,7 +565,7 @@
         <span class="search-modal__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
         <label class="sr-only" for="search-modal-input">도구 검색</label>
         <input id="search-modal-input" class="search-modal__input" type="search" data-search-modal-input
-          placeholder="찾고 싶은 계산기를 검색하세요 (예: 주휴수당, 예금 이자)"
+          placeholder="계산기 검색 (예: 주휴수당)"
           autocomplete="off" spellcheck="false" aria-controls="search-modal-results"
           aria-expanded="false" role="combobox" aria-autocomplete="list">
         <button type="button" class="search-modal__close" data-search-modal-close aria-label="검색 닫기">닫기</button>

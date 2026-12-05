@@ -331,22 +331,42 @@
                       <div data-why></div>
           </div>
         </div>
-      </div><details class="fold"><summary><span class="fold__t">결과 저장 · 공유</span><span class="fold__meta">링크 · PNG</span></summary><div class="fold__body">
-<section class="share-bar" data-share-block aria-labelledby="share-title-pyeong">
-        <div class="share-bar__head">
-          <h2 id="share-title-pyeong">결과 저장 · 공유</h2>
-          <p>입력값은 링크에만 담깁니다. 서버로 전송하지 않습니다.</p>
+      </div>
+      <section class="more-card" aria-label="더 알아보기">
+        <details class="fold fold--group"><summary><span class="fold__t">계산 근거 · 주의할 점</span></summary><div class="fold__body">
+<section class="section" aria-labelledby="py-exceptions-title">
+        <div class="section-head">
+          <h2 id="py-exceptions-title">예외 조건과 자주 틀리는 계산</h2>
+          <p>면적은 도면과 계약서에 적힌 값이 기준입니다. 아래 경우에는 화면 숫자와 실제가 달라질 수 있습니다.</p>
         </div>
-        <div class="share-bar__actions">
-          <button type="button" class="btn-ghost" data-share-action="link">결과 링크 복사</button>
-          <button type="button" class="btn-ghost" data-share-action="summary">요약 복사</button>
-          <button type="button" class="btn-ghost" data-share-action="png">결과 카드 PNG</button>
-          <button type="button" class="btn-ghost" data-share-action="native">카톡·SNS 공유</button>
+        <div class="prose">
+          <ul>
+            <li><strong>전용률은 단지마다 다릅니다</strong> — 계단식 아파트는 75~80%, 복도식·구축은 70~75%, 주상복합·오피스텔은 60%대까지 내려갑니다. 같은 84㎡라도 공급면적이 다릅니다.</li>
+            <li><strong>계약면적은 공급면적과 다릅니다</strong> — 계약면적은 공급면적에 기타공용면적(주차장·관리사무소 등)을 더한 값입니다. 상가·오피스텔 계약서에서 자주 씁니다.</li>
+            <li><strong>평은 법정 계량단위가 아닙니다</strong> — 계량에 관한 법률상 공식 단위는 ㎡입니다. 평은 관행 표기이고, 1평 = 3.3058㎡(400/121)로 환산합니다.</li>
+            <li><strong>발코니 확장</strong> — 확장한 발코니는 전용면적에 포함되지 않는 경우가 많습니다. 실사용 면적은 넓어도 계약서 전용면적은 그대로입니다.</li>
+            <li><strong>평당가의 기준</strong> — 매물 평당가는 보통 공급면적 기준, 실사용 평당가는 전용면적 기준입니다. 기준을 섞으면 같은 집도 평당가가 20% 이상 달라집니다.</li>
+          </ul>
+
+          <h3>자주 틀리는 계산 3가지</h3>
+          <p><strong>① ㎡를 평으로 바꿀 때 3.3을 곱합니다.</strong> ㎡ ÷ 3.3058이 평입니다. 3.3으로 나누면 84㎡가 25.45평으로 조금 크게 나옵니다.</p>
+          <p><strong>② 공급면적을 전용면적으로 착각합니다.</strong> 84㎡ 아파트의 84는 전용면적이고, 공급면적은 100~110㎡입니다. 매물에서 말하는 ‘34평형’은 공급면적 기준입니다.</p>
+          <p><strong>③ 평당가를 전용면적으로 나눕니다.</strong> 매물 평당가는 공급면적 기준이 일반적입니다. 전용면적으로 나누면 평당가가 높게 보입니다.</p>
         </div>
-        <p class="share-bar__status" role="status" data-share-status></p>
-        <p class="share-bar__note">‘평수·㎡ 변환’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">그래프 · A vs B 비교</span></summary><div class="fold__body">
+<section class="section">
+        <div class="section-head">
+          <h2>공식 출처</h2>
+        </div>
+        <ul class="source-list">
+          <li><a href="https://www.law.go.kr/법령/계량에관한법률" target="_blank" rel="noopener">계량에 관한 법률 — 법정계량단위(㎡)</a> <span>국가법령정보센터</span></li>
+          <li><a href="https://www.law.go.kr/법령/주택공급에관한규칙" target="_blank" rel="noopener">주택공급에 관한 규칙 — 주택의 공급면적</a> <span>국가법령정보센터</span></li>
+          <li><a href="https://rt.molit.go.kr/" target="_blank" rel="noopener">실거래가 공개시스템 — 전용면적 기준 거래가</a> <span>국토교통부</span></li>
+          <li><a href="https://kbland.kr/" target="_blank" rel="noopener">부동산 면적 용어 안내 (전용·공급·계약면적)</a> <span>KB부동산</span></li>
+        </ul>
+      </section>
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">표 · 그래프로 비교</span></summary><div class="fold__body">
 <section class="section boost" id="pyeong-chart" data-boost-section aria-labelledby="pyeong-chart-title">
         <div class="section-head">
           <h2 id="pyeong-chart-title">전용·공급·실사용 면적을 한눈에</h2>
@@ -360,7 +380,18 @@
         <div data-boost-insight></div>
         <div data-boost-chain-links hidden></div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">실전 예시</span></summary><div class="fold__body">
+<section class="section">
+        <div class="section-head">
+          <h2 id="py-price-title">평당 가격을 비교할 때 확인할 것</h2>
+        </div>
+        <div class="prose">
+          <p>평은 <strong>2007년 7월부터 법정 계량단위가 아니어서</strong>, 분양 공고·등기부·거래 계약서에는 ㎡만 적힙니다(계량에 관한 법률). 그래도 말로는 평을 쓰니 두 단위를 오가게 되는데, 환산은 1평 = 3.305785㎡만 기억하면 됩니다. 암산할 때는 ㎡에 0.3을 곱하면 대략 맞습니다(84 × 0.3 = 25.2평, 실제 25.41평).</p>
+          <p>평당 가격은 <strong>어떤 면적으로 나눴는지</strong>에 따라 크게 달라집니다. 매물의 ‘평당 ○○만원’은 대개 공급면적 기준이고, 전용면적으로 나누면 숫자가 더 커집니다. 전용 84㎡·공급 112㎡ 집의 매매가가 8억원이면 공급 기준 평당 2,361만원, 전용 기준 평당 3,148만원입니다. 같은 8억이라도 기준을 섞으면 30% 넘게 차이가 나니, 두 단지의 평당가를 비교할 때는 같은 기준으로 다시 계산하세요.</p>
+          <p>오피스텔은 표기 기준이 한 단계 더 다릅니다. 오피스텔 분양 ‘30평’은 주차장·관리실까지 포함한 <strong>계약면적</strong>인 경우가 많고 전용률도 50% 안팎이라, 같은 30평 아파트보다 실제로 쓰는 공간이 훨씬 좁습니다. 오피스텔을 볼 때는 평형보다 <strong>전용면적(㎡)</strong>을 먼저 확인하세요.</p>
+        </div>
+      </section>
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">실전 예시</span></summary><div class="fold__body">
 <section class="section" id="pyeong-example" aria-labelledby="pyeong-example-title">
         <div class="section-head">
           <h2 id="pyeong-example-title">실전 예시 — 59·84·101㎡의 평수와 공급면적</h2>
@@ -368,71 +399,6 @@
         </div>
         <div data-boost-examples></div>
       </section>
-</div></details>
-
-      <div class="ads-slot" data-slot="top" hidden></div>
-
-      <div data-blog-banner hidden></div>
-
-      <details class="fold"><summary><span class="fold__t">전용·공급·계약면적, 무엇을 더한 값인가</span></summary><div class="fold__body">
-<section class="section" aria-labelledby="py-terms-title">
-        <div class="section-head">
-          <h2 id="py-terms-title">전용·공급·계약면적, 무엇을 더한 값인가</h2>
-          <p>같은 집을 84㎡·25평·34평으로 부르는 이유는 재는 범위가 다르기 때문입니다.</p>
-        </div>
-        <div class="table-wrap">
-          <table class="data table--text table--stack">
-            <caption>전용 84㎡ 아파트 한 세대를 예로 든 면적 구분 — 실제 값은 단지 면적표에 따릅니다.</caption>
-            <thead>
-              <tr>
-                <th scope="col">면적</th>
-                <th scope="col">포함 범위</th>
-                <th scope="col">전용 84㎡ 예시</th>
-                <th scope="col">쓰이는 곳</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">전용면적</th>
-                <td data-label="포함 범위">현관 안쪽 방·거실·주방·욕실 (발코니 제외)</td>
-                <td data-label="전용 84㎡ 예시">84㎡ = 25.4평</td>
-                <td data-label="쓰이는 곳">등기부, 실거래가, 세금, 청약</td>
-              </tr>
-              <tr>
-                <th scope="row">주거공용면적</th>
-                <td data-label="포함 범위">계단·복도·엘리베이터 홀 등 같은 동이 나눠 쓰는 공간</td>
-                <td data-label="전용 84㎡ 예시">약 28㎡ = 8.5평</td>
-                <td data-label="쓰이는 곳">전용률 계산</td>
-              </tr>
-              <tr>
-                <th scope="row">공급면적</th>
-                <td data-label="포함 범위">전용면적 + 주거공용면적</td>
-                <td data-label="전용 84㎡ 예시">약 112㎡ = 33.9평 → 34평형</td>
-                <td data-label="쓰이는 곳">분양가, 매물의 ‘○○평형’, 평당가</td>
-              </tr>
-              <tr>
-                <th scope="row">기타공용면적</th>
-                <td data-label="포함 범위">지하주차장·관리사무소·커뮤니티 시설</td>
-                <td data-label="전용 84㎡ 예시">단지마다 다름</td>
-                <td data-label="쓰이는 곳">계약면적 계산</td>
-              </tr>
-              <tr>
-                <th scope="row">계약면적</th>
-                <td data-label="포함 범위">공급면적 + 기타공용면적</td>
-                <td data-label="전용 84㎡ 예시">단지마다 다름</td>
-                <td data-label="쓰이는 곳">오피스텔·상가 분양 평형</td>
-              </tr>
-              <tr>
-                <th scope="row">서비스면적</th>
-                <td data-label="포함 범위">발코니 — 어느 면적에도 들어가지 않음</td>
-                <td data-label="전용 84㎡ 예시">확장해도 서류상 84㎡</td>
-                <td data-label="쓰이는 곳">실사용 넓이 참고</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">실전 예시</span></summary><div class="fold__body">
 <section class="section" aria-labelledby="py-table-title">
         <div class="section-head">
           <h2 id="py-table-title">자주 보는 전용면적과 평형</h2>
@@ -491,7 +457,65 @@
         </div>
         <p class="result-note" style="margin:16px 0 0">청약·대출·취득세는 대부분 <strong>전용면적</strong>이 기준입니다. 국민주택규모(전용 85㎡ 이하)에 드는지, 전용 85㎡ 초과인지에 따라 청약 자격과 세금이 달라집니다.</p>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">전용률이 다르면 같은 34평형도 방 하나가 달라집…</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">더 알아보기</span></summary><div class="fold__body">
+<section class="section" aria-labelledby="py-terms-title">
+        <div class="section-head">
+          <h2 id="py-terms-title">전용·공급·계약면적, 무엇을 더한 값인가</h2>
+          <p>같은 집을 84㎡·25평·34평으로 부르는 이유는 재는 범위가 다르기 때문입니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data table--text table--stack">
+            <caption>전용 84㎡ 아파트 한 세대를 예로 든 면적 구분 — 실제 값은 단지 면적표에 따릅니다.</caption>
+            <thead>
+              <tr>
+                <th scope="col">면적</th>
+                <th scope="col">포함 범위</th>
+                <th scope="col">전용 84㎡ 예시</th>
+                <th scope="col">쓰이는 곳</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">전용면적</th>
+                <td data-label="포함 범위">현관 안쪽 방·거실·주방·욕실 (발코니 제외)</td>
+                <td data-label="전용 84㎡ 예시">84㎡ = 25.4평</td>
+                <td data-label="쓰이는 곳">등기부, 실거래가, 세금, 청약</td>
+              </tr>
+              <tr>
+                <th scope="row">주거공용면적</th>
+                <td data-label="포함 범위">계단·복도·엘리베이터 홀 등 같은 동이 나눠 쓰는 공간</td>
+                <td data-label="전용 84㎡ 예시">약 28㎡ = 8.5평</td>
+                <td data-label="쓰이는 곳">전용률 계산</td>
+              </tr>
+              <tr>
+                <th scope="row">공급면적</th>
+                <td data-label="포함 범위">전용면적 + 주거공용면적</td>
+                <td data-label="전용 84㎡ 예시">약 112㎡ = 33.9평 → 34평형</td>
+                <td data-label="쓰이는 곳">분양가, 매물의 ‘○○평형’, 평당가</td>
+              </tr>
+              <tr>
+                <th scope="row">기타공용면적</th>
+                <td data-label="포함 범위">지하주차장·관리사무소·커뮤니티 시설</td>
+                <td data-label="전용 84㎡ 예시">단지마다 다름</td>
+                <td data-label="쓰이는 곳">계약면적 계산</td>
+              </tr>
+              <tr>
+                <th scope="row">계약면적</th>
+                <td data-label="포함 범위">공급면적 + 기타공용면적</td>
+                <td data-label="전용 84㎡ 예시">단지마다 다름</td>
+                <td data-label="쓰이는 곳">오피스텔·상가 분양 평형</td>
+              </tr>
+              <tr>
+                <th scope="row">서비스면적</th>
+                <td data-label="포함 범위">발코니 — 어느 면적에도 들어가지 않음</td>
+                <td data-label="전용 84㎡ 예시">확장해도 서류상 84㎡</td>
+                <td data-label="쓰이는 곳">실사용 넓이 참고</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 <section class="section" aria-labelledby="py-rate-title">
         <div class="section-head">
           <h2 id="py-rate-title">전용률이 다르면 같은 34평형도 방 하나가 달라집니다</h2>
@@ -543,7 +567,6 @@
           </table>
         </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">평수가 방 크기로 얼마인지 감 잡기</span></summary><div class="fold__body">
 <section class="section" aria-labelledby="py-room-title">
         <div class="section-head">
           <h2 id="py-room-title">평수가 방 크기로 얼마인지 감 잡기</h2>
@@ -607,39 +630,8 @@
           </table>
         </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">평당 가격을 비교할 때 확인할 것</span></summary><div class="fold__body">
-<section class="section">
-        <div class="section-head">
-          <h2 id="py-price-title">평당 가격을 비교할 때 확인할 것</h2>
-        </div>
-        <div class="prose">
-          <p>평은 <strong>2007년 7월부터 법정 계량단위가 아니어서</strong>, 분양 공고·등기부·거래 계약서에는 ㎡만 적힙니다(계량에 관한 법률). 그래도 말로는 평을 쓰니 두 단위를 오가게 되는데, 환산은 1평 = 3.305785㎡만 기억하면 됩니다. 암산할 때는 ㎡에 0.3을 곱하면 대략 맞습니다(84 × 0.3 = 25.2평, 실제 25.41평).</p>
-          <p>평당 가격은 <strong>어떤 면적으로 나눴는지</strong>에 따라 크게 달라집니다. 매물의 ‘평당 ○○만원’은 대개 공급면적 기준이고, 전용면적으로 나누면 숫자가 더 커집니다. 전용 84㎡·공급 112㎡ 집의 매매가가 8억원이면 공급 기준 평당 2,361만원, 전용 기준 평당 3,148만원입니다. 같은 8억이라도 기준을 섞으면 30% 넘게 차이가 나니, 두 단지의 평당가를 비교할 때는 같은 기준으로 다시 계산하세요.</p>
-          <p>오피스텔은 표기 기준이 한 단계 더 다릅니다. 오피스텔 분양 ‘30평’은 주차장·관리실까지 포함한 <strong>계약면적</strong>인 경우가 많고 전용률도 50% 안팎이라, 같은 30평 아파트보다 실제로 쓰는 공간이 훨씬 좁습니다. 오피스텔을 볼 때는 평형보다 <strong>전용면적(㎡)</strong>을 먼저 확인하세요.</p>
-        </div>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">예외 조건과 자주 틀리는 계산</span></summary><div class="fold__body">
-<section class="section" aria-labelledby="py-exceptions-title">
-        <div class="section-head">
-          <h2 id="py-exceptions-title">예외 조건과 자주 틀리는 계산</h2>
-          <p>면적은 도면과 계약서에 적힌 값이 기준입니다. 아래 경우에는 화면 숫자와 실제가 달라질 수 있습니다.</p>
-        </div>
-        <div class="prose">
-          <ul>
-            <li><strong>전용률은 단지마다 다릅니다</strong> — 계단식 아파트는 75~80%, 복도식·구축은 70~75%, 주상복합·오피스텔은 60%대까지 내려갑니다. 같은 84㎡라도 공급면적이 다릅니다.</li>
-            <li><strong>계약면적은 공급면적과 다릅니다</strong> — 계약면적은 공급면적에 기타공용면적(주차장·관리사무소 등)을 더한 값입니다. 상가·오피스텔 계약서에서 자주 씁니다.</li>
-            <li><strong>평은 법정 계량단위가 아닙니다</strong> — 계량에 관한 법률상 공식 단위는 ㎡입니다. 평은 관행 표기이고, 1평 = 3.3058㎡(400/121)로 환산합니다.</li>
-            <li><strong>발코니 확장</strong> — 확장한 발코니는 전용면적에 포함되지 않는 경우가 많습니다. 실사용 면적은 넓어도 계약서 전용면적은 그대로입니다.</li>
-            <li><strong>평당가의 기준</strong> — 매물 평당가는 보통 공급면적 기준, 실사용 평당가는 전용면적 기준입니다. 기준을 섞으면 같은 집도 평당가가 20% 이상 달라집니다.</li>
-          </ul>
-
-          <h3>자주 틀리는 계산 3가지</h3>
-          <p><strong>① ㎡를 평으로 바꿀 때 3.3을 곱합니다.</strong> ㎡ ÷ 3.3058이 평입니다. 3.3으로 나누면 84㎡가 25.45평으로 조금 크게 나옵니다.</p>
-          <p><strong>② 공급면적을 전용면적으로 착각합니다.</strong> 84㎡ 아파트의 84는 전용면적이고, 공급면적은 100~110㎡입니다. 매물에서 말하는 ‘34평형’은 공급면적 기준입니다.</p>
-          <p><strong>③ 평당가를 전용면적으로 나눕니다.</strong> 매물 평당가는 공급면적 기준이 일반적입니다. 전용면적으로 나누면 평당가가 높게 보입니다.</p>
-        </div>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">9개</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">9개</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2 id="py-faq">자주 묻는 질문</h2>
@@ -683,19 +675,8 @@
       </details>
     </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">계산 기준 · 출처</span></summary><div class="fold__body">
-<section class="section">
-        <div class="section-head">
-          <h2>공식 출처</h2>
-        </div>
-        <ul class="source-list">
-          <li><a href="https://www.law.go.kr/법령/계량에관한법률" target="_blank" rel="noopener">계량에 관한 법률 — 법정계량단위(㎡)</a> <span>국가법령정보센터</span></li>
-          <li><a href="https://www.law.go.kr/법령/주택공급에관한규칙" target="_blank" rel="noopener">주택공급에 관한 규칙 — 주택의 공급면적</a> <span>국가법령정보센터</span></li>
-          <li><a href="https://rt.molit.go.kr/" target="_blank" rel="noopener">실거래가 공개시스템 — 전용면적 기준 거래가</a> <span>국토교통부</span></li>
-          <li><a href="https://kbland.kr/" target="_blank" rel="noopener">부동산 면적 용어 안내 (전용·공급·계약면적)</a> <span>KB부동산</span></li>
-        </ul>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">함께 쓰면 좋은 도구</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">관련 도구 · 퍼가기</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>함께 쓰면 좋은 도구</h2>
@@ -740,11 +721,6 @@
       </div>
       <p class="related-all"><a href="../sitemap/">도구 35종 전체 목록 보기</a></p>
       </section>
-</div></details>
-
-      <div class="ads-slot" data-slot="bottom" hidden></div>
-
-      <details class="fold"><summary><span class="fold__t">이 계산기 퍼가기</span><span class="fold__meta">iframe 코드</span></summary><div class="fold__body">
 <section class="section embed-share" data-embed-share>
         <div class="section-head">
           <h2>이 계산기 퍼가기</h2>
@@ -762,6 +738,8 @@
         </div>
       </section>
 </div></details>
+      </section>
+
       <div class="embed-footer"><a href="https://vgpymw5zfv-star.github.io/pyeong/" target="_blank" rel="noopener">도토리랩 전체 보기 ↗</a></div>
     </div>
   </main>
@@ -791,7 +769,7 @@
         <span class="search-modal__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
         <label class="sr-only" for="search-modal-input">도구 검색</label>
         <input id="search-modal-input" class="search-modal__input" type="search" data-search-modal-input
-          placeholder="찾고 싶은 계산기를 검색하세요 (예: 주휴수당, 예금 이자)"
+          placeholder="계산기 검색 (예: 주휴수당)"
           autocomplete="off" spellcheck="false" aria-controls="search-modal-results"
           aria-expanded="false" role="combobox" aria-autocomplete="list">
         <button type="button" class="search-modal__close" data-search-modal-close aria-label="검색 닫기">닫기</button>

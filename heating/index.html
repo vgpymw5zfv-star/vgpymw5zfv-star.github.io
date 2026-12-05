@@ -420,75 +420,15 @@
             <div data-boost-loss hidden></div>
           </div>
 
-          <details class="fold fold--inner"><summary><span class="fold__t">이번 달 예상 청구서</span></summary><div class="fold__body"><div class="summary">
-            <h3>이번 달 예상 청구서</h3>
-            <div class="table-wrap" style="border:0">
-              <table class="data" style="min-width:0;font-size:13.5px">
-                <tbody id="heat-breakdown">
-                  <tr><th scope="row">기본요금</th><td>0원</td></tr>
-                  <tr><th scope="row">사용요금</th><td>0원</td></tr>
-                  <tr><th scope="row">부가가치세</th><td>0원</td></tr>
-                  <tr><th scope="row" style="color:var(--navy);font-weight:700">합계</th><td style="color:var(--blue-dark);font-weight:700">0원</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div></div></details>
+          
 
-          <details class="fold fold--inner"><summary><span class="fold__t">온도 1℃의 차이</span></summary><div class="fold__body"><div class="summary">
-            <h3>온도 1℃의 차이</h3>
-            <p id="heat-saving-text" style="margin:0;font-size:14px;color:var(--muted)">실내온도를 1℃ 낮추면 난방비가 약 7% 줄어듭니다.</p>
-            <div class="gauge" style="margin-top:18px">
-              <div class="gauge__bar"><div class="gauge__fill" id="heat-gauge"></div></div>
-              <div class="gauge__scale"><span>0</span><span>7% 절감</span><span>14% (2℃)</span></div>
-            </div>
-          </div></div></details>
+          
 
           <div id="heat-warnings" class="stack"></div>
         </div>
-      </div><details class="fold"><summary><span class="fold__t">결과 저장 · 공유</span><span class="fold__meta">링크 · PNG</span></summary><div class="fold__body">
-<section class="share-bar" data-share-block aria-labelledby="share-title-heating">
-        <div class="share-bar__head">
-          <h2 id="share-title-heating">결과 저장 · 공유</h2>
-          <p>입력값은 링크에만 담깁니다. 서버로 전송하지 않습니다.</p>
-        </div>
-        <div class="share-bar__actions">
-          <button type="button" class="btn-ghost" data-share-action="link">결과 링크 복사</button>
-          <button type="button" class="btn-ghost" data-share-action="summary">요약 복사</button>
-          <button type="button" class="btn-ghost" data-share-action="png">결과 카드 PNG</button>
-          <button type="button" class="btn-ghost" data-share-action="native">카톡·SNS 공유</button>
-        </div>
-        <p class="share-bar__status" role="status" data-share-status></p>
-        <p class="share-bar__note">‘겨울 난방비’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">그래프 · A vs B 비교</span></summary><div class="fold__body">
-<section class="section boost" id="heating-chart" data-boost-section hidden aria-labelledby="heating-chart-title">
-        <div class="section-head">
-          <h2 id="heating-chart-title">이번 달 난방비는 어디에 얼마나 쓰였나</h2>
-          <p>도시가스는 열량(MJ), 지역난방은 열량(Mcal)에 단가를 곱하고 기본요금과 부가세를 더합니다. 사용량이 줄면 사용요금만 줄고 기본요금은 그대로라는 점이 두 번째 차트에 드러납니다.</p>
-        </div>
-        <div class="viz" data-boost-chart></div>
-        <div class="viz" data-boost-chart></div>
-        <h3 class="boost__h3" id="heating-ab-title">A vs B — 실내온도 22℃ vs 20℃</h3>
-        <div data-boost-ab></div>
-        <h3 class="boost__h3" id="heating-insight-title">내 조건에서 확인할 것</h3>
-        <div data-boost-insight></div>
-        <div class="chain-links" data-boost-chain-links hidden></div>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">실전 예시</span></summary><div class="fold__body">
-<section class="section" id="heating-example" hidden aria-labelledby="heating-example-title">
-        <div class="section-head">
-          <h2 id="heating-example-title">실전 예시 — 사용열량별 예상 청구액</h2>
-          <p>지금 선택한 공급사·요금제 기준으로 열량만 바꾼 값입니다. 겨울 4개월 합계는 같은 사용량을 반복한 단순 추정입니다.</p>
-        </div>
-        <div data-boost-examples></div>
-      </section>
-</div></details>
-
-      <div class="ads-slot" data-slot="top" hidden></div>
-
-      <div data-blog-banner hidden></div>
-
-      <details class="fold"><summary><span class="fold__t">난방비는 어떻게 계산될까</span></summary><div class="fold__body">
+      </div>
+      <section class="more-card" aria-label="더 알아보기">
+        <details class="fold fold--group"><summary><span class="fold__t">계산 근거 · 주의할 점</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>난방비는 어떻게 계산될까</h2>
@@ -501,38 +441,6 @@
           <p>그래서 두 요금을 같은 숫자로 비교하면 안 됩니다. 도시가스 1,000MJ는 약 23,000원(서울, 부가세 별도), 지역난방 1,000Mcal는 약 112,000원(단일요금, 부가세 별도)입니다. 열량 단위가 10배 차이 나기 때문입니다.</p>
         </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">지역별 · 요금제별 단가 비교</span></summary><div class="fold__body">
-<section class="section">
-        <div class="section-head">
-          <h2>지역별 · 요금제별 단가 비교</h2>
-          <p id="heat-compare-caption">2026년 12월 기준 · 부가세 별도 단가와 이번 달 예상 청구액입니다.</p>
-        </div>
-        <div class="table-wrap">
-          <table class="data">
-            <caption id="heat-compare-caption-table">선택한 사용량 기준으로 계산한 예상 금액입니다. 부가세 포함·10원 미만 절사.</caption>
-            <thead id="heat-compare-head"></thead>
-            <tbody id="heat-compare-table"></tbody>
-          </table>
-        </div>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">난방비를 줄이는 순서</span></summary><div class="fold__body">
-<section class="section">
-        <div class="section-head">
-          <h2>난방비를 줄이는 순서</h2>
-          <p>요금 구조를 알면 어디부터 손대야 할지 보입니다.</p>
-        </div>
-        <div class="prose">
-          <ul>
-            <li><strong>실내온도 1℃ 낮추기</strong> — 난방비의 약 7%가 줄어듭니다. 20℃ 안팎이 가장 효율이 좋은 구간입니다.</li>
-            <li><strong>외출 모드 대신 ‘저온 유지’</strong> — 완전히 끄면 다시 데우는 데 더 많은 열이 듭니다. 15~17℃ 유지가 유리합니다.</li>
-            <li><strong>창문·현관 단열</strong> — 문풍지와 뽁뽁이만으로도 체감 온도가 2~3℃ 올라갑니다.</li>
-            <li><strong>보일러 분배기 청소·공기 빼기</strong> — 배관에 공기가 차면 같은 온수에도 열이 덜 퍼집니다.</li>
-            <li><strong>지역난방은 기본요금 고정</strong> — 계약면적 기준이라 사용량을 줄여도 기본요금은 그대로입니다. 사용요금(열량)을 줄이는 데 집중하세요.</li>
-            <li><strong>온수 사용 시간 줄이기</strong> — 샤워 시간을 5분 줄이면 도시가스 30~40MJ(약 800원)가 줄어듭니다.</li>
-          </ul>
-        </div>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">고지서와 계산기가 다른 이유</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>고지서와 계산기가 다른 이유</h2>
@@ -541,7 +449,6 @@
           <p>계산기는 공개된 주택용 단가와 기본요금을 그대로 씁니다. 다만 <strong>계량기 교체비, 사회적 배려 대상자 할인, 자동이체·전자고지 할인, 연체료</strong>, 그리고 요금이 바뀐 달의 일수 안분은 반영하지 않습니다. 아파트 지역난방은 관리사무소가 공용 사용분과 배관 열손실을 배분해 붙이기 때문에 세대 고지서와 차이가 날 수 있고, 계약면적도 전용면적과 다를 수 있습니다. 정확한 금액은 고지서의 사용열량과 단가를 확인하세요.</p>
         </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">자주 틀리는 계산과 적용되지 않는 경우</span></summary><div class="fold__body">
 <section class="section" id="heating-pitfalls" aria-labelledby="heating-pitfalls-title">
         <div class="section-head">
           <h2 id="heating-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
@@ -563,7 +470,97 @@
           </ul>
         </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">8개</span></summary><div class="fold__body">
+<section class="section">
+        <div class="section-head">
+          <h2>공식 출처</h2>
+        </div>
+        <ul class="source-list">
+          <li><a href="https://www.seoulgas.co.kr" target="_blank" rel="noopener">서울도시가스 — 가스요금표</a> <span>서울 주택용 22.5268원/MJ · 기본요금 1,250원</span></li>
+          <li><a href="https://www.incheon.go.kr/eco/ECO020806" target="_blank" rel="noopener">인천광역시 — 도시가스 요금 안내</a> <span>인천 22.5084원/MJ · 온압보정계수 0.9945 · 산정식</span></li>
+          <li><a href="https://www.kogas.or.kr" target="_blank" rel="noopener">한국가스공사 — 도시가스용 도매요금</a> <span>지역별 소매요금의 기준이 되는 도매요금</span></li>
+          <li><a href="https://www.samchully.co.kr" target="_blank" rel="noopener">삼천리 — 도시가스 요금 안내</a> <span>경기·인천 지역 공급사 요금표</span></li>
+          <li>한국지역난방공사 — 열요금표(2024.7.1부, 2026년 7월 동결) <span>www.kdhc.co.kr · 기본요금 52.40원/㎡ · 단일 112.32원/Mcal</span></li>
+          <li><a href="https://www.motie.go.kr" target="_blank" rel="noopener">산업통상자원부 — 지역냉난방 열요금 산정기준 및 상한</a> <span>지역난방 요금체계 근거</span></li>
+        </ul>
+      </section>
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">표 · 그래프로 비교</span></summary><div class="fold__body">
+<section class="section boost" id="heating-chart" data-boost-section hidden aria-labelledby="heating-chart-title">
+        <div class="section-head">
+          <h2 id="heating-chart-title">이번 달 난방비는 어디에 얼마나 쓰였나</h2>
+          <p>도시가스는 열량(MJ), 지역난방은 열량(Mcal)에 단가를 곱하고 기본요금과 부가세를 더합니다. 사용량이 줄면 사용요금만 줄고 기본요금은 그대로라는 점이 두 번째 차트에 드러납니다.</p>
+        </div>
+        <div class="viz" data-boost-chart></div>
+        <div class="viz" data-boost-chart></div>
+        <h3 class="boost__h3" id="heating-ab-title">A vs B — 실내온도 22℃ vs 20℃</h3>
+        <div data-boost-ab></div>
+        <h3 class="boost__h3" id="heating-insight-title">내 조건에서 확인할 것</h3>
+        <div data-boost-insight></div>
+        <div class="chain-links" data-boost-chain-links hidden></div>
+      </section>
+<section class="section">
+        <div class="section-head">
+          <h2>지역별 · 요금제별 단가 비교</h2>
+          <p id="heat-compare-caption">2026년 12월 기준 · 부가세 별도 단가와 이번 달 예상 청구액입니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data">
+            <caption id="heat-compare-caption-table">선택한 사용량 기준으로 계산한 예상 금액입니다. 부가세 포함·10원 미만 절사.</caption>
+            <thead id="heat-compare-head"></thead>
+            <tbody id="heat-compare-table"></tbody>
+          </table>
+        </div>
+      </section>
+<div class="summary">
+            <h3>이번 달 예상 청구서</h3>
+            <div class="table-wrap" style="border:0">
+              <table class="data" style="min-width:0;font-size:13.5px">
+                <tbody id="heat-breakdown">
+                  <tr><th scope="row">기본요금</th><td>0원</td></tr>
+                  <tr><th scope="row">사용요금</th><td>0원</td></tr>
+                  <tr><th scope="row">부가가치세</th><td>0원</td></tr>
+                  <tr><th scope="row" style="color:var(--navy);font-weight:700">합계</th><td style="color:var(--blue-dark);font-weight:700">0원</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+<div class="summary">
+            <h3>온도 1℃의 차이</h3>
+            <p id="heat-saving-text" style="margin:0;font-size:14px;color:var(--muted)">실내온도를 1℃ 낮추면 난방비가 약 7% 줄어듭니다.</p>
+            <div class="gauge" style="margin-top:18px">
+              <div class="gauge__bar"><div class="gauge__fill" id="heat-gauge"></div></div>
+              <div class="gauge__scale"><span>0</span><span>7% 절감</span><span>14% (2℃)</span></div>
+            </div>
+          </div>
+</div></details>
+        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">실전 예시</span></summary><div class="fold__body">
+<section class="section" id="heating-example" hidden aria-labelledby="heating-example-title">
+        <div class="section-head">
+          <h2 id="heating-example-title">실전 예시 — 사용열량별 예상 청구액</h2>
+          <p>지금 선택한 공급사·요금제 기준으로 열량만 바꾼 값입니다. 겨울 4개월 합계는 같은 사용량을 반복한 단순 추정입니다.</p>
+        </div>
+        <div data-boost-examples></div>
+      </section>
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">더 알아보기</span></summary><div class="fold__body">
+<section class="section">
+        <div class="section-head">
+          <h2>난방비를 줄이는 순서</h2>
+          <p>요금 구조를 알면 어디부터 손대야 할지 보입니다.</p>
+        </div>
+        <div class="prose">
+          <ul>
+            <li><strong>실내온도 1℃ 낮추기</strong> — 난방비의 약 7%가 줄어듭니다. 20℃ 안팎이 가장 효율이 좋은 구간입니다.</li>
+            <li><strong>외출 모드 대신 ‘저온 유지’</strong> — 완전히 끄면 다시 데우는 데 더 많은 열이 듭니다. 15~17℃ 유지가 유리합니다.</li>
+            <li><strong>창문·현관 단열</strong> — 문풍지와 뽁뽁이만으로도 체감 온도가 2~3℃ 올라갑니다.</li>
+            <li><strong>보일러 분배기 청소·공기 빼기</strong> — 배관에 공기가 차면 같은 온수에도 열이 덜 퍼집니다.</li>
+            <li><strong>지역난방은 기본요금 고정</strong> — 계약면적 기준이라 사용량을 줄여도 기본요금은 그대로입니다. 사용요금(열량)을 줄이는 데 집중하세요.</li>
+            <li><strong>온수 사용 시간 줄이기</strong> — 샤워 시간을 5분 줄이면 도시가스 30~40MJ(약 800원)가 줄어듭니다.</li>
+          </ul>
+        </div>
+      </section>
+</div></details>
+        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">8개</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>자주 묻는 질문</h2>
@@ -603,21 +600,8 @@
       </details>
     </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">계산 기준 · 출처</span></summary><div class="fold__body">
-<section class="section">
-        <div class="section-head">
-          <h2>공식 출처</h2>
-        </div>
-        <ul class="source-list">
-          <li><a href="https://www.seoulgas.co.kr" target="_blank" rel="noopener">서울도시가스 — 가스요금표</a> <span>서울 주택용 22.5268원/MJ · 기본요금 1,250원</span></li>
-          <li><a href="https://www.incheon.go.kr/eco/ECO020806" target="_blank" rel="noopener">인천광역시 — 도시가스 요금 안내</a> <span>인천 22.5084원/MJ · 온압보정계수 0.9945 · 산정식</span></li>
-          <li><a href="https://www.kogas.or.kr" target="_blank" rel="noopener">한국가스공사 — 도시가스용 도매요금</a> <span>지역별 소매요금의 기준이 되는 도매요금</span></li>
-          <li><a href="https://www.samchully.co.kr" target="_blank" rel="noopener">삼천리 — 도시가스 요금 안내</a> <span>경기·인천 지역 공급사 요금표</span></li>
-          <li>한국지역난방공사 — 열요금표(2024.7.1부, 2026년 7월 동결) <span>www.kdhc.co.kr · 기본요금 52.40원/㎡ · 단일 112.32원/Mcal</span></li>
-          <li><a href="https://www.motie.go.kr" target="_blank" rel="noopener">산업통상자원부 — 지역냉난방 열요금 산정기준 및 상한</a> <span>지역난방 요금체계 근거</span></li>
-        </ul>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">함께 쓰면 좋은 도구</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">관련 도구 · 퍼가기</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>함께 쓰면 좋은 도구</h2>
@@ -662,11 +646,6 @@
       </div>
       <p class="related-all"><a href="../sitemap/">도구 35종 전체 목록 보기</a></p>
       </section>
-</div></details>
-
-      <div class="ads-slot" data-slot="bottom" hidden></div>
-
-      <details class="fold"><summary><span class="fold__t">이 계산기 퍼가기</span><span class="fold__meta">iframe 코드</span></summary><div class="fold__body">
 <section class="section embed-share" data-embed-share>
         <div class="section-head">
           <h2>이 계산기 퍼가기</h2>
@@ -684,6 +663,8 @@
         </div>
       </section>
 </div></details>
+      </section>
+
       <div class="embed-footer"><a href="https://vgpymw5zfv-star.github.io/heating/" target="_blank" rel="noopener">도토리랩 전체 보기 ↗</a></div>
     </div>
   </main>
@@ -713,7 +694,7 @@
         <span class="search-modal__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
         <label class="sr-only" for="search-modal-input">도구 검색</label>
         <input id="search-modal-input" class="search-modal__input" type="search" data-search-modal-input
-          placeholder="찾고 싶은 계산기를 검색하세요 (예: 주휴수당, 예금 이자)"
+          placeholder="계산기 검색 (예: 주휴수당)"
           autocomplete="off" spellcheck="false" aria-controls="search-modal-results"
           aria-expanded="false" role="combobox" aria-autocomplete="list">
         <button type="button" class="search-modal__close" data-search-modal-close aria-label="검색 닫기">닫기</button>

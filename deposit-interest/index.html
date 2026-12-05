@@ -307,26 +307,26 @@
               <button type="button" class="btn-ghost" id="di-copy">요약 복사</button>
             </div>
             <label class="sr-only" for="di-text">예금·적금 이자 계산 요약</label>
-            <textarea id="di-text" class="text-box" rows="7" spellcheck="false"></textarea>
+            <textarea id="di-text" class="text-box" rows="7" spellcheck="false" placeholder="계산하면 여기에 예금 이자 계산 요약이 채워집니다."></textarea>
             <p class="field-help" id="di-status" role="status" aria-live="polite" style="margin-top:11px">계산하면 상품끼리 비교할 요약이 만들어집니다.</p>
           </div>
         </div>
-      </div><details class="fold"><summary><span class="fold__t">결과 저장 · 공유</span><span class="fold__meta">링크 · PNG</span></summary><div class="fold__body">
-<section class="share-bar" data-share-block aria-labelledby="share-title-deposit-interest">
-        <div class="share-bar__head">
-          <h2 id="share-title-deposit-interest">결과 저장 · 공유</h2>
-          <p>입력값은 링크에만 담깁니다. 서버로 전송하지 않습니다.</p>
+      </div>
+      <section class="more-card" aria-label="더 알아보기">
+        <details class="fold fold--group"><summary><span class="fold__t">계산 근거 · 주의할 점</span></summary><div class="fold__body">
+<section class="section" aria-labelledby="di-source-title">
+        <div class="section-head">
+          <h2 id="di-source-title">공식 출처</h2>
         </div>
-        <div class="share-bar__actions">
-          <button type="button" class="btn-ghost" data-share-action="link">결과 링크 복사</button>
-          <button type="button" class="btn-ghost" data-share-action="summary">요약 복사</button>
-          <button type="button" class="btn-ghost" data-share-action="png">결과 카드 PNG</button>
-          <button type="button" class="btn-ghost" data-share-action="native">카톡·SNS 공유</button>
-        </div>
-        <p class="share-bar__status" role="status" data-share-status></p>
-        <p class="share-bar__note">‘예금·적금 이자 계산기’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
+        <ul class="source-list">
+          <li><a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">소득세법 제129조(원천징수세율) — 이자소득 14%</a> <span>법제처 국가법령정보센터</span></li>
+          <li><a href="https://www.law.go.kr/법령/지방세법" target="_blank" rel="noopener">지방세법 제103조의13(원천징수) — 소득세의 10%</a> <span>법제처 국가법령정보센터</span></li>
+          <li><a href="https://www.kdic.or.kr" target="_blank" rel="noopener">예금보험공사 — 예금자보호 한도 1억원(2025년 9월 1일부터)</a> <span>kdic.or.kr</span></li>
+          <li><a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청 — 이자소득 원천징수와 금융소득종합과세 기준</a> <span>nts.go.kr</span></li>
+        </ul>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">그래프 · A vs B 비교</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">표 · 그래프로 비교</span></summary><div class="fold__body">
 <section class="section boost" id="di-chart" data-boost-section aria-labelledby="di-chart-title">
         <div class="section-head">
           <h2 id="di-chart-title">단리·월복리와 기간별 만기 수령액</h2>
@@ -340,7 +340,8 @@
         <div data-boost-insight></div>
         <div data-boost-chain-links hidden></div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">실전 예시</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">실전 예시</span></summary><div class="fold__body">
 <section class="section" id="di-example" aria-labelledby="di-example-title">
         <div class="section-head">
           <h2 id="di-example-title">실전 예시 — 원금·기간별 세후 수령액</h2>
@@ -348,12 +349,7 @@
         <div data-boost-examples></div>
       </section>
 </div></details>
-
-      <div class="ads-slot" data-slot="top" hidden></div>
-
-      <div data-blog-banner hidden></div>
-
-      <details class="fold"><summary><span class="fold__t">기간별 만기 수령액</span></summary><div class="fold__body">
+        <details class="fold fold--group"><summary><span class="fold__t">더 알아보기</span></summary><div class="fold__body">
 <section class="section" aria-labelledby="di-period-title">
         <div class="section-head">
           <h2 id="di-period-title">기간별 만기 수령액</h2>
@@ -374,7 +370,6 @@
           </table>
         </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">예금과 적금, 같은 금리면 얼마나 차이?</span></summary><div class="fold__body">
 <section class="section" aria-labelledby="di-compare-title">
         <div class="section-head">
           <h2 id="di-compare-title">예금과 적금, 같은 금리면 얼마나 차이?</h2>
@@ -398,7 +393,6 @@
           <p>적금은 첫 달에 넣은 돈만 만기까지 12개월을 채우고, 마지막 달에 넣은 돈은 1개월만 머뭅니다. 12개월 적금의 평균 예치기간은 6.5개월이라, 연 3.5% 적금의 실제 이자는 총 납입액에 3.5%를 곱한 값의 <b>약 54%</b> 수준입니다. 그래서 <b>적금 금리와 예금 금리를 그대로 비교하면 안 되고</b>, 같은 기간 예금 금리보다 0.3~0.5%포인트 높아야 비슷해집니다.</p>
         </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">이자에 붙는 세금과 보호 한도</span></summary><div class="fold__body">
 <section class="section" aria-labelledby="di-tax-table-title">
         <div class="section-head">
           <h2 id="di-tax-table-title">이자에 붙는 세금과 보호 한도</h2>
@@ -444,19 +438,8 @@
           </table>
         </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">계산 기준 · 출처</span></summary><div class="fold__body">
-<section class="section" aria-labelledby="di-source-title">
-        <div class="section-head">
-          <h2 id="di-source-title">공식 출처</h2>
-        </div>
-        <ul class="source-list">
-          <li><a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">소득세법 제129조(원천징수세율) — 이자소득 14%</a> <span>법제처 국가법령정보센터</span></li>
-          <li><a href="https://www.law.go.kr/법령/지방세법" target="_blank" rel="noopener">지방세법 제103조의13(원천징수) — 소득세의 10%</a> <span>법제처 국가법령정보센터</span></li>
-          <li><a href="https://www.kdic.or.kr" target="_blank" rel="noopener">예금보험공사 — 예금자보호 한도 1억원(2025년 9월 1일부터)</a> <span>kdic.or.kr</span></li>
-          <li><a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청 — 이자소득 원천징수와 금융소득종합과세 기준</a> <span>nts.go.kr</span></li>
-        </ul>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">9개</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">9개</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2 id="di-faq-title">자주 묻는 질문</h2>
@@ -500,7 +483,8 @@
       </details>
     </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">함께 쓰면 좋은 도구</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">관련 도구 · 퍼가기</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>함께 쓰면 좋은 도구</h2>
@@ -554,11 +538,6 @@
       </div>
       <p class="related-all"><a href="../sitemap/">도구 35종 전체 목록 보기</a></p>
       </section>
-</div></details>
-
-      <div class="ads-slot" data-slot="bottom" hidden></div>
-
-      <details class="fold"><summary><span class="fold__t">이 계산기 퍼가기</span><span class="fold__meta">iframe 코드</span></summary><div class="fold__body">
 <section class="section embed-share" data-embed-share>
         <div class="section-head">
           <h2>이 계산기 퍼가기</h2>
@@ -576,6 +555,8 @@
         </div>
       </section>
 </div></details>
+      </section>
+
       <div class="embed-footer"><a href="https://vgpymw5zfv-star.github.io/deposit-interest/" target="_blank" rel="noopener">도토리랩 전체 보기 ↗</a></div>
     </div>
   </main>
@@ -605,7 +586,7 @@
         <span class="search-modal__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
         <label class="sr-only" for="search-modal-input">도구 검색</label>
         <input id="search-modal-input" class="search-modal__input" type="search" data-search-modal-input
-          placeholder="찾고 싶은 계산기를 검색하세요 (예: 주휴수당, 예금 이자)"
+          placeholder="계산기 검색 (예: 주휴수당)"
           autocomplete="off" spellcheck="false" aria-controls="search-modal-results"
           aria-expanded="false" role="combobox" aria-autocomplete="list">
         <button type="button" class="search-modal__close" data-search-modal-close aria-label="검색 닫기">닫기</button>

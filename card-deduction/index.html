@@ -310,16 +310,6 @@
             <div data-boost-loss hidden></div>
             <div data-why></div>
           </div>
-          <aside class="ts-cta" aria-label="티스토리 도토리사원의 재테크 연구소 관련 글">
-            <a class="ts-cta__link" href="https://news67.tistory.com/14" target="_blank" rel="noopener">
-              <span class="ts-cta__body">
-                <span class="ts-cta__blog">관련 글 · 도토리사원의 재테크 연구소</span>
-                <span class="ts-cta__lead">카드 공제 한도와 IRP 세액공제 계산</span>
-                <span class="ts-cta__title">2026 연말정산 미리보기: 카드 공제 한도와 IRP 세액공제 계산</span>
-              </span>
-              <span class="ts-cta__go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h13"/><path d="M11.5 5l5 5-5 5"/></svg></span>
-            </a>
-          </aside>
 
           <div class="notice notice--warn" id="cd-warn" style="margin-top:16px" hidden>
             <span class="notice__icon" aria-hidden="true">!</span>
@@ -332,26 +322,36 @@
               <button type="button" class="btn-ghost" id="cd-copy">요약 복사</button>
             </div>
             <label class="sr-only" for="cd-text">신용카드 소득공제 계산 요약</label>
-            <textarea id="cd-text" class="text-box" rows="11" spellcheck="false"></textarea>
+            <textarea id="cd-text" class="text-box" rows="11" spellcheck="false" placeholder="계산하면 여기에 소득공제 요약이 채워집니다. 연말정산 제출용으로 복사해 쓰세요."></textarea>
             <p class="field-help" id="cd-status" role="status" aria-live="polite" style="margin-top:11px">계산하면 공제 내역 요약이 만들어집니다.</p>
           </div>
         </div>
-      </div><details class="fold"><summary><span class="fold__t">결과 저장 · 공유</span><span class="fold__meta">링크 · PNG</span></summary><div class="fold__body">
-<section class="share-bar" data-share-block aria-labelledby="share-title-card-deduction">
-        <div class="share-bar__head">
-          <h2 id="share-title-card-deduction">결과 저장 · 공유</h2>
-          <p>입력값은 링크에만 담깁니다. 서버로 전송하지 않습니다.</p>
+      </div>
+      <aside class="ts-cta" aria-label="티스토리 도토리사원의 재테크 연구소 관련 글">
+        <a class="ts-cta__link" href="https://news67.tistory.com/14" target="_blank" rel="noopener">
+          <span class="ts-cta__body">
+            <span class="ts-cta__blog">관련 글 · 도토리사원의 재테크 연구소</span>
+            <span class="ts-cta__lead">카드 공제 한도와 IRP 세액공제 계산</span>
+            <span class="ts-cta__title">2026 연말정산 미리보기: 카드 공제 한도와 IRP 세액공제 계산</span>
+          </span>
+          <span class="ts-cta__go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h13"/><path d="M11.5 5l5 5-5 5"/></svg></span>
+        </a>
+      </aside>
+      <section class="more-card" aria-label="더 알아보기">
+        <details class="fold fold--group"><summary><span class="fold__t">계산 근거 · 주의할 점</span></summary><div class="fold__body">
+<section class="section" aria-labelledby="cd-source-title">
+        <div class="section-head">
+          <h2 id="cd-source-title">공식 출처</h2>
         </div>
-        <div class="share-bar__actions">
-          <button type="button" class="btn-ghost" data-share-action="link">결과 링크 복사</button>
-          <button type="button" class="btn-ghost" data-share-action="summary">요약 복사</button>
-          <button type="button" class="btn-ghost" data-share-action="png">결과 카드 PNG</button>
-          <button type="button" class="btn-ghost" data-share-action="native">카톡·SNS 공유</button>
-        </div>
-        <p class="share-bar__status" role="status" data-share-status></p>
-        <p class="share-bar__note">‘신용카드·체크카드 소득공제’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
+        <ul class="source-list">
+          <li><a href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener">조세특례제한법 제126조의2(신용카드 등 사용금액에 대한 소득공제)</a> <span>법제처 국가법령정보센터</span></li>
+          <li><a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청 — 연말정산 신용카드 소득공제 안내(공제율·한도)</a> <span>nts.go.kr</span></li>
+          <li><a href="https://hometax.go.kr" target="_blank" rel="noopener">홈택스 — 연말정산 미리보기·신용카드 사용금액 확인서</a> <span>hometax.go.kr</span></li>
+          <li>블로그 심화편: <a href="https://news67.tistory.com/14" target="_blank" rel="noopener">2026 연말정산 미리보기 — 카드 공제 한도와 IRP 세액공제</a> <span>도토리사원 재테크 연구소</span></li>
+        </ul>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">그래프 · A vs B 비교</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">표 · 그래프로 비교</span></summary><div class="fold__body">
 <section class="section boost" id="cd-chart" data-boost-section aria-labelledby="cd-chart-title">
         <div class="section-head">
           <h2 id="cd-chart-title">결제 수단별 공제액과 공제한도</h2>
@@ -365,7 +365,8 @@
         <div data-boost-insight></div>
         <div data-boost-chain-links hidden></div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">실전 예시</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">실전 예시</span></summary><div class="fold__body">
 <section class="section" id="cd-example" aria-labelledby="cd-example-title">
         <div class="section-head">
           <h2 id="cd-example-title">실전 예시 — 총급여가 달라지면</h2>
@@ -373,12 +374,7 @@
         <div data-boost-examples></div>
       </section>
 </div></details>
-
-      <div class="ads-slot" data-slot="top" hidden></div>
-
-      <div data-blog-banner hidden></div>
-
-      <details class="fold"><summary><span class="fold__t">카드별로 얼마가 공제되나</span></summary><div class="fold__body">
+        <details class="fold fold--group"><summary><span class="fold__t">더 알아보기</span></summary><div class="fold__body">
 <section class="section" aria-labelledby="cd-detail-title">
         <div class="section-head">
           <h2 id="cd-detail-title">카드별로 얼마가 공제되나</h2>
@@ -400,7 +396,6 @@
         </div>
         <p class="result-note" style="margin:16px 0 0">합계에서 최저사용금액에 해당하는 부분의 공제액을 빼고, 한도를 넘으면 전통시장·대중교통·문화체육 공제액만큼 추가로 인정됩니다.</p>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">체크카드로 옮기면 얼마나 늘어나나</span></summary><div class="fold__body">
 <section class="section" aria-labelledby="cd-shift-title">
         <div class="section-head">
           <h2 id="cd-shift-title">체크카드로 옮기면 얼마나 늘어나나</h2>
@@ -424,7 +419,6 @@
           <p><strong>12월에 바꿀 수 있는 것은 결제 수단입니다.</strong> 이미 쓴 금액은 바뀌지 않습니다. 남은 한 달 동안 신용카드 대신 체크카드·현금영수증을 쓰면 그 사용분부터 30%가 적용됩니다. 다만 카드 실적·포인트·할인 혜택과 공제율은 서로 상쇄되니, 두 가지를 함께 계산해 보세요.</p>
         </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">총급여별 최저사용금액과 공제한도</span></summary><div class="fold__body">
 <section class="section" aria-labelledby="cd-limit-title">
         <div class="section-head">
           <h2 id="cd-limit-title">총급여별 최저사용금액과 공제한도</h2>
@@ -471,7 +465,6 @@
         </div>
         <p class="result-note" style="margin:16px 0 0">자녀등 1명이면 기본한도가 50만원(총급여 7천만원 초과는 25만원), 2명 이상이면 100만원(초과는 50만원) 늘어납니다. 2026년 1월 1일 이후 사용분부터 적용됩니다.</p>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">공제액이 생각보다 적을 때</span></summary><div class="fold__body">
 <section class="section" aria-labelledby="cd-tip-title">
         <div class="section-head">
           <h2 id="cd-tip-title">공제액이 생각보다 적을 때</h2>
@@ -484,19 +477,8 @@
           <p><strong>5. 1월에 확인할 서류.</strong> 카드사·국세청 홈택스에서 ‘신용카드 등 사용금액 확인서’를 받아 회사에 내면 됩니다. 2026년 사용분은 2027년 1월 연말정산에 반영됩니다.</p>
         </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">계산 기준 · 출처</span></summary><div class="fold__body">
-<section class="section" aria-labelledby="cd-source-title">
-        <div class="section-head">
-          <h2 id="cd-source-title">공식 출처</h2>
-        </div>
-        <ul class="source-list">
-          <li><a href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener">조세특례제한법 제126조의2(신용카드 등 사용금액에 대한 소득공제)</a> <span>법제처 국가법령정보센터</span></li>
-          <li><a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청 — 연말정산 신용카드 소득공제 안내(공제율·한도)</a> <span>nts.go.kr</span></li>
-          <li><a href="https://hometax.go.kr" target="_blank" rel="noopener">홈택스 — 연말정산 미리보기·신용카드 사용금액 확인서</a> <span>hometax.go.kr</span></li>
-          <li>블로그 심화편: <a href="https://news67.tistory.com/14" target="_blank" rel="noopener">2026 연말정산 미리보기 — 카드 공제 한도와 IRP 세액공제</a> <span>도토리사원 재테크 연구소</span></li>
-        </ul>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">9개</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">9개</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2 id="cd-faq-title">자주 묻는 질문</h2>
@@ -540,7 +522,8 @@
       </details>
     </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">함께 쓰면 좋은 도구</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">관련 도구 · 퍼가기</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>함께 쓰면 좋은 도구</h2>
@@ -585,11 +568,6 @@
       </div>
       <p class="related-all"><a href="../sitemap/">도구 35종 전체 목록 보기</a></p>
       </section>
-</div></details>
-
-      <div class="ads-slot" data-slot="bottom" hidden></div>
-
-      <details class="fold"><summary><span class="fold__t">이 계산기 퍼가기</span><span class="fold__meta">iframe 코드</span></summary><div class="fold__body">
 <section class="section embed-share" data-embed-share>
         <div class="section-head">
           <h2>이 계산기 퍼가기</h2>
@@ -607,6 +585,8 @@
         </div>
       </section>
 </div></details>
+      </section>
+
       <div class="embed-footer"><a href="https://vgpymw5zfv-star.github.io/card-deduction/" target="_blank" rel="noopener">도토리랩 전체 보기 ↗</a></div>
     </div>
   </main>
@@ -636,7 +616,7 @@
         <span class="search-modal__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
         <label class="sr-only" for="search-modal-input">도구 검색</label>
         <input id="search-modal-input" class="search-modal__input" type="search" data-search-modal-input
-          placeholder="찾고 싶은 계산기를 검색하세요 (예: 주휴수당, 예금 이자)"
+          placeholder="계산기 검색 (예: 주휴수당)"
           autocomplete="off" spellcheck="false" aria-controls="search-modal-results"
           aria-expanded="false" role="combobox" aria-autocomplete="list">
         <button type="button" class="search-modal__close" data-search-modal-close aria-label="검색 닫기">닫기</button>

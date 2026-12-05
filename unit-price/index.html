@@ -452,22 +452,52 @@
             </div>
           </div>
         </div>
-      </div><details class="fold"><summary><span class="fold__t">결과 저장 · 공유</span><span class="fold__meta">링크 · PNG</span></summary><div class="fold__body">
-<section class="share-bar" data-share-block aria-labelledby="share-title-unit-price">
-        <div class="share-bar__head">
-          <h2 id="share-title-unit-price">결과 저장 · 공유</h2>
-          <p>입력값은 링크에만 담깁니다. 서버로 전송하지 않습니다.</p>
+      </div>
+      <section class="more-card" aria-label="더 알아보기">
+        <details class="fold fold--group"><summary><span class="fold__t">계산 근거 · 주의할 점</span></summary><div class="fold__body">
+<section class="section">
+        <div class="section-head">
+          <h2>단가만 보고 고르면 안 되는 이유</h2>
         </div>
-        <div class="share-bar__actions">
-          <button type="button" class="btn-ghost" data-share-action="link">결과 링크 복사</button>
-          <button type="button" class="btn-ghost" data-share-action="summary">요약 복사</button>
-          <button type="button" class="btn-ghost" data-share-action="png">결과 카드 PNG</button>
-          <button type="button" class="btn-ghost" data-share-action="native">카톡·SNS 공유</button>
+        <div class="prose">
+          <p>단가 비교는 <strong>같은 종류의 상품을 같은 기준으로 놓았을 때</strong>만 의미가 있습니다. 우유 900ml와 1L, 샴푸 500ml와 680ml처럼 부피가 다른 상품은 100ml당 단가로 바로 정리되지만, 커피 원두(g)와 액상 원액(ml)은 밀도가 달라 숫자를 나란히 놓을 수 없습니다. 계산기는 무게·부피·개수가 섞이면 경고를 띄웁니다.</p>
+          <p>또 하나는 <strong>총지출</strong>입니다. 대용량이 100g당 단가가 30% 싸도, 절반을 버린다면 실제로는 더 비쌉니다. 1+1은 총량이 두 배가 되므로 냉장고·수납 공간과 유통기한을 함께 봐야 하고, 온라인은 배송비와 최소 주문 금액까지 더한 금액으로 비교해야 정확합니다. 계산기의 ‘가격’에는 배송비를 포함해 넣으세요.</p>
+          <p>할인은 <strong>붙는 순서</strong>도 중요합니다. 쿠폰은 정가에서 먼저 빠지고, 카드·포인트 적립은 쿠폰이 적용된 결제액을 기준으로 계산됩니다. 10% 쿠폰과 5% 적립을 함께 쓰면 15%가 아니라 14.5% 할인입니다. 이 계산기는 그 순서를 그대로 반영합니다.</p>
         </div>
-        <p class="share-bar__status" role="status" data-share-status></p>
-        <p class="share-bar__note">‘단위가격·1+1 실구매가’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">그래프 · A vs B 비교</span></summary><div class="fold__body">
+<section class="section" id="unit-price-pitfalls" aria-labelledby="unit-price-pitfalls-title">
+        <div class="section-head">
+          <h2 id="unit-price-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
+          <p>같은 숫자를 넣어도 기준을 잘못 잡으면 결과가 달라집니다. 아래 세 가지를 먼저 확인하세요.</p>
+        </div>
+        <div class="prose">
+          <h3>자주 틀리는 계산 세 가지</h3>
+          <p><strong>① 1+1 상품을 1개 가격으로 입력합니다.</strong> 가격에는 실제 결제액을, 구성 수량에는 2를 넣어야 1개당 단가가 나옵니다.</p>
+          <p><strong>② 쿠폰을 카드 할인 뒤에 적용합니다.</strong> 계산기는 쿠폰을 정가에서 먼저 빼고, 남은 결제액에 카드·적립 할인을 적용합니다.</p>
+          <p><strong>③ 무게와 부피를 같은 기준으로 비교합니다.</strong> 무게는 100g당, 부피는 100ml당, 개수는 1개당입니다. 기준이 섞이면 단가를 나란히 볼 수 없습니다.</p>
+
+          <h3>적용되지 않는 경우</h3>
+          <ul>
+            <li>배송비가 붙는 상품(가격에 더해 입력)</li>
+            <li>사은품처럼 용량이 다른 증정품</li>
+            <li>낱개·세트 등 묶음 판매 단위가 다른 경우</li>
+            <li>유통기한이 짧아 다 쓰기 어려운 식품</li>
+            <li>카드 청구할인이 실제로 적용되는 조건</li>
+          </ul>
+        </div>
+      </section>
+<section class="section">
+        <div class="section-head">
+          <h2>공식 출처</h2>
+        </div>
+        <ul class="source-list">
+          <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">계량에 관한 법률 — 법정 계량단위(g·kg·ml·L)</a> <span>법제처 국가법령정보센터</span></li>
+          <li><a href="https://www.kca.go.kr/" target="_blank" rel="noopener">단위가격 표시·비교 안내</a> <span>한국소비자원</span></li>
+          <li><a href="https://www.ftc.go.kr/" target="_blank" rel="noopener">할인·증정 표시 기준</a> <span>공정거래위원회</span></li>
+        </ul>
+      </section>
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">표 · 그래프로 비교</span></summary><div class="fold__body">
 <section class="section boost" id="unit-price-chart" data-boost-section hidden aria-labelledby="unit-price-chart-title">
         <div class="section-head">
           <h2 id="unit-price-chart-title">단가와 실제 결제액을 나란히</h2>
@@ -481,21 +511,6 @@
         <div data-boost-insight></div>
         <div class="chain-links" data-boost-chain-links hidden></div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">실전 예시</span></summary><div class="fold__body">
-<section class="section" id="unit-price-example" hidden aria-labelledby="unit-price-example-title">
-        <div class="section-head">
-          <h2 id="unit-price-example-title">실전 예시 — 자주 비교하는 상품의 단가</h2>
-          <p>마트·쿠팡에서 자주 헷갈리는 상품을 같은 기준으로 비교한 예입니다.</p>
-        </div>
-        <div data-boost-examples></div>
-      </section>
-</div></details>
-
-      <div class="ads-slot" data-slot="top" hidden></div>
-
-      <div data-blog-banner hidden></div>
-
-      <details class="fold"><summary><span class="fold__t">자주 쓰는 단위 환산</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>자주 쓰는 단위 환산</h2>
@@ -547,7 +562,17 @@
           </table>
         </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">1+1 vs 묶음 할인, 어느 쪽이 싼가</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">실전 예시</span></summary><div class="fold__body">
+<section class="section" id="unit-price-example" hidden aria-labelledby="unit-price-example-title">
+        <div class="section-head">
+          <h2 id="unit-price-example-title">실전 예시 — 자주 비교하는 상품의 단가</h2>
+          <p>마트·쿠팡에서 자주 헷갈리는 상품을 같은 기준으로 비교한 예입니다.</p>
+        </div>
+        <div data-boost-examples></div>
+      </section>
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">더 알아보기</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>1+1 vs 묶음 할인, 어느 쪽이 싼가</h2>
@@ -593,40 +618,8 @@
           </table>
         </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">단가만 보고 고르면 안 되는 이유</span></summary><div class="fold__body">
-<section class="section">
-        <div class="section-head">
-          <h2>단가만 보고 고르면 안 되는 이유</h2>
-        </div>
-        <div class="prose">
-          <p>단가 비교는 <strong>같은 종류의 상품을 같은 기준으로 놓았을 때</strong>만 의미가 있습니다. 우유 900ml와 1L, 샴푸 500ml와 680ml처럼 부피가 다른 상품은 100ml당 단가로 바로 정리되지만, 커피 원두(g)와 액상 원액(ml)은 밀도가 달라 숫자를 나란히 놓을 수 없습니다. 계산기는 무게·부피·개수가 섞이면 경고를 띄웁니다.</p>
-          <p>또 하나는 <strong>총지출</strong>입니다. 대용량이 100g당 단가가 30% 싸도, 절반을 버린다면 실제로는 더 비쌉니다. 1+1은 총량이 두 배가 되므로 냉장고·수납 공간과 유통기한을 함께 봐야 하고, 온라인은 배송비와 최소 주문 금액까지 더한 금액으로 비교해야 정확합니다. 계산기의 ‘가격’에는 배송비를 포함해 넣으세요.</p>
-          <p>할인은 <strong>붙는 순서</strong>도 중요합니다. 쿠폰은 정가에서 먼저 빠지고, 카드·포인트 적립은 쿠폰이 적용된 결제액을 기준으로 계산됩니다. 10% 쿠폰과 5% 적립을 함께 쓰면 15%가 아니라 14.5% 할인입니다. 이 계산기는 그 순서를 그대로 반영합니다.</p>
-        </div>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">자주 틀리는 계산과 적용되지 않는 경우</span></summary><div class="fold__body">
-<section class="section" id="unit-price-pitfalls" aria-labelledby="unit-price-pitfalls-title">
-        <div class="section-head">
-          <h2 id="unit-price-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
-          <p>같은 숫자를 넣어도 기준을 잘못 잡으면 결과가 달라집니다. 아래 세 가지를 먼저 확인하세요.</p>
-        </div>
-        <div class="prose">
-          <h3>자주 틀리는 계산 세 가지</h3>
-          <p><strong>① 1+1 상품을 1개 가격으로 입력합니다.</strong> 가격에는 실제 결제액을, 구성 수량에는 2를 넣어야 1개당 단가가 나옵니다.</p>
-          <p><strong>② 쿠폰을 카드 할인 뒤에 적용합니다.</strong> 계산기는 쿠폰을 정가에서 먼저 빼고, 남은 결제액에 카드·적립 할인을 적용합니다.</p>
-          <p><strong>③ 무게와 부피를 같은 기준으로 비교합니다.</strong> 무게는 100g당, 부피는 100ml당, 개수는 1개당입니다. 기준이 섞이면 단가를 나란히 볼 수 없습니다.</p>
-
-          <h3>적용되지 않는 경우</h3>
-          <ul>
-            <li>배송비가 붙는 상품(가격에 더해 입력)</li>
-            <li>사은품처럼 용량이 다른 증정품</li>
-            <li>낱개·세트 등 묶음 판매 단위가 다른 경우</li>
-            <li>유통기한이 짧아 다 쓰기 어려운 식품</li>
-            <li>카드 청구할인이 실제로 적용되는 조건</li>
-          </ul>
-        </div>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">7개</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">7개</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>자주 묻는 질문</h2>
@@ -662,18 +655,8 @@
       </details>
     </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">계산 기준 · 출처</span></summary><div class="fold__body">
-<section class="section">
-        <div class="section-head">
-          <h2>공식 출처</h2>
-        </div>
-        <ul class="source-list">
-          <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">계량에 관한 법률 — 법정 계량단위(g·kg·ml·L)</a> <span>법제처 국가법령정보센터</span></li>
-          <li><a href="https://www.kca.go.kr/" target="_blank" rel="noopener">단위가격 표시·비교 안내</a> <span>한국소비자원</span></li>
-          <li><a href="https://www.ftc.go.kr/" target="_blank" rel="noopener">할인·증정 표시 기준</a> <span>공정거래위원회</span></li>
-        </ul>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">함께 쓰면 좋은 도구</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">관련 도구 · 퍼가기</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>함께 쓰면 좋은 도구</h2>
@@ -718,11 +701,6 @@
       </div>
       <p class="related-all"><a href="../sitemap/">도구 35종 전체 목록 보기</a></p>
       </section>
-</div></details>
-
-      <div class="ads-slot" data-slot="bottom" hidden></div>
-
-      <details class="fold"><summary><span class="fold__t">이 계산기 퍼가기</span><span class="fold__meta">iframe 코드</span></summary><div class="fold__body">
 <section class="section embed-share" data-embed-share>
         <div class="section-head">
           <h2>이 계산기 퍼가기</h2>
@@ -740,6 +718,8 @@
         </div>
       </section>
 </div></details>
+      </section>
+
       <div class="embed-footer"><a href="https://vgpymw5zfv-star.github.io/unit-price/" target="_blank" rel="noopener">도토리랩 전체 보기 ↗</a></div>
     </div>
   </main>
@@ -769,7 +749,7 @@
         <span class="search-modal__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
         <label class="sr-only" for="search-modal-input">도구 검색</label>
         <input id="search-modal-input" class="search-modal__input" type="search" data-search-modal-input
-          placeholder="찾고 싶은 계산기를 검색하세요 (예: 주휴수당, 예금 이자)"
+          placeholder="계산기 검색 (예: 주휴수당)"
           autocomplete="off" spellcheck="false" aria-controls="search-modal-results"
           aria-expanded="false" role="combobox" aria-autocomplete="list">
         <button type="button" class="search-modal__close" data-search-modal-close aria-label="검색 닫기">닫기</button>

@@ -327,60 +327,61 @@
                                   <div data-boost-loss hidden></div>
                                   <div data-why></div>
                       </div>
-          <aside class="ts-cta" aria-label="티스토리 도토리사원의 재테크 연구소 관련 글">
-            <a class="ts-cta__link" href="https://news67.tistory.com/20" target="_blank" rel="noopener">
-              <span class="ts-cta__body">
-                <span class="ts-cta__blog">관련 글 · 도토리사원의 재테크 연구소</span>
-                <span class="ts-cta__lead">손익분기 월세와 전월세전환율 계산법</span>
-                <span class="ts-cta__title">전세 vs 월세 손익분기점 계산법, 전월세전환율 5%·대출금리 4% 비교</span>
-              </span>
-              <span class="ts-cta__go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h13"/><path d="M11.5 5l5 5-5 5"/></svg></span>
-            </a>
-          </aside>
 
-          <details class="fold fold--inner"><summary><span class="fold__t">항목별 비교 (월 기준)</span></summary><div class="fold__body"><div class="summary">
-            <h3>항목별 비교 (월 기준)</h3>
-            <div class="table-wrap" style="border:0">
-              <table class="data" style="min-width:0;font-size:13.5px">
-                <thead>
-                  <tr>
-                    <th scope="col">항목</th>
-                    <th scope="col">전세</th>
-                    <th scope="col">월세</th>
-                  </tr>
-                </thead>
-                <tbody id="housing-compare-table"></tbody>
-              </table>
-            </div>
-          </div></div></details>
+          
 
-          <details class="fold fold--inner"><summary><span class="fold__t">손익분기 월세</span></summary><div class="fold__body"><div class="summary">
-            <h3>손익분기 월세</h3>
-            <p class="result-sub" style="margin:0 0 14px" id="housing-breakeven-text">계산 중</p>
-            <div class="notice notice--good" id="housing-verdict">
-              <span class="notice__icon" aria-hidden="true">✓</span>
-              <span id="housing-verdict-text">전세와 월세 비용이 같아지는 월세 금액을 계산합니다.</span>
-            </div>
-          </div></div></details>
+          
 
           <div id="housing-warnings" class="stack"></div>
         </div>
-      </div><details class="fold"><summary><span class="fold__t">결과 저장 · 공유</span><span class="fold__meta">링크 · PNG</span></summary><div class="fold__body">
-<section class="share-bar" data-share-block aria-labelledby="share-title-housing">
-        <div class="share-bar__head">
-          <h2 id="share-title-housing">결과 저장 · 공유</h2>
-          <p>입력값은 링크에만 담깁니다. 서버로 전송하지 않습니다.</p>
+      </div>
+      <aside class="ts-cta" aria-label="티스토리 도토리사원의 재테크 연구소 관련 글">
+        <a class="ts-cta__link" href="https://news67.tistory.com/20" target="_blank" rel="noopener">
+          <span class="ts-cta__body">
+            <span class="ts-cta__blog">관련 글 · 도토리사원의 재테크 연구소</span>
+            <span class="ts-cta__lead">손익분기 월세와 전월세전환율 계산법</span>
+            <span class="ts-cta__title">전세 vs 월세 손익분기점 계산법, 전월세전환율 5%·대출금리 4% 비교</span>
+          </span>
+          <span class="ts-cta__go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h13"/><path d="M11.5 5l5 5-5 5"/></svg></span>
+        </a>
+      </aside>
+      <section class="more-card" aria-label="더 알아보기">
+        <details class="fold fold--group"><summary><span class="fold__t">계산 근거 · 주의할 점</span></summary><div class="fold__body">
+<section class="section" aria-labelledby="housing-exceptions-title">
+        <div class="section-head">
+          <h2 id="housing-exceptions-title">계산에 넣지 않은 것과 예외 조건</h2>
+          <p>이 계산기는 월 주거비만 비교합니다. 아래 항목은 화면 숫자에 들어 있지 않습니다.</p>
         </div>
-        <div class="share-bar__actions">
-          <button type="button" class="btn-ghost" data-share-action="link">결과 링크 복사</button>
-          <button type="button" class="btn-ghost" data-share-action="summary">요약 복사</button>
-          <button type="button" class="btn-ghost" data-share-action="png">결과 카드 PNG</button>
-          <button type="button" class="btn-ghost" data-share-action="native">카톡·SNS 공유</button>
+        <div class="prose">
+          <ul>
+            <li><strong>전세대출 보증료·인지세</strong> — 보증기관 보증료는 연 0.1~0.3% 안팎으로, 2억 4,000만원 대출이면 월 2만~6만원이 더 붙습니다. 인지세와 근저당 설정비도 별도입니다.</li>
+            <li><strong>월세 세액공제 요건</strong> — 무주택 세대주이고 총급여 8,000만원 이하일 때만 적용됩니다. 세대원이거나 총급여가 넘으면 공제 없이 비교해야 합니다.</li>
+            <li><strong>관리비 차이의 편차</strong> — 같은 평수라도 아파트·빌라·오피스텔에 따라 월 10만원 이상 차이가 납니다. 실제 고지서를 보고 넣는 편이 정확합니다.</li>
+            <li><strong>보증금 반환 위험</strong> — 전세는 계약 종료 때 보증금을 돌려받지 못할 위험이 있습니다. HUG 보증보험료(보증금의 연 0.1~0.2% 수준)도 비용으로 잡히지 않았습니다.</li>
+            <li><strong>전환율 상한의 적용 범위</strong> — 법정 전환율 상한(연 10%와 기준금리+2%p 중 낮은 값)은 계약 중이거나 갱신할 때 보증금을 월세로 바꾸는 경우에 적용됩니다. 새로 맺는 계약의 월세는 시세로 정해집니다.</li>
+          </ul>
+
+          <h3>자주 틀리는 계산 3가지</h3>
+          <p><strong>① 전세를 ‘월세 0원’으로 봅니다.</strong> 전세는 매달 나가는 임대료가 없을 뿐, 보증금을 묶어 두는 비용이 있습니다. 대출이자와 자기자본 기회비용을 빼고 비교하면 전세가 실제보다 싸게 보입니다.</p>
+          <p><strong>② 대출 원금 상환을 빼고 이자만 봅니다.</strong> 이 계산기는 전세대출을 만기일시(이자만 납부)로 가정합니다. 원리금균등으로 갚으면 초기 월 부담이 커지므로, 실제 상환 방식이 다르면 <a href="../loan/">대출 이자 계산기</a>에서 월 납입액을 먼저 확인하세요.</p>
+          <p><strong>③ 월세 세액공제를 12개월치 모두 받는다고 봅니다.</strong> 공제 대상 월세는 연 1,000만원까지입니다. 월세가 그보다 크면 초과분은 공제되지 않아, 계산 결과보다 월세 쪽 주거비가 조금 더 큽니다.</p>
         </div>
-        <p class="share-bar__status" role="status" data-share-status></p>
-        <p class="share-bar__note">‘전세 vs 월세 손익분기’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">그래프 · A vs B 비교</span></summary><div class="fold__body">
+<section class="section">
+        <div class="section-head">
+          <h2>공식 출처</h2>
+        </div>
+        <ul class="source-list">
+          <li><a href="https://www.law.go.kr/법령/주택임대차보호법" target="_blank" rel="noopener">주택임대차보호법 제7조의2 — 월차임 전환 시 산정률의 제한</a> <span>법제처 국가법령정보센터</span></li>
+          <li><a href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener">조세특례제한법 제95조의2 — 월세액 세액공제</a> <span>법제처 국가법령정보센터</span></li>
+          <li><a href="https://nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239025" target="_blank" rel="noopener">국세청 — 월세액 세액공제 요건과 공제율</a> <span>nts.go.kr</span></li>
+          <li><a href="https://www.molit.go.kr" target="_blank" rel="noopener">국토교통부 — 주택 임대차 제도 안내</a> <span>molit.go.kr</span></li>
+          <li><a href="https://www.bok.or.kr" target="_blank" rel="noopener">한국은행 — 기준금리(전환율 상한 산정 기준)</a> <span>bok.or.kr</span></li>
+          <li>블로그 심화편: <a href="https://news67.tistory.com/18" target="_blank" rel="noopener">연말정산 월세 세액공제·경정청구 정리</a> <span>도토리사원 재테크 연구소</span></li>
+        </ul>
+      </section>
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">표 · 그래프로 비교</span></summary><div class="fold__body">
 <section class="section boost" id="housing-chart" data-boost-section aria-labelledby="housing-chart-title">
         <div class="section-head">
           <h2 id="housing-chart-title">2년·5년 누적 주거비 — 전세와 월세를 같은 조건으로</h2>
@@ -394,21 +395,6 @@
         <div data-boost-insight></div>
         <div data-boost-chain-links hidden></div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">실전 예시</span></summary><div class="fold__body">
-<section class="section" id="housing-example" aria-labelledby="housing-example-title">
-        <div class="section-head">
-          <h2 id="housing-example-title">실전 예시 — 전세 2억·3억·4억 vs 월세 50~100만원</h2>
-          <p>지금 입력한 대출 금리·기회비용 수익률·소득구간을 그대로 두고 보증금과 월세만 바꾼 결과입니다.</p>
-        </div>
-        <div data-boost-examples></div>
-      </section>
-</div></details>
-
-      <div class="ads-slot" data-slot="top" hidden></div>
-
-      <div data-blog-banner hidden></div>
-
-      <details class="fold"><summary><span class="fold__t">전월세 전환율 시뮬레이션</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>전월세 전환율 시뮬레이션</h2>
@@ -430,7 +416,40 @@
         </div>
         <p class="field-help" style="margin-top:16px">법정 전환율 상한은 <b>연 10%와 한국은행 기준금리 + 2%p 중 낮은 비율</b>입니다(주택임대차보호법 §7조의2·시행령 §9). 이 상한은 계약 중이거나 갱신할 때 보증금을 월세로 바꾸는 경우에 적용되고, 새로 맺는 계약의 월세는 시세로 정해집니다.</p>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">전세가 항상 유리한 건 아닙니다</span></summary><div class="fold__body">
+<div class="summary">
+            <h3>항목별 비교 (월 기준)</h3>
+            <div class="table-wrap" style="border:0">
+              <table class="data" style="min-width:0;font-size:13.5px">
+                <thead>
+                  <tr>
+                    <th scope="col">항목</th>
+                    <th scope="col">전세</th>
+                    <th scope="col">월세</th>
+                  </tr>
+                </thead>
+                <tbody id="housing-compare-table"></tbody>
+              </table>
+            </div>
+          </div>
+<div class="summary">
+            <h3>손익분기 월세</h3>
+            <p class="result-sub" style="margin:0 0 14px" id="housing-breakeven-text">계산 중</p>
+            <div class="notice notice--good" id="housing-verdict">
+              <span class="notice__icon" aria-hidden="true">✓</span>
+              <span id="housing-verdict-text">전세와 월세 비용이 같아지는 월세 금액을 계산합니다.</span>
+            </div>
+          </div>
+</div></details>
+        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">실전 예시</span></summary><div class="fold__body">
+<section class="section" id="housing-example" aria-labelledby="housing-example-title">
+        <div class="section-head">
+          <h2 id="housing-example-title">실전 예시 — 전세 2억·3억·4억 vs 월세 50~100만원</h2>
+          <p>지금 입력한 대출 금리·기회비용 수익률·소득구간을 그대로 두고 보증금과 월세만 바꾼 결과입니다.</p>
+        </div>
+        <div data-boost-examples></div>
+      </section>
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">더 알아보기</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>전세가 항상 유리한 건 아닙니다</h2>
@@ -452,28 +471,8 @@
           <p><strong>전월세 전환율</strong>은 집주인이 보증금을 월세로 바꿀 때 쓰는 비율이고, <strong>손익분기 월세</strong>는 내가 실제로 내는 대출이자·기회비용을 기준으로 전세와 비용이 같아지는 월세입니다. 전환율이 5%인데 손익분기 전환율이 4.6%라면, 시세대로 월세를 내는 쪽이 오히려 유리합니다.</p>
         </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">계산에 넣지 않은 것과 예외 조건</span></summary><div class="fold__body">
-<section class="section" aria-labelledby="housing-exceptions-title">
-        <div class="section-head">
-          <h2 id="housing-exceptions-title">계산에 넣지 않은 것과 예외 조건</h2>
-          <p>이 계산기는 월 주거비만 비교합니다. 아래 항목은 화면 숫자에 들어 있지 않습니다.</p>
-        </div>
-        <div class="prose">
-          <ul>
-            <li><strong>전세대출 보증료·인지세</strong> — 보증기관 보증료는 연 0.1~0.3% 안팎으로, 2억 4,000만원 대출이면 월 2만~6만원이 더 붙습니다. 인지세와 근저당 설정비도 별도입니다.</li>
-            <li><strong>월세 세액공제 요건</strong> — 무주택 세대주이고 총급여 8,000만원 이하일 때만 적용됩니다. 세대원이거나 총급여가 넘으면 공제 없이 비교해야 합니다.</li>
-            <li><strong>관리비 차이의 편차</strong> — 같은 평수라도 아파트·빌라·오피스텔에 따라 월 10만원 이상 차이가 납니다. 실제 고지서를 보고 넣는 편이 정확합니다.</li>
-            <li><strong>보증금 반환 위험</strong> — 전세는 계약 종료 때 보증금을 돌려받지 못할 위험이 있습니다. HUG 보증보험료(보증금의 연 0.1~0.2% 수준)도 비용으로 잡히지 않았습니다.</li>
-            <li><strong>전환율 상한의 적용 범위</strong> — 법정 전환율 상한(연 10%와 기준금리+2%p 중 낮은 값)은 계약 중이거나 갱신할 때 보증금을 월세로 바꾸는 경우에 적용됩니다. 새로 맺는 계약의 월세는 시세로 정해집니다.</li>
-          </ul>
-
-          <h3>자주 틀리는 계산 3가지</h3>
-          <p><strong>① 전세를 ‘월세 0원’으로 봅니다.</strong> 전세는 매달 나가는 임대료가 없을 뿐, 보증금을 묶어 두는 비용이 있습니다. 대출이자와 자기자본 기회비용을 빼고 비교하면 전세가 실제보다 싸게 보입니다.</p>
-          <p><strong>② 대출 원금 상환을 빼고 이자만 봅니다.</strong> 이 계산기는 전세대출을 만기일시(이자만 납부)로 가정합니다. 원리금균등으로 갚으면 초기 월 부담이 커지므로, 실제 상환 방식이 다르면 <a href="../loan/">대출 이자 계산기</a>에서 월 납입액을 먼저 확인하세요.</p>
-          <p><strong>③ 월세 세액공제를 12개월치 모두 받는다고 봅니다.</strong> 공제 대상 월세는 연 1,000만원까지입니다. 월세가 그보다 크면 초과분은 공제되지 않아, 계산 결과보다 월세 쪽 주거비가 조금 더 큽니다.</p>
-        </div>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">6개</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">6개</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>자주 묻는 질문</h2>
@@ -505,21 +504,8 @@
       </details>
     </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">계산 기준 · 출처</span></summary><div class="fold__body">
-<section class="section">
-        <div class="section-head">
-          <h2>공식 출처</h2>
-        </div>
-        <ul class="source-list">
-          <li><a href="https://www.law.go.kr/법령/주택임대차보호법" target="_blank" rel="noopener">주택임대차보호법 제7조의2 — 월차임 전환 시 산정률의 제한</a> <span>법제처 국가법령정보센터</span></li>
-          <li><a href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener">조세특례제한법 제95조의2 — 월세액 세액공제</a> <span>법제처 국가법령정보센터</span></li>
-          <li><a href="https://nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239025" target="_blank" rel="noopener">국세청 — 월세액 세액공제 요건과 공제율</a> <span>nts.go.kr</span></li>
-          <li><a href="https://www.molit.go.kr" target="_blank" rel="noopener">국토교통부 — 주택 임대차 제도 안내</a> <span>molit.go.kr</span></li>
-          <li><a href="https://www.bok.or.kr" target="_blank" rel="noopener">한국은행 — 기준금리(전환율 상한 산정 기준)</a> <span>bok.or.kr</span></li>
-          <li>블로그 심화편: <a href="https://news67.tistory.com/18" target="_blank" rel="noopener">연말정산 월세 세액공제·경정청구 정리</a> <span>도토리사원 재테크 연구소</span></li>
-        </ul>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">함께 쓰면 좋은 도구</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">관련 도구 · 퍼가기</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>함께 쓰면 좋은 도구</h2>
@@ -564,11 +550,6 @@
       </div>
       <p class="related-all"><a href="../sitemap/">도구 35종 전체 목록 보기</a></p>
       </section>
-</div></details>
-
-      <div class="ads-slot" data-slot="bottom" hidden></div>
-
-      <details class="fold"><summary><span class="fold__t">이 계산기 퍼가기</span><span class="fold__meta">iframe 코드</span></summary><div class="fold__body">
 <section class="section embed-share" data-embed-share>
         <div class="section-head">
           <h2>이 계산기 퍼가기</h2>
@@ -586,6 +567,8 @@
         </div>
       </section>
 </div></details>
+      </section>
+
       <div class="embed-footer"><a href="https://vgpymw5zfv-star.github.io/housing/" target="_blank" rel="noopener">도토리랩 전체 보기 ↗</a></div>
     </div>
   </main>
@@ -615,7 +598,7 @@
         <span class="search-modal__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
         <label class="sr-only" for="search-modal-input">도구 검색</label>
         <input id="search-modal-input" class="search-modal__input" type="search" data-search-modal-input
-          placeholder="찾고 싶은 계산기를 검색하세요 (예: 주휴수당, 예금 이자)"
+          placeholder="계산기 검색 (예: 주휴수당)"
           autocomplete="off" spellcheck="false" aria-controls="search-modal-results"
           aria-expanded="false" role="combobox" aria-autocomplete="list">
         <button type="button" class="search-modal__close" data-search-modal-close aria-label="검색 닫기">닫기</button>

@@ -7715,3 +7715,303 @@ section h2 { font-size: 20px; }
   font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
 }
 .sdm-notes .linkbtn { margin-left: 2px; }
+
+/* ==========================================================================
+   polish-1205 — 육안 검수 라운드에서 잡은 결함 수리
+   (묶음 카드 · 결과 버튼 · 입력 정렬 · 표 줄바꿈)
+   ========================================================================== */
+
+/* 1) '더 알아보기' 묶음 카드 — 12~20개 접힘 행을 4~6개 행으로 */
+.more-card {
+  margin-top: 24px;
+  padding: 2px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 1px 2px rgba(25, 31, 40, 0.03);
+}
+.more-card .fold {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  margin: 0;
+}
+.more-card .fold + .fold { border-top: 1px solid var(--line); }
+.more-card .fold > summary {
+  min-height: 64px;
+  padding: 0;
+  font-size: 16px;
+  gap: 10px;
+}
+.more-card .fold > summary:focus-visible { border-radius: 8px; outline-offset: -2px; }
+.more-card .fold__body { padding: 2px 0 30px; }
+.more-card .fold__body > .section,
+.more-card .fold__body > .summary { margin: 0; padding: 0; border: 0; background: none; }
+.more-card .fold__body .section-head { margin: 0 0 10px; }
+.more-card .fold__body .section-head h2 {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  clip: auto;
+  overflow: visible;
+  white-space: normal;
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.more-card .fold__body .section + .section,
+.more-card .fold__body .summary + .section,
+.more-card .fold__body .section + .summary {
+  margin-top: 28px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+.more-card .fold__body .summary h3 { font-size: 15px; margin-bottom: 10px; }
+.more-card .fold__body .section-head p { font-size: 14.5px; line-height: 1.65; }
+.more-card .fold__body .prose { font-size: 15px; line-height: 1.75; }
+.more-card .fold__body .table-wrap { margin-top: 12px; }
+@media (max-width: 900px) {
+  .more-card { margin-top: 12px; padding: 0 18px; border-radius: var(--radius-lg); }
+  .more-card .fold > summary { min-height: 60px; font-size: 15.5px; }
+  .more-card .fold__body { padding-bottom: 24px; }
+  .more-card .fold__body .section + .section,
+  .more-card .fold__body .summary + .section,
+  .more-card .fold__body .section + .summary { margin-top: 24px; padding-top: 22px; }
+}
+
+/* 2) 결과 카드 — 산출 근거 행과 버튼 줄을 64px 리듬에 맞춘다 */
+.result-card .why,
+.why {
+  margin-top: 18px;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+.why > summary,
+.why summary {
+  min-height: 56px;
+  padding: 0;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--sub);
+}
+.why > summary::after,
+.why summary::after { margin-left: auto; }
+
+/* 3) 결과 버튼 — 복사(파랑) 하나 + 캡처·링크·공유(회색 3칸) */
+.result-actions { display: grid; gap: 12px; margin-top: 20px; }
+.result-actions .result-action { height: 48px; }
+.result-actions__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.result-actions__row .result-action {
+  height: 44px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--sub);
+  font-size: 13.5px;
+  font-weight: 600;
+  gap: 5px;
+}
+.result-actions__row .result-action:hover { background: var(--surface-2); color: var(--ink); }
+.result-actions__row .result-action svg { width: 15px; height: 15px; }
+
+/* 4) 입력 두 칸 정렬 — 오른쪽 칸이 20px 내려앉던 문제 */
+.calc-col .field-row > .field { margin-top: 0; }
+.calc-col .field-row > .field + .field { margin-top: 0; }
+
+/* 5) 셀렉트 글자 잘림 — 화살표 자리를 비우고 말줄임 */
+.field-control select {
+  min-width: 0;
+  max-width: 100%;
+  padding-right: 34px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 6) 결과 표 줄바꿈 — '9,592,800원 / 유리'처럼 값이 쪼개지지 않게 */
+.result-row { gap: 14px; }
+.result-row dt { line-height: 1.5; word-break: keep-all; }
+.result-row dd { line-height: 1.45; word-break: keep-all; text-wrap: balance; }
+
+/* 7) 3~4칸 세그먼트 — 좁은 화면에서 두 줄로 접히지 않게 가로 스크롤 */
+@media (max-width: 640px) {
+  .segment {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .segment::-webkit-scrollbar { display: none; }
+  .segment button { flex: none; padding: 10px 13px; font-size: 13.5px; }
+}
+
+/* 8) 티스토리 관련 글 — 결과 카드 밖 전폭 한 줄로 낮게 */
+.ts-cta { margin-top: 20px; }
+.ts-cta__link { padding: 14px 18px; gap: 12px; }
+.ts-cta__body { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.ts-cta__lead { font-size: 14.5px; }
+.ts-cta__title { width: 100%; font-size: 12.5px; }
+.ts-cta__go { width: 28px; height: 28px; }
+@media (max-width: 900px) {
+  .ts-cta { margin-top: 12px; }
+  .ts-cta__link { padding: 14px 16px; }
+}
+
+/* 9) 더 알아보기 안의 FAQ — 카드 8개 대신 한 카드 안의 줄 8개로 */
+.more-card .fold__body .faq { display: block; gap: 0; border: 0; background: none; }
+.more-card .fold__body .faq details {
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  padding: 0;
+}
+.more-card .fold__body .faq details:first-child { border-top: 0; }
+.more-card .fold__body .faq summary { min-height: 56px; padding: 0; font-size: 15px; font-weight: 600; }
+.more-card .fold__body .faq details p { padding: 0 0 18px; font-size: 14.5px; line-height: 1.72; }
+
+/* 10) 묶음 행과 안쪽 제목이 같은 경우(FAQ 등) — 제목 중복 제거 */
+.more-card .fold[data-dup] .section-head h2 { display: none; }
+.more-card .fold[data-dup] .section-head { margin: 0; }
+
+/* 11) 모바일 결과 행 — 라벨과 값이 한 줄에 안 들어가면 값을 오른쪽 새 줄로 */
+@media (max-width: 560px) {
+  .result-row { flex-wrap: wrap; gap: 2px 12px; }
+  .result-row dt { flex: 1 1 auto; }
+  .result-row dd { flex: 0 0 auto; margin-left: auto; white-space: nowrap; }
+}
+
+/* 12) 세그먼트 3칸이 390px 에서 딱 맞도록 — 오른쪽 글자 잘림 방지 */
+@media (max-width: 640px) {
+  .segment button { padding: 10px 8px; font-size: 12.5px; letter-spacing: -0.03em; }
+}
+
+/* 13) 스드메 페이지 접힘 목록도 같은 묶음 카드 리듬으로 */
+.folds.more-card { display: block; gap: 0; }
+.folds.more-card > .fold + .fold { border-top: 1px solid var(--line); }
+
+/* 14) 결과 보조 버튼 3칸 — 12px 간격 규칙에 맞춘다 */
+.result-actions__row { gap: 12px; }
+
+/* 15) 계약 조항 '복사' 칩 — 28px → 손가락에 맞는 40px */
+.copy-btn { min-height: 44px; padding: 0 13px; font-size: 12.5px; }
+@media (max-width: 900px) { .copy-btn { min-height: 40px; padding: 0 14px; font-size: 13px; } }
+
+/* 16) 터치 타깃 — 복사 칩 44px, 스드메 버튼 줄 간격 12px */
+@media (max-width: 900px) { .copy-btn { min-height: 44px; } }
+.sdm-check-page .result-actions, .sdm-result .result-actions { gap: 12px; }
+
+/* 17) 날짜 입력 두 칸 — 좁은 화면에서 연도가 잘리지 않게 한 줄씩 */
+.field-control input[type="date"] { font-size: 15px; }
+@media (max-width: 560px) {
+  .field-row:has(input[type="date"]) { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 18) 경고 박스 — 빨간 오류색 대신 조용한 회색 안내로 (계산 한계 설명) */
+.notice--warn {
+  border-color: var(--line);
+  background: var(--surface-2);
+  color: var(--sub);
+}
+.notice--warn .notice__icon { background: var(--muted); }
+
+/* 19) '상세 내역 더보기' — 산출 근거 행과 같은 리듬(굵은 회색 + ＋) */
+.result-more > summary {
+  min-height: 56px;
+  justify-content: flex-start;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--sub);
+}
+.result-more > summary .more-panel__chev { margin-left: auto; }
+
+/* 20) 두 칸 입력 — 한쪽 라벨이 두 줄이어도 입력칸 높이를 맞춘다 */
+.field-row .field-label small { display: block; margin-top: 2px; }
+.field-row:has(.field-label small) .field-label { min-height: 40px; }
+
+/* 21) 접힘 행 + 표시를 오른쪽 끝으로 — 메타(개수) 없는 행도 같은 자리 */
+.fold > summary:not(:has(.fold__meta))::after { margin-left: auto; }
+
+/* 22) 고정비 진단기 항목 — '주기/분류' 셀렉트 글자가 잘리지 않게 */
+.sa-row .field-control { padding: 0 12px; }
+.sa-row select { font-size: 14px; padding-right: 24px; }
+.sa-row input { font-size: 15px; }
+
+/* 23) 결과 요약 textarea — 비어 있을 때는 큰 빈 상자 대신 안내 한 줄 높이로 */
+.text-box:placeholder-shown {
+  height: 104px !important;
+  min-height: 104px !important;
+}
+
+/* 24) 가로로 넘치는 표 — 안내는 app.js 가 .table-scroll-hint 로 붙인다(중복 금지) */
+
+/* 25) 모바일 표 — 520px 최소폭 강제를 풀어 내용에 맞춰 줄인다(넘치면 그때만 스크롤) */
+@media (max-width: 900px) {
+  table.data { min-width: 0; }
+  table.data th, table.data td { padding-left: 8px; padding-right: 8px; }
+}
+
+/* 26) 좁은 화면 표 밀도 — 살짝 넘치는 표가 스크롤 없이 들어오도록 */
+@media (max-width: 560px) {
+  table.data { font-size: 13px; }
+  table.data th, table.data td { padding-left: 6px; padding-right: 6px; }
+}
+
+/* 27) 홈 도구 행 화살표 — 너무 흐려 잘린 것처럼 보이던 색 */
+.h-rows__go { color: var(--muted); }
+.css-hook{--x:0}
+
+/* 28) 결과 보조 버튼 — 아이콘 없이 글자만(2줄로 접히지 않게) */
+.result-actions__row .result-action { font-size: 13.5px; }
+
+/* 29) 소개 페이지 — 계산 근거·출처 긴 목록은 14.5px 줄로 접어 둔다 */
+.source-list { margin: 4px 0 0; padding: 0; list-style: none; }
+.source-list li {
+  position: relative;
+  padding: 12px 0 12px 14px;
+  border-top: 1px solid var(--line);
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: var(--sub);
+}
+.source-list li:first-child { border-top: 0; }
+.source-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 21px;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line-strong);
+}
+.source-list li strong { color: var(--ink); }
+
+/* 30) 홈 화면 추가 안내가 떠 있을 때 — 아래 내용이 가려지지 않게 여백 확보 */
+body:has(.pwa-install) { padding-bottom: 96px; }
+
+/* 31) 키보드 포커스 링 — 요소 크기에 맞게 */
+.site-nav a:focus-visible,
+.nav-search:focus-visible { outline-offset: -2px; border-radius: 10px; }
+
+/* 32) 결과 카드 아래 빈 노드(.stack)가 만드는 여백 제거 */
+.result-col > .stack:empty { display: none; }
+.result-actions__status:empty { display: none; }
+
+/* 33) 홈 '상황으로 찾기' 카드 — 모바일에서 높이를 줄여 한 화면에 더 보이게 */
+@media (max-width: 900px) {
+  .h-cards { gap: 12px; }
+  .h-card { min-height: 0; padding: 16px 18px; }
+  .h-card__k { font-size: 16px; }
+  .h-card__d { margin-top: 4px; font-size: 13.5px; }
+  .h-card__n { margin-top: 10px; font-size: 12.5px; }
+}

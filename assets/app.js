@@ -311,6 +311,10 @@
 
   var ICON_COPY =
     '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M15 5.5H6.5A1.5 1.5 0 0 0 5 7v8.5"/></svg>';
+  var ICON_LINK =
+    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.4 1.4"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.4-1.4"/></svg>';
+  var ICON_SHARE =
+    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.6"/><circle cx="6.5" cy="12" r="2.6"/><circle cx="17.5" cy="18" r="2.6"/><path d="M8.8 10.7 15.2 7.3M8.8 13.3l6.4 3.4"/></svg>';
   /* ---------------- 결과 캡처 (Canvas → PNG · 새 창 공유) ---------------- */
 
   var ICON_CAPTURE =
@@ -1056,7 +1060,14 @@
       row.setAttribute("aria-label", "결과 복사 및 이미지 저장");
 
       var copyBtn = actionButton("copy", "결과 복사", ICON_COPY);
-      var captureBtn = actionButton("capture", "결과 캡처", ICON_CAPTURE);
+      var captureBtn = actionButton("capture", "이미지 저장", "");
+      var linkBtn = actionButton("link", "링크 복사", "");
+      var shareBtn = actionButton("share", "공유", "");
+      /* 링크·공유는 dotori-share.js 의 data-share-action 핸들러가 처리한다 */
+      linkBtn.setAttribute("data-share-action", "link");
+      shareBtn.setAttribute("data-share-action", "native");
+      var subRow = document.createElement("div");
+      subRow.className = "result-actions__row";
       var status = document.createElement("span");
       status.className = "result-actions__status";
       status.setAttribute("role", "status");
@@ -1078,7 +1089,10 @@
       });
 
       row.appendChild(copyBtn);
-      row.appendChild(captureBtn);
+      subRow.appendChild(captureBtn);
+      subRow.appendChild(linkBtn);
+      subRow.appendChild(shareBtn);
+      row.appendChild(subRow);
       row.appendChild(status);
       card.appendChild(row);
     });

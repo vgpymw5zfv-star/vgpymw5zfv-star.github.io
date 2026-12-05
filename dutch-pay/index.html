@@ -258,26 +258,36 @@
               <button type="button" class="btn-ghost" id="dp-copy">문구 복사</button>
             </div>
             <label class="sr-only" for="dp-text">카톡에 붙여 넣을 정산 문구</label>
-            <textarea id="dp-text" class="text-box" rows="10" spellcheck="false" style="min-height:210px"></textarea>
+            <textarea id="dp-text" class="text-box" rows="10" spellcheck="false" style="min-height:210px" placeholder="계산하면 여기에 정산 내역이 채워집니다. 단톡방에 붙여넣어 쓰세요."></textarea>
             <p class="field-help" id="dp-status" role="status" aria-live="polite" style="margin-top:11px">복사해서 단체방에 붙여 넣으면 됩니다.</p>
           </div>
         </div>
-      </div><details class="fold"><summary><span class="fold__t">결과 저장 · 공유</span><span class="fold__meta">링크 · PNG</span></summary><div class="fold__body">
-<section class="share-bar" data-share-block aria-labelledby="share-title-dutch-pay">
-        <div class="share-bar__head">
-          <h2 id="share-title-dutch-pay">결과 저장 · 공유</h2>
-          <p>입력값은 링크에만 담깁니다. 서버로 전송하지 않습니다.</p>
+      </div>
+      <section class="more-card" aria-label="더 알아보기">
+        <details class="fold fold--group"><summary><span class="fold__t">계산 근거 · 주의할 점</span></summary><div class="fold__body">
+<section class="section" id="dutch-pay-pitfalls" aria-labelledby="dutch-pay-pitfalls-title">
+        <div class="section-head">
+          <h2 id="dutch-pay-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
+          <p>같은 숫자를 넣어도 기준을 잘못 잡으면 결과가 달라집니다. 아래 세 가지를 먼저 확인하세요.</p>
         </div>
-        <div class="share-bar__actions">
-          <button type="button" class="btn-ghost" data-share-action="link">결과 링크 복사</button>
-          <button type="button" class="btn-ghost" data-share-action="summary">요약 복사</button>
-          <button type="button" class="btn-ghost" data-share-action="png">결과 카드 PNG</button>
-          <button type="button" class="btn-ghost" data-share-action="native">카톡·SNS 공유</button>
+        <div class="prose">
+          <h3>자주 틀리는 계산 세 가지</h3>
+          <p><strong>① 결제자를 부담에서 빼고 나눕니다.</strong> 결제자도 그 차수의 참석자라면 자기 몫을 부담합니다. 계산기는 결제자 몫과 끝전을 함께 계산합니다.</p>
+          <p><strong>② 불참자를 그 차수 부담에 넣습니다.</strong> 차수별 참석자를 골라야 합니다. 참석하지 않은 사람은 그 차수 1인 부담에서 빠집니다.</p>
+          <p><strong>③ 끝전을 모두가 나눠 갖습니다.</strong> 1인 부담을 정산 단위로 올림하고 남는 끝전은 결제자가 부담합니다.</p>
+
+          <h3>적용되지 않는 경우</h3>
+          <ul>
+            <li>취소·노쇼 인원이 생긴 차수</li>
+            <li>봉사료·팁이 포함된 결제</li>
+            <li>개인 주류·추가 메뉴를 따로 계산하는 경우</li>
+            <li>송금 수수료(은행·간편송금)</li>
+            <li>상계 후 남는 1원 단위 끝전</li>
+          </ul>
         </div>
-        <p class="share-bar__status" role="status" data-share-status></p>
-        <p class="share-bar__note">‘모임 회비·더치페이’ 결과를 그대로 보낼 수 있습니다. 받은 사람이 링크를 열면 같은 조건으로 다시 계산됩니다.</p>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">그래프 · A vs B 비교</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">표 · 그래프로 비교</span></summary><div class="fold__body">
 <section class="section boost" id="dutch-pay-chart" data-boost-section hidden aria-labelledby="dutch-pay-chart-title">
         <div class="section-head">
           <h2 id="dutch-pay-chart-title">참석자별 부담과 차수별 결제</h2>
@@ -291,7 +301,8 @@
         <div data-boost-insight></div>
         <div class="chain-links" data-boost-chain-links hidden></div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">실전 예시</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">실전 예시</span></summary><div class="fold__body">
 <section class="section" id="dutch-pay-example" hidden aria-labelledby="dutch-pay-example-title">
         <div class="section-head">
           <h2 id="dutch-pay-example-title">실전 예시 — 인원·금액별 1인 부담</h2>
@@ -299,57 +310,6 @@
         </div>
         <div data-boost-examples></div>
       </section>
-</div></details>
-
-      <div class="ads-slot" data-slot="top" hidden></div>
-
-      <div data-blog-banner hidden></div>
-
-      <details class="fold"><summary><span class="fold__t">누가 얼마 내고, 얼마 받나</span></summary><div class="fold__body">
-<section class="section" aria-labelledby="dp-who-title">
-        <div class="section-head">
-          <h2 id="dp-who-title">누가 얼마 내고, 얼마 받나</h2>
-          <p>부담액은 차수별로 나눈 금액을 더한 값입니다. 정산이 <b>+</b>면 받을 돈, <b>−</b>면 보낼 돈입니다.</p>
-        </div>
-        <div class="table-wrap">
-          <table class="data" id="dp-table">
-            <caption>1인별 결제·부담·정산 요약 — 입력값을 바꾸면 바로 갱신됩니다.</caption>
-            <thead>
-              <tr>
-                <th scope="col">참석자</th>
-                <th scope="col">결제한 금액</th>
-                <th scope="col">부담할 금액</th>
-                <th scope="col">정산</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">차수별 1인 부담</span></summary><div class="fold__body">
-<section class="section" aria-labelledby="dp-round-title">
-        <div class="section-head">
-          <h2 id="dp-round-title">차수별 1인 부담</h2>
-          <p>어느 차수에서 누가 결제했고, 참석자 수가 몇 명이었는지 그대로 보여 줍니다.</p>
-        </div>
-        <div class="table-wrap">
-          <table class="data table--text table--stack" id="dp-round-table">
-            <caption>차수별 결제액과 1인 부담 — 정산 단위로 올린 값입니다.</caption>
-            <thead>
-              <tr>
-                <th scope="col">차수</th>
-                <th scope="col">결제액</th>
-                <th scope="col">결제자</th>
-                <th scope="col">참석 인원</th>
-                <th scope="col">1인 부담</th>
-                <th scope="col">결제자 부담</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">실전 예시</span></summary><div class="fold__body">
 <section class="section" aria-labelledby="dp-rounding-title">
         <div class="section-head">
           <h2 id="dp-rounding-title">끝전은 이렇게 처리합니다</h2>
@@ -396,7 +356,50 @@
         </div>
         <p class="result-note" style="margin:16px 0 0">송금하는 사람 입장에서는 깔끔한 금액이 편하고, 결제자는 끝전만큼 조금 더 부담합니다. 합계가 결제액과 어긋나면 정산이 안 끝난 것처럼 보이므로, 이 계산기는 <b>합계를 정확히 맞추는 쪽</b>으로 남는 금액을 결제자에게 둡니다.</p>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">이런 정산에 씁니다</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">더 알아보기</span></summary><div class="fold__body">
+<section class="section" aria-labelledby="dp-who-title">
+        <div class="section-head">
+          <h2 id="dp-who-title">누가 얼마 내고, 얼마 받나</h2>
+          <p>부담액은 차수별로 나눈 금액을 더한 값입니다. 정산이 <b>+</b>면 받을 돈, <b>−</b>면 보낼 돈입니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data" id="dp-table">
+            <caption>1인별 결제·부담·정산 요약 — 입력값을 바꾸면 바로 갱신됩니다.</caption>
+            <thead>
+              <tr>
+                <th scope="col">참석자</th>
+                <th scope="col">결제한 금액</th>
+                <th scope="col">부담할 금액</th>
+                <th scope="col">정산</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+<section class="section" aria-labelledby="dp-round-title">
+        <div class="section-head">
+          <h2 id="dp-round-title">차수별 1인 부담</h2>
+          <p>어느 차수에서 누가 결제했고, 참석자 수가 몇 명이었는지 그대로 보여 줍니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data table--text table--stack" id="dp-round-table">
+            <caption>차수별 결제액과 1인 부담 — 정산 단위로 올린 값입니다.</caption>
+            <thead>
+              <tr>
+                <th scope="col">차수</th>
+                <th scope="col">결제액</th>
+                <th scope="col">결제자</th>
+                <th scope="col">참석 인원</th>
+                <th scope="col">1인 부담</th>
+                <th scope="col">결제자 부담</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
 <section class="section" aria-labelledby="dp-case-title">
         <div class="section-head">
           <h2 id="dp-case-title">이런 정산에 씁니다</h2>
@@ -408,29 +411,8 @@
           <p><strong>정액 회비 모임.</strong> 회비가 정해진 모임이라면 총 결제액과 인원을 넣어 1인 부담이 회비와 맞는지 확인하는 용도로 씁니다. 남은 금액은 다음 모임 이월로 두고, 이 계산기에서는 결제자 부담으로 잡히는 차이만 확인하면 됩니다.</p>
         </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">자주 틀리는 계산과 적용되지 않는 경우</span></summary><div class="fold__body">
-<section class="section" id="dutch-pay-pitfalls" aria-labelledby="dutch-pay-pitfalls-title">
-        <div class="section-head">
-          <h2 id="dutch-pay-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
-          <p>같은 숫자를 넣어도 기준을 잘못 잡으면 결과가 달라집니다. 아래 세 가지를 먼저 확인하세요.</p>
-        </div>
-        <div class="prose">
-          <h3>자주 틀리는 계산 세 가지</h3>
-          <p><strong>① 결제자를 부담에서 빼고 나눕니다.</strong> 결제자도 그 차수의 참석자라면 자기 몫을 부담합니다. 계산기는 결제자 몫과 끝전을 함께 계산합니다.</p>
-          <p><strong>② 불참자를 그 차수 부담에 넣습니다.</strong> 차수별 참석자를 골라야 합니다. 참석하지 않은 사람은 그 차수 1인 부담에서 빠집니다.</p>
-          <p><strong>③ 끝전을 모두가 나눠 갖습니다.</strong> 1인 부담을 정산 단위로 올림하고 남는 끝전은 결제자가 부담합니다.</p>
-
-          <h3>적용되지 않는 경우</h3>
-          <ul>
-            <li>취소·노쇼 인원이 생긴 차수</li>
-            <li>봉사료·팁이 포함된 결제</li>
-            <li>개인 주류·추가 메뉴를 따로 계산하는 경우</li>
-            <li>송금 수수료(은행·간편송금)</li>
-            <li>상계 후 남는 1원 단위 끝전</li>
-          </ul>
-        </div>
-      </section>
-</div></details><details class="fold"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">7개</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">7개</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>자주 묻는 질문</h2>
@@ -466,7 +448,8 @@
       </details>
     </div>
       </section>
-</div></details><details class="fold"><summary><span class="fold__t">함께 쓰면 좋은 도구</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">관련 도구 · 퍼가기</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>함께 쓰면 좋은 도구</h2>
@@ -511,11 +494,6 @@
       </div>
       <p class="related-all"><a href="../sitemap/">도구 35종 전체 목록 보기</a></p>
       </section>
-</div></details>
-
-      <div class="ads-slot" data-slot="bottom" hidden></div>
-
-      <details class="fold"><summary><span class="fold__t">이 계산기 퍼가기</span><span class="fold__meta">iframe 코드</span></summary><div class="fold__body">
 <section class="section embed-share" data-embed-share>
         <div class="section-head">
           <h2>이 계산기 퍼가기</h2>
@@ -533,6 +511,8 @@
         </div>
       </section>
 </div></details>
+      </section>
+
       <div class="embed-footer"><a href="https://vgpymw5zfv-star.github.io/dutch-pay/" target="_blank" rel="noopener">도토리랩 전체 보기 ↗</a></div>
     </div>
   </main>
@@ -562,7 +542,7 @@
         <span class="search-modal__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
         <label class="sr-only" for="search-modal-input">도구 검색</label>
         <input id="search-modal-input" class="search-modal__input" type="search" data-search-modal-input
-          placeholder="찾고 싶은 계산기를 검색하세요 (예: 주휴수당, 예금 이자)"
+          placeholder="계산기 검색 (예: 주휴수당)"
           autocomplete="off" spellcheck="false" aria-controls="search-modal-results"
           aria-expanded="false" role="combobox" aria-autocomplete="list">
         <button type="button" class="search-modal__close" data-search-modal-close aria-label="검색 닫기">닫기</button>
