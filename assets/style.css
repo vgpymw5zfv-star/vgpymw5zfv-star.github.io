@@ -7934,8 +7934,9 @@ section h2 { font-size: 20px; }
 }
 .result-more > summary .more-panel__chev { margin-left: auto; }
 
-/* 20) 두 칸 입력 — 한쪽 라벨이 두 줄이어도 입력칸 높이를 맞춘다 */
-.field-row .field-label small { display: block; margin-top: 2px; }
+/* 20) 두 칸 입력 — 한쪽 라벨이 두 줄이어도 입력칸 높이를 맞춘다
+   (small 은 줄바꿈하지 않는다: '연'·'등'만 다음 줄로 떨어지던 문제) */
+.field-row .field-label small { white-space: nowrap; }
 .field-row:has(.field-label small) .field-label { min-height: 40px; }
 
 /* 21) 접힘 행 + 표시를 오른쪽 끝으로 — 메타(개수) 없는 행도 같은 자리 */
