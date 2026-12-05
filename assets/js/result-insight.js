@@ -30,6 +30,16 @@
   function text(id) {
     var node = el(id);
     if (!node) return "";
+    /* 카운트업 중인 히어로 숫자는 중간값 대신 목표값(data-count-value)으로 읽는다.
+       결과 카드가 화면 밖에 있어 애니메이션이 돌지 않아도 비율이 바로 채워진다. */
+    var target = node.getAttribute && node.getAttribute("data-count-value");
+    if (target !== null && target !== "" && isFinite(Number(target))) {
+      var t0 = Number(target);
+      var hero0 = node.closest ? node.closest(".result-value") : null;
+      var small0 = hero0 ? hero0.querySelector("small") : null;
+      var unit0 = small0 ? (small0.textContent || "").trim() : "";
+      if (t0 > 0) return t0.toLocaleString("en-US") + unit0;
+    }
     var t = (node.textContent || "").replace(/\s+/g, " ").trim();
     /* 히어로 숫자는 단위가 옆 <small>에 있어서("2,912,463" + "원") 붙여 준다 */
     var hero = node.closest ? node.closest(".result-value") : null;

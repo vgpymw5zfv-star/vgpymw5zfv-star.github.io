@@ -46,7 +46,7 @@
       input.addEventListener("change", fix);
       input.addEventListener("blur", fix);
     }
-    clampField(el.amount, 0, 1000000);
+    clampField(el.amount, 0, 100000);
     clampField(el.nontax, 0, 2000000);
 
     function currentMode() {
@@ -64,7 +64,7 @@
       if (el.amount) {
         var prev = Number(el.amount.value) || 0;
         if (reverse) {
-          el.amount.max = "10000000";
+          el.amount.max = "30000000";
           el.amount.step = "10000";
           if (prev > 0 && prev < 100000) {
             el.amount.value = String(Math.round((prev * 10000) / 10000) * 10000);
@@ -76,10 +76,10 @@
           el.amount.step = "100";
           if (prev >= 100000) el.amount.value = String(Math.round(prev / 10000));
           if (currentMode() === "monthly") {
-            el.amount.max = "100000";
+            el.amount.max = "10000";
             if (el.amountLabel) el.amountLabel.innerHTML = "월급 <small>세전 · 비과세 포함</small>";
           } else {
-            el.amount.max = "1000000";
+            el.amount.max = "100000";
             if (el.amountLabel) el.amountLabel.innerHTML = "연봉 <small>세전 · 계약서상 금액</small>";
           }
           if (el.amountUnit) el.amountUnit.textContent = "만원";
@@ -126,11 +126,11 @@
         var divisor = currentSeverance() === "included" ? 13 : 12;
         var monthly = (amount * 10000) / divisor / 10000;
         el.amount.value = String(Math.round(monthly * 10) / 10);
-        el.amount.max = "100000";
+        el.amount.max = "10000";
         el.amountLabel.innerHTML = "월급 <small>세전 · 비과세 포함</small>";
       } else {
         el.amount.value = String(Math.round(amount * 12));
-        el.amount.max = "1000000";
+        el.amount.max = "100000";
         el.amountLabel.innerHTML = "연봉 <small>세전 · 계약서상 금액</small>";
       }
       render();

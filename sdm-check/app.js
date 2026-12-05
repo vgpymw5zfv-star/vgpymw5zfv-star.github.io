@@ -1,5 +1,6 @@
 /* 스드메 견적서 추가금 탐지기 — 화면 로직
- * 사진 OCR(Tesseract.js, 브라우저 내 실행) → 항목 탐지 → 예상 총액 계산
+ * 견적서 붙여넣기 / 항목 체크 → 항목 탐지 → 예상 총액 계산
+ * (사진 OCR 은 2026-12-05 재개편에서 완전히 제거 — 인식 엔진·진행 UI·파일 입력 없음)
  */
 (function () {
   "use strict";
@@ -10,15 +11,8 @@
 
   var ITEMS = DATA.items;
   var CORE = ITEMS.filter(function (it) { return it.core; });
-  var LANGS = "kor";
-  var LANG_PATH = "https://cdn.jsdelivr.net/npm/@tesseract.js-data/kor/4.0.0_best_int";
-  var TESSERACT_SRC = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
-  var MAX_FILES = 3;
-  var MAX_BYTES = 12 * 1024 * 1024;
-
   var state = {
-    mode: "photo",
-    files: [],
+    mode: "text",
     findings: null,
     source: "",
     overrides: {},
@@ -49,8 +43,8 @@
     renderGuide();
     setupBase();
     setupTabs();
-    setupDrop();
     setupButtons();
+    setMode("text");
     applyCTA();
     initEmbed();
     initGA();
@@ -140,91 +134,8 @@
     });
   }
 
-  /* 사진 선택 */
-  function setupDrop() {
-    var drop = $("drop");
-    var input = $("file-input");
-    if (!drop || !input) return;
-
-    drop.addEventListener("click", function () { input.click(); });
-    drop.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); }
-    });
-    input.addEventListener("change", function () {
-      addFiles(input.files);
-      input.value = "";
-    });
-    ["dragenter", "dragover"].forEach(function (ev) {
-      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("is-over"); });
-    });
-    ["dragleave", "drop"].forEach(function (ev) {
-      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("is-over"); });
-    });
-    drop.addEventListener("drop", function (e) {
-      if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
-    });
-    // 붙여넣기(Ctrl+V)로도 사진 추가
-    document.addEventListener("paste", function (e) {
-      if (state.mode !== "photo" || !e.clipboardData) return;
-      var files = Array.prototype.slice.call(e.clipboardData.files || []);
-      if (files.length) addFiles(files);
-    });
-  }
-
-  function addFiles(fileList) {
-    var incoming = Array.prototype.slice.call(fileList || []).filter(function (f) {
-      return f.type && f.type.indexOf("image/") === 0;
-    });
-    if (!incoming.length) { flashNote("사진 파일(JPG·PNG)만 올릴 수 있어요."); return; }
-    var room = MAX_FILES - state.files.length;
-    if (room <= 0) { flashNote("사진은 최대 " + MAX_FILES + "장까지 올릴 수 있어요."); return; }
-    incoming.slice(0, room).forEach(function (f) {
-      if (f.size > MAX_BYTES) { flashNote("12MB가 넘는 사진은 올릴 수 없어요."); return; }
-      state.files.push(f);
-    });
-    renderThumbs();
-  }
-
-  function renderThumbs() {
-    var box = $("thumbs");
-    box.innerHTML = "";
-    state.files.forEach(function (f, i) {
-      var li = h("li", "thumb");
-      var img = document.createElement("img");
-      img.alt = "견적서 사진 " + (i + 1);
-      img.src = URL.createObjectURL(f);
-      li.appendChild(img);
-      var x = h("button", "thumb__x", "×");
-      x.type = "button";
-      x.setAttribute("aria-label", "사진 " + (i + 1) + " 삭제");
-      x.addEventListener("click", function (e) {
-        e.stopPropagation();
-        state.files.splice(i, 1);
-        renderThumbs();
-      });
-      li.appendChild(x);
-      box.appendChild(li);
-    });
-    var btn = $("btn-ocr");
-    btn.disabled = state.files.length === 0;
-  }
-
-  function flashNote(msg) {
-    var note = document.querySelector("#pane-photo .note");
-    if (!note) return;
-    var original = note.getAttribute("data-original") || note.textContent;
-    note.setAttribute("data-original", original);
-    note.textContent = msg;
-    note.style.color = "var(--red)";
-    setTimeout(function () {
-      note.textContent = original;
-      note.style.color = "";
-    }, 3200);
-  }
-
   /* 버튼 */
   function setupButtons() {
-    $("btn-ocr").addEventListener("click", runOCR);
     $("btn-quick").addEventListener("click", function () { analyzeWith("", "quick"); });
     $("btn-text").addEventListener("click", function () {
       var text = $("text-input").value.trim();
@@ -237,9 +148,8 @@
       box.value = SAMPLE;
       analyzeWith(SAMPLE, "text");
     }
-    $("btn-sample").addEventListener("click", loadSample);
-    var s2 = $("btn-sample2");
-    if (s2) s2.addEventListener("click", function () { setMode("text"); loadSample(); });
+    var sampleBtn = $("btn-sample");
+    if (sampleBtn) sampleBtn.addEventListener("click", loadSample);
     $("btn-reset").addEventListener("click", resetAll);
     $("btn-copy").addEventListener("click", copyResult);
     var pngBtn = $("btn-png");
@@ -275,22 +185,7 @@
       $("base-input").scrollIntoView({ behavior: "smooth", block: "center" });
       setTimeout(function () { $("base-input").focus(); }, 260);
     });
-    $("btn-reanalyze").addEventListener("click", function () {
-      var text = $("ocr-text").value;
-      if (!text.trim()) return;
-      state.rawText = text;
-      analyzeWith(text, "ocr");
-    });
-
     /* 견적서를 찾지 못했을 때 안내 카드의 이동 버튼 */
-    var nqPhoto = $("noquote-photo");
-    if (nqPhoto) nqPhoto.addEventListener("click", function () {
-      state.files = [];
-      renderThumbs();
-      setMode("photo");
-      $("input-section").scrollIntoView({ behavior: "smooth", block: "start" });
-      setTimeout(function () { $("drop").focus(); }, 260);
-    });
     var nqQuick = $("noquote-quick");
     if (nqQuick) nqQuick.addEventListener("click", function () {
       setMode("quick");
@@ -325,193 +220,6 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * OCR
-   * ------------------------------------------------------------------ */
-  function ensureTesseract() {
-    if (window.Tesseract) return Promise.resolve(window.Tesseract);
-    return new Promise(function (resolve, reject) {
-      var s = document.createElement("script");
-      s.src = TESSERACT_SRC;
-      s.async = true;
-      s.onload = function () { window.Tesseract ? resolve(window.Tesseract) : reject(new Error("load")); };
-      s.onerror = function () { reject(new Error("network")); };
-      document.head.appendChild(s);
-    });
-  }
-
-  function setProgress(label, pct, note) {
-    $("progress-label").textContent = label;
-    $("progress-bar").style.width = Math.max(0, Math.min(100, pct)) + "%";
-    $("progress-pct").textContent = Math.round(pct) + "%";
-    if (note) $("progress-note").textContent = note;
-  }
-
-  var STEPS = {
-    "loading tesseract core": "인식 엔진을 준비하고 있어요",
-    "initializing tesseract": "인식 엔진을 준비하고 있어요",
-    "loading language traineddata": "한국어 인식 데이터를 내려받고 있어요",
-    "initializing api": "인식할 준비를 하고 있어요",
-    "recognizing text": "견적서 글자를 읽고 있어요"
-  };
-
-  function runOCR() {
-    if (!state.files.length) return;
-    var section = $("progress-section");
-    section.hidden = false;
-    section.scrollIntoView({ behavior: "smooth", block: "center" });
-    setProgress("인식 엔진을 불러오는 중이에요", 2, "처음 한 번만 내려받습니다(약 5MB). 사진은 이 브라우저 안에서만 읽습니다.");
-
-    ensureTesseract()
-      .then(function (T) {
-        var workerPromise = T.createWorker(LANGS, 1, {
-          langPath: LANG_PATH,
-          logger: function (m) {
-            if (!m || !m.status) return;
-            var label = STEPS[m.status] || "견적서를 읽고 있어요";
-            var pct = (m.progress || 0) * 100;
-            if (m.status === "recognizing text") pct = 45 + pct * 0.55;
-            else pct = Math.min(44, pct * 0.44);
-            setProgress(label, pct);
-          },
-          errorHandler: function (e) {
-            if (window.console) console.warn("[sdm-check] OCR", e);
-          }
-        });
-        return workerPromise.then(function (worker) {
-          var chain = Promise.resolve();
-          var text = "";
-          state.files.forEach(function (f, i) {
-            chain = chain.then(function () {
-              setProgress("사진 " + (i + 1) + "/" + state.files.length + " 읽는 중이에요", 45 + (i / state.files.length) * 10);
-              return prepareImage(f).then(function (blob) {
-                return worker.recognize(blob);
-              }).then(function (res) {
-                text += "\n" + (res.data && res.data.text ? res.data.text : "");
-              });
-            });
-          });
-          return chain.then(function () {
-            return worker.terminate().catch(function () {});
-          }).then(function () { return text; });
-        });
-      })
-      .then(function (text) {
-        var clean = text.replace(/\n{3,}/g, "\n\n").trim();
-        setProgress("거의 다 됐어요", 100);
-        if (!clean || clean.replace(/[^가-힣a-zA-Z0-9]/g, "").length < 10) {
-          throw new Error("empty");
-        }
-        $("progress-section").hidden = true;
-        state.rawText = clean;
-        analyzeWith(clean, "ocr");
-      })
-      .catch(function (err) {
-        $("progress-section").hidden = true;
-        if (err && err.message === "empty") { handleUnreadablePhoto(); return; }
-        showError(err);
-      });
-  }
-
-  /* 사진에서 글자를 거의 읽지 못했을 때 — 금액을 계산하지 않고 안내 카드로 보낸다 */
-  function handleUnreadablePhoto() {
-    state.findings = {};
-    state.source = "ocr";
-    state.analyzed = true;
-    state.valid = false;
-    state.verdict = E.validate("", ITEMS);
-    $("ocr-text-box").hidden = true;
-    renderNoQuote("사진에서 글자를 거의 읽지 못했습니다. 견적서가 아닌 사진이거나 흐리거나 기울어진 사진일 수 있어요.");
-    setResultVisibility(false);
-    track("sdm_analyze", { mode: "ocr", found: 0, valid: 0 });
-    $("result-section").hidden = false;
-    $("result-section").scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  /* 사진 전처리 — 너무 크면 줄이고, 흐린 사진은 대비를 올린다 */
-  function prepareImage(file) {
-    return loadImage(file).then(function (src) {
-      var w = src.width || src.naturalWidth;
-      var hgt = src.height || src.naturalHeight;
-      if (!w || !hgt) throw new Error("image");
-      var maxSide = 2000;
-      var minSide = 1000;
-      var scale = Math.min(1, maxSide / Math.max(w, hgt));
-      if (Math.max(w, hgt) * scale < minSide) scale = Math.min(2, minSide / Math.max(w, hgt));
-      var cw = Math.max(1, Math.round(w * scale));
-      var ch = Math.max(1, Math.round(hgt * scale));
-
-      var canvas = document.createElement("canvas");
-      canvas.width = cw;
-      canvas.height = ch;
-      var ctx = canvas.getContext("2d", { willReadFrequently: true });
-      ctx.fillStyle = "#fff";
-      ctx.fillRect(0, 0, cw, ch);
-      ctx.drawImage(src, 0, 0, cw, ch);
-
-      try {
-        var imgData = ctx.getImageData(0, 0, cw, ch);
-        var d = imgData.data;
-        var contrast = 1.28;
-        for (var i = 0; i < d.length; i += 4) {
-          var g = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-          g = (g - 128) * contrast + 128;
-          g = g < 0 ? 0 : g > 255 ? 255 : g;
-          d[i] = d[i + 1] = d[i + 2] = g;
-        }
-        ctx.putImageData(imgData, 0, 0);
-      } catch (e) { /* 캔버스 읽기 제한 시 원본 사용 */ }
-
-      return new Promise(function (resolve) {
-        if (canvas.toBlob) canvas.toBlob(function (b) { resolve(b || canvas); }, "image/jpeg", 0.92);
-        else resolve(canvas);
-      });
-    });
-  }
-
-  function loadImage(file) {
-    if (window.createImageBitmap) {
-      return createImageBitmap(file).catch(function () { return loadViaTag(file); });
-    }
-    return loadViaTag(file);
-  }
-
-  function loadViaTag(file) {
-    return new Promise(function (resolve, reject) {
-      var img = new Image();
-      var url = URL.createObjectURL(file);
-      img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
-      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("image")); };
-      img.src = url;
-    });
-  }
-
-  function showError(err) {
-    var msg = "사진을 읽지 못했어요.";
-    if (err && err.message === "network") msg = "인식 엔진을 내려받지 못했어요. 인터넷 연결을 확인해 주세요.";
-    var box = document.createElement("div");
-    box.className = "card tips";
-    box.setAttribute("role", "alert");
-    box.appendChild(h("h2", null, msg));
-    box.appendChild(h("p", null, "아래 방법 중 하나로 바로 점검할 수 있어요."));
-    var wrapBtns = h("div", null, "");
-    wrapBtns.style.display = "flex";
-    wrapBtns.style.gap = "8px";
-    wrapBtns.style.marginTop = "12px";
-    var b1 = h("button", "btn btn--ghost btn--sm", "빠른 체크로 하기");
-    b1.type = "button";
-    b1.onclick = function () { box.remove(); setMode("quick"); $("btn-quick").click(); };
-    var b2 = h("button", "btn btn--ghost btn--sm", "텍스트로 붙여넣기");
-    b2.type = "button";
-    b2.onclick = function () { box.remove(); setMode("text"); $("text-input").focus(); };
-    wrapBtns.appendChild(b1);
-    wrapBtns.appendChild(b2);
-    box.appendChild(wrapBtns);
-    var sec = $("input-section");
-    sec.appendChild(box);
-    box.scrollIntoView({ behavior: "smooth", block: "center" });
-  }
-
-  /* ------------------------------------------------------------------ *
    * 분석 · 결과
    * ------------------------------------------------------------------ */
   function analyzeWith(text, source) {
@@ -522,7 +230,7 @@
     state.analyzed = true;
     state.rawText = text || "";
 
-    /* 스드메 견적서가 아닌 글자(무관한 사진·영수증 등)에는 금액을 계산하지 않는다 */
+    /* 스드메 견적서가 아닌 글자(영수증 등)에는 금액을 계산하지 않는다 */
     state.verdict = E.validate ? E.validate(text || "", ITEMS) : null;
     state.valid = source === "quick" || !state.verdict || state.verdict.ok;
     state.baseOnly = false;
@@ -535,13 +243,6 @@
         var bInput = $("base-input");
         if (bInput) bInput.value = Math.round(state.verdict.baseAmount * 10000).toLocaleString("ko-KR");
         renderBaseOnlyCard(state.verdict.baseAmount);
-        var ocrBoxBase = $("ocr-text-box");
-        if (source === "ocr") {
-          ocrBoxBase.hidden = false;
-          $("ocr-text").value = text || "";
-        } else {
-          ocrBoxBase.hidden = true;
-        }
         setResultVisibility(false);
         track("sdm_analyze", { mode: source, found: 0, baseonly: 1 });
         $("result-section").hidden = false;
@@ -549,13 +250,6 @@
         return;
       }
       renderNoQuote();
-      var ocrBoxInvalid = $("ocr-text-box");
-      if (source === "ocr") {
-        ocrBoxInvalid.hidden = false;
-        $("ocr-text").value = text || "";
-      } else {
-        ocrBoxInvalid.hidden = true;
-      }
       setResultVisibility(false);
       track("sdm_analyze", { mode: source, found: Object.keys(result.findings).length, valid: 0 });
       $("result-section").hidden = false;
@@ -583,14 +277,6 @@
     }
     if (source === "quick") {
       state.base = state.baseByUser ? state.base : null;
-    }
-
-    var ocrBox = $("ocr-text-box");
-    if (source === "ocr") {
-      ocrBox.hidden = false;
-      $("ocr-text").value = text;
-    } else {
-      ocrBox.hidden = true;
     }
 
     renderResult();
@@ -643,8 +329,8 @@
       return;
     }
     detail.hidden = false;
-    detail.textContent = "인식된 글자 " + (v.chars || 0) + "자에서 스드메 항목 " + (v.itemHits || 0) +
-      "개, 금액 " + (v.amounts || 0) + "건만 확인되었습니다. 사진이 흐리거나 기울었으면 다시 찍어 주세요.";
+    detail.textContent = "붙여넣은 글자 " + (v.chars || 0) + "자에서 스드메 항목 " + (v.itemHits || 0) +
+      "개, 금액 " + (v.amounts || 0) + "건만 확인되었습니다. 견적서의 항목 이름과 금액을 함께 붙여넣어 보세요.";
   }
 
   function renderResult() {
@@ -687,13 +373,13 @@
     /* 읽어낸 항목 수 안내 */
     var foundEl = $("summary-found");
     if (foundEl) {
-      if (state.source === "ocr" || state.source === "text") {
+      if (state.source === "text") {
         var foundN = Object.keys(state.findings || {}).length;
         var amounts = state.verdict ? state.verdict.amounts : 0;
         var conf = foundN >= 5 && amounts >= 3 ? "높음" : foundN >= 3 && amounts >= 2 ? "보통" : "낮음";
         foundEl.hidden = false;
         foundEl.textContent = foundN > 0
-          ? "견적서에서 항목 " + foundN + "개·금액 " + amounts + "건을 찾았습니다 · 인식 신뢰도 " + conf +
+          ? "견적서에서 항목 " + foundN + "개·금액 " + amounts + "건을 찾았습니다 · 확인 정도 " + conf +
             (foundN <= 1 ? " · 항목이 1개 이하라 참고용입니다." : " · 찾지 못한 항목은 시세로 계산했습니다.")
           : "견적서에서 항목 이름을 찾지 못했어요. 빠른 체크나 텍스트 붙여넣기로 점검해 보세요.";
       } else {
@@ -934,7 +620,7 @@
       g.fillText(str, x, y);
     }
 
-    g.fillStyle = "#F9FAFB";
+    g.fillStyle = "#FFFFFF";
     g.fillRect(0, 0, W, H);
     g.fillStyle = "#ffffff";
     g.fillRect(40, 40, W - 80, H - 160);
@@ -943,7 +629,7 @@
     g.strokeRect(40, 40, W - 80, H - 160);
 
     text("스드메 견적서 추가금 점검", 72, 120, 36, "#191F28", "800");
-    text(new Date().toLocaleDateString("ko-KR") + " 기준 · 2026년 시세", 72, 156, 20, "#8B95A1");
+    text(new Date().toLocaleDateString("ko-KR") + " 기준 · 2026년 시세", 72, 156, 20, "#6B7684");
 
     var y = 230;
     if (state.baseOnly) {
@@ -981,7 +667,7 @@
         });
     }
 
-    text("출처: 한국소비자원 참가격 2026년 9월 시세 · 도토리랩", 72, H - 96, 18, "#8B95A1");
+    text("출처: 한국소비자원 참가격 2026년 9월 시세 · 도토리랩", 72, H - 96, 18, "#6B7684");
     text("vgpymw5zfv-star.github.io/sdm-check/", 72, H - 66, 18, "#3182F6", "600");
 
     var name = "dotori-sdm-check-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + ".png";
@@ -1050,15 +736,12 @@
     var bc = $("basisonly-card");
     if (bc) bc.hidden = true;
     expanded = {};
-    state.files = [];
     var noQuote = $("noquote-card");
     if (noQuote) noQuote.hidden = true;
     setResultVisibility(true);
     $("base-input").value = "";
     $("text-input").value = "";
     $("result-section").hidden = true;
-    $("progress-section").hidden = true;
-    renderThumbs();
     $("input-section").scrollIntoView({ behavior: "smooth", block: "start" });
     $("base-input").focus();
   }

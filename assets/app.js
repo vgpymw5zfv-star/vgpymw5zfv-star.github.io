@@ -2447,7 +2447,11 @@
     document.addEventListener(
       "toggle",
       function (e) {
-        if (e.target && e.target.tagName === "DETAILS") markScrollableTables();
+        if (e.target && e.target.tagName === "DETAILS") {
+          markScrollableTables();
+          /* 접힘 안에서 폭 0으로 그려진 차트를 다시 그린다 */
+          if (e.target.open) window.dispatchEvent(new Event("resize"));
+        }
       },
       true
     );
@@ -2527,6 +2531,31 @@
         apply();
         input.focus();
       });
+    }
+
+    /* 상황 카드 — 누르면 해당 분야 접힘 행을 펼친다 */
+    $$("[data-home-open]", root).forEach(function (card) {
+      card.addEventListener("click", function () {
+        (card.getAttribute("data-home-open") || "").split(",").forEach(function (id) {
+          var g = root.querySelector('[data-home-group="' + id.trim() + '"]');
+          if (g && "open" in g) g.open = true;
+        });
+      });
+    });
+
+    /* ?cat=분야 로 들어오면 그 분야 접힘 행을 펼치고 그 자리로 이동 */
+    try {
+      var want = new URLSearchParams(window.location.search).get("cat");
+      if (want) {
+        groups.forEach(function (g) {
+          if (g.getAttribute("data-cat") === want && "open" in g) {
+            g.open = true;
+            window.setTimeout(function () { g.scrollIntoView({ block: "start" }); }, 60);
+          }
+        });
+      }
+    } catch (e) {
+      /* URLSearchParams 미지원이면 그냥 둔다 */
     }
 
     /* 검색어가 없으면 처음 상태 그대로 둔다(초기 개수 35). */
@@ -2624,6 +2653,53 @@
     });
   }
 
+  /* ---------------- 입력 상한(클램프) + 안내 ----------------
+   * max 속성이 있는 숫자 입력은 범위를 넘는 값이 들어오면 최대값으로 맞추고
+   * 한 줄 안내를 띄운다. (예: 연봉 99,999,999만원 → 100,000만원)
+   * ------------------------------------------------------------ */
+  function initInputLimits() {
+    var inputs = $$('input[type="number"][max]');
+    if (!inputs.length) return;
+
+    inputs.forEach(function (input) {
+      function clamp() {
+        var hi = Number(input.getAttribute("max"));
+        var lo = input.getAttribute("min") === null ? null : Number(input.getAttribute("min"));
+        if (input.value === "" || !isFinite(hi)) return;
+        var v = Number(input.value);
+        if (!isFinite(v)) return;
+        var out = v;
+        if (isFinite(hi) && v > hi) out = hi;
+        if (lo !== null && isFinite(lo) && out < lo) out = lo;
+        if (out === v) return;
+        input.value = String(out);
+        showLimitNote(input, out);
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      input.addEventListener("change", clamp);
+      input.addEventListener("blur", clamp);
+    });
+
+    function showLimitNote(input, value) {
+      var host = input.closest(".field") || input.parentNode;
+      if (!host) return;
+      var note = host.querySelector("[data-limit-note]");
+      if (!note) {
+        note = document.createElement("p");
+        note.className = "field-help field-limit";
+        note.setAttribute("data-limit-note", "");
+        note.setAttribute("role", "status");
+        host.appendChild(note);
+      }
+      note.textContent = "입력할 수 있는 최대값 " + Number(value).toLocaleString("ko-KR") +
+        "을 넘어 최대값으로 맞췄습니다.";
+      window.clearTimeout(note._t);
+      note._t = window.setTimeout(function () { note.hidden = true; }, 4200);
+      note.hidden = false;
+    }
+  }
+
   /* ---------------- 시작 ---------------- */
 
   function init() {
@@ -2637,13 +2713,15 @@
     initDetailTables();
     initFieldUnits();
     initPresets();
-    initReveal();
+    /* 시안 A(12-05): 스크롤 진입 애니메이션을 쓰지 않는다.
+       화면 밖 결과 카드가 opacity 0 으로 남아 "빈 값"처럼 보이던 원인도 함께 사라진다. */
     renderBanner();
     bindResultActions();
     initFilters();
     initHomeIndex();
     initCopyTargets();
     initSegmentThumbs();
+    initInputLimits();
     watchResultMeters();
     initFaqMotion();
     initAnchorReveal();
