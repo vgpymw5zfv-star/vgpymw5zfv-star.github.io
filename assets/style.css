@@ -7692,3 +7692,9 @@ th, td, caption, figcaption, .viz__caption, .viz caption, .ab-note, .table-scrol
 
 /* 홈 '자주 찾는' 링크 — 음수 여백 제거(간격 12px 보장) */
 .h-quick__row a { margin-left: 0; padding: 0 4px; }
+
+/* 시안 A 보정 — 단위가격 비교 페이지 미세 크기 */
+.up-item__no, .badge.badge--good.up-item__badge { font-size: 13px !important; }
+.up-item__badge { min-height: 26px; padding: 0 8px; }
+main h2, .page-head + * h2 { }
+section h2 { font-size: 20px; }
