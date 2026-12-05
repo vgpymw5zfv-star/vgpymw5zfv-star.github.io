@@ -7698,3 +7698,12 @@ th, td, caption, figcaption, .viz__caption, .viz caption, .ab-note, .table-scrol
 .up-item__badge { min-height: 26px; padding: 0 8px; }
 main h2, .page-head + * h2 { }
 section h2 { font-size: 20px; }
+
+/* 시안 A 보정 — 모바일 첫 화면 안에 입력이 들어오도록 머리 높이 압축 */
+@media (max-width: 719px) {
+  .page-head { padding: 16px 0 12px; }
+  .page-head h1 { font-size: 25px; line-height: 1.28; }
+  .lead { margin-top: 8px; }
+  .page-badges { margin-top: 10px; }
+  .breadcrumb { padding-top: 12px; }
+}
