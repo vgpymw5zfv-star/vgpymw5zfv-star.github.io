@@ -8045,3 +8045,14 @@ body.embed-mode .page-head h1 { margin-top: 2px; }
   font-weight: 500;
 }
 .calc-col .notice:not(.notice--good):not(.notice--warn) b { color: var(--ink); font-weight: 700; }
+
+/* 39) 여러 개 선택지가 있는 세그먼트(.segment--wrap)는 줄바꿈 허용 */
+@media (max-width: 640px) {
+  .segment.segment--wrap {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    overflow: visible;
+  }
+  .segment.segment--wrap button { flex: none; width: 100%; }
+}
