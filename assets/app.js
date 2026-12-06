@@ -1316,10 +1316,80 @@
     });
   }
 
+  /* 모바일에서 열이 많은(width>화면) 표나 셀이 세로로 뭉개지는 표는
+     라벨/값 카드로 쌓아 가로 잘림과 여러 줄 부서짐을 없앤다. */
+  function labelStackedRows(table) {
+    var ths = table.querySelectorAll("thead tr:last-child th");
+    if (!ths.length) return;
+    var labels = [].map.call(ths, function (th) {
+      return (th.textContent || "").trim();
+    });
+    [].forEach.call(table.querySelectorAll("tbody tr"), function (tr) {
+      [].forEach.call(tr.children, function (cell, i) {
+        if (cell.tagName !== "TD") return;
+        if (labels[i]) cell.setAttribute("data-label", labels[i]);
+        /* <b> 같은 인라인 요소가 값 칸에서 flex 항목으로 쪼개져 짜부라지지 않게 한 덩어리로 묶는다 */
+        if (cell.children.length && !cell.querySelector(":scope > .td-v")) {
+          var span = document.createElement("span");
+          span.className = "td-v";
+          while (cell.firstChild) span.appendChild(cell.firstChild);
+          cell.appendChild(span);
+        }
+      });
+    });
+  }
+
+  function stackTablesForNarrow() {
+    if (window.innerWidth > 560) return;
+    [].forEach.call(document.querySelectorAll(".table-wrap > table.data"), function (table) {
+      if (table.classList.contains("table--stack")) return;
+      var cols = table.querySelectorAll("thead tr:last-child th").length;
+      if (cols < 3) return;
+      var tall = false;
+      [].forEach.call(table.querySelectorAll("tbody td, tbody th"), function (cell) {
+        var lh = parseFloat(getComputedStyle(cell).lineHeight) || 20;
+        if (cell.getBoundingClientRect().height > lh * 2.7) tall = true;
+      });
+      if (cols < 4 && !tall) return;
+      table.classList.add("table--stack");
+      table.setAttribute("data-auto-stack", "1");
+      labelStackedRows(table);
+    });
+    watchStackedTables();
+  }
+
+  /* 계산 결과로 행이 새로 그려지는 표(주거비 비교 등)는 라벨을 다시 붙인다 */
+  function watchStackedTables() {
+    if (typeof MutationObserver !== "function") return;
+    [].forEach.call(document.querySelectorAll('table.table--stack[data-auto-stack="1"]'), function (table) {
+      if (table.getAttribute("data-stack-watch") === "1") return;
+      table.setAttribute("data-stack-watch", "1");
+      var body = table.tBodies[0] || table;
+      new MutationObserver(function () {
+        if (table.classList.contains("table--stack")) labelStackedRows(table);
+      }).observe(body, { childList: true, subtree: true });
+    });
+  }
+
   function watchTableScroll() {
     if (!document.querySelector(".table-wrap")) return;
+    stackTablesForNarrow();
     markScrollableTables();
-    window.addEventListener("resize", markScrollableTables);
+    /* 웹폰트가 늦게 도착하면 셀 높이가 달라지므로 폰트 준비 후 한 번 더 판단한다 */
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        stackTablesForNarrow();
+        markScrollableTables();
+      });
+    }
+    window.addEventListener("load", function () {
+      stackTablesForNarrow();
+      markScrollableTables();
+    });
+    window.addEventListener("resize", function () {
+      stackTablesForNarrow();
+      markScrollableTables();
+    });
     if (typeof ResizeObserver !== "function") return;
     var ro = new ResizeObserver(markScrollableTables);
     $$(".table-wrap > table").forEach(function (table) {
@@ -2462,6 +2532,7 @@
       "toggle",
       function (e) {
         if (e.target && e.target.tagName === "DETAILS") {
+          stackTablesForNarrow();
           markScrollableTables();
           /* 접힘 안에서 폭 0으로 그려진 차트를 다시 그린다 */
           if (e.target.open) window.dispatchEvent(new Event("resize"));

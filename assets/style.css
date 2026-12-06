@@ -8078,3 +8078,112 @@ body.embed-mode .page-head h1 { margin-top: 2px; }
 @media (max-width: 380px) {
   .site-footer__badges img { width: 198px; height: 43px; }
 }
+
+/* ==========================================================================
+   41) 모바일 안정화 — 2026-12-06 전수 검수(375·390·1280)
+   ========================================================================== */
+
+/* 41-1) 홈 '전체 도구' 행 — 좁은 화면에서 이름/설명이 옆으로 다투지 않게 위아래로 */
+.h-idx-item__ds { text-wrap: pretty; }
+@media (max-width: 640px) {
+  .h-idx-item {
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 1px 8px;
+    min-height: 0;
+    padding: 11px 12px;
+  }
+  .h-idx-item__nm {
+    flex: 1 1 auto;
+    font-size: 15.5px;
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+    word-break: keep-all;
+  }
+  .h-idx-item .home-v3-tag { flex: none; align-self: center; }
+  .h-idx-item__ds {
+    flex: 1 1 100%;
+    margin-left: 0;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+}
+
+/* 41-2) 라벨과 보조 설명이 한 문장처럼 붙어 보이지 않게 한 칸 띄운다 */
+.field-label small,
+.field-label .muted-sm { margin-left: 5px; }
+
+/* 41-3) 셀렉트 — 긴 옵션이 잘리지 않도록 폰트를 낮추고, 셀렉트가 든 줄은 한 열로 */
+.field-control select {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-overflow: ellipsis;
+}
+@media (max-width: 560px) {
+  .field-control select { font-size: 15px; }
+  .field-row:has(select) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+  }
+  .field-row:has(select) > .field + .field { margin-top: 0; }
+}
+
+/* 41-4) 모바일 표 — 좁은 화면에서는 라벨/값 카드로 쌓여 셀이 세로로 뭉개지지 않게 */
+@media (max-width: 560px) {
+  table.data.table--stack caption {
+    padding: 14px 12px 6px;
+    line-height: 1.6;
+  }
+  table.data.table--stack tbody tr {
+    padding: 12px 0;
+  }
+  table.data.table--stack tbody th {
+    padding: 6px 12px 8px;
+    font-size: 14px;
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  table.data.table--stack tbody td {
+    padding: 5px 12px;
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+  table.data.table--stack tbody td::before {
+    padding-top: 1px;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  /* 쌓인 표는 가로 스크롤이 없으므로 스크롤 그림자도 끈다 */
+  table.data.table--stack { min-width: 0; }
+  .table-wrap:has(> table.table--stack) {
+    overflow-x: visible;
+    box-shadow: none;
+  }
+}
+
+/* 41-5) 배지·안내 문구 — 한글 단어가 어색하게 끊기지 않게 */
+.page-badge,
+.result-sub,
+.table-scroll-hint { word-break: keep-all; }
+
+/* 41-6) 쌓인 표 값 칸의 묶음(.td-v) — 라벨 오른쪽에서 자연스럽게 줄바꿈 */
+@media (max-width: 560px) {
+  table.data.table--stack tbody td > .td-v {
+    flex: 0 1 auto;
+    min-width: 0;
+    word-break: keep-all;
+  }
+}
+
+/* 41-7) 날짜처럼 짧은 칸은 줄바꿈 없이 — 좁은 열에서 석 줄로 쪼개지지 않게 */
+table.data td.is-nowrap,
+table.data th.is-nowrap { white-space: nowrap; }
+
+/* 41-8) 연속된 두 줄짜리 필드 묶음 — 둘째 줄 라벨이 첫 줄 입력칸에 붙지 않게 */
+.field-row + .field-row { margin-top: 20px; }
+@media (max-width: 560px) {
+  .field-row + .field-row { margin-top: 22px; }
+}

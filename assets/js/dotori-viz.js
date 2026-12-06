@@ -232,12 +232,8 @@
   function renderLine(host, spec) {
     var w = widthOf(host, 280, 660);
     var h = spec.height || 210;
-    var padL = 40;
-    var padR = 12;
     var padT = 18;
     var padB = 46;
-    var plotW = w - padL - padR;
-    var plotH = h - padT - padB;
     var series = (spec.series || []).filter(function (s) {
       return s.points && s.points.length;
     });
@@ -265,6 +261,29 @@
       minY = mn < 0 ? mn * 1.1 : 0;
     }
     var spanY = maxY - minY || 1;
+    /* y축 눈금 글자가 왼쪽으로 잘리지 않게 글자 폭에 맞춰 여백을 잡는다 */
+    var yFmt = function (v) {
+      return spec.yFormat ? spec.yFormat(v) : wonShort(v);
+    };
+    var yLabelMax = 0;
+    for (var gi = 0; gi <= 2; gi += 1) {
+      yLabelMax = Math.max(yLabelMax, String(yFmt(minY + (spanY * gi) / 2)).length);
+    }
+    var padL = Math.max(40, Math.round(yLabelMax * 6.2) + 12);
+    /* 마지막 점 값은 점 오른쪽 여백에 적으므로 그만큼 오른쪽 여백을 확보한다 */
+    var lastLabel = "";
+    var lastSeries = series[series.length - 1];
+    if (lastSeries && lastSeries.points.length) {
+      lastLabel = String(yFmt(lastSeries.points[lastSeries.points.length - 1].y));
+    }
+    var labelW = 0;
+    for (var li = 0; li < lastLabel.length; li += 1) {
+      var ch = lastLabel.charAt(li);
+      labelW += /[\uAC00-\uD7A3]/.test(ch) ? 11 : ch === "," ? 3.4 : ch === "-" || ch === "\u2212" ? 4.6 : 6.2;
+    }
+    var padR = Math.max(12, Math.ceil(labelW) + 14);
+    var plotW = w - padL - padR;
+    var plotH = h - padT - padB;
 
     function px(i) {
       return padL + (n <= 1 ? plotW / 2 : (plotW * i) / (n - 1));
@@ -280,8 +299,8 @@
       var gy = py(gv);
       out += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (w - padR) + '" y2="' +
         gy.toFixed(1) + '" stroke="#f1f3f5" stroke-width="1"/>';
-      out += '<text x="' + (padL - 6) + '" y="' + (gy + 4).toFixed(1) + '" font-size="10" fill="#8b95a1" ' +
-        'text-anchor="end">' + esc(spec.yFormat ? spec.yFormat(gv) : wonShort(gv)) + "</text>";
+      out += '<text x="' + (padL - 8) + '" y="' + (gy + 4).toFixed(1) + '" font-size="10" fill="#8b95a1" ' +
+        'text-anchor="end">' + esc(yFmt(gv)) + "</text>";
     }
     // 0선
     if (minY < 0) {
@@ -332,8 +351,21 @@
           if (i < 0) return;
           var p = s.points[i];
           if (!p) return;
-          var anchor = i === 0 ? "start" : i === n - 1 ? "end" : "middle";
-          out += '<text x="' + px(i).toFixed(1) + '" y="' + (py(p.y) - 8).toFixed(1) + '" font-size="10.5" ' +
+          var pyv = py(p.y);
+          var lx = px(i);
+          var ly = pyv - 8;
+          var anchor = "middle";
+          if (i === n - 1) {
+            /* 마지막 점은 선과 겹치지 않게 점 오른쪽 빈 여백에 적는다 */
+            anchor = "start";
+            lx = px(i) + 7;
+            ly = pyv + 4;
+          } else if (i === 0) {
+            anchor = "start";
+            /* 위쪽 끝에 붙은 첫 점 라벨은 y축 눈금과 부딪히므로 생략 */
+            if (pyv - 8 < padT + 4) return;
+          }
+          out += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" font-size="10.5" ' +
             'font-weight="700" fill="' + (TONE[s.tone] || TONE.blue) + '" text-anchor="' + anchor + '">' +
             esc(spec.yFormat ? spec.yFormat(p.y) : wonShort(p.y)) + "</text>";
         });
