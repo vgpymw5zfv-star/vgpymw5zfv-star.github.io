@@ -5,7 +5,7 @@
     <link>https://vgpymw5zfv-star.github.io/</link>
     <description>2026년 12월 기준 공식 요율로 계산하는 무료 도구 35종</description>
     <language>ko</language>
-    <lastBuildDate>Mon, 07 Dec 2026 08:43:01 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 08:46:23 +0900</lastBuildDate>
     <item>
       <title>도토리 툴즈 — 연봉·세금·전세·이사·스드메·생활비 무료 도구 35종</title>
       <link>https://vgpymw5zfv-star.github.io/</link>
@@ -43,10 +43,10 @@
       <description>ChatGPT·Gemini·Claude·Perplexity 플랜을 고르면 월·연 구독료를 계산합니다. 조합별 비용과 기능 중복, 가장 적게 내는 유료 구독을 무료로 내렸을 때의 차이를 함께 보여 줍니다.</description>
     </item>
     <item>
-      <title>도시가스 20평 12월 난방비 — 1℃ 낮추면 얼마 (2026 요율) | 도토리 툴즈</title>
+      <title>지역난방 요금 계산기 · 사용량별 난방비·관리비 조회 | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/heating/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/heating/</guid>
-      <description>도시가스(MJ)·지역난방(Mcal) 사용열량으로 이번 달 난방비와 겨울 4개월 예상액을 계산합니다. 기본요금·부가세와 1℃ 절감(약 7%) 차이, 사용량 변화 시나리오를 함께 보여 줍니다. 2026년 12월 공급사 요금표 기준.</description>
+      <description>지역난방 요금 계산기 · 사용량별 난방비·관리비 조회. 지역난방(Mcal)·도시가스(MJ) 사용열량을 넣으면 이번 달 난방비와 겨울 4개월 예상액이 나옵니다. 기본요금·부가세, 1℃ 낮출 때의 절감(약 7%), 사용량 변화 시나리오를 2026년 12월 공급사 요금표로 계산합니다.</description>
     </item>
     <item>
       <title>2026 연봉 실수령액 — 비과세 식대 반영·실수령 300만이면 연봉 얼마 | 도토리 툴즈</title>
@@ -175,10 +175,10 @@
       <description>무주택기간 32점·부양가족 35점·청약통장 17점을 합산해 84점 만점 가점을 계산합니다. 다음 구간까지 남은 기간과 2년 후·부양가족 1명 추가 시 점수 변화까지 비교합니다. 2026년 12월 기준.</description>
     </item>
     <item>
-      <title>경력 3년 2개월 — 겹친 기간 빼고 계산 (이력서용) | 도토리 툴즈</title>
+      <title>경력 계산기 · 재직 기간·년월일 자동 계산 (2026년) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/career/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/career/</guid>
-      <description>회사별 입사일·퇴사일로 경력별 기간과 총 경력을 계산합니다. 겹친 기간은 한 번만 세고 수습 제외·재직 중 기준일까지 반영하며, 중복 제거와 단순 합산의 차이를 표로 보여 줍니다.</description>
+      <description>경력 계산기 · 재직 기간·년월일 자동 계산 (2026년). 회사별 입사일·퇴사일을 넣으면 총 경력과 인정 기간이 년·월·일로 나옵니다. 겹친 기간은 한 번만 세고 수습 제외·재직 중 기준일까지 반영해 이력서에 쓸 숫자를 그대로 확인하세요.</description>
     </item>
     <item>
       <title>월 실수령 300만·고정비 29만 — 적정선 50%와 비교 (2026) | 도토리 툴즈</title>
@@ -205,10 +205,10 @@
       <description>예금(거치식)·적금(적립식) 금액·기간·연이율로 세전 이자, 이자소득세 15.4%, 세후 이자와 만기 수령액을 계산합니다. 단리·월복리, 비과세, 기간별·예금 대비 적금 이자 차이, 금융소득종합과세·예금자보호 1억원 안내까지. 2026년 12월 기준.</description>
     </item>
     <item>
-      <title>계약서 금액 갖은자 — 일금 壹億원정 쓰는 법 (2026) | 도토리 툴즈</title>
+      <title>계약서 숫자 한글·한자 변환기 · 금액 영수증 표기 | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/amount-korean/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/amount-korean/</guid>
-      <description>숫자 금액을 계약서 표기(일금 ○○원정), 읽는 말, 숫자+단위 혼용, 한자 갖은자, 공문서 표기로 바꿉니다. 표기별 길이와 자릿수 분해를 함께 보여 주고 한글 금액을 숫자로 되돌릴 수도 있습니다.</description>
+      <description>계약서 숫자 한글·한자 변환기 · 금액 영수증 표기. 숫자 금액을 일금 ○○원정 계약서 표기, 읽는 말, 한자 갖은자, 공문서 표기로 바꾸고 한글·한자 금액을 숫자로 되돌려 대조합니다. 표기별 길이와 자릿수 분해도 함께 보여 줍니다.</description>
     </item>
     <item>
       <title>6억 매매 복비 240만 — 9억 경계에서 요율이 바뀐다 (2026) | 도토리 툴즈</title>
