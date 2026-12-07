@@ -3,14 +3,14 @@
   <channel>
     <title>도토리 툴즈</title>
     <link>https://vgpymw5zfv-star.github.io/</link>
-    <description>2026년 12월 기준 공식 요율로 계산하는 무료 도구 35종</description>
+    <description>2026년 12월 기준 공식 요율로 계산하는 무료 도구 37종</description>
     <language>ko</language>
-    <lastBuildDate>Mon, 07 Dec 2026 15:29:36 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 08:12:25 +0900</lastBuildDate>
     <item>
-      <title>도토리 툴즈 — 연봉·세금·전세·이사·스드메·생활비 무료 도구 35종</title>
+      <title>도토리 툴즈 — 연봉·세금·전세·이사·스드메·생활비 무료 도구 37종</title>
       <link>https://vgpymw5zfv-star.github.io/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/</guid>
-      <description>2026 연봉 실수령액·최저임금 주휴수당·연장·야간·휴일 가산수당·퇴직금·연말정산 공제·신용카드 소득공제·국민연금·전세 vs 월세·대출 이자·청약 가점·스드메 추가금 탐지기·전기세·난방비·실업급여·K-패스·고정비 진단·이사 체크리스트까지 무료 도구 35종. 결혼·월급·전세·고정비 4상황 묶음으로 2026년 12월 공식 요율 그대로 브라우저에서 바로 계산하고, 입력값은 서버로 전송하지 않습니다.</description>
+      <description>2026 연봉 실수령액·최저임금 주휴수당·연장·야간·휴일 가산수당·퇴직금·연말정산 공제·신용카드 소득공제·국민연금·전세 vs 월세·대출 이자·청약 가점·스드메 추가금 탐지기·전기세·난방비·실업급여·K-패스·고정비 진단·이사 체크리스트·중고거래 안전 점검·파일 전송 시간까지 무료 도구 37종. 결혼·월급·전세·고정비 4상황 묶음으로 2026년 12월 공식 요율 그대로 브라우저에서 바로 계산하고, 입력값은 서버로 전송하지 않습니다.</description>
     </item>
     <item>
       <title>중소기업 청년 소득세 감면 90% — 5년 경정청구 환급액 (2026) | 도토리 툴즈</title>
@@ -106,7 +106,7 @@
       <title>사이트맵 · 전체 페이지 한눈에 | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/sitemap/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/sitemap/</guid>
-      <description>도토리 툴즈의 모든 페이지를 한 곳에서 확인하세요. 무료 도구 35종(세금·절세 7, 직장·급여 6, 주거·웨딩 9, 생활·구독 8, 문서·일정 5)과 운영 소개, 개인정보처리방침, 문의 페이지, 검색엔진용 sitemap.xml·robots.txt 안내까지 정리했습니다.</description>
+      <description>도토리 툴즈의 모든 페이지를 한 곳에서 확인하세요. 무료 도구 37종(세금·절세 7, 직장·급여 6, 주거·웨딩 9, 생활·구독 9, 문서·일정 6)과 운영 소개, 개인정보처리방침, 문의 페이지, 검색엔진용 sitemap.xml·robots.txt 안내까지 정리했습니다.</description>
     </item>
     <item>
       <title>전세가율 80%·90% 기준 — HUG 가입 가능 여부 점검 (2026) | 도토리 툴즈</title>
@@ -239,6 +239,18 @@
       <link>https://vgpymw5zfv-star.github.io/pension/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/pension/</guid>
       <description>출생연도·가입기간·평균소득(B값)으로 2026년 A값 3,193,511원과 비례상수 1.29를 적용한 국민연금 노령연금 예상 수령액을 계산합니다. 가입기간 지급률, 부양가족연금, 조기 5년 70%·연기 5년 136%와 손익분기 나이까지.</description>
+    </item>
+    <item>
+      <title>1GB 다운로드 시간 — 100 Mbps면 1분 29초 (2026) | 도토리 툴즈</title>
+      <link>https://vgpymw5zfv-star.github.io/transfer-time/</link>
+      <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/transfer-time/</guid>
+      <description>파일 크기와 회선 속도로 전송 시간을 계산합니다. 100 Mbps 회선의 1GB 파일은 실제 속도 90% 기준 1분 29초이고, Mbps÷8=MB/s, 용량 기준(1GB=1,024MB)에 따라 달라집니다. 회선 속도별 표와 메일 첨부 한도까지.</description>
+    </item>
+    <item>
+      <title>중고거래 사기 위험 신호 점검 — 선입금·가짜 안전결제 (2026) | 도토리 툴즈</title>
+      <link>https://vgpymw5zfv-star.github.io/used-market-check/</link>
+      <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/used-market-check/</guid>
+      <description>중고거래 전 확인 항목 15개와 위험 신호 6개로 안전 점수와 지금 할 일을 확인합니다. 선입금 요구·가짜 안전결제 링크·계좌 명의 불일치는 치명 신호로 등급을 위험으로 바꿉니다. 경찰청·법제처 생활법령 수칙 기준.</description>
     </item>
   </channel>
 </rss>
