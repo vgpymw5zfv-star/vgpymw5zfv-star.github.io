@@ -953,27 +953,33 @@
       .trim();
   }
 
-  /* 결과 카드에서 제목·핵심값·요약을 뽑아 4줄짜리 공유 문구를 만든다 */
-  function resultShareData() {
+  /* 쿼리·해시를 뗀 페이지 주소 — 카톡에 붙였을 때 짧게 남는다 */
+  function pageUrl() {
+    try {
+      var url = new URL(window.location.href);
+      url.search = "";
+      url.hash = "";
+      return url.toString();
+    } catch (e) {
+      return window.location.href;
+    }
+  }
+
+  /*
+   * 카톡 공유용 3줄 — 제목 1줄 + 실제 수치 2줄 + 페이지 주소 1줄.
+   * 문구 만드는 일은 dotori-share.js(kakaoText)가 맡고, 여기는 없을 때의 대체만 둔다.
+   */
+  function kakaoShareText() {
+    if (window.DotoriShare && window.DotoriShare.kakaoText) return window.DotoriShare.kakaoText();
     var card = $(".result-card");
     var h1 = $("h1");
     var title = squeeze(h1 ? h1.textContent : "") || squeeze(document.title);
     var label = squeeze(card && $(".result-card__label", card) ? $(".result-card__label", card).textContent : "");
     var value = squeeze(card && $(".result-value", card) ? $(".result-value", card).textContent : "");
-    var sub = squeeze(card && $(".result-sub", card) ? $(".result-sub", card).textContent : "");
-    var url = shareUrl();
-
-    var lines = [];
-    if (title) lines.push(title);
-    if (value) lines.push(label ? label + ": " + value : value);
-    if (sub) lines.push(sub);
-
-    return {
-      title: title,
-      url: url,
-      body: lines.join("\n"),
-      text: lines.concat([url]).join("\n")
-    };
+    var lines = ["[도토리랩 " + title + "]"];
+    if (value && value !== "—") lines.push("• " + (label ? label + " " + value : value));
+    lines.push("👉 " + pageUrl());
+    return lines.join("\n");
   }
 
   /* 클립보드 복사: Clipboard API → 실패·미지원 시 execCommand 폴백 */
@@ -1059,7 +1065,7 @@
       row.setAttribute("role", "group");
       row.setAttribute("aria-label", "결과 복사 및 이미지 저장");
 
-      var copyBtn = actionButton("copy", "결과 복사", ICON_COPY);
+      var copyBtn = actionButton("copy", "카톡 3줄 복사", ICON_COPY);
       var captureBtn = actionButton("capture", "이미지 저장", "");
       var linkBtn = actionButton("link", "링크 복사", "");
       var shareBtn = actionButton("share", "공유", "");
@@ -1073,10 +1079,13 @@
       status.setAttribute("role", "status");
 
       copyBtn.addEventListener("click", function () {
-        var data = resultShareData();
-        copyText(data.text).then(function (ok) {
+        if (document.body.classList.contains("calc-empty")) {
+          flashAction(copyBtn, "값을 입력해 주세요", status, "값을 입력하면 결과를 복사할 수 있습니다.");
+          return;
+        }
+        copyText(kakaoShareText()).then(function (ok) {
           if (ok) {
-            flashAction(copyBtn, "복사 완료 ✓", status, "결과를 클립보드에 복사했습니다.");
+            flashAction(copyBtn, "복사 완료 ✓", status, "결과가 복사됐어요. 카톡에 붙여넣어 보세요.");
           } else {
             flashAction(copyBtn, "복사 실패", status, "복사하지 못했습니다. 주소창의 링크를 이용해 주세요.");
           }

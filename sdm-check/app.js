@@ -544,37 +544,48 @@
     return li;
   }
 
-  /* 결과 복사 */
+  /* 결과 복사 — 카톡에 그대로 붙여넣는 3줄 (제목 · 핵심 금액 · 큰 항목 · 주소) */
+  function pageUrl() {
+    var link = document.querySelector('link[rel="canonical"]');
+    if (link && link.href) return link.href;
+    return location.origin + location.pathname;
+  }
+
   function copyResult() {
+    var url = pageUrl();
     if (state.baseOnly) {
-      var txt = "[스드메 견적서 점검]\n기본 견적가 " + E.won(state.base) +
-        "\n항목별 추가금은 견적서에 없어 계산하지 않았습니다.\n계약 전에 헬퍼비·피팅비·원본 구매비가 포함인지 숫자로 확인하세요.\n출처: 도토리랩 sdm-check";
-      copyToClipboard(txt);
+      var basic = [
+        "[도토리랩 스드메 견적서 추가금 탐지기]",
+        "• 기본 견적가 " + E.won(state.base),
+        "• 항목별 추가금은 견적서에 없어 계산하지 않았습니다",
+        "👉 " + url
+      ];
+      copyToClipboard(basic.join("\n"));
       return;
     }
     var rows = E.rows(ITEMS, state.findings || {}, state.overrides);
     var t = E.totals(rows);
-    var lines = ["[스드메 추가금 점검]"];
+    var lines = ["[도토리랩 스드메 견적서 추가금 탐지기]"];
     if (state.base) {
-      lines.push("기본 견적가 " + E.won(state.base));
-      lines.push("예상 추가금 " + E.won(t.min) + " ~ " + E.won(t.max));
-      lines.push("예상 총액 " + E.won(state.base + t.min) + " ~ " + E.won(state.base + t.max));
+      lines.push(
+        "• 예상 총액 " + E.manwonRange(state.base + t.min, state.base + t.max) +
+          " (기본가 " + E.manwon(state.base) + ")"
+      );
     } else {
-      lines.push("예상 추가금 " + E.won(t.min) + " ~ " + E.won(t.max));
+      lines.push("• 예상 추가금 " + E.manwonRange(t.min, t.max));
     }
-    lines.push("");
-    rows.filter(function (r) { return r.counted; })
+    var top = rows
+      .filter(function (r) { return r.counted; })
       .sort(function (a, b) { return b.min - a.min; })
-      .forEach(function (r) {
+      .slice(0, 2)
+      .map(function (r) {
         var it = ITEMS.filter(function (x) { return x.id === r.id; })[0];
         var amt = r.amount != null ? E.manwon(r.amount) : E.manwonRange(r.min, r.max);
-        var tag = r.status === "missing" ? "견적서에 없음" : r.status === "separate" ? "별도" : "확인";
-        lines.push("· " + it.name + " " + amt + " (" + tag + ")");
+        return (it ? it.name : r.id) + " " + amt;
       });
-    lines.push("");
-    lines.push("출처: 한국소비자원 참가격 2026년 9월 시세 기준 예상치 · 도토리랩 sdm-check");
-    var text = lines.join("\n");
-    copyToClipboard(text);
+    if (top.length) lines.push("• 큰 추가금 " + top.join(" · "));
+    lines.push("👉 " + url);
+    copyToClipboard(lines.join("\n"));
   }
 
   /* 클립보드 복사 — 실패하면 직접 선택할 수 있게 안내 */

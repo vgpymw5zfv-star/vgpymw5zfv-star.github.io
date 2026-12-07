@@ -1,8 +1,8 @@
 /* ==========================================================================
-   도토리랩 — K5 결과 공유 · K9-4 PNG 카드
+   도토리랩 — 결과 공유 · PNG 카드
    - 입력값을 URL 쿼리(s)로 인코딩 → "결과 링크 복사" 시에만 생성
    - 링크로 들어오면 입력을 복원하고 즉시 재계산
-   - 요약 텍스트 복사 · Web Share(카톡) · 결과 카드 PNG 저장
+   - 카톡 3줄 복사 · Web Share(카톡) · 결과 카드 PNG 저장
    값은 브라우저 안에서만 다룬다(서버 전송 없음).
    ========================================================================== */
 (function (root) {
@@ -164,68 +164,144 @@
     return changed;
   }
 
-  /* ---------------- 요약 텍스트 ---------------- */
+  /* ---------------- 카톡 3줄 문구 ----------------
+     제목 1줄 + 실제 수치 2줄 + 페이지 주소 1줄. 카톡에 그대로 붙여넣는 길이로 만든다.
+     (2026-12-07 — 긴 요약문 대신 3줄 포맷으로 통일) */
 
-  function labelOf(el) {
+  function squeeze(text) {
+    return String(text || "").replace(/\s+/g, " ").trim();
+  }
+
+  /* 입력값·해시를 뗀 페이지 주소 — 카톡에 붙였을 때 짧게 남는다 */
+  function cleanPageUrl() {
+    try {
+      var u = new root.URL(root.location.href);
+      u.search = "";
+      u.hash = "";
+      return u.toString();
+    } catch (e) {
+      return root.location.href;
+    }
+  }
+
+  /* 도구 이름 — 검색 목록(search-index.js)의 짧은 이름을 먼저 쓴다. h1 은 질문 문장이라 길다 */
+  function shareTitle() {
+    var s = slug();
+    var list = root.DOTORI_SEARCH || [];
+    for (var i = 0; i < list.length; i += 1) {
+      var u = String(list[i].u || "").replace(/\/$/, "");
+      if (s && u === "/" + s && list[i].n) return squeeze(list[i].n);
+    }
+    var h1 = $("h1");
+    return squeeze(h1 ? h1.textContent : doc.title).slice(0, 32);
+  }
+
+  /* 라벨과 단위 — '예치 원금(원)' 처럼 라벨 안에 단위를 넣은 도구도 읽는다 */
+  var UNIT_RE = /^(원|만원|천원|억원|%|개월|년|개|명|일|시간|분|㎡|평|kwh|mj|mcal|㎥|점|회|건|세|살|주|차수)$/i;
+  var MONEY_UNITS = /^(원|만원|천원|억원)$/;
+
+  function labelInfo(el) {
     var wrap = el.closest ? el.closest("label, .field") : null;
-    if (!wrap) return "";
+    if (!wrap) return { label: "", unit: "" };
     var lab = wrap.querySelector(".field-label");
-    if (!lab) return "";
+    if (!lab) return { label: "", unit: "" };
     var clone = lab.cloneNode(true);
     $$("small", clone).forEach(function (s) {
       s.parentNode.removeChild(s);
     });
-    return clone.textContent.replace(/\s+/g, " ").trim();
+    var text = squeeze(clone.textContent);
+    var unit = "";
+    var m = text.match(/^(.*?)\s*\(([^()]{1,6})\)$/);
+    if (m && UNIT_RE.test(squeeze(m[2]))) {
+      text = squeeze(m[1]);
+      unit = squeeze(m[2]);
+    }
+    var u = wrap.querySelector(".field-unit, .field-unit-inline");
+    if (u) unit = squeeze(u.textContent);
+    return { label: text, unit: unit };
   }
 
-  function unitOf(el) {
-    var wrap = el.closest ? el.closest("label, .field") : null;
-    var u = wrap ? wrap.querySelector(".field-unit") : null;
-    return u ? u.textContent.trim() : "";
+  /* 화면에 보이는 값을 그대로 — select 는 option 글자 */
+  function inputValue(el) {
+    if (el.tagName === "SELECT" && el.selectedIndex >= 0) {
+      return squeeze(el.options[el.selectedIndex].text);
+    }
+    return squeeze(el.value);
   }
 
-  function inputSummary() {
+  /* 짧은 '내 조건' — 앞에서 limit 개만 가운뎃점으로 잇는다 */
+  function inputSummary(limit) {
     var out = [];
+    var seen = {};
     fieldNodes().forEach(function (el) {
       if (el.tagName === "TEXTAREA") return;
+      var info = labelInfo(el);
+      var label = info.label;
+      if (!label || seen[label]) return;
       if (el.type === "checkbox") {
-        if (el.checked && labelOf(el)) out.push(labelOf(el));
+        if (el.checked) {
+          out.push(label);
+          seen[label] = 1;
+        }
         return;
       }
-      var v = String(el.value || "").trim();
+      var v = inputValue(el);
       if (!v) return;
-      var label = labelOf(el);
-      if (!label) return;
-      out.push(label + " " + v + unitOf(el));
+      var unit = info.unit;
+      /* 라벨에 단위가 이미 붙어 있으면 한 번만 쓴다 ('제곱미터 ㎡ 84㎡' → '제곱미터 84㎡') */
+      var labelText = label;
+      if (unit && labelText.slice(-unit.length) === unit) {
+        labelText = squeeze(labelText.slice(0, -unit.length));
+        if (!labelText) labelText = label;
+      }
+      if (MONEY_UNITS.test(unit) && /^\d+$/.test(v)) v = Number(v).toLocaleString("ko-KR");
+      out.push(labelText + " " + v + unit);
+      seen[label] = 1;
     });
-    return out.slice(0, 8).join(", ");
+    return out.slice(0, limit || 8).join(" · ");
   }
 
-  function summaryText(url) {
+  /* 결과 카드 큰 숫자 — '월 실수령액 2,912,463원'. 아직 값이 없으면('—원') 빈 문자열 */
+  function cardHeadline(card) {
+    if (!card) return "";
+    var label = squeeze(($(".result-card__label", card) || {}).textContent);
+    var value = squeeze(($(".result-value", card) || {}).textContent);
+    if (!value || !/\d/.test(value)) return "";
+    return label ? label + " " + value : value;
+  }
+
+  /* 두 번째 줄 — 부제(세전·공제 등)가 숫자를 담고 있으면 그것, 아니면 결과 행 두 개.
+     부제가 공식 설명('전세가율 = 보증금 ÷ 주택 시세')이면 건너뛴다. */
+  function cardDetail(card) {
+    if (!card) return "";
+    var sub = squeeze(($(".result-sub", card) || {}).textContent);
+    if (sub && sub !== "—" && /\d/.test(sub) && sub.length <= 64 && !/[=÷]/.test(sub)) return sub;
+    var rows = [];
+    $$(".result-row", card).forEach(function (row) {
+      if (rows.length >= 2) return;
+      var dt = squeeze(($("dt", row) || {}).textContent);
+      var dd = squeeze(($("dd", row) || {}).textContent);
+      if (dt && dd && dd !== "—" && /\d/.test(dd) && !/[=÷+\/]/.test(dt)) rows.push(dt + " " + dd);
+    });
+    return rows.join(" · ");
+  }
+
+  /*
+   * 카톡 공유용 3줄. url 을 넘기지 않으면 지금 페이지 주소를 붙이고,
+   * 빈 문자열을 넘기면 주소 없이 본문만 만든다(Web Share 가 url 을 따로 보낼 때).
+   */
+  function kakaoText(url) {
     var card = $(".result-card");
-    var title = ($("h1") || {}).textContent || doc.title;
-    var lines = [];
-    lines.push("[도토리랩] " + title.replace(/\s+/g, " ").trim());
-    var head = card ? $(".result-value", card) : null;
-    if (head) {
-      var label = $(".result-card__label", card);
-      lines.push((label ? label.textContent.trim() + ": " : "") + head.textContent.replace(/\s+/g, " ").trim());
-    }
-    if (card) {
-      $$(".result-row", card)
-        .slice(0, 5)
-        .forEach(function (row) {
-          var dt = $("dt", row);
-          var dd = $("dd", row);
-          if (dt && dd && dd.textContent.trim() !== "—") {
-            lines.push("· " + dt.textContent.trim() + " " + dd.textContent.trim());
-          }
-        });
-    }
-    var inputs = inputSummary();
-    if (inputs) lines.push("입력: " + inputs);
-    if (url) lines.push(url);
-    lines.push("2026년 12월 기준 · 입력값은 서버로 전송되지 않습니다.");
+    var lines = ["[도토리랩 " + shareTitle() + "]"];
+    var head = cardHeadline(card);
+    if (head) lines.push("• " + head);
+    /* 결과가 아직 없을 때는 부제가 안내문이라 두 번째 줄을 만들지 않는다 */
+    var detail = head ? cardDetail(card) : "";
+    if (detail) lines.push("• " + detail);
+    var cond = inputSummary(3);
+    if (cond && head.length + detail.length + cond.length <= 110) lines.push("• 내 조건 " + cond);
+    var link = url === undefined ? cleanPageUrl() : url;
+    if (link) lines.push("👉 " + link);
     return lines.join("\n");
   }
 
@@ -432,8 +508,8 @@
       var url = shareUrl();
       copy(url, "결과 링크를 복사했습니다. 붙여넣으면 같은 입력으로 다시 계산됩니다.");
       if (history.replaceState) history.replaceState(null, "", url);
-    } else if (act === "summary") {
-      copy(summaryText(shareUrl()), "계산 결과 요약을 복사했습니다.");
+    } else if (act === "summary" || act === "kakao") {
+      copy(kakaoText(), "결과가 복사됐어요. 카톡에 붙여넣어 보세요.");
     } else if (act === "png") {
       downloadPng();
     } else if (act === "native") {
@@ -444,7 +520,7 @@
   function nativeShare() {
     var url = shareUrl();
     var title = (($("h1") || {}).textContent || doc.title).replace(/\s+/g, " ").trim();
-    var text = summaryText("").replace(/\n+$/, "");
+    var text = kakaoText("").replace(/\n+$/, "");
     if (navigator.share) {
       navigator
         .share({ title: title + " · 도토리랩", text: text, url: url })
@@ -472,7 +548,8 @@
 
   root.DotoriShare = {
     shareUrl: shareUrl,
-    summaryText: summaryText,
+    kakaoText: kakaoText,
+    summaryText: kakaoText,
     restore: restore,
     downloadPng: downloadPng
   };
