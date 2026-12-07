@@ -8192,3 +8192,42 @@ table.data th.is-nowrap { white-space: nowrap; }
 @media (max-width: 560px) {
   .field-row + .field-row { margin-top: 22px; }
 }
+
+/* ==========================================================================
+   42) 푸터 문장 속 분류 링크 — 44px 인라인 플렉스가 줄을 벌리고 '·'만 다음 줄에
+       떨어지던 문제 수리 (2026-12-07)
+   ========================================================================== */
+.site-footer p a {
+  display: inline;
+  min-height: 0;
+  font-size: inherit;
+  line-height: inherit;
+  white-space: nowrap; /* '문서·일정'처럼 짧은 분류가 줄바꿈으로 쪼개지지 않게 */
+}
+.site-footer p a + a {
+  margin-left: 12px;
+}
+.site-footer p a + a::before {
+  content: none;
+  margin: 0;
+}
+
+/* 43) 터치 영역·간격 미세 보정 (2026-12-07) */
+.ts-cta__link { min-height: 44px; }
+.ts-cta__link + .ts-cta__link { margin-top: 10px; }
+@media (max-width: 380px) {
+  .site-footer__badges img { width: 202px; height: 44px; }
+}
+
+/* 44) 푸터 분류 줄 — '도구:'만 홀로 남던 줄바꿈을 플렉스로 정리 */
+.site-footer p.site-footer__cats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 12px;
+  row-gap: 2px;
+}
+.site-footer p.site-footer__cats a + a { margin-left: 0; }
+
+/* 45) 빈 상태 — 값 자리는 '—'만 남기고 단위는 감춘다 ('—원' 어색함 제거) */
+body.calc-empty .result-value small { visibility: hidden; }

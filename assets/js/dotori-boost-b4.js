@@ -110,6 +110,38 @@
 
   /* ---------------- 결과 렌더 ---------------- */
 
+  /* A/B 표의 '차이' 칸 — 명시된 값이 없거나 부호가 빠졌으면 두 값을 같은 단위로 읽어 계산한다 */
+  function abParse(v) {
+    var m = String(v == null ? "" : v).trim().match(/^([+\-\u2212]?)\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*(\uC6D0|%|\uC790|\uAC1C|\uD68C|\uC77C|\uC2DC\uAC04|\uAC1C\uC6D4|\uB144|B|\u33A1|kg|\uC810|\uBA85|\uAC74)?$/);
+    if (!m) return null;
+    var n = parseFloat(m[2].replace(/,/g, ""));
+    if (m[1] === "-" || m[1] === "\u2212") n = -n;
+    return { n: n, unit: m[3] || "", decimal: m[2].indexOf(".") >= 0 };
+  }
+  function abAutoDiff(row) {
+    var given = row.diff && row.diff !== "\u2014" && row.diff !== "-" ? String(row.diff) : "";
+    var a = String(row.a == null ? "" : row.a).trim();
+    var b = String(row.b == null ? "" : row.b).trim();
+    var pa = abParse(a), pb = abParse(b);
+    var d = null;
+    if (pa && pb && pa.unit === pb.unit) d = pb.n - pa.n;
+    if (given) {
+      /* 값은 있는데 부호가 빠진 경우(예: '178,431원')에만 방향을 붙인다 */
+      if (d !== null && !/^[+\-\u2212]/.test(given) && /^[0-9]/.test(given) && Math.abs(d) > 1e-9) {
+        return (d > 0 ? "+" : "\u2212") + given;
+      }
+      return given;
+    }
+    if (!a || !b) return "";
+    if (a === b) return "\uB3D9\uC77C";
+    if (d === null) return "";
+    if (Math.abs(d) < 1e-9) return "\uB3D9\uC77C";
+    var decimal = (pa && pa.decimal) || (pb && pb.decimal);
+    var num = decimal ? Math.round(Math.abs(d) * 10) / 10 : Math.round(Math.abs(d));
+    var txt = (decimal ? num.toFixed(1) : String(num)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (d > 0 ? "+" : "\u2212") + txt + (pa ? pa.unit : "");
+  }
+
   function renderAb(res) {
     var host = $("[data-boost-ab]");
     if (!host) return;
@@ -134,7 +166,8 @@
       html += '<tr><th scope="row">' + esc(row.label) + "</th>";
       html += '<td data-label="' + esc(heads[0]) + '">' + esc(row.a) + "</td>";
       html += '<td data-label="' + esc(heads[1]) + '">' + esc(row.b) + "</td>";
-      html += '<td data-label="차이" class="' + (row.diff ? "is-diff" : "") + '">' + esc(row.diff || "—") + "</td></tr>";
+      var diffText = abAutoDiff(row);
+      html += '<td data-label="차이" class="' + (diffText ? "is-diff" : "") + '">' + esc(diffText || "—") + "</td></tr>";
     });
     html += "</tbody></table>";
     if (ab.note) html += '<p class="ab-note">' + esc(ab.note) + "</p>";
@@ -391,8 +424,9 @@
         caption: "사용량별 청구액 — 일반 vs 하계",
         note: "추가 가전을 뺀 월 사용량만 바꾼 값입니다. 하계(7~8월)는 누진 경계가 300/450kWh로 넓습니다.",
         yFormat: function (v) { return V.wonShort(v); },
+        /* 10개 눈금 중 3개만 적는다 — 390px에서 '100kWh' 라벨이 서로 겹치지 않게 */
         xTicks: ticksKwh.map(function (k, i) {
-          return i % 2 === 0 ? { index: i, label: k + "kWh" } : null;
+          return i % 4 === 0 ? { index: i, label: k + "kWh" } : null;
         }).filter(function (t) { return !!t; }),
         marker: { index: markerIdx },
         series: [
@@ -464,7 +498,7 @@
         } else {
           insights.push({
             tone: "warn",
-            text: "지금 구간의 한계입니다. 1kWh만 더 쓰면 다음 구간으로 올라가 기본요금과 단가가 함께 바뀍니다."
+            text: "지금 구간의 한계입니다. 1kWh만 더 쓰면 다음 구간으로 올라가 기본요금과 단가가 함께 바뀝니다."
           });
         }
       } else {
@@ -2531,11 +2565,13 @@
 
       /* ---- 인사이트 ---- */
       var insights = [];
-      insights.push("계약서에는 <b>" + esc(c.contract) + "</b>로 적습니다.");
+      insights.push("계약서에는 <b>" + esc(c.contract) + "</b> 표기를 씁니다.");
       insights.push("숫자 “" + comma(n) + "원”과 한글 금액을 나란히 적으면 자릿수 오인을 줄일 수 있습니다.");
+      var lenDiff = c.contract.length - (comma(n) + "원").length;
       insights.push(
         "한글 표기(" + c.contract.length + "자)가 숫자 표기(" + (comma(n) + "원").length + "자)보다 " +
-          (c.contract.length - (comma(n) + "원").length) + "자 깁니다. 길지만 자릿수를 확인하기 쉽습니다."
+          (lenDiff > 0 ? lenDiff + "자 깁니다" : lenDiff < 0 ? Math.abs(lenDiff) + "자 짧습니다" : "글자수가 같습니다") +
+          ". 길지만 자릿수를 확인하기 쉽습니다."
       );
       if (n >= 100000000) {
         insights.push({ tone: "info", text: "억 단위 금액입니다. 1억 이상은 갖은자로 적는 문서가 많으니 " + esc(c.hanja) + "도 확인하세요." });

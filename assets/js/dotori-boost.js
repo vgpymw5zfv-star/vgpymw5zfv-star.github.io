@@ -94,6 +94,38 @@
       .replace(/>/g, "&gt;");
   }
 
+  /* A/B 표의 '차이' 칸 — 명시된 값이 없거나 부호가 빠졌으면 두 값을 같은 단위로 읽어 계산한다 */
+  function abParse(v) {
+    var m = String(v == null ? "" : v).trim().match(/^([+\-\u2212]?)\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*(\uC6D0|%|\uC790|\uAC1C|\uD68C|\uC77C|\uC2DC\uAC04|\uAC1C\uC6D4|\uB144|B|\u33A1|kg|\uC810|\uBA85|\uAC74)?$/);
+    if (!m) return null;
+    var n = parseFloat(m[2].replace(/,/g, ""));
+    if (m[1] === "-" || m[1] === "\u2212") n = -n;
+    return { n: n, unit: m[3] || "", decimal: m[2].indexOf(".") >= 0 };
+  }
+  function abAutoDiff(row) {
+    var given = row.diff && row.diff !== "\u2014" && row.diff !== "-" ? String(row.diff) : "";
+    var a = String(row.a == null ? "" : row.a).trim();
+    var b = String(row.b == null ? "" : row.b).trim();
+    var pa = abParse(a), pb = abParse(b);
+    var d = null;
+    if (pa && pb && pa.unit === pb.unit) d = pb.n - pa.n;
+    if (given) {
+      /* 값은 있는데 부호가 빠진 경우(예: '178,431원')에만 방향을 붙인다 */
+      if (d !== null && !/^[+\-\u2212]/.test(given) && /^[0-9]/.test(given) && Math.abs(d) > 1e-9) {
+        return (d > 0 ? "+" : "\u2212") + given;
+      }
+      return given;
+    }
+    if (!a || !b) return "";
+    if (a === b) return "\uB3D9\uC77C";
+    if (d === null) return "";
+    if (Math.abs(d) < 1e-9) return "\uB3D9\uC77C";
+    var decimal = (pa && pa.decimal) || (pb && pb.decimal);
+    var num = decimal ? Math.round(Math.abs(d) * 10) / 10 : Math.round(Math.abs(d));
+    var txt = (decimal ? num.toFixed(1) : String(num)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (d > 0 ? "+" : "\u2212") + txt + (pa ? pa.unit : "");
+  }
+
   function renderAb(res) {
     var host = $("[data-boost-ab]");
     if (!host) return;
@@ -118,7 +150,8 @@
       html += "<tr><th scope=\"row\">" + esc(row.label) + "</th>";
       html += '<td data-label="' + esc(heads[0]) + '">' + esc(row.a) + "</td>";
       html += '<td data-label="' + esc(heads[1]) + '">' + esc(row.b) + "</td>";
-      html += '<td data-label="차이" class="' + (row.diff ? "is-diff" : "") + '">' + esc(row.diff || "—") + "</td></tr>";
+      var diffText = abAutoDiff(row);
+      html += '<td data-label="차이" class="' + (diffText ? "is-diff" : "") + '">' + esc(diffText || "—") + "</td></tr>";
     });
     html += "</tbody></table>";
     if (ab.note) html += '<p class="ab-note">' + esc(ab.note) + "</p>";
@@ -501,9 +534,12 @@
               { name: "세액공제", tone: "blue", points: creditPoints },
               { name: "현금영수증", tone: "mint", points: cashPoints }
             ],
-            xTicks: salaryTicks.map(function (s, i) {
-              return { index: i, label: comma(s) + "만" };
-            }),
+            /* 8개 눈금을 모두 적으면 390px에서 라벨이 겹친다 — 세 칸씩 건너뛴다 */
+            xTicks: salaryTicks
+              .map(function (s, i) {
+                return { index: i, label: comma(s) + "만" };
+              })
+              .filter(function (t, i) { return i % 3 === 0; }),
             marker: { index: markerIdx }
           },
           {
@@ -1428,7 +1464,13 @@
         note: "지금 입력한 비과세·부양가족·자녀·원천징수 조건을 그대로 두고 연봉만 바꾼 값입니다.",
         series: [{ name: "월 실수령", points: points, tone: "blue" }],
         marker: { index: markerIdx },
-        xTicks: ticks.map(function (t, i) { return { index: i, label: comma(t / 100) + "천" }; }),
+        /* x축은 만원 단위 → '3천만 · 5천만 · 7천만 · 9천만 · 1억'
+           (390px에서 8개를 모두 적으면 라벨이 겹쳐 두 칸씩 건너뛴다) */
+        xTicks: ticks
+          .map(function (t, i) {
+            return { index: i, label: t >= 10000 ? "1억" : comma(t / 1000) + "천만" };
+          })
+          .filter(function (tick, i) { return i % 2 === 0 || i === ticks.length - 1; }),
         yFormat: function (v) { return V.wonShort(v); }
       };
 

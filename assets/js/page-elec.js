@@ -369,7 +369,7 @@
         },
         {
           label: "이번 달 청구액",
-          expr: b.contractLabel + " · " + b.seasonLabel + " · " + b.tierLabel,
+          expr: result.contractLabel + " · " + result.seasonLabel + " · " + result.afterTierLabel,
           value: Core.won(b.total)
         }
       ];

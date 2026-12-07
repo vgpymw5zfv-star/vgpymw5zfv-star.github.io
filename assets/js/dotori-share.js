@@ -291,15 +291,20 @@
    * 빈 문자열을 넘기면 주소 없이 본문만 만든다(Web Share 가 url 을 따로 보낼 때).
    */
   function kakaoText(url) {
+    /* 정확히 3줄: ① 제목과 핵심 수치 ② 세전·공제 같은 한 줄 설명 ③ 주소.
+       (버튼 이름이 '카톡 3줄 복사'이므로 실제 붙여넣는 줄 수를 3줄로 맞춘다) */
     var card = $(".result-card");
-    var lines = ["[도토리랩 " + shareTitle() + "]"];
     var head = cardHeadline(card);
-    if (head) lines.push("• " + head);
+    var first = "[도토리랩 " + shareTitle() + "]";
+    if (head) first += " " + head;
+    var lines = [first];
     /* 결과가 아직 없을 때는 부제가 안내문이라 두 번째 줄을 만들지 않는다 */
     var detail = head ? cardDetail(card) : "";
+    if (!detail) {
+      var cond = inputSummary(2);
+      if (cond) detail = "내 조건 " + cond;
+    }
     if (detail) lines.push("• " + detail);
-    var cond = inputSummary(3);
-    if (cond && head.length + detail.length + cond.length <= 110) lines.push("• 내 조건 " + cond);
     var link = url === undefined ? cleanPageUrl() : url;
     if (link) lines.push("👉 " + link);
     return lines.join("\n");

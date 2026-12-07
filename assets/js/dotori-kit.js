@@ -188,7 +188,12 @@
     for (var i = 0; i < vals.length; i += 1) {
       var spans = vals[i].querySelectorAll("span");
       if (spans.length) {
-        for (var j = 0; j < spans.length; j += 1) spans[j].textContent = "—";
+        for (var j = 0; j < spans.length; j += 1) {
+          /* 진행 중인 숫자 애니메이션을 무효화한다 — 늦게 도착한 값이 '—'를 덮지 않게 */
+          spans[j]._countToken = (spans[j]._countToken || 0) + 1;
+          spans[j].removeAttribute("data-count-value");
+          spans[j].textContent = "—";
+        }
       } else {
         vals[i].textContent = "—";
       }

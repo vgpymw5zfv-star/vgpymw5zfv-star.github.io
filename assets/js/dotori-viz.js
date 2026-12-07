@@ -345,6 +345,7 @@
       /* 서로 2칸 이내면 겹치므로 마커·마지막을 남기고 첫점 라벨을 뺀다 */
       if (mi >= 0 && mi <= 1) delete show[0];
       if (mi >= 0 && mi >= n - 2 && mi !== n - 1) delete show[mi];
+      var drawnY = {}; /* 같은 x에서 이미 적은 라벨의 y — 두 계열 값이 겹쳐 읽히지 않게 */
       series.forEach(function (s) {
         Object.keys(show).forEach(function (k) {
           var i = Number(k);
@@ -352,6 +353,8 @@
           var p = s.points[i];
           if (!p) return;
           var pyv = py(p.y);
+          if (drawnY[i] && Math.abs(drawnY[i] - pyv) < 12) return;
+          drawnY[i] = pyv;
           var lx = px(i);
           var ly = pyv - 8;
           var anchor = "middle";
