@@ -2351,12 +2351,79 @@
       var words = q.split(/\s+/).filter(Boolean);
       var hay = (item.n + " " + item.t + " " + item.c + " " + item.k).toLowerCase();
       var cho = null;
+      var compact = null;
       return words.every(function (w) {
         if (JAMO_ONLY.test(w)) {
           if (cho === null) cho = chosungOf(hay).replace(/\s+/g, "");
           return cho.indexOf(w) !== -1;
         }
-        return hay.indexOf(w) !== -1;
+        if (hay.indexOf(w) !== -1) return true;
+        /* 띄어쓰기 없이 친 말('대출이자')도 찾는다 */
+        if (compact === null) compact = hay.replace(/\s+/g, "");
+        return compact.indexOf(w) !== -1;
+      });
+    }
+
+    /* 오타 한두 글자 — 정확히 맞는 것이 없을 때만 '혹시 이 도구인가요?'로 제안한다 */
+    function editDistance(a, b) {
+      a = String(a);
+      b = String(b);
+      var m = a.length, n = b.length, i, j;
+      if (!m) return n;
+      if (!n) return m;
+      var prev = [], cur = [];
+      for (j = 0; j <= n; j += 1) prev[j] = j;
+      for (i = 1; i <= m; i += 1) {
+        cur[0] = i;
+        for (j = 1; j <= n; j += 1) {
+          cur[j] = Math.min(
+            prev[j] + 1,
+            cur[j - 1] + 1,
+            prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1)
+          );
+        }
+        prev = cur.slice();
+      }
+      return prev[n];
+    }
+
+    /* 이름 전체뿐 아니라 같은 길이의 조각과도 비교 — '연봉실수령엑' 같은 부분 오타를 잡는다 */
+    function closestDistance(needle, text) {
+      var t = String(text).replace(/\s+/g, "");
+      var L = needle.length;
+      var best = editDistance(needle, t);
+      for (var len = Math.max(3, L - 1); len <= L + 1; len += 1) {
+        if (len > t.length) continue;
+        for (var i = 0; i + len <= t.length; i += 1) {
+          var d = editDistance(needle, t.substr(i, len));
+          if (d < best) best = d;
+          if (best === 0) return 0;
+        }
+      }
+      return best;
+    }
+
+    function fuzzyMatches(q) {
+      var needle = String(q).replace(/\s+/g, "");
+      if (needle.length < 3) return [];
+      var limit = needle.length <= 4 ? 1 : 2;
+      var hits = [];
+      data.forEach(function (item) {
+        var cands = [item.n].concat(String(item.k || "").split(/\s+/).filter(function (w) {
+          return w.length >= 3;
+        }));
+        var best = 99;
+        cands.forEach(function (c) {
+          var d = closestDistance(needle, c);
+          if (d < best) best = d;
+        });
+        if (best <= limit) hits.push({ item: item, d: best });
+      });
+      hits.sort(function (x, y) {
+        return x.d - y.d;
+      });
+      return hits.slice(0, 3).map(function (x) {
+        return x.item;
       });
     }
 
@@ -2378,6 +2445,11 @@
       var found = data.filter(function (item) {
         return matches(item, q);
       });
+      var fuzzyHit = false;
+      if (q && !found.length) {
+        found = fuzzyMatches(q);
+        fuzzyHit = found.length > 0;
+      }
       if (!q) {
         /* 최근 본 도구를 앞에 두고, 나머지는 인기 순서 그대로 */
         var recents = recentSlugs();
@@ -2398,7 +2470,7 @@
           cap.textContent = recentSlugs().length ? "최근 본 도구 · 많이 찾는 도구" : "많이 찾는 도구";
         } else if (found.length) {
           cap.hidden = false;
-          cap.textContent = "‘" + q + "’ 검색 결과 " + found.length + "개";
+          cap.textContent = fuzzyHit ? "혹시 이 도구인가요?" : "‘" + q + "’ 검색 결과 " + found.length + "개";
         } else {
           cap.hidden = true;
         }
