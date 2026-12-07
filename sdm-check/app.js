@@ -554,9 +554,9 @@
   function copyResult() {
     var url = pageUrl();
     if (state.baseOnly) {
+      /* 버튼 이름이 '카톡 3줄 복사'이므로 실제 붙여넣는 줄도 3줄로 맞춘다 */
       var basic = [
-        "[도토리랩 스드메 견적서 추가금 탐지기]",
-        "• 기본 견적가 " + E.won(state.base),
+        "[도토리랩 스드메 견적서 추가금 탐지기] 기본 견적가 " + E.won(state.base),
         "• 항목별 추가금은 견적서에 없어 계산하지 않았습니다",
         "👉 " + url
       ];
@@ -565,15 +565,10 @@
     }
     var rows = E.rows(ITEMS, state.findings || {}, state.overrides);
     var t = E.totals(rows);
-    var lines = ["[도토리랩 스드메 견적서 추가금 탐지기]"];
-    if (state.base) {
-      lines.push(
-        "• 예상 총액 " + E.manwonRange(state.base + t.min, state.base + t.max) +
-          " (기본가 " + E.manwon(state.base) + ")"
-      );
-    } else {
-      lines.push("• 예상 추가금 " + E.manwonRange(t.min, t.max));
-    }
+    var head = state.base
+      ? "예상 총액 " + E.manwonRange(state.base + t.min, state.base + t.max) + " (기본가 " + E.manwon(state.base) + ")"
+      : "예상 추가금 " + E.manwonRange(t.min, t.max);
+    var lines = ["[도토리랩 스드메 견적서 추가금 탐지기] " + head];
     var top = rows
       .filter(function (r) { return r.counted; })
       .sort(function (a, b) { return b.min - a.min; })
