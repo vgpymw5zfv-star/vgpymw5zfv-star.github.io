@@ -88,6 +88,8 @@
     if (critical.length === 0) {
       if (score >= 85) grade = "안전";
       else if (score >= 60) grade = "주의";
+      /* 위험 신호 없이 확인만 덜 된 상태는 '위험'이 아니라 '확인 필요' */
+      else if (riskIds.length === 0) grade = "확인 필요";
     }
 
     var key = (o.role === "seller" ? "seller" : "buyer") + "|" + (o.method === "delivery" ? "delivery" : "direct");
