@@ -2189,6 +2189,15 @@
     }, 2000);
   }
 
+  /* 한글 음절 → 초성. 'ㅈㅎㅅㄷ'처럼 자음만 쳐도 찾도록 검색에서 함께 쓴다. */
+  var CHO_LIST = ["ㄱ", "ㄲ", "ㄴ", "ㄷ", "ㄸ", "ㄹ", "ㅁ", "ㅂ", "ㅃ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅉ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
+  function chosungOf(text) {
+    return String(text).replace(/[\uAC00-\uD7A3]/g, function (ch) {
+      return CHO_LIST[Math.floor((ch.charCodeAt(0) - 0xac00) / 588)];
+    });
+  }
+  var JAMO_ONLY = /^[\u3131-\u314E]+$/;
+
   window.DotoriToast = toast;
 
   /* ---------------- 푸터 연도 / 기준일 ---------------- */
@@ -2337,23 +2346,14 @@
     var supportsDialog = typeof modal.showModal === "function";
     var heroInput = $("[data-tool-search]");
 
-    /* 한글을 초성으로 — 'ㅈㅎㅅㄷ' 처럼 자음만 쳐도 찾게 한다 */
-    var CHO = ["ㄱ", "ㄲ", "ㄴ", "ㄷ", "ㄸ", "ㄹ", "ㅁ", "ㅂ", "ㅃ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅉ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
-    function chosung(text) {
-      return String(text).replace(/[\uAC00-\uD7A3]/g, function (ch) {
-        return CHO[Math.floor((ch.charCodeAt(0) - 0xac00) / 588)];
-      });
-    }
-    var JAMO_RE = /^[\u3131-\u314E]+$/;
-
     function matches(item, q) {
       if (!q) return true;
       var words = q.split(/\s+/).filter(Boolean);
       var hay = (item.n + " " + item.t + " " + item.c + " " + item.k).toLowerCase();
       var cho = null;
       return words.every(function (w) {
-        if (JAMO_RE.test(w)) {
-          if (cho === null) cho = chosung(hay);
+        if (JAMO_ONLY.test(w)) {
+          if (cho === null) cho = chosungOf(hay).replace(/\s+/g, "");
           return cho.indexOf(w) !== -1;
         }
         return hay.indexOf(w) !== -1;
@@ -2660,9 +2660,17 @@
 
       items.forEach(function (li) {
         var hay = li.getAttribute("data-search") || "";
+        var cho = null;
         var ok = true;
         for (var i = 0; i < words.length; i += 1) {
-          if (hay.indexOf(words[i]) === -1) {
+          var w = words[i];
+          if (JAMO_ONLY.test(w)) {
+            if (cho === null) cho = chosungOf(hay).replace(/\s+/g, "");
+            if (cho.indexOf(w) === -1) {
+              ok = false;
+              break;
+            }
+          } else if (hay.indexOf(w) === -1) {
             ok = false;
             break;
           }
