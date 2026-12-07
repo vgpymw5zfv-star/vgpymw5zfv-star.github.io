@@ -138,7 +138,7 @@
           "name": "입력한 이름이 서버에 저장되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아니요. 모든 계산은 접속한 브라우저 안에서만 실행되고 이름·금액을 서버로 보내지 않습니다. 공유 링크에도 입력값이 담기지 않아, 링크를 받은 사람은 빈 계산기를 보게 됩니다."
+            "text": "아니요. 모든 계산은 접속한 브라우저 안에서만 실행되고 이름·금액을 서버로 보내지 않습니다. 공유 링크에도 이름·금액이 담기지 않아, 링크를 받은 사람은 예시 값으로 채워진 계산기를 보게 됩니다."
           }
         }
       ]
@@ -444,7 +444,7 @@
       </details>
       <details>
         <summary>입력한 이름이 서버에 저장되나요?</summary>
-        <p>아니요. 모든 계산은 접속한 브라우저 안에서만 실행되고 이름·금액을 서버로 보내지 않습니다. 공유 링크에도 입력값이 담기지 않아, 링크를 받은 사람은 빈 계산기를 보게 됩니다.</p>
+        <p>아니요. 모든 계산은 접속한 브라우저 안에서만 실행되고 이름·금액을 서버로 보내지 않습니다. 공유 링크에도 이름·금액이 담기지 않아, 링크를 받은 사람은 예시 값으로 채워진 계산기를 보게 됩니다.</p>
       </details>
     </div>
       </section>
@@ -549,8 +549,9 @@
           aria-expanded="false" role="combobox" aria-autocomplete="list">
         <button type="button" class="search-modal__close" data-search-modal-close aria-label="검색 닫기">닫기</button>
       </div>
+      <p class="search-modal__cap" data-search-modal-cap hidden></p>
       <div class="search-modal__list" id="search-modal-results" data-search-modal-results role="listbox" aria-label="도구 검색 결과"></div>
-      <p class="search-modal__empty" data-search-modal-empty hidden>맞는 도구가 없습니다. 다른 단어로 찾아보세요.</p>
+      <p class="search-modal__empty" data-search-modal-empty hidden>맞는 도구가 없습니다. 다른 단어로 찾아보세요. <button type="button" class="search-modal__all" data-search-all>도구 35종 전체 보기 →</button></p>
       <p class="search-modal__hint">↑↓ 이동 · Enter 열기 · Esc 닫기</p>
     </div>
   </dialog>

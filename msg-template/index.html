@@ -213,11 +213,11 @@
             <div class="field-row">
               <label class="field">
                 <span class="field-label">받는 분 호칭</span>
-                <span class="field-control"><input type="text" id="msg-to" value="사장님" placeholder="예: 사장님, 김 팀장님" autocomplete="off"></span>
+                <span class="field-control"><input type="text" id="msg-to" value="사장님" placeholder="예: 사장님, 김 팀장님" autocomplete="off" data-share-skip></span>
               </label>
               <label class="field">
                 <span class="field-label">내 이름</span>
-                <span class="field-control"><input type="text" id="msg-from" value="홍길동" placeholder="예: 홍길동" autocomplete="off"></span>
+                <span class="field-control"><input type="text" id="msg-from" value="홍길동" placeholder="예: 홍길동" autocomplete="off" data-share-skip></span>
               </label>
             </div>
 
@@ -239,7 +239,7 @@
             <p class="field-help" id="msg-subject" style="margin-bottom:11px">메일 제목: [수리 요청] 101동 502호 욕실 천장에서 물이 새고 곰…</p>
 
             <label class="sr-only" for="msg-out">완성된 메시지</label>
-            <textarea id="msg-out" class="text-box" rows="14" spellcheck="false" style="min-height:300px" placeholder="계산하면 여기에 보낼 문자가 채워집니다. 상황을 고르고 내용을 확인한 뒤 복사하세요."></textarea>
+            <textarea id="msg-out" class="text-box" rows="14" spellcheck="false" style="min-height:300px" placeholder="계산하면 여기에 보낼 문자가 채워집니다. 상황을 고르고 내용을 확인한 뒤 복사하세요." data-share-skip></textarea>
 
             <div class="tool-bar" style="margin-top:14px">
               <button type="button" class="btn-ghost" id="msg-copy">결과 복사</button>
@@ -543,8 +543,9 @@
           aria-expanded="false" role="combobox" aria-autocomplete="list">
         <button type="button" class="search-modal__close" data-search-modal-close aria-label="검색 닫기">닫기</button>
       </div>
+      <p class="search-modal__cap" data-search-modal-cap hidden></p>
       <div class="search-modal__list" id="search-modal-results" data-search-modal-results role="listbox" aria-label="도구 검색 결과"></div>
-      <p class="search-modal__empty" data-search-modal-empty hidden>맞는 도구가 없습니다. 다른 단어로 찾아보세요.</p>
+      <p class="search-modal__empty" data-search-modal-empty hidden>맞는 도구가 없습니다. 다른 단어로 찾아보세요. <button type="button" class="search-modal__all" data-search-all>도구 35종 전체 보기 →</button></p>
       <p class="search-modal__hint">↑↓ 이동 · Enter 열기 · Esc 닫기</p>
     </div>
   </dialog>

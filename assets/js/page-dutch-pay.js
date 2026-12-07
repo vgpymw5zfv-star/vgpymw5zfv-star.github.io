@@ -542,6 +542,20 @@
     renderPeople();
     renderRounds();
     paint();
+
+    /* 공용 '입력 초기화' — 참석자·차수를 처음 예시로 되돌린다 */
+    (window.DotoriResetHooks = window.DotoriResetHooks || []).push(function () {
+      state.people = ["민수", "지훈", "서연", "하늘"];
+      state.rounds = [
+        { amount: 120000, payer: 0, parts: [true, true, true, true] },
+        { amount: 45000, payer: 1, parts: [true, true, true, false] }
+      ];
+      state.unit = 100;
+      state.mode = "net";
+      renderPeople();
+      renderRounds();
+      paint();
+    });
   }
 
   if (document.readyState === "loading") {

@@ -94,14 +94,14 @@
         <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">개인정보처리방침</span></nav>
         <h1>개인정보처리방침</h1>
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
-        <p class="lead">아래에서 수집 여부, 쿠키, 방문 통계(Google Analytics 4), 광고(Google AdSense) 관련 안내를 확인하세요.</p>
+        <p class="lead">아래에서 수집 여부, 브라우저에 남는 기록, 공유 링크, 쿠키, 방문 통계(Google Analytics 4), 광고(Google AdSense) 관련 안내를 확인하세요.</p>
       </section>
 
       <section class="section">
         <div class="prose">
           <h2>1. 수집하는 개인정보</h2>
           <p>도토리랩은 회원가입 기능이 없으며, 이름·주민등록번호·전화번호·주소·계좌번호 등 개인을 식별할 수 있는 정보를 <strong>수집하지 않습니다.</strong></p>
-          <p>계산기에 입력하는 총급여, 월세, 전기 사용량, 교통 이용 횟수, 구독 플랜 등의 값은 <strong>이용자의 브라우저 메모리에서만 처리</strong>되며 서버로 전송되거나 저장되지 않습니다. 페이지를 새로고침하거나 닫으면 입력값은 사라지고, 쿠키나 로컬 저장소에도 남기지 않습니다.</p>
+          <p>계산기에 입력하는 총급여, 월세, 전기 사용량, 교통 이용 횟수, 구독 플랜 등의 값은 <strong>이용자의 브라우저 메모리에서만 처리</strong>되며 서버로 전송되거나 저장되지 않습니다. 페이지를 새로고침하거나 닫으면 입력값은 사라집니다. 다만 체크리스트 진행 상태와 최근 본 도구는 편의를 위해 기기의 브라우저 저장소에 남습니다(3항).</p>
 
           <h2>2. 쿠키(Cookie) 사용</h2>
           <p>도토리랩은 계산기 기능을 위해 쿠키를 사용하지 않으며, 이용자를 개인 단위로 식별하는 쿠키도 설치하지 않습니다. 다만 방문 통계와 아래의 제3자 서비스가 자체 정책에 따라 쿠키를 사용합니다.</p>
@@ -113,7 +113,24 @@
             <li><strong>CDN(jsDelivr)</strong> — 웹폰트 파일 전송</li>
           </ul>
 
-          <h2>3. Google 애널리틱스(GA4) 방문 통계</h2>
+          <h2>3. 브라우저에 남는 기록(로컬 저장소)</h2>
+          <p>계산기에 입력한 금액·기간·이름은 저장하지 않습니다. 다만 아래 세 가지는 다음 방문에도 이어지도록 <strong>이 기기의 브라우저 저장소(localStorage)에만</strong> 남습니다. 서버로 보내지 않고, 다른 사람과 공유되지 않습니다.</p>
+          <ul>
+            <li><strong>체크리스트 진행 상태</strong> — 전세·월세 안전 계약 점검(<code>dotori.lease.v1</code>), 이사·입주 준비(<code>dotori.movein.v1</code>), 연말정산 공제·서류(<code>dotori.yearend.v1</code>). 각 페이지의 <b>초기화</b> 버튼으로 지울 수 있습니다.</li>
+            <li><strong>최근 본 도구 3개</strong>(<code>dotori:recent:v1</code>) — 홈과 도구 화면에 보여 주기 위한 기록으로, 7일이 지나면 자동으로 만료됩니다.</li>
+            <li><strong>홈 화면 추가 안내를 닫은 기록</strong>(<code>dotori:install-dismiss</code>) — 안내를 다시 띄우지 않기 위한 값입니다.</li>
+          </ul>
+          <p>브라우저의 ‘인터넷 사용 기록 삭제’에서 이 사이트의 사이트 데이터를 지우면 위 기록도 함께 사라집니다. 쿠키와 달리 이 값은 서버로 전달되지 않습니다.</p>
+
+          <h2>4. 공유 링크에 담기는 값</h2>
+          <p>계산기에서 <b>링크 복사</b>나 <b>카톡 3줄 복사</b>를 누르면, 그때 화면에 입력된 조건(금액·기간·선택한 항목)이 주소의 <code>?s=</code>에 담긴 링크가 만들어집니다. 링크를 받은 사람은 같은 조건의 결과를 바로 보게 됩니다.</p>
+          <ul>
+            <li>링크에 담기는 것은 <strong>계산 조건뿐</strong>이며, 이름·연락처처럼 사람을 식별하는 정보는 담지 않습니다. 더치페이 참석자 이름, 경력 계산기의 회사명, 문자 템플릿의 이름·주소, 글자수 도구에 붙여 넣은 글은 링크에 담기지 않습니다.</li>
+            <li>링크는 이용자가 복사 버튼을 누를 때만 만들어지고 서버에 저장되지 않습니다. 복사한 링크는 이용자가 붙여 넣은 곳(카톡·메일 등)에 남으므로, 금액을 알리고 싶지 않다면 공유하지 마세요.</li>
+            <li><b>링크 복사</b>를 누른 뒤에는 주소창의 주소에도 조건이 남습니다. 조건을 지우려면 페이지를 새로 열거나, 각 계산기의 <b>입력 초기화</b>를 누르세요.</li>
+          </ul>
+
+          <h2>5. Google 애널리틱스(GA4) 방문 통계</h2>
           <p>도토리랩은 어떤 페이지가 얼마나 읽히는지 확인해 계산기와 해설을 개선하려고 <strong>Google Analytics 4(GA4, 측정 ID <code>G-LH62DKFTZ5</code>)</strong>를 사용합니다. GA4는 Google이 제공하는 무료 방문 통계 도구로, 아래 범위의 <strong>익명 접속 기록</strong>만 수집합니다.</p>
           <ul>
             <li><strong>수집하는 정보</strong> — 방문한 페이지 주소, 접속 일시, 유입 경로(검색·링크 등), 브라우저·기기·화면 크기·운영체제 정보, 도시 수준의 대략적인 접속 지역, 버튼 클릭 같은 페이지 안에서의 이용 기록, 그리고 위 기록을 구분하기 위한 쿠키 식별자(<code>_ga</code>, <code>_ga_*</code>)</li>
@@ -129,7 +146,7 @@
           </ul>
           <p>통계 수집을 거부해도 모든 계산기와 체크도구는 그대로 사용할 수 있습니다.</p>
 
-          <h2>4. Google AdSense 및 제3자 광고 쿠키</h2>
+          <h2>6. Google AdSense 및 제3자 광고 쿠키</h2>
           <p>이 사이트는 Google AdSense를 통해 광고를 게재할 수 있습니다. 이와 관련하여 다음과 같이 안내합니다.</p>
           <ul>
             <li>제3자 제공업체(Google 포함)는 이용자의 <strong>이전 방문 기록에 기반한 맞춤 광고</strong>를 게재하기 위해 쿠키를 사용합니다.</li>
@@ -140,25 +157,30 @@
           </ul>
           <p>광고는 계산 결과나 본문을 가리지 않도록 콘텐츠 사이에만 배치하며, 광고 클릭을 유도하는 문구를 넣지 않습니다.</p>
 
-          <h2>5. 개인정보의 제3자 제공</h2>
-          <p>도토리랩은 개인을 식별하는 개인정보를 수집하지 않으므로, 제3자에게 제공하거나 판매하는 개인정보도 없습니다. 위 3항의 방문 통계는 Google LLC에 처리를 위탁하며, 이때 전달되는 정보는 3항에 적힌 익명 접속 기록에 한합니다. <a href="../contact/">문의 페이지</a>의 문의 폼(Google Forms)으로 보낸 내용은 문의 응대 목적으로만 사용하며, 이용자의 동의 없이 외부에 공개하지 않습니다.</p>
+          <h2>7. 개인정보의 제3자 제공</h2>
+          <p>도토리랩은 개인을 식별하는 개인정보를 수집하지 않으므로, 제3자에게 제공하거나 판매하는 개인정보도 없습니다. 위 5항의 방문 통계는 Google LLC에 처리를 위탁하며, 이때 전달되는 정보는 5항에 적힌 익명 접속 기록에 한합니다. <a href="../contact/">문의 페이지</a>의 문의 폼(Google Forms)으로 보낸 내용은 문의 응대 목적으로만 사용하며, 이용자의 동의 없이 외부에 공개하지 않습니다.</p>
 
-          <h2>6. 이용자의 권리</h2>
+          <h2>8. 이용자의 권리</h2>
           <p>브라우저 설정에서 쿠키 저장을 거부하거나 삭제할 수 있습니다. 이미 저장된 쿠키는 브라우저의 ‘인터넷 사용 기록 삭제’에서 지울 수 있으며, 이 경우에도 계산기는 그대로 사용할 수 있습니다.</p>
 
-          <h2>7. 아동의 개인정보</h2>
+          <h2>9. 아동의 개인정보</h2>
           <p>이 사이트는 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 의도적으로 수집하지 않습니다.</p>
 
-          <h2>8. 방침의 변경</h2>
+          <h2>10. 방침의 변경</h2>
           <p>법령·서비스 변경에 따라 이 방침을 개정할 수 있습니다. 중요한 변경이 있을 때는 이 페이지에 개정일과 내용을 함께 표시합니다.</p>
 
-          <h2>9. 문의처</h2>
+          <h2>11. 문의처</h2>
           <p>개인정보 처리와 관련한 문의는 <a href="../contact/">문의 페이지</a>의 문의 폼으로 보내주세요. 폼으로 접수된 내용은 운영자만 확인합니다.</p>
           <ul>
             <li>운영자: 도토리사원</li>
             <li>문의: <a href="../contact/">문의 · 오류 제보 페이지</a></li>
           </ul>
-          <p style="margin-top:24px;color:var(--muted-light);font-size:13.5px">시행일: 2026년 11월 17일 · 최종 개정일: 2026년 11월 19일</p>
+          <h2>부칙 · 개정 내역</h2>
+          <ul>
+            <li><b>2026년 12월 7일</b> — 브라우저 저장소(체크리스트 진행 상태·최근 본 도구)와 공유 링크(<code>?s=</code>)에 담기는 값의 범위를 3·4항으로 명시했습니다. 문자 템플릿·글자수 도구처럼 개인적인 내용이 들어가는 입력은 공유 링크에서 제외했습니다.</li>
+            <li><b>2026년 11월 19일</b> — GA4 방문 통계의 수집·거부 방법을 보강했습니다.</li>
+          </ul>
+          <p style="margin-top:24px;color:var(--muted-light);font-size:13.5px">시행일: 2026년 11월 17일 · 최종 개정일: 2026년 12월 7일</p>
         </div>
       </section>
 
@@ -198,8 +220,9 @@
           aria-expanded="false" role="combobox" aria-autocomplete="list">
         <button type="button" class="search-modal__close" data-search-modal-close aria-label="검색 닫기">닫기</button>
       </div>
+      <p class="search-modal__cap" data-search-modal-cap hidden></p>
       <div class="search-modal__list" id="search-modal-results" data-search-modal-results role="listbox" aria-label="도구 검색 결과"></div>
-      <p class="search-modal__empty" data-search-modal-empty hidden>맞는 도구가 없습니다. 다른 단어로 찾아보세요.</p>
+      <p class="search-modal__empty" data-search-modal-empty hidden>맞는 도구가 없습니다. 다른 단어로 찾아보세요. <button type="button" class="search-modal__all" data-search-all>도구 35종 전체 보기 →</button></p>
       <p class="search-modal__hint">↑↓ 이동 · Enter 열기 · Esc 닫기</p>
     </div>
   </dialog>

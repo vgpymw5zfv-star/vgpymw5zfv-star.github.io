@@ -103,6 +103,12 @@
     return { n: n, unit: m[3] || "", decimal: m[2].indexOf(".") >= 0 };
   }
   function abAutoDiff(row) {
+    var out = abAutoDiffRaw(row);
+    /* 0원 차이는 방향(증가/감소)이 없는 값이라 '동일'로 보여 준다 */
+    if (/^[+\-\u2212]?\s*0(?:[.,]0+)?\s*(?:[^0-9.]|$)/.test(out)) return "\uB3D9\uC77C";
+    return out;
+  }
+  function abAutoDiffRaw(row) {
     var given = row.diff && row.diff !== "\u2014" && row.diff !== "-" ? String(row.diff) : "";
     var a = String(row.a == null ? "" : row.a).trim();
     var b = String(row.b == null ? "" : row.b).trim();
@@ -124,6 +130,16 @@
     var num = decimal ? Math.round(Math.abs(d) * 10) / 10 : Math.round(Math.abs(d));
     var txt = (decimal ? num.toFixed(1) : String(num)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
     return (d > 0 ? "+" : "\u2212") + txt + (pa ? pa.unit : "");
+  }
+
+  /* '차이' 칸의 부호(+/−)를 화면 낭독기용 말로 바꾼다 — sr-only 로 붙는다 */
+  function abDiffSr(text) {
+    if (!text || text === "\u2014" || text === "-") return "";
+    var c = String(text).charAt(0);
+    if (c === "+") return " \uC99D\uAC00";
+    if (c === "-" || c === "\u2212") return " \uAC10\uC18C";
+    if (text === "\uB3D9\uC77C") return "";
+    return "";
   }
 
   function renderAb(res) {
@@ -151,7 +167,9 @@
       html += '<td data-label="' + esc(heads[0]) + '">' + esc(row.a) + "</td>";
       html += '<td data-label="' + esc(heads[1]) + '">' + esc(row.b) + "</td>";
       var diffText = abAutoDiff(row);
-      html += '<td data-label="차이" class="' + (diffText ? "is-diff" : "") + '">' + esc(diffText || "—") + "</td></tr>";
+      var srDiff = abDiffSr(diffText);
+      html += '<td data-label="차이" class="' + (diffText ? "is-diff" : "") + '">' + esc(diffText || "—") +
+        (srDiff ? '<span class="sr-only">' + srDiff + "</span>" : "") + "</td></tr>";
     });
     html += "</tbody></table>";
     if (ab.note) html += '<p class="ab-note">' + esc(ab.note) + "</p>";

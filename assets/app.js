@@ -309,6 +309,8 @@
 
   /* ---------------- 결과 복사 · 이미지 저장 ---------------- */
 
+  var ICON_RESET =
+    '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5A8 8 0 1 1 7 17.5"/><path d="M4 5.5v5h5"/></svg>';
   var ICON_COPY =
     '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M15 5.5H6.5A1.5 1.5 0 0 0 5 7v8.5"/></svg>';
   var ICON_LINK =
@@ -2328,19 +2330,46 @@
     var list = $("[data-search-modal-results]", modal);
     var empty = $("[data-search-modal-empty]", modal);
     var closeBtn = $("[data-search-modal-close]", modal);
+    var cap = $("[data-search-modal-cap]", modal);
     var data = (window.DOTORI_SEARCH || []).slice();
     var active = -1;
     var lastFocus = null;
     var supportsDialog = typeof modal.showModal === "function";
     var heroInput = $("[data-tool-search]");
 
+    /* 한글을 초성으로 — 'ㅈㅎㅅㄷ' 처럼 자음만 쳐도 찾게 한다 */
+    var CHO = ["ㄱ", "ㄲ", "ㄴ", "ㄷ", "ㄸ", "ㄹ", "ㅁ", "ㅂ", "ㅃ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅉ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
+    function chosung(text) {
+      return String(text).replace(/[\uAC00-\uD7A3]/g, function (ch) {
+        return CHO[Math.floor((ch.charCodeAt(0) - 0xac00) / 588)];
+      });
+    }
+    var JAMO_RE = /^[\u3131-\u314E]+$/;
+
     function matches(item, q) {
       if (!q) return true;
       var words = q.split(/\s+/).filter(Boolean);
       var hay = (item.n + " " + item.t + " " + item.c + " " + item.k).toLowerCase();
+      var cho = null;
       return words.every(function (w) {
+        if (JAMO_RE.test(w)) {
+          if (cho === null) cho = chosung(hay);
+          return cho.indexOf(w) !== -1;
+        }
         return hay.indexOf(w) !== -1;
       });
+    }
+
+    /* 최근 본 도구 — dotori-pwa.js 가 남긴 기록(기기 안에서만) */
+    function recentSlugs() {
+      try {
+        var list = JSON.parse(window.localStorage.getItem("dotori:recent:v1") || "[]");
+        return (Array.isArray(list) ? list : []).map(function (x) {
+          return x && x.slug ? String(x.slug) : "";
+        }).filter(Boolean).slice(0, 3);
+      } catch (e) {
+        return [];
+      }
     }
 
     function paintList(q) {
@@ -2349,6 +2378,31 @@
       var found = data.filter(function (item) {
         return matches(item, q);
       });
+      if (!q) {
+        /* 최근 본 도구를 앞에 두고, 나머지는 인기 순서 그대로 */
+        var recents = recentSlugs();
+        var head = [];
+        recents.forEach(function (slug) {
+          var hit = found.filter(function (it) {
+            return String(it.u || "").replace(/\/$/, "") === "/" + slug;
+          })[0];
+          if (hit && head.indexOf(hit) === -1) head.push(hit);
+        });
+        found = head.concat(found.filter(function (it) {
+          return head.indexOf(it) === -1;
+        }));
+      }
+      if (cap) {
+        if (!q) {
+          cap.hidden = false;
+          cap.textContent = recentSlugs().length ? "최근 본 도구 · 많이 찾는 도구" : "많이 찾는 도구";
+        } else if (found.length) {
+          cap.hidden = false;
+          cap.textContent = "‘" + q + "’ 검색 결과 " + found.length + "개";
+        } else {
+          cap.hidden = true;
+        }
+      }
       found.slice(0, 9).forEach(function (item, i) {
         var a = document.createElement("a");
         a.className = "search-modal__item";
@@ -2452,6 +2506,14 @@
     });
 
     if (closeBtn) closeBtn.addEventListener("click", closeModal);
+
+    /* 결과가 없을 때 '도구 35종 전체 보기' — 페이지 깊이에 맞춰 홈 경로를 잡는다 */
+    $$("[data-search-all]", modal).forEach(function (allBtn) {
+      allBtn.addEventListener("click", function () {
+        var depth = location.pathname.replace(/[^/]*$/, "").split("/").filter(Boolean).length;
+        window.location.href = depth ? "../".repeat(depth) + "index.html" : "index.html";
+      });
+    });
 
     /* 바깥(어두운 배경) 클릭 → 닫기 */
     modal.addEventListener("click", function (e) {
@@ -2815,6 +2877,159 @@
     }
   }
 
+  /* ---------------- 입력 초기화 ----------------
+   * 모든 계산기 입력 카드 끝에 '입력 초기화' 버튼을 붙인다.
+   * 페이지 스크립트가 기본값(오늘 날짜·예시 금액)을 채운 뒤의 상태를 기억했다가
+   * 한 번에 되돌린다. 공유 링크(?s=)로 들어온 값은 '처음 값'으로 쓰지 않는다.
+   * ------------------------------------------------------------ */
+
+  function initInputReset() {
+    var col = $(".calc-col");
+    if (!col || $("[data-input-reset]", col)) return;
+    /* 이미 페이지 자체 '초기화'가 있는 도구는 버튼을 두 개 두지 않는다 */
+    if ($("#lease-reset, #mv-reset2, #yc-reset, #msg-reset, #tc-clear")) return;
+
+    var isField = function (el) {
+      return !/^(hidden|file|submit|button|reset|image)$/.test(el.type || "");
+    };
+    var collect = function () {
+      return $$("input, select, textarea", col).filter(isField);
+    };
+
+    var bar = document.createElement("div");
+    bar.className = "calc-reset";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "calc-reset__btn";
+    btn.setAttribute("data-input-reset", "");
+    btn.innerHTML = ICON_RESET + "<span>입력 초기화</span>";
+    var note = document.createElement("span");
+    note.className = "calc-reset__note";
+    note.textContent = "처음 값으로 되돌립니다";
+    bar.appendChild(btn);
+    bar.appendChild(note);
+    col.appendChild(bar);
+
+    var snap = null;
+
+    /* 처음 상태 기억 — 공유 링크로 덮어쓴 값은 빼고, 원래 값을 쓴다 */
+    function capture() {
+      snap = { fields: [], pressed: [] };
+      collect().forEach(function (el) {
+        var p = el._dotoriPristine || null;
+        snap.fields.push({
+          el: el,
+          value: p && p.value !== undefined ? p.value : el.value,
+          checked: p && p.checked !== undefined ? p.checked : el.checked
+        });
+      });
+      $$("button[aria-pressed]", col).forEach(function (b) {
+        var pristine = b._dotoriPristinePressed;
+        var on = pristine === undefined ? b.getAttribute("aria-pressed") === "true" : pristine === true;
+        if (on) snap.pressed.push(b);
+      });
+    }
+
+    btn.addEventListener("click", function () {
+      if (!snap) capture();
+      /* 참석자·경력·고정비 행처럼 DOM을 다시 그리는 페이지는 자체 초기화를 먼저 한다 */
+      var hooks = window.DotoriResetHooks || [];
+      hooks.forEach(function (fn) {
+        try {
+          fn();
+        } catch (e) {}
+      });
+      snap.fields.forEach(function (rec) {
+        var el = rec.el;
+        if (!el.isConnected) return;
+        if (el.type === "checkbox" || el.type === "radio") {
+          el.checked = rec.checked;
+        } else if (el.value !== rec.value) {
+          el.value = rec.value;
+        }
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      snap.pressed.forEach(function (b) {
+        if (b.isConnected && b.getAttribute("aria-pressed") !== "true") b.click();
+      });
+      /* 주소에 남은 공유 조건도 지운다 */
+      if (window.history && history.replaceState && /[?&]s=/.test(location.search)) {
+        try {
+          history.replaceState(null, "", location.pathname + location.hash);
+        } catch (e) {}
+      }
+      $$("[data-share-status]").forEach(function (el) {
+        el.textContent = "";
+        el.classList.remove("is-on");
+      });
+      toast("입력값을 처음 상태로 되돌렸습니다.");
+      if (window.DotoriNotifyResize) window.DotoriNotifyResize();
+    });
+
+    /* 페이지 스크립트가 기본값을 다 채운 뒤에 기억한다 (공유 링크 복원은 그 전에 끝난다) */
+    window.setTimeout(function () {
+      if (!snap) capture();
+      /* 참석자 이름처럼 스크립트가 나중에 그리는 입력만 있는 페이지도 있다.
+         실제로 되돌릴 것이 하나도 없으면 버튼을 남기지 않는다. */
+      var hookCount = (window.DotoriResetHooks || []).length;
+      if (!snap.fields.length && !hookCount) bar.parentNode && bar.parentNode.removeChild(bar);
+    }, 120);
+  }
+
+  /* ---------------- 모바일 '결과 보기' 바로가기 ----------------
+   * 세로로 긴 계산기에서 아래쪽 입력을 고칠 때 결과 카드가 화면 밖이면
+   * 작은 버튼을 띄워 한 번에 결과로 이동하게 한다.
+   * ------------------------------------------------------------ */
+
+  function initResultJump() {
+    if (embed) return;
+    if (!window.matchMedia || !window.matchMedia("(max-width: 900px)").matches) return;
+    var card = $(".result-card");
+    var col = $(".calc-col");
+    if (!card || !col) return;
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "calc-jump";
+    btn.setAttribute("aria-label", "계산 결과로 이동");
+    btn.innerHTML =
+      "<span>결과 보기</span>" +
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v14"/><path d="m6 12 6 6 6-6"/></svg>';
+    document.body.appendChild(btn);
+
+    var ticking = false;
+
+    function update() {
+      ticking = false;
+      var r = card.getBoundingClientRect();
+      var vh = window.innerHeight || 0;
+      var below = r.top > vh - 120; /* 결과가 아직 화면 아래 */
+      var above = r.bottom < 40; /* 결과를 지나 더 아래로 내려옴 */
+      var scrolled = (window.pageYOffset || document.documentElement.scrollTop || 0) > 240;
+      btn.classList.toggle("is-on", below && !above && scrolled);
+    }
+
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    btn.addEventListener("click", function () {
+      var top = card.getBoundingClientRect().top + (window.pageYOffset || 0) - 70;
+      try {
+        window.scrollTo({ top: top, behavior: reduceMotion() ? "auto" : "smooth" });
+      } catch (e) {
+        window.scrollTo(0, top);
+      }
+      btn.classList.remove("is-on");
+    });
+    update();
+  }
+
   /* ---------------- 시작 ---------------- */
 
   function init() {
@@ -2837,6 +3052,8 @@
     initCopyTargets();
     initSegmentThumbs();
     initInputLimits();
+    initInputReset();
+    initResultJump();
     watchResultMeters();
     initFaqMotion();
     initAnchorReveal();

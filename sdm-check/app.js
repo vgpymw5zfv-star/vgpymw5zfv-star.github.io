@@ -48,6 +48,15 @@
     applyCTA();
     initEmbed();
     initGA();
+    /* 공유 링크(?s=)로 들어오면 같은 조건을 그대로 복원한다 */
+    if (restoreState()) {
+      var note = $("copy-note");
+      if (note) {
+        note.textContent = "링크에 담긴 조건을 불러왔습니다.";
+        note.hidden = false;
+        setTimeout(function () { note.hidden = true; }, 4000);
+      }
+    }
   }
 
   function renderQuickList() {
@@ -544,15 +553,115 @@
     return li;
   }
 
-  /* 결과 복사 — 카톡에 그대로 붙여넣는 3줄 (제목 · 핵심 금액 · 큰 항목 · 주소) */
-  function pageUrl() {
-    var link = document.querySelector('link[rel="canonical"]');
-    if (link && link.href) return link.href;
-    return location.origin + location.pathname;
+  /* ---------------- 공유 링크 (?s=) ----------------
+   * 받는 사람이 링크만 눌러도 같은 조건(기본가·항목 금액·포함 여부)을 보게 한다.
+   * 견적서 원문·이름은 담지 않고, 항목 id·상태·금액만 싣는다.
+   *   1200~성형:12~!예식장:0   (b=기본가, id:상태코드:금액, !id=포함 여부)
+   */
+  var STATUS_CODE = { included: "i", separate: "s", amount: "a", mentioned: "m" };
+  var CODE_STATUS = { i: "included", s: "separate", a: "amount", m: "mentioned" };
+
+  function encodeState() {
+    var parts = [];
+    if (state.baseOnly) parts.push("bo");
+    if (state.base != null && isFinite(state.base)) parts.push("b" + state.base);
+    Object.keys(state.findings || {}).forEach(function (id) {
+      var f = state.findings[id];
+      if (!f) return;
+      parts.push(id + ":" + (STATUS_CODE[f.status] || "m") + ":" + (f.amount == null ? "" : f.amount));
+    });
+    Object.keys(state.overrides || {}).forEach(function (id) {
+      parts.push("!" + id + ":" + (state.overrides[id] ? 1 : 0));
+    });
+    return parts.join("~");
   }
 
+  function shareUrl() {
+    var url;
+    try {
+      url = new URL(location.href);
+    } catch (e) {
+      var link = document.querySelector('link[rel="canonical"]');
+      return link && link.href ? link.href : location.origin + location.pathname;
+    }
+    url.search = "";
+    url.hash = "";
+    var s = encodeState();
+    if (s) url.searchParams.set("s", s);
+    return url.toString();
+  }
+
+  function restoreState() {
+    var s = "";
+    try {
+      s = new URLSearchParams(location.search).get("s") || "";
+    } catch (e) {
+      return false;
+    }
+    if (!s) return false;
+    var findings = {}, overrides = {}, base = null, baseOnly = false, any = false;
+    var known = {};
+    ITEMS.forEach(function (it) { known[it.id] = true; });
+    s.split("~").forEach(function (pair) {
+      if (!pair) return;
+      if (pair === "bo") { baseOnly = true; return; }
+      if (pair.charAt(0) === "b") {
+        var b = Number(pair.slice(1));
+        if (isFinite(b) && b >= 0) base = b;
+        return;
+      }
+      if (pair.charAt(0) === "!") {
+        var bits = pair.slice(1).split(":");
+        if (bits.length === 2 && known[bits[0]]) { overrides[bits[0]] = bits[1] === "1"; any = true; }
+        return;
+      }
+      var p = pair.split(":");
+      if (p.length < 2 || !known[p[0]]) return;
+      var amt = p.length > 2 && p[2] !== "" ? Number(p[2]) : null;
+      findings[p[0]] = {
+        status: CODE_STATUS[p[1]] || "mentioned",
+        amount: amt != null && isFinite(amt) ? amt : null,
+        snippet: null,
+        weak: false
+      };
+      any = true;
+    });
+    if (!any && base == null) return false;
+
+    state.findings = findings;
+    state.overrides = overrides;
+    state.base = base;
+    state.baseByUser = base != null;
+    state.baseOnly = baseOnly;
+    state.analyzed = true;
+    state.valid = true;
+    state.source = "link";
+    state.rawText = "";
+    state.verdict = null;
+    state.thin = 0;
+
+    var input = $("base-input");
+    if (input && base != null) input.value = Math.round(base * 10000).toLocaleString("ko-KR");
+    var noQuote = $("noquote-card");
+    if (noQuote) noQuote.hidden = true;
+    var baseCard = $("basisonly-card");
+    if (baseCard) baseCard.hidden = true;
+    if (baseOnly) {
+      renderBaseOnlyResult();
+      setResultVisibility(false);
+    } else {
+      setResultVisibility(true);
+      renderResult();
+    }
+    $("result-section").hidden = false;
+    return true;
+  }
+
+  /* 결과 복사 — 카톡에 그대로 붙여넣는 3줄 (제목 · 핵심 금액 · 큰 항목 · 주소)
+     주소에는 지금 조건이 담겨, 받는 사람이 눌러도 같은 화면이 열린다. */
+
   function copyResult() {
-    var url = pageUrl();
+    var url = shareUrl();
     if (state.baseOnly) {
       /* 버튼 이름이 '카톡 3줄 복사'이므로 실제 붙여넣는 줄도 3줄로 맞춘다 */
       var basic = [
@@ -585,9 +694,11 @@
 
   /* 클립보드 복사 — 실패하면 직접 선택할 수 있게 안내 */
   function copyToClipboard(text) {
+    var DEFAULT_NOTE = "결과가 복사됐어요. 카톡에 붙여넣어 보세요.";
     function done() {
       var note = $("copy-note");
       if (!note) return;
+      note.textContent = DEFAULT_NOTE;
       note.hidden = false;
       setTimeout(function () { note.hidden = true; }, 2600);
     }

@@ -369,23 +369,32 @@
     }
 
     /* 기본 예시 — 공개 요금 기준, 청구서와 다르면 고치도록 안내 */
-    els.list.appendChild(
-      rowTemplate({ name: "유튜브 프리미엄", amount: 14900, cycle: "monthly", category: "subscribe" })
-    );
-    els.list.appendChild(
-      rowTemplate({ name: "쿠팡 와우", amount: 7890, cycle: "monthly", category: "subscribe" })
-    );
-    els.list.appendChild(
-      rowTemplate({ name: "ChatGPT Plus", amount: 29000, cycle: "monthly", category: "subscribe" })
-    );
-    els.list.appendChild(
-      rowTemplate({ name: "통신비", amount: 55000, cycle: "monthly", category: "telecom" })
-    );
-    els.list.appendChild(
-      rowTemplate({ name: "아파트 관리비", amount: 180000, cycle: "monthly", category: "housing" })
-    );
-    renumber();
-    paint();
+    function addDefaults() {
+      els.list.innerHTML = "";
+      els.list.appendChild(
+        rowTemplate({ name: "유튜브 프리미엄", amount: 14900, cycle: "monthly", category: "subscribe" })
+      );
+      els.list.appendChild(
+        rowTemplate({ name: "쿠팡 와우", amount: 7890, cycle: "monthly", category: "subscribe" })
+      );
+      els.list.appendChild(
+        rowTemplate({ name: "ChatGPT Plus", amount: 29000, cycle: "monthly", category: "subscribe" })
+      );
+      els.list.appendChild(
+        rowTemplate({ name: "통신비", amount: 55000, cycle: "monthly", category: "telecom" })
+      );
+      els.list.appendChild(
+        rowTemplate({ name: "아파트 관리비", amount: 180000, cycle: "monthly", category: "housing" })
+      );
+      renumber();
+      paint();
+    }
+    addDefaults();
+
+    /* 공용 '입력 초기화' — 항목 표를 기본 예시 5건으로 되돌린다 */
+    (window.DotoriResetHooks = window.DotoriResetHooks || []).push(function () {
+      addDefaults();
+    });
 
     if (els.copy) {
       els.copy.addEventListener("click", function () {

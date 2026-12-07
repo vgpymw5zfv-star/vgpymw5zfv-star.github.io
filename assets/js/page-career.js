@@ -364,10 +364,20 @@
     els.base.addEventListener("change", paint);
 
     /* 기본 예시 2건 */
-    els.list.appendChild(rowTemplate({ name: "회사 A", hire: "2019-03-04", leave: "2021-12-31" }));
-    els.list.appendChild(rowTemplate({ name: "회사 B", hire: "2022-01-10", current: true }));
-    renumber();
-    paint();
+    function addDefaults() {
+      els.list.innerHTML = "";
+      els.list.appendChild(rowTemplate({ name: "회사 A", hire: "2019-03-04", leave: "2021-12-31" }));
+      els.list.appendChild(rowTemplate({ name: "회사 B", hire: "2022-01-10", current: true }));
+      renumber();
+      paint();
+    }
+    addDefaults();
+
+    /* 공용 '입력 초기화' — 행을 기본 2건으로 되돌린다 */
+    (window.DotoriResetHooks = window.DotoriResetHooks || []).push(function () {
+      if (!els.base.value) els.base.value = isoToday();
+      addDefaults();
+    });
 
     if (els.copy) {
       els.copy.addEventListener("click", function () {

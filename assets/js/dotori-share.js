@@ -140,6 +140,15 @@
         if (!g) return;
         var buttons = $$("button[data-value]", g);
         var b = buttons[Number(raw)];
+        /* '입력 초기화'가 복원 전 상태로 돌아가도록, 처음 눌려 있던 버튼을 기억한다 */
+        if (g._dotoriPristine === undefined) {
+          buttons.forEach(function (x) {
+            if (x._dotoriPristinePressed === undefined) {
+              x._dotoriPristinePressed = x.getAttribute("aria-pressed") === "true";
+            }
+          });
+          g._dotoriPristine = true;
+        }
         if (b && b.getAttribute("aria-pressed") !== "true") {
           b.click();
           changed = true;
@@ -148,6 +157,10 @@
       }
       var el = fieldByKey(key);
       if (!el) return;
+      /* 같은 이유로 복원 전 값(페이지 기본값)을 요소에 남겨 둔다 */
+      if (!el._dotoriPristine) {
+        el._dotoriPristine = { value: el.value, checked: el.checked };
+      }
       if (el.type === "checkbox") {
         el.checked = raw === "1";
       } else {
@@ -170,18 +183,6 @@
 
   function squeeze(text) {
     return String(text || "").replace(/\s+/g, " ").trim();
-  }
-
-  /* 입력값·해시를 뗀 페이지 주소 — 카톡에 붙였을 때 짧게 남는다 */
-  function cleanPageUrl() {
-    try {
-      var u = new root.URL(root.location.href);
-      u.search = "";
-      u.hash = "";
-      return u.toString();
-    } catch (e) {
-      return root.location.href;
-    }
   }
 
   /* 도구 이름 — 검색 목록(search-index.js)의 짧은 이름을 먼저 쓴다. h1 은 질문 문장이라 길다 */
@@ -287,8 +288,10 @@
   }
 
   /*
-   * 카톡 공유용 3줄. url 을 넘기지 않으면 지금 페이지 주소를 붙이고,
+   * 카톡 공유용 3줄. url 을 넘기지 않으면 '입력 조건이 담긴' 공유 주소를 붙이고,
    * 빈 문자열을 넘기면 주소 없이 본문만 만든다(Web Share 가 url 을 따로 보낼 때).
+   * 3번째 줄 링크를 누르면 같은 조건으로 다시 계산되도록 ?s= 를 그대로 싣는다
+   * (2026-12-07 — 받는 사람이 링크만 눌러도 같은 화면을 보게).
    */
   function kakaoText(url) {
     /* 정확히 3줄: ① 제목과 핵심 수치 ② 세전·공제 같은 한 줄 설명 ③ 주소.
@@ -305,7 +308,7 @@
       if (cond) detail = "내 조건 " + cond;
     }
     if (detail) lines.push("• " + detail);
-    var link = url === undefined ? cleanPageUrl() : url;
+    var link = url === undefined ? shareUrl() : url;
     if (link) lines.push("👉 " + link);
     return lines.join("\n");
   }

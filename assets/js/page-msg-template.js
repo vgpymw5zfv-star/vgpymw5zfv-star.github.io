@@ -199,9 +199,14 @@
       }
     }
 
+    /* 공유 링크에는 '상황(템플릿)·말투'만 싣는다 — 받는 사람이 같은 문구를 바로 본다.
+       이름·주소·금액 같은 입력값은 담지 않는다. */
     function shareUrl() {
       try {
         var url = new URL(window.location.href);
+        url.search = "";
+        url.searchParams.set("t", state.template);
+        url.searchParams.set("tone", state.tone);
         return url.toString();
       } catch (e) {
         return window.location.href;
