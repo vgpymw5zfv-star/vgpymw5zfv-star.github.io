@@ -1107,6 +1107,27 @@
     });
   }
 
+
+  /* 표에 이름표가 없으면 가까운 제목으로 aria-label 을 붙인다(화면 낭독기) */
+  function labelTables() {
+    var tables = document.querySelectorAll("table");
+    for (var i = 0; i < tables.length; i += 1) {
+      var t = tables[i];
+      if (t.querySelector("caption") || t.getAttribute("aria-label")) continue;
+      var head = t.closest("section")
+        ? t.closest("section").querySelector("h2, h3")
+        : null;
+      var text = "";
+      if (head) text = (head.textContent || "").replace(/\s+/g, " ").trim();
+      if (!text && t.closest("[data-why], [id$='-why'], .why")) text = "계산 산출 근거";
+      if (!text) {
+        var th = t.querySelector("thead th, tbody th");
+        text = th ? (th.textContent || "").replace(/\s+/g, " ").trim() : "";
+      }
+      if (text) t.setAttribute("aria-label", text.slice(0, 60));
+    }
+  }
+
   /* ---------------- 헤더 현재 메뉴 ---------------- */
 
   function markCurrentNav() {
@@ -2822,6 +2843,17 @@
     watchTableScroll();
     injectAdsense();
     injectGA4();
+    labelTables();
+    /* 계산 결과 표는 입력 뒤에 다시 그려지므로, 새 표가 생길 때마다 이름표를 채운다 */
+    window.setTimeout(labelTables, 1200);
+    if (window.MutationObserver) {
+      var labelTimer = null;
+      var mo = new MutationObserver(function () {
+        if (labelTimer) window.clearTimeout(labelTimer);
+        labelTimer = window.setTimeout(labelTables, 250);
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+    }
     if (embed) {
       watchResize();
       postHeight();

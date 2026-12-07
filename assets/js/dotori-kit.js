@@ -112,7 +112,7 @@
     return (
       '<details class="why"' +
       (o.open ? " open" : "") +
-      "><summary>산출 근거 보기</summary><table><tbody>" +
+      "><summary>산출 근거 보기</summary><table aria-label=\"계산 산출 근거\"><tbody>" +
       rows +
       "</tbody></table>" +
       (o.note ? '<p class="why__note">' + esc(o.note) + "</p>" : "") +
