@@ -1810,7 +1810,9 @@ main {
   }
 }
 
-body.embed-mode .calc-jump {
+body.embed-mode .calc-jump,
+body.is-modal-open .calc-jump,
+body.is-nav-open .calc-jump {
   display: none !important;
 }
 
