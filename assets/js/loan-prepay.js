@@ -118,7 +118,7 @@
       if (out.note) {
         out.note.textContent =
           m +
-          "개월째에 " +
+          "개월 차에 " +
           won(x) +
           "을 더 갚으면 이자 " +
           won(saved) +
