@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SMS 90바이트 몇 자 — 한글 45자·LMS 2,000B (2026) | 도토리 툴즈</title>
-<meta name="description" content="붙여넣은 글의 글자수(공백 포함·제외), UTF-8·EUC-KR 바이트, 200자 원고지 매수, SMS 90B·LMS 2,000B 규격을 계산합니다. 줄별 길이와 SMS로 줄이는 데 필요한 글자수도 보여 줍니다.">
+<title>글자수·바이트 & 금액 한글 변환기 — SMS 90B·일금 ○○원정 (2026) | 도토리 툴즈</title>
+<meta name="description" content="붙여넣은 글의 글자수(공백 포함·제외), UTF-8·EUC-KR 바이트, 200자 원고지 매수, SMS 90B·LMS 2,000B 규격을 계산하고, 숫자 금액을 계약서 ‘일금 ○○원정’·갖은자로 바꿔 줍니다. 한글 금액을 숫자로 되돌려 대조하는 역변환까지.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -21,15 +21,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="도토리 툴즈">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="SMS 90바이트 · 한글 45자">
-<meta property="og:description" content="붙여넣은 글의 글자수(공백 포함·제외), UTF-8·EUC-KR 바이트, 200자 원고지 매수, SMS 90B·LMS 2,000B 규격을 계산합니다. 줄별 길이와 SMS로 줄이는 데 필요한 글자수도 보여 줍니다.">
+<meta property="og:title" content="글자수·바이트 · 금액 한글 변환">
+<meta property="og:description" content="붙여넣은 글의 글자수(공백 포함·제외), UTF-8·EUC-KR 바이트, 200자 원고지 매수, SMS 90B·LMS 2,000B 규격을 계산하고, 숫자 금액을 계약서 ‘일금 ○○원정’·갖은자로 바꿔 줍니다. 한글 금액을 숫자로 되돌려 대조하는 역변환까지.">
 <meta property="og:url" content="https://vgpymw5zfv-star.github.io/text-counter/">
 <meta property="og:image" content="https://vgpymw5zfv-star.github.io/assets/og/text-counter.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SMS 90바이트 · 한글 45자">
-<meta name="twitter:description" content="붙여넣은 글의 글자수(공백 포함·제외), UTF-8·EUC-KR 바이트, 200자 원고지 매수, SMS 90B·LMS 2,000B 규격을 계산합니다. 줄별 길이와 SMS로 줄이는 데 필요한 글자수도 보여 줍니다.">
+<meta name="twitter:title" content="글자수·바이트 · 금액 한글 변환">
+<meta name="twitter:description" content="붙여넣은 글의 글자수(공백 포함·제외), UTF-8·EUC-KR 바이트, 200자 원고지 매수, SMS 90B·LMS 2,000B 규격을 계산하고, 숫자 금액을 계약서 ‘일금 ○○원정’·갖은자로 바꿔 줍니다. 한글 금액을 숫자로 되돌려 대조하는 역변환까지.">
 <meta name="twitter:image" content="https://vgpymw5zfv-star.github.io/assets/og/text-counter.png">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -44,7 +44,7 @@
       "@type": "WebApplication",
       "name": "글자수·바이트 계산기 (SMS·원고지)",
       "url": "https://vgpymw5zfv-star.github.io/text-counter/",
-      "description": "붙여넣은 글의 글자수(공백 포함·제외), UTF-8·EUC-KR 바이트, 200자 원고지 매수, SMS 90B·LMS 2,000B 규격을 계산합니다. 줄별 길이와 SMS로 줄이는 데 필요한 글자수도 보여 줍니다.",
+      "description": "붙여넣은 글의 글자수(공백 포함·제외), UTF-8·EUC-KR 바이트, 200자 원고지 매수, SMS 90B·LMS 2,000B 규격을 계산하고, 숫자 금액을 계약서 ‘일금 ○○원정’·갖은자로 바꿔 줍니다. 한글 금액을 숫자로 되돌려 대조하는 역변환까지.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "browserRequirements": "JavaScript 지원 브라우저",
@@ -140,6 +140,70 @@
             "@type": "Answer",
             "text": "아니요. 모든 계산은 접속한 브라우저 안에서만 실행되며 글과 결과를 서버로 보내지 않습니다. 로그인도, 앱 설치도 필요 없습니다."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "계약서에 금액을 왜 한글로 또 쓰나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "숫자만 적으면 0 하나를 덧붙이거나 1을 7로 고치는 것만으로 금액이 10배, 수십 배로 바뀝니다. 한글로 한 번 더 적으면 두 표기가 서로를 검증하는 장치가 됩니다. 숫자와 한글 표기가 다를 때 한글을 우선해 해석하는 것이 일반적이라, 작성할 때 두 표기가 같은지 확인하는 것이 가장 중요합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "‘일금’과 ‘원정’은 무슨 뜻인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일금(一金)은 표준국어대사전에 ‘전부의 돈’으로 풀이된 말로, 금액 앞에 붙여 이 뒤가 돈의 액수임을 밝힙니다. 정(整)은 금액 뒤에 붙어 ‘그 금액에 한정됨’을 뜻하는 접미사로, 뒤에 숫자를 덧붙이지 못하게 막습니다. 법으로 정한 표기는 아니고 계약서·영수증에서 굳어진 관례입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "금액은 띄어 쓰나요, 붙여 쓰나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "한글 맞춤법 제44항은 수를 만 단위로 띄어 쓰도록 합니다(일억 이천만 원). 다만 같은 조항 해설은 금액을 적을 때는 변조를 막으려고 붙여 쓰는 것이 관례라고 설명합니다. 그래서 계약서 금액 칸은 ‘일금 일억이천만원정’처럼 붙여 쓰고, 문서 안에서는 한 가지 방식으로 통일하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "‘일백’과 ‘백’ 중 어느 것이 맞나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "둘 다 맞습니다. 말로 읽을 때는 ‘백만’, ‘천이백만’처럼 맨 앞의 ‘일’을 빼는 것이 자연스럽고, 서류의 금액 칸에는 ‘일백만’, ‘일천이백만’처럼 ‘일’을 적어 앞에 다른 숫자를 끼워 넣지 못하게 합니다. 중간 자리의 ‘일(일천일백)’까지 모두 적는 서식과 맨 앞만 적는 서식이 함께 쓰이므로, 문서를 받는 곳의 양식에 맞추세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "한자 갖은자는 언제 쓰나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "수표·어음·영수증처럼 금액을 고쳐 쓰면 안 되는 문서에 씁니다. 一·二·三은 획을 더해 다른 숫자로 고치기 쉬워서, 획이 많은 壹·貳·參·肆·伍·陸·柒·捌·玖와 拾·佰·仟을 씁니다. 만·억은 萬·億을 그대로 씁니다. 요즘 계약서는 한글 표기만으로도 충분한 경우가 많습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "받은 서류의 한글 금액이 숫자와 다르면 어느 쪽이 맞나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "분쟁이 되면 문자(한글) 표기를 우선해 해석하는 경우가 많지만 문서 종류와 상황에 따라 다를 수 있습니다. 어느 쪽이 맞는지 따지기 전에, 이 계산기의 ‘한글 금액을 숫자로’ 칸에 그 문구를 넣어 숫자와 맞는지 먼저 대조해 보세요. 다르면 작성자에게 바로 확인하는 것이 안전합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "공문서에도 같은 표기를 쓰나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공문서는 규칙이 따로 있습니다. 「행정업무의 운영 및 혁신에 관한 규정 시행규칙」 제2조는 금액을 아라비아 숫자로 쓰고 괄호 안에 한글로 적도록 하며, ‘금113,560원(금일십일만삼천오백육십원)’을 예시로 듭니다. 공문서에는 ‘원정’을 붙이지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "원 미만 금액이나 0원은 어떻게 표기하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 변환기는 원 단위 정수만 다룹니다. ‘정(整)’은 ‘이 금액으로 딱 끝났다’는 뜻이라 원 미만 단수가 있으면 쓰지 않고 ‘원’까지만 적는 것이 보통입니다. 0원은 ‘영’으로 읽고, 계약서에는 ‘일금 영원정’처럼 적습니다."
+          }
         }
       ]
     }
@@ -156,7 +220,7 @@
         <span class="brand__full">도토리랩</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
-        <a class="nav-home" href="../index.html">도구 37개</a>
+        <a class="nav-home" href="../index.html">도구 34개</a>
         <a class="nav-home" href="../about/">소개</a>
         <button type="button" class="nav-search" data-nav-search aria-label="도구 검색" aria-haspopup="dialog" aria-controls="search-modal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span class="nav-search__text">검색</span></button>
       </nav>
@@ -171,9 +235,18 @@
         <p class="lead">자기소개서·문자 메시지·블로그 원고를 붙여 넣으면 글자수(공백 포함·제외), UTF-8·EUC-KR 바이트, 200자 원고지 매수, 단어·문장 수, 예상 읽기 시간이 바로 나옵니다. 연속 공백·빈 줄·줄바꿈은 버튼 한 번으로 정리하고, 정리한 글은 그대로 복사하세요.</p>
       </section>
 
+      <div class="mode-tabs">
+          <div class="segment segment--wrap" data-segment="page-mode" role="group" aria-label="계산 종류">
+            <button type="button" data-value="__main" aria-pressed="true">글자수·바이트</button>
+            <button type="button" data-value="amount-korean" aria-pressed="false">금액 한글</button>
+          </div>
+        </div>
+
+      <div class="mode-panel is-active" data-mode-panel="__main" role="tabpanel">
+
       <div class="calc-layout">
         <div class="calc-col">
-          <div class="presets" role="group" aria-label="자주 쓰는 값 빠른 설정"><span class="presets__label">빠른 설정</span><button type="button" class="preset" data-preset="[[&quot;tc-input&quot;,&quot;저는 데이터를 근거로 문제를 풀어 온 지원자입니다. 대학 시절 팀 프로젝트에서 3주간 지연된 일정을 원인별로 나눠 다시 잡았고, 결과적으로 기한 안에 12명의 결과물을 하나로 합쳤습니다.&quot;]]">자소서 예시</button><button type="button" class="preset" data-preset="[[&quot;tc-input&quot;,&quot;내일 오후 3시에 약속 장소에서 봬요. 늦으면 연락드릴게요.&quot;]]">SMS 예시</button><button type="button" class="preset" data-preset="[[&quot;tc-input&quot;,&quot;도토리랩은 생활 계산 도구 37종을 무료로 제공한다고 밝혔다. 모든 계산은 브라우저 안에서 실행되며 입력값은 서버로 전송되지 않는다.&quot;]]">보도자료 예시</button><button type="button" class="preset" data-preset="[[&quot;tc-input&quot;,&quot;안녕하세요. 다음 주 화요일 오후 2시에 계약서 검토 관련해 통화 가능하실까요. 가능한 시간대를 두 개 알려주시면 맞춰 연락드리겠습니다. 감사합니다.&quot;]]">LMS 예시</button></div>
+          <div class="presets" role="group" aria-label="자주 쓰는 값 빠른 설정"><span class="presets__label">빠른 설정</span><button type="button" class="preset" data-preset="[[&quot;tc-input&quot;,&quot;저는 데이터를 근거로 문제를 풀어 온 지원자입니다. 대학 시절 팀 프로젝트에서 3주간 지연된 일정을 원인별로 나눠 다시 잡았고, 결과적으로 기한 안에 12명의 결과물을 하나로 합쳤습니다.&quot;]]">자소서 예시</button><button type="button" class="preset" data-preset="[[&quot;tc-input&quot;,&quot;내일 오후 3시에 약속 장소에서 봬요. 늦으면 연락드릴게요.&quot;]]">SMS 예시</button><button type="button" class="preset" data-preset="[[&quot;tc-input&quot;,&quot;도토리랩은 생활 계산 도구 34종을 무료로 제공한다고 밝혔다. 모든 계산은 브라우저 안에서 실행되며 입력값은 서버로 전송되지 않는다.&quot;]]">보도자료 예시</button><button type="button" class="preset" data-preset="[[&quot;tc-input&quot;,&quot;안녕하세요. 다음 주 화요일 오후 2시에 계약서 검토 관련해 통화 가능하실까요. 가능한 시간대를 두 개 알려주시면 맞춰 연락드리겠습니다. 감사합니다.&quot;]]">LMS 예시</button></div>
           <div class="field-group">
             <div class="field-group__title">
               <h2><span class="step-no">1</span>확인할 글 붙여 넣기</h2>
@@ -396,7 +469,7 @@
         <div data-boost-examples></div>
       </section>
 </div></details>
-        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">7개</span></summary><div class="fold__body">
+        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">15개</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>자주 묻는 질문</h2>
@@ -430,6 +503,38 @@
         <summary>입력한 글이 서버로 전송되나요?</summary>
         <p>아니요. 모든 계산은 접속한 브라우저 안에서만 실행되며 글과 결과를 서버로 보내지 않습니다. 로그인도, 앱 설치도 필요 없습니다.</p>
       </details>
+      <details>
+        <summary>계약서에 금액을 왜 한글로 또 쓰나요?</summary>
+        <p>숫자만 적으면 0 하나를 덧붙이거나 1을 7로 고치는 것만으로 금액이 10배, 수십 배로 바뀝니다. 한글로 한 번 더 적으면 두 표기가 서로를 검증하는 장치가 됩니다. 숫자와 한글 표기가 다를 때 한글을 우선해 해석하는 것이 일반적이라, 작성할 때 두 표기가 같은지 확인하는 것이 가장 중요합니다.</p>
+      </details>
+      <details>
+        <summary>‘일금’과 ‘원정’은 무슨 뜻인가요?</summary>
+        <p>일금(一金)은 표준국어대사전에 ‘전부의 돈’으로 풀이된 말로, 금액 앞에 붙여 이 뒤가 돈의 액수임을 밝힙니다. 정(整)은 금액 뒤에 붙어 ‘그 금액에 한정됨’을 뜻하는 접미사로, 뒤에 숫자를 덧붙이지 못하게 막습니다. 법으로 정한 표기는 아니고 계약서·영수증에서 굳어진 관례입니다.</p>
+      </details>
+      <details>
+        <summary>금액은 띄어 쓰나요, 붙여 쓰나요?</summary>
+        <p>한글 맞춤법 제44항은 수를 만 단위로 띄어 쓰도록 합니다(일억 이천만 원). 다만 같은 조항 해설은 금액을 적을 때는 변조를 막으려고 붙여 쓰는 것이 관례라고 설명합니다. 그래서 계약서 금액 칸은 ‘일금 일억이천만원정’처럼 붙여 쓰고, 문서 안에서는 한 가지 방식으로 통일하세요.</p>
+      </details>
+      <details>
+        <summary>‘일백’과 ‘백’ 중 어느 것이 맞나요?</summary>
+        <p>둘 다 맞습니다. 말로 읽을 때는 ‘백만’, ‘천이백만’처럼 맨 앞의 ‘일’을 빼는 것이 자연스럽고, 서류의 금액 칸에는 ‘일백만’, ‘일천이백만’처럼 ‘일’을 적어 앞에 다른 숫자를 끼워 넣지 못하게 합니다. 중간 자리의 ‘일(일천일백)’까지 모두 적는 서식과 맨 앞만 적는 서식이 함께 쓰이므로, 문서를 받는 곳의 양식에 맞추세요.</p>
+      </details>
+      <details>
+        <summary>한자 갖은자는 언제 쓰나요?</summary>
+        <p>수표·어음·영수증처럼 금액을 고쳐 쓰면 안 되는 문서에 씁니다. 一·二·三은 획을 더해 다른 숫자로 고치기 쉬워서, 획이 많은 壹·貳·參·肆·伍·陸·柒·捌·玖와 拾·佰·仟을 씁니다. 만·억은 萬·億을 그대로 씁니다. 요즘 계약서는 한글 표기만으로도 충분한 경우가 많습니다.</p>
+      </details>
+      <details>
+        <summary>받은 서류의 한글 금액이 숫자와 다르면 어느 쪽이 맞나요?</summary>
+        <p>분쟁이 되면 문자(한글) 표기를 우선해 해석하는 경우가 많지만 문서 종류와 상황에 따라 다를 수 있습니다. 어느 쪽이 맞는지 따지기 전에, 이 계산기의 ‘한글 금액을 숫자로’ 칸에 그 문구를 넣어 숫자와 맞는지 먼저 대조해 보세요. 다르면 작성자에게 바로 확인하는 것이 안전합니다.</p>
+      </details>
+      <details>
+        <summary>공문서에도 같은 표기를 쓰나요?</summary>
+        <p>공문서는 규칙이 따로 있습니다. 「행정업무의 운영 및 혁신에 관한 규정 시행규칙」 제2조는 금액을 아라비아 숫자로 쓰고 괄호 안에 한글로 적도록 하며, ‘금113,560원(금일십일만삼천오백육십원)’을 예시로 듭니다. 공문서에는 ‘원정’을 붙이지 않습니다.</p>
+      </details>
+      <details>
+        <summary>원 미만 금액이나 0원은 어떻게 표기하나요?</summary>
+        <p>이 변환기는 원 단위 정수만 다룹니다. ‘정(整)’은 ‘이 금액으로 딱 끝났다’는 뜻이라 원 미만 단수가 있으면 쓰지 않고 ‘원’까지만 적는 것이 보통입니다. 0원은 ‘영’으로 읽고, 계약서에는 ‘일금 영원정’처럼 적습니다.</p>
+      </details>
     </div>
       </section>
 </div></details>
@@ -453,17 +558,8 @@
             <span class="calc-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M7.5 13.5h3v3h-3z"/></svg></span>
             <span class="calc-card__tag">문서·일정</span>
           </div>
-          <h3>D-day · 근무일(공휴일 제외) · 기념일 계산기</h3>
-          <p>기준일과 목표일의 D-day·총 일수·개월을 계산하고, 2026·2027년 법정공휴일과 대체공휴일을 뺀 실제 근무일 수, 100일·1주년 기념일 날짜를 찾아 줍니다.</p>
-          <div class="calc-card__foot"><span>계산기 열기</span><span class="arrow" aria-hidden="true">→</span></div>
-        </a>
-        <a class="calc-card" href="../ai-cost/">
-          <div class="calc-card__top">
-            <span class="calc-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span>
-            <span class="calc-card__tag">생활·구독</span>
-          </div>
-          <h3>직장인 AI 구독 조합 가성비</h3>
-          <p>ChatGPT·Gemini·Claude·Perplexity, 조합별 월 비용을 한눈에 정리합니다.</p>
+          <h3>D-day·근무일·경력기간 계산기</h3>
+          <p>기준일과 목표일의 D-day·근무일(공휴일 제외)·기념일 날짜를 계산하고, 회사별 입사·퇴사일을 넣으면 겹친 기간을 빼낸 총 경력·인정 기간까지 같은 화면에서 보여 줍니다.</p>
           <div class="calc-card__foot"><span>계산기 열기</span><span class="arrow" aria-hidden="true">→</span></div>
         </a>
         <a class="calc-card" href="../salary/">
@@ -475,8 +571,17 @@
           <p>연봉·비과세·부양가족만 넣으면 4대보험과 소득세를 뺀 월 실수령액이 바로 나옵니다. 중소기업 90% 감면까지.</p>
           <div class="calc-card__foot"><span>계산기 열기</span><span class="arrow" aria-hidden="true">→</span></div>
         </a>
+        <a class="calc-card" href="../transfer-time/">
+          <div class="calc-card__top">
+            <span class="calc-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.4 2"/></svg></span>
+            <span class="calc-card__tag">문서·일정</span>
+          </div>
+          <h3>파일 전송·다운로드 시간 계산기 · Mbps ↔ MB/s</h3>
+          <p>파일 크기와 회선 속도만 넣으면 전송에 걸리는 시간이 바로 나옵니다. 통신사 Mbps와 다운로드 창 MB/s의 8배 차이, 용량 기준(1GB=1,024MB), 실제 속도 비율을 반영하고 메일·메신저 첨부 한도까지 정리했습니다.</p>
+          <div class="calc-card__foot"><span>계산기 열기</span><span class="arrow" aria-hidden="true">→</span></div>
+        </a>
       </div>
-      <p class="related-all"><a href="../sitemap/">도구 37종 전체 목록 보기</a></p>
+      <p class="related-all"><a href="../sitemap/">도구 34종 전체 목록 보기</a></p>
       </section>
 <section class="section embed-share" data-embed-share>
         <div class="section-head">
@@ -497,6 +602,259 @@
 </div></details>
       </section>
 
+      </div>
+
+      <section class="mode-panel" data-mode-panel="amount-korean" hidden data-h1="계약서 금액, 일금 몇 원정으로 적을까?" data-doc-title="계약서 숫자 한글·한자 변환기 · 금액 영수증 표기 | 도토리 툴즈" aria-labelledby="mode-amount-korean-title">
+        <header class="mode-panel__head">
+          <h2 class="mode-panel__title" id="mode-amount-korean-title">금액 한글 변환 — 계약서 ‘일금 ○○원정’과 갖은자</h2>
+          <p class="mode-panel__note">숫자 금액을 계약서·영수증 표기로 바꾸고, 반대로 한글 금액을 숫자로 되돌려 대조합니다.</p>
+        </header>
+        <p class="mode-panel__lead">숫자로 된 금액을 <b>계약서에 그대로 옮겨 쓸 한글 표기</b>로 바꿉니다. <b>일금 일억이천만원정</b>처럼 앞뒤를 막은 계약서 꼴과 읽는 말, 숫자+단위 혼용, 한자 갖은자, 공문서 표기까지 한 번에 보여 줍니다. 받은 서류의 <b>한글 금액을 숫자로 되돌려</b> 대조할 수도 있습니다. 입력한 금액은 서버로 전송되지 않습니다.</p>
+      
+
+      <div class="calc-layout">
+        <div class="calc-col">
+          <div class="field-group">
+            <div class="field-group__title">
+              <h2><span class="step-no">1</span>금액</h2>
+              <span class="pill">원 단위</span>
+            </div>
+
+            <label class="field" for="ak-amount">
+              <span class="field-label">숫자로 된 금액(원)</span>
+              <span class="field-control">
+                <input id="ak-amount" type="text" inputmode="numeric" autocomplete="off" value="120000000">
+                <span class="field-unit">원</span>
+              </span>
+              <span class="field-help">쉼표는 넣어도 되고, 없어도 됩니다. 예: 120000000 · 120,000,000</span>
+            </label>
+
+            <div class="field" id="ak-chips" role="group" aria-label="자주 쓰는 금액" style="margin-top:18px">
+              <span class="field-label">자주 쓰는 금액</span>
+              <div class="segment segment--wrap">
+                <button type="button" data-amount="1000000" aria-pressed="false">100만</button>
+                <button type="button" data-amount="12000000" aria-pressed="false">1,200만</button>
+                <button type="button" data-amount="120000000" aria-pressed="true">1억 2,000만</button>
+                <button type="button" data-amount="350000000" aria-pressed="false">3억 5,000만</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-group__title">
+              <h2><span class="step-no">2</span>표기 방식</h2>
+            </div>
+
+            <p class="field-label" style="margin:0 0 11px">앞에 붙는 말</p>
+            <div class="segment" id="ak-prefix" role="group" aria-label="앞말">
+              <button type="button" data-value="ilgeum" aria-pressed="true">일금</button>
+              <button type="button" data-value="geum" aria-pressed="false">금</button>
+            </div>
+            <p class="field-help" style="margin-top:11px">계약서는 ‘일금’, 공문서는 ‘금’을 많이 씁니다.</p>
+
+            <p class="field-label" style="margin:22px 0 11px">중간의 ‘일’ 표기</p>
+            <div class="segment segment--wrap" id="ak-il" role="group" aria-label="일 표기">
+              <button type="button" data-value="all" aria-pressed="true">모두 적기 (일천·일백)</button>
+              <button type="button" data-value="lead" aria-pressed="false">맨 앞만 (천·백)</button>
+            </div>
+            <p class="field-help" style="margin-top:11px">금액을 고쳐 쓰지 못하게 하려면 ‘일’을 모두 적는 쪽이 안전합니다.</p>
+          </div>
+        </div>
+
+        <div class="result-col">
+          <div class="result-card" aria-live="polite">
+            <p class="result-card__label">계약서 표기</p>
+            <p class="result-value"><span id="ak-contract">—</span></p>
+            <p class="result-sub">숫자와 나란히 적어 두면 서로를 검증하는 장치가 됩니다.</p>
+
+            <dl class="result-rows" style="margin-top:22px">
+              <div class="result-row">
+                <dt>읽는 말</dt>
+                <dd id="ak-read">—</dd>
+              </div>
+              <div class="result-row">
+                <dt>숫자+단위</dt>
+                <dd id="ak-mixed">—</dd>
+              </div>
+              <div class="result-row">
+                <dt>한자 갖은자</dt>
+                <dd id="ak-hanja">—</dd>
+              </div>
+              <div class="result-row">
+                <dt>공문서 표기</dt>
+                <dd id="ak-official">—</dd>
+              </div>
+              <div class="result-row result-row--strong">
+                <dt>확인용 숫자</dt>
+                <dd id="ak-check">—</dd>
+              </div>
+            </dl>
+
+            <p class="result-note" id="ak-note">금액을 넣으면 계약서에 그대로 옮겨 쓸 표기가 나옵니다.</p>
+                      
+            
+            
+</div>
+
+          <div class="notice" id="ak-warn" style="margin-top:16px" hidden>
+            <span class="notice__icon" aria-hidden="true">!</span>
+            <span id="ak-warn-text">1경 원이 넘는 금액은 표기 규칙이 문서마다 다릅니다.</span>
+          </div>
+
+          <div class="field-group">
+            <div class="field-group__title">
+              <h2>계약서 표기만 복사</h2>
+              <button type="button" class="btn-ghost" id="ak-copy">표기만 복사</button>
+            </div>
+            <p class="field-help" id="ak-status" role="status" aria-live="polite">
+              ‘일금 ○○원정’ 한 줄만 복사해 계약서 빈칸에 그대로 붙여 넣을 수 있습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <section class="section" aria-labelledby="ak-rev-title">
+        <div class="section-head">
+          <h2 id="ak-rev-title">받은 서류 확인 — 한글 금액을 숫자로</h2>
+          <p>계약서·영수증에 적힌 한글 금액이 숫자 표기와 같은지 맞춰 볼 때 씁니다. 한자 갖은자와 ‘3억 5천만’ 같은 혼용 표기도 읽습니다.</p>
+        </div>
+        <div class="calc-layout">
+          <div class="calc-col">
+            <div class="field-group">
+              <div class="field-group__title">
+                <h2>한글·한자 금액</h2>
+              </div>
+              <label class="sr-only" for="ak-rev">한글 금액</label>
+              <textarea id="ak-rev" class="text-box" rows="3" spellcheck="false" placeholder="예: 일금 일억이천만원정"></textarea>
+              <p class="field-help" id="ak-rev-note" style="margin-top:11px">예: 일금 일억이천만원정 · 3억 5천만 · 1.5억</p>
+            </div>
+          </div>
+          <div class="calc-col">
+            <div class="field-group">
+              <div class="field-group__title">
+                <h2>숫자로 바꾼 금액</h2>
+                <button type="button" class="btn-ghost" id="ak-rev-copy">숫자 복사</button>
+              </div>
+              <label class="sr-only" for="ak-rev-out">숫자 금액</label>
+              <textarea id="ak-rev-out" class="text-box" rows="3" spellcheck="false" readonly placeholder="숫자를 넣으면 한글 금액이 여기에 표시됩니다."></textarea>
+              <p class="field-help" id="ak-rev-status" role="status" aria-live="polite" style="margin-top:11px">금액을 읽으면 숫자로 바꿔 보여 줍니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      
+
+      
+
+      
+
+      
+
+      <section class="section" aria-labelledby="ak-ex-title">
+        <div class="section-head">
+          <h2 id="ak-ex-title">자주 쓰는 금액 표기 예</h2>
+          <p>만 원 단위에서 ‘일’을 생략하는지, 0이 낀 자리를 어떻게 읽는지가 헷갈리기 쉽습니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data table--text table--stack table--words">
+            <caption>숫자 금액과 계약서 표기·읽는 말 대조 (원 단위)</caption>
+            <thead>
+              <tr>
+                <th scope="col">숫자</th>
+                <th scope="col">계약서 표기</th>
+                <th scope="col">읽는 말</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">10,000</th>
+                <td data-label="계약서 표기">일금 일만원정</td>
+                <td data-label="읽는 말">만 원</td>
+              </tr>
+              <tr>
+                <th scope="row">1,000,500</th>
+                <td data-label="계약서 표기">일금 일백만오백원정</td>
+                <td data-label="읽는 말">백만 오백 원</td>
+              </tr>
+              <tr>
+                <th scope="row">12,000,000</th>
+                <td data-label="계약서 표기">일금 일천이백만원정</td>
+                <td data-label="읽는 말">천이백만 원</td>
+              </tr>
+              <tr>
+                <th scope="row">15,201,100</th>
+                <td data-label="계약서 표기">일금 일천오백이십만일천일백원정</td>
+                <td data-label="읽는 말">천오백이십만 천백 원</td>
+              </tr>
+              <tr>
+                <th scope="row">120,000,000</th>
+                <td data-label="계약서 표기">일금 일억이천만원정</td>
+                <td data-label="읽는 말">일억 이천만 원</td>
+              </tr>
+              <tr>
+                <th scope="row">100,000,500</th>
+                <td data-label="계약서 표기">일금 일억오백원정</td>
+                <td data-label="읽는 말">일억 오백 원</td>
+              </tr>
+              <tr>
+                <th scope="row">350,000,000</th>
+                <td data-label="계약서 표기">일금 삼억오천만원정</td>
+                <td data-label="읽는 말">삼억 오천만 원</td>
+              </tr>
+              <tr>
+                <th scope="row">123,456,789</th>
+                <td data-label="계약서 표기">일금 일억이천삼백사십오만육천칠백팔십구원정</td>
+                <td data-label="읽는 말">일억 이천삼백사십오만 육천칠백팔십구 원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="ak-rule-title">
+        <div class="section-head">
+          <h2 id="ak-rule-title">금액을 한글로 적는 규칙 세 가지</h2>
+        </div>
+        <div class="prose">
+          <p><strong>① 앞뒤를 막습니다.</strong> 앞에는 ‘일금(금)’, 끝에는 ‘원정’을 붙입니다. 일금은 “금액은 여기서 시작한다”, 정(整)은 “이 금액으로 딱 끝난다”는 표시입니다. 뒤에 숫자를 덧붙여 금액을 늘리지 못하게 하는 장치입니다.</p>
+          <p><strong>② 계약서 금액은 붙여 씁니다.</strong> 한글 맞춤법 제44항은 수를 만 단위로 띄어 쓰도록 하면서, 금액을 적을 때는 변조를 막으려고 붙여 쓰는 것이 관례라고 설명합니다. 그래서 ‘삼억 오천만 원’이 아니라 ‘일금 삼억오천만원정’으로 적습니다.</p>
+          <p><strong>③ ‘일’을 살려 적습니다.</strong> ‘백만 원’은 앞에 ‘삼’ 한 글자만 끼워 ‘삼백만 원’으로 고칠 수 있습니다. 그래서 금액 칸에는 ‘일백만 원’처럼 맨 앞의 ‘일’을 적습니다. 중간 자리의 ‘일(일천일백)’까지 모두 적는 서식과 맨 앞만 적는 서식이 함께 쓰이므로, 문서를 받는 곳의 양식에 맞추세요.</p>
+          <p><strong>공문서는 규칙이 따로 있습니다.</strong> 「행정업무의 운영 및 혁신에 관한 규정 시행규칙」 제2조는 금액을 아라비아 숫자로 쓰고 괄호 안에 한글을 적도록 하며, ‘금113,560원(금일십일만삼천오백육십원)’을 예시로 듭니다. 공문서에는 ‘원정’을 붙이지 않습니다.</p>
+        </div>
+      </section>
+
+      <section class="section" id="amount-korean-pitfalls" aria-labelledby="amount-korean-pitfalls-title">
+        <div class="section-head">
+          <h2 id="amount-korean-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
+          <p>같은 숫자를 넣어도 기준을 잘못 잡으면 결과가 달라집니다. 아래 세 가지를 먼저 확인하세요.</p>
+        </div>
+        <div class="prose">
+          <h3>자주 틀리는 계산 세 가지</h3>
+          <p><strong>① ‘일’을 빼먹어 자릿수를 잘못 읽게 합니다.</strong> 계약서에는 ‘일천·일백’처럼 ‘일’을 모두 적는 쪽이 안전합니다.</p>
+          <p><strong>② 만·억 단위를 한 칸 밀려 씁니다.</strong> 4자리씩 끊어 읽습니다. 1억 2,000만은 120,000,000원입니다.</p>
+          <p><strong>③ 숫자와 한글 금액을 다르게 적습니다.</strong> 두 표기를 나란히 적으면 서로를 검증하는 장치가 됩니다.</p>
+
+          <h3>적용되지 않는 경우</h3>
+          <ul>
+            <li>외화·전자금융 표기 규칙</li>
+            <li>공문서의 ‘금’ 표기</li>
+            <li>0원 표기</li>
+            <li>1경 이상 금액</li>
+            <li>갖은자를 지원하지 않는 글꼴</li>
+          </ul>
+        </div>
+      </section>
+
+      
+
+      
+
+      
+
+      </section>
+
       <div class="embed-footer"><a href="https://vgpymw5zfv-star.github.io/text-counter/" target="_blank" rel="noopener">도토리랩 전체 보기 ↗</a></div>
     </div>
   </main>
@@ -512,14 +870,14 @@
           <a class="site-footer__ext" href="https://dreamboat.kr/discover/dotorilab-salary-take-home-year-end-tax-calculators" target="_blank" rel="noopener">드림보트 소개 ↗</a>
           <a href="../privacy/">개인정보처리방침</a>
           <a href="../contact/">문의</a>
-          <a href="../sitemap/">전체 도구 37개</a>
+          <a href="../sitemap/">전체 도구 34개</a>
         </nav>
       </div>
       <p class="site-footer__cats">도구: <a href="../index.html?cat=%EC%84%B8%EA%B8%88%C2%B7%EC%A0%88%EC%84%B8#idx-tax">세금·절세</a><a href="../index.html?cat=%EC%A7%81%EC%9E%A5%C2%B7%EA%B8%89%EC%97%AC#idx-work">직장·급여</a><a href="../index.html?cat=%EC%A3%BC%EA%B1%B0%C2%B7%EC%9B%A8%EB%94%A9#idx-house">주거·웨딩</a><a href="../index.html?cat=%EC%83%9D%ED%99%9C%C2%B7%EA%B5%AC%EB%8F%85#idx-life">생활·구독</a><a href="../index.html?cat=%EB%AC%B8%EC%84%9C%C2%B7%EC%9D%BC%EC%A0%95#idx-doc">문서·일정</a></p>
       <p>기준일 <span data-기준일>2026년 12월</span> · 운영 도토리사원 · 입력값은 서버로 전송하지 않습니다</p>
       <p class="disclaimer">이 사이트의 모든 계산 결과는 공개된 요율과 단순화한 가정에 따른 <strong>참고용 추정치</strong>입니다. 세금·요금·환급 여부는 개인의 실제 조건과 관계 기관의 최종 결정에 따라 달라질 수 있으며, 계산 결과를 근거로 한 신고·계약·투자 판단의 책임은 이용자에게 있습니다. 공식 기준은 국세청 홈택스, 한국전력공사, 국토교통부, 서울시 등 원문을 확인하세요.</p>
       <p>© <span data-year>2026</span> 도토리랩. 직접 만든 무료 도구이며, 어떤 금융기관과도 제휴 관계가 없습니다.</p>
-      <div class="site-footer__badges"><a href="https://www.mangomarket.ai.kr/service/dotorilab?ref=dotorilab&amp;src=badge" target="_blank" rel="noopener"><img src="https://www.mangomarket.ai.kr/assets/img/bm/badge-light.svg" alt="도토리랩 - 로그인 없이 쓰는 생활·세금 계산기 37종 - 검은망고 등록 서비스" width="220" height="48" /></a></div>
+      <div class="site-footer__badges"><a href="https://www.mangomarket.ai.kr/service/dotorilab?ref=dotorilab&amp;src=badge" target="_blank" rel="noopener"><img src="https://www.mangomarket.ai.kr/assets/img/bm/badge-light.svg" alt="도토리랩 - 로그인 없이 쓰는 생활·세금 계산기 34종 - 검은망고 등록 서비스" width="220" height="48" /></a></div>
     </div>
   </footer>
   <dialog class="search-modal" id="search-modal" data-search-modal aria-label="도구 검색">
@@ -535,7 +893,7 @@
       </div>
       <p class="search-modal__cap" data-search-modal-cap hidden></p>
       <div class="search-modal__list" id="search-modal-results" data-search-modal-results role="listbox" aria-label="도구 검색 결과"></div>
-      <p class="search-modal__empty" data-search-modal-empty hidden>맞는 도구가 없습니다. 다른 단어로 찾아보세요. <button type="button" class="search-modal__all" data-search-all>도구 37종 전체 보기 →</button></p>
+      <p class="search-modal__empty" data-search-modal-empty hidden>맞는 도구가 없습니다. 다른 단어로 찾아보세요. <button type="button" class="search-modal__all" data-search-all>도구 34종 전체 보기 →</button></p>
       <p class="search-modal__hint">↑↓ 이동 · Enter 열기 · Esc 닫기</p>
     </div>
   </dialog>
@@ -546,6 +904,9 @@
   <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/text-counter.js"></script>
   <script src="../assets/js/page-text-counter.js"></script>
+  <script src="../assets/js/amount-korean.js"></script>
+  <script src="../assets/js/page-amount-korean.js"></script>
+  <script src="../assets/js/mode-tabs.js"></script>
   <script src="../assets/js/dotori-viz.js"></script>
   <script src="../assets/js/dotori-boost-b4.js"></script>
   <script src="../assets/js/insight-data.js"></script>

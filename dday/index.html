@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>2026년 12월 남은 근무일 — 공휴일 뺀 일수와 D-day | 도토리 툴즈</title>
-<meta name="description" content="기준일과 목표일로 D-day, 총 일수·주·개월, 주말과 공휴일(대체공휴일 포함)을 뺀 근무일을 계산합니다. 앞으로 4개월 근무일과 기념일 날짜도 함께 보여 줍니다.">
+<title>D-day·근무일·경력기간 계산기 — 공휴일 뺀 일수 (2026) | 도토리 툴즈</title>
+<meta name="description" content="기준일과 목표일로 D-day, 주말·공휴일(대체공휴일 포함)을 뺀 근무일, 100일·1주년 날짜를 계산합니다. 회사별 입사·퇴사일을 넣으면 겹친 기간을 한 번만 센 총 경력과 수습 제외 인정 기간도 함께 나옵니다.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -21,15 +21,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="도토리 툴즈">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="12월 남은 근무일 · D-day">
-<meta property="og:description" content="기준일과 목표일로 D-day, 총 일수·주·개월, 주말과 공휴일(대체공휴일 포함)을 뺀 근무일을 계산합니다. 앞으로 4개월 근무일과 기념일 날짜도 함께 보여 줍니다.">
+<meta property="og:title" content="D-day·근무일 · 경력기간">
+<meta property="og:description" content="기준일과 목표일로 D-day, 주말·공휴일(대체공휴일 포함)을 뺀 근무일, 100일·1주년 날짜를 계산합니다. 회사별 입사·퇴사일을 넣으면 겹친 기간을 한 번만 센 총 경력과 수습 제외 인정 기간도 함께 나옵니다.">
 <meta property="og:url" content="https://vgpymw5zfv-star.github.io/dday/">
 <meta property="og:image" content="https://vgpymw5zfv-star.github.io/assets/og/dday.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="12월 남은 근무일 · D-day">
-<meta name="twitter:description" content="기준일과 목표일로 D-day, 총 일수·주·개월, 주말과 공휴일(대체공휴일 포함)을 뺀 근무일을 계산합니다. 앞으로 4개월 근무일과 기념일 날짜도 함께 보여 줍니다.">
+<meta name="twitter:title" content="D-day·근무일 · 경력기간">
+<meta name="twitter:description" content="기준일과 목표일로 D-day, 주말·공휴일(대체공휴일 포함)을 뺀 근무일, 100일·1주년 날짜를 계산합니다. 회사별 입사·퇴사일을 넣으면 겹친 기간을 한 번만 센 총 경력과 수습 제외 인정 기간도 함께 나옵니다.">
 <meta name="twitter:image" content="https://vgpymw5zfv-star.github.io/assets/og/dday.png">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -44,7 +44,7 @@
       "@type": "WebApplication",
       "name": "D-day · 근무일 · 기념일 계산기",
       "url": "https://vgpymw5zfv-star.github.io/dday/",
-      "description": "기준일과 목표일로 D-day, 총 일수·주·개월, 주말과 공휴일(대체공휴일 포함)을 뺀 근무일을 계산합니다. 앞으로 4개월 근무일과 기념일 날짜도 함께 보여 줍니다.",
+      "description": "기준일과 목표일로 D-day, 주말·공휴일(대체공휴일 포함)을 뺀 근무일, 100일·1주년 날짜를 계산합니다. 회사별 입사·퇴사일을 넣으면 겹친 기간을 한 번만 센 총 경력과 수습 제외 인정 기간도 함께 나옵니다.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "browserRequirements": "JavaScript 지원 브라우저",
@@ -140,6 +140,70 @@
             "@type": "Answer",
             "text": "D-Day로 표시되고 근무일·주말·공휴일은 모두 0일이 됩니다. 근무일 계산은 기준일과 목표일이 다를 때 채워집니다."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "퇴사일도 경력에 포함되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 계산기는 퇴사일을 마지막 근무일로 보고 입사일부터 퇴사일까지의 차이로 계산합니다. 2021-03-02 입사·2023-08-14 퇴사라면 2년 5개월 12일입니다. 회사마다 하루를 더하거나 빼는 기준이 있으니, 경력증명서의 기간과 맞춰 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "수습기간은 경력에 포함되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "근로계약을 맺고 실제로 일한 기간이라 원칙적으로는 포함됩니다. 다만 채용 공고가 ‘수습기간 제외’를 요구하면 그만큼 뺀 인정 경력을 써야 하므로, 이 계산기에서 수습 제외를 골라 두 값을 함께 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "겹치는 경력은 어떻게 처리하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "겸직·프리랜서처럼 두 경력이 같은 기간에 겹치면, ‘겹친 기간은 한 번만’ 방식에서 한 번만 셉니다. 단순 합산으로 바꾸면 각 경력을 그대로 더한 값도 볼 수 있습니다. 어느 쪽이든 각 경력의 기간은 표에 그대로 남습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "1개월 미만은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일 단위로 남겨 보여 주고, 합산할 때는 1개월을 30일로 보는 인사 실무 관행에 따라 30일이 넘으면 1개월로 올립니다. 회사에 따라 만 1개월 미만을 절사하기도 하므로 지원하는 곳의 기준을 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "재직 중인 회사는 어떻게 넣나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "‘재직 중’을 체크하면 기준일까지 경력으로 계산합니다. 기준일은 오늘로 두거나, 입사지원일·서류 마감일로 바꿔 그 시점의 경력을 확인할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "‘경력 3년 이상’ 요건은 어떻게 확인하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "개월 수로 환산해 비교하면 됩니다. 3년은 36개월이므로, 결과의 ‘총 경력 개월’이 36 이상이면 요건을 채운 것으로 볼 수 있습니다. 수습 제외나 겹친 기간 처리에 따라 달라지니 공고문 기준을 먼저 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "경력 산정 기준은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "입사일부터 퇴사일까지 실제로 근무한 기간을 기준으로 세는 것이 원칙입니다. 근로계약서상 수습기간도 근무한 기간이라 원칙적으로 포함되지만, 채용 공고가 수습 제외를 요구하면 빼야 합니다. 겸직·프리랜서 경력은 겹치는 기간을 한 번만 셀지 회사별로 더할지 지원하는 곳의 기준을 먼저 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 회사명과 기간이 저장되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 모든 계산은 접속한 브라우저 안에서만 실행되고 회사명·기간을 서버로 보내지 않습니다. 공유 링크에도 회사명·기간이 담기지 않아, 링크를 받은 사람은 예시 경력으로 채워진 계산기를 보게 됩니다."
+          }
         }
       ]
     }
@@ -156,7 +220,7 @@
         <span class="brand__full">도토리랩</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
-        <a class="nav-home" href="../index.html">도구 37개</a>
+        <a class="nav-home" href="../index.html">도구 34개</a>
         <a class="nav-home" href="../about/">소개</a>
         <button type="button" class="nav-search" data-nav-search aria-label="도구 검색" aria-haspopup="dialog" aria-controls="search-modal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span class="nav-search__text">검색</span></button>
       </nav>
@@ -170,6 +234,15 @@
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
         <p class="lead">기준일과 목표일을 넣으면 D-day와 총 일수·주·개월이 바로 나오고, 주말과 법정공휴일(대체공휴일 포함)을 뺀 실제 근무일 수도 함께 계산합니다. 100일·200일·500일, 1주년·3주년 같은 기념일 날짜도 찾아 드립니다.</p>
       </section>
+
+      <div class="mode-tabs">
+          <div class="segment segment--wrap" data-segment="page-mode" role="group" aria-label="계산 종류">
+            <button type="button" data-value="__main" aria-pressed="true">D-day·근무일</button>
+            <button type="button" data-value="career" aria-pressed="false">경력기간</button>
+          </div>
+        </div>
+
+      <div class="mode-panel is-active" data-mode-panel="__main" role="tabpanel">
 
       <div class="calc-layout">
         <div class="calc-col">
@@ -476,7 +549,7 @@
         </div>
       </section>
 </div></details>
-        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">7개</span></summary><div class="fold__body">
+        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">15개</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>자주 묻는 질문</h2>
@@ -510,6 +583,38 @@
         <summary>두 날짜가 같으면 어떻게 되나요?</summary>
         <p>D-Day로 표시되고 근무일·주말·공휴일은 모두 0일이 됩니다. 근무일 계산은 기준일과 목표일이 다를 때 채워집니다.</p>
       </details>
+      <details>
+        <summary>퇴사일도 경력에 포함되나요?</summary>
+        <p>이 계산기는 퇴사일을 마지막 근무일로 보고 입사일부터 퇴사일까지의 차이로 계산합니다. 2021-03-02 입사·2023-08-14 퇴사라면 2년 5개월 12일입니다. 회사마다 하루를 더하거나 빼는 기준이 있으니, 경력증명서의 기간과 맞춰 확인하세요.</p>
+      </details>
+      <details>
+        <summary>수습기간은 경력에 포함되나요?</summary>
+        <p>근로계약을 맺고 실제로 일한 기간이라 원칙적으로는 포함됩니다. 다만 채용 공고가 ‘수습기간 제외’를 요구하면 그만큼 뺀 인정 경력을 써야 하므로, 이 계산기에서 수습 제외를 골라 두 값을 함께 확인하세요.</p>
+      </details>
+      <details>
+        <summary>겹치는 경력은 어떻게 처리하나요?</summary>
+        <p>겸직·프리랜서처럼 두 경력이 같은 기간에 겹치면, ‘겹친 기간은 한 번만’ 방식에서 한 번만 셉니다. 단순 합산으로 바꾸면 각 경력을 그대로 더한 값도 볼 수 있습니다. 어느 쪽이든 각 경력의 기간은 표에 그대로 남습니다.</p>
+      </details>
+      <details>
+        <summary>1개월 미만은 어떻게 계산하나요?</summary>
+        <p>일 단위로 남겨 보여 주고, 합산할 때는 1개월을 30일로 보는 인사 실무 관행에 따라 30일이 넘으면 1개월로 올립니다. 회사에 따라 만 1개월 미만을 절사하기도 하므로 지원하는 곳의 기준을 확인하세요.</p>
+      </details>
+      <details>
+        <summary>재직 중인 회사는 어떻게 넣나요?</summary>
+        <p>‘재직 중’을 체크하면 기준일까지 경력으로 계산합니다. 기준일은 오늘로 두거나, 입사지원일·서류 마감일로 바꿔 그 시점의 경력을 확인할 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>‘경력 3년 이상’ 요건은 어떻게 확인하나요?</summary>
+        <p>개월 수로 환산해 비교하면 됩니다. 3년은 36개월이므로, 결과의 ‘총 경력 개월’이 36 이상이면 요건을 채운 것으로 볼 수 있습니다. 수습 제외나 겹친 기간 처리에 따라 달라지니 공고문 기준을 먼저 확인하세요.</p>
+      </details>
+      <details>
+        <summary>경력 산정 기준은 어떻게 되나요?</summary>
+        <p>입사일부터 퇴사일까지 실제로 근무한 기간을 기준으로 세는 것이 원칙입니다. 근로계약서상 수습기간도 근무한 기간이라 원칙적으로 포함되지만, 채용 공고가 수습 제외를 요구하면 빼야 합니다. 겸직·프리랜서 경력은 겹치는 기간을 한 번만 셀지 회사별로 더할지 지원하는 곳의 기준을 먼저 확인하세요.</p>
+      </details>
+      <details>
+        <summary>입력한 회사명과 기간이 저장되나요?</summary>
+        <p>아니요. 모든 계산은 접속한 브라우저 안에서만 실행되고 회사명·기간을 서버로 보내지 않습니다. 공유 링크에도 회사명·기간이 담기지 않아, 링크를 받은 사람은 예시 경력으로 채워진 계산기를 보게 됩니다.</p>
+      </details>
     </div>
       </section>
 </div></details>
@@ -533,8 +638,8 @@
             <span class="calc-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14M5 11h14M5 16h9"/><path d="M5 3.5h9"/></svg></span>
             <span class="calc-card__tag">문서·일정</span>
           </div>
-          <h3>글자수·바이트 & 줄바꿈 정리기</h3>
-          <p>자기소개서·문자 메시지(SMS 90B·LMS 2,000B)·블로그 원고의 글자수와 바이트, 200자 원고지 매수, 읽기 시간을 실시간으로 계산하고 연속 공백·빈 줄·줄바꿈을 한 번에 정리합니다.</p>
+          <h3>글자수·바이트 · 금액 한글 변환기</h3>
+          <p>자기소개서·SMS·블로그 원고의 글자수·바이트·원고지 매수·읽기 시간을 실시간으로 계산하고 연속 공백·빈 줄을 정리합니다. 계약서 금액을 ‘일금 ○○원정’·갖은자로 바꾸는 변환까지 한 페이지에.</p>
           <div class="calc-card__foot"><span>계산기 열기</span><span class="arrow" aria-hidden="true">→</span></div>
         </a>
         <a class="calc-card" href="../msg-template/">
@@ -556,7 +661,7 @@
           <div class="calc-card__foot"><span>계산기 열기</span><span class="arrow" aria-hidden="true">→</span></div>
         </a>
       </div>
-      <p class="related-all"><a href="../sitemap/">도구 37종 전체 목록 보기</a></p>
+      <p class="related-all"><a href="../sitemap/">도구 34종 전체 목록 보기</a></p>
       </section>
 <section class="section embed-share" data-embed-share>
         <div class="section-head">
@@ -577,6 +682,206 @@
 </div></details>
       </section>
 
+      </div>
+
+      <section class="mode-panel" data-mode-panel="career" hidden data-h1="겹친 기간을 빼면 총 경력은 몇 개월일까?" data-doc-title="경력 계산기 · 재직 기간·년월일 자동 계산 (2026년) | 도토리 툴즈" aria-labelledby="mode-career-title">
+        <header class="mode-panel__head">
+          <h2 class="mode-panel__title" id="mode-career-title">경력기간 — 겹친 기간은 한 번만, 수습은 빼고</h2>
+          <p class="mode-panel__note">이력서·경력기술서에 그대로 옮길 총 경력과 인정 기간을 같이 계산합니다.</p>
+        </header>
+        <p class="mode-panel__lead">회사마다 입사일·퇴사일을 넣으면 <b>경력별 기간과 총 경력</b>이 바로 나옵니다. 다른 회사에 겹쳐 다닌 기간은 한 번만 세고, 재직 중인 회사는 기준일까지, 수습기간은 뺀 인정 경력까지 따로 보여 줍니다. 이력서·경력기술서에 그대로 옮길 수 있는 요약도 복사할 수 있습니다. 입력한 값은 서버로 전송되지 않습니다.</p>
+      
+
+      <div class="calc-layout">
+        <div class="calc-col">
+          <div class="field-group">
+            <div class="field-group__title">
+              <h2><span class="step-no">1</span>기준일과 합산 방식</h2>
+            </div>
+
+            <label class="field" for="cr-base">
+              <span class="field-label">기준일 <small>오늘·입사지원일</small></span>
+              <span class="field-control">
+                <input id="cr-base" type="date">
+              </span>
+              <span class="field-help">재직 중인 경력은 이 날까지로 계산합니다</span>
+            </label>
+
+            <p class="field-label" style="margin:22px 0 11px">합산 방식</p>
+            <div class="segment segment--wrap" id="cr-mode" role="group" aria-label="합산 방식">
+              <button type="button" data-value="merge" aria-pressed="true">겹친 기간은 한 번만 (권장)</button>
+              <button type="button" data-value="sum" aria-pressed="false">단순 합산</button>
+            </div>
+            <p class="field-help" style="margin-top:11px">겹치면 한 번만 인정하는 것이 보통입니다. 단순 합산은 그대로 더합니다.</p>
+          </div>
+
+          <div class="field-group">
+            <div class="field-group__title">
+              <h2><span class="step-no">2</span>경력 목록</h2>
+              <button type="button" class="btn-ghost" id="cr-add">+ 경력 추가</button>
+            </div>
+            <div id="cr-list" class="stack"></div>
+            <p class="field-help" style="margin-top:14px">회사명은 결과 요약에만 쓰입니다. 수습을 빼려면 ‘수습 제외’.</p>
+          </div>
+        </div>
+
+        <div class="result-col">
+          <div class="result-card" aria-live="polite">
+            <p class="result-card__label">총 경력</p>
+            <p class="result-value"><span id="cr-total">—</span></p>
+            <p class="result-sub" id="cr-total-sub">입사일과 퇴사일을 넣으면 총 경력이 나옵니다.</p>
+
+            <dl class="result-rows" style="margin-top:22px">
+              <div class="result-row">
+                <dt>총 경력 개월</dt>
+                <dd id="cr-months">—</dd>
+              </div>
+              <div class="result-row">
+                <dt>중복 제외 기간</dt>
+                <dd id="cr-overlap">—</dd>
+              </div>
+              <div class="result-row">
+                <dt>경력 건수</dt>
+                <dd id="cr-count">—</dd>
+              </div>
+              <div class="result-row result-row--strong">
+                <dt>총 경력 일수</dt>
+                <dd id="cr-days">—</dd>
+              </div>
+            </dl>
+
+            <p class="result-note" id="cr-note">기간 합산은 1개월을 30일로 보는 인사 실무 관행을 따릅니다. 회사·기관마다 만 1개월 미만을 절사하기도 하므로, 지원하는 곳의 기준을 한 번 더 확인하세요.</p>
+                      
+            
+            
+</div>
+
+          <div class="field-group">
+            <div class="field-group__title">
+              <h2>이력서·메모용 요약</h2>
+              <button type="button" class="btn-ghost" id="cr-copy">요약 복사</button>
+            </div>
+            <label class="sr-only" for="cr-text">이력서에 붙여 넣을 경력 요약</label>
+            <textarea id="cr-text" class="text-box" rows="7" spellcheck="false" placeholder="계산하면 여기에 경력 기간 요약이 채워집니다. 이력서에 그대로 옮겨 쓰세요."></textarea>
+            <p class="field-help" id="cr-status" role="status" aria-live="polite" style="margin-top:11px">경력을 넣으면 요약 문구가 만들어집니다.</p>
+          </div>
+        </div>
+      </div>
+
+      
+
+      
+
+      
+
+      
+
+      <section class="section" aria-labelledby="cr-table-title">
+        <div class="section-head">
+          <h2 id="cr-table-title">경력별 기간</h2>
+          <p>인정 경력은 수습 제외와 기준일까지 계산을 반영한 값입니다. 겹치는 기간은 비고에 표시됩니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data table--stack" id="cr-table">
+            <caption>경력별 입사·퇴사 기간과 인정 개월 — 입력값을 바꾸면 바로 갱신됩니다.</caption>
+            <thead>
+              <tr>
+                <th scope="col">경력</th>
+                <th scope="col">기간</th>
+                <th scope="col">개월</th>
+                <th scope="col">인정 개월</th>
+                <th scope="col">비고</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="cr-how">
+        <div class="section-head">
+          <h2 id="cr-how">경력기간은 이렇게 셉니다</h2>
+          <p>퇴사일은 마지막 근무일로 보고, 입사일부터 퇴사일까지의 차이로 계산합니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data table--text table--stack">
+            <caption>경력기간 계산 예시</caption>
+            <thead>
+              <tr>
+                <th scope="col">입사일 ~ 퇴사일</th>
+                <th scope="col">계산 결과</th>
+                <th scope="col">설명</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">2021-03-02 ~ 2023-08-14</th>
+                <td>2년 5개월 12일</td>
+                <td>만 29개월에 12일이 남습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">2023-01-01 ~ 2023-12-31</th>
+                <td>1년 (12개월)</td>
+                <td>남은 30일을 1개월로 올려 12개월이 됩니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">2024-01-01 ~ 2024-01-31</th>
+                <td>1개월</td>
+                <td>30일을 1개월로 계산합니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">2024-01-01 ~ 2024-01-15</th>
+                <td>14일</td>
+                <td>1개월 미만은 일 단위로 남습니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="result-note" style="margin:16px 0 0">채용 공고의 <b>경력 3년 이상</b> 같은 요건은 보통 개월 수로 환산해 판단합니다. 3년이면 36개월이고, 이 계산기의 <b>총 경력 개월</b> 값과 비교하면 됩니다.</p>
+      </section>
+
+      <section class="section" aria-labelledby="cr-tips">
+        <div class="section-head">
+          <h2 id="cr-tips">이력서에 쓸 때 확인할 것</h2>
+        </div>
+        <div class="prose">
+          <p><strong>수습기간은 원칙적으로 근속기간에 포함됩니다.</strong> 근로계약을 맺고 실제로 일한 기간이므로 퇴직금·연차 산정에서는 빠지지 않습니다. 다만 채용 공고가 "수습기간 제외"를 명시했다면 그만큼 뺀 인정 경력을 써야 하므로, 이 계산기에서 수습 제외를 골라 두 값을 함께 확인하세요.</p>
+          <p><strong>겸직·프리랜서 기간은 겹칠 수 있습니다.</strong> 2023년에 회사에 다니면서 프리랜서 일을 병행했다면 두 경력이 같은 기간에 겹칩니다. 단순히 더하면 1년이 실제보다 길어 보일 수 있어, 채용 담당자는 겹친 기간을 한 번만 세는 경우가 많습니다.</p>
+          <p><strong>휴직·병가 기간은 회사 규정에 따라 다릅니다.</strong> 육아휴직은 근속기간에 포함되지만, 경력 산정에서 제외하는 회사도 있습니다. 지원하는 회사의 인사규정이나 공고문에 기준이 적혀 있는지 확인하세요.</p>
+          <p><strong>표기는 월 단위로 통일하세요.</strong> "2021.03 ~ 2023.08 (2년 6개월)"처럼 월 단위로 쓰면 계산 차이를 줄일 수 있습니다. 일 단위까지 쓰면 서류 확인 과정에서 근무기간 증명서와 어긋나기 쉽습니다.</p>
+        </div>
+      </section>
+
+      <section class="section" id="career-pitfalls" aria-labelledby="career-pitfalls-title">
+        <div class="section-head">
+          <h2 id="career-pitfalls-title">자주 틀리는 계산과 적용되지 않는 경우</h2>
+          <p>같은 숫자를 넣어도 기준을 잘못 잡으면 결과가 달라집니다. 아래 세 가지를 먼저 확인하세요.</p>
+        </div>
+        <div class="prose">
+          <h3>자주 틀리는 계산 세 가지</h3>
+          <p><strong>① 겹친 기간을 그대로 더합니다.</strong> 다른 회사에 겹쳐 다닌 기간은 한 번만 인정하는 것이 보통입니다. 계산기는 중복을 제거합니다.</p>
+          <p><strong>② 수습 기간을 인정 경력에 포함합니다.</strong> 수습 제외를 선택하면 시작일을 미뤄 인정 경력을 따로 계산합니다.</p>
+          <p><strong>③ 퇴사일을 근무일수에서 뺍니다.</strong> 입사일부터 퇴사일까지의 기간으로 계산합니다. 퇴사일이 입사일보다 빠르면 계산하지 않습니다.</p>
+
+          <h3>적용되지 않는 경우</h3>
+          <ul>
+            <li>인사 규정상 만 1개월 미만 절사</li>
+            <li>프리랜서·용역 경력 인정 여부</li>
+            <li>휴직·병가 기간</li>
+            <li>해외 근무 기간</li>
+            <li>인턴·아르바이트 경력 인정 기준</li>
+          </ul>
+        </div>
+      </section>
+
+      
+
+      
+
+      
+
+      </section>
+
       <div class="embed-footer"><a href="https://vgpymw5zfv-star.github.io/dday/" target="_blank" rel="noopener">도토리랩 전체 보기 ↗</a></div>
     </div>
   </main>
@@ -592,14 +897,14 @@
           <a class="site-footer__ext" href="https://dreamboat.kr/discover/dotorilab-salary-take-home-year-end-tax-calculators" target="_blank" rel="noopener">드림보트 소개 ↗</a>
           <a href="../privacy/">개인정보처리방침</a>
           <a href="../contact/">문의</a>
-          <a href="../sitemap/">전체 도구 37개</a>
+          <a href="../sitemap/">전체 도구 34개</a>
         </nav>
       </div>
       <p class="site-footer__cats">도구: <a href="../index.html?cat=%EC%84%B8%EA%B8%88%C2%B7%EC%A0%88%EC%84%B8#idx-tax">세금·절세</a><a href="../index.html?cat=%EC%A7%81%EC%9E%A5%C2%B7%EA%B8%89%EC%97%AC#idx-work">직장·급여</a><a href="../index.html?cat=%EC%A3%BC%EA%B1%B0%C2%B7%EC%9B%A8%EB%94%A9#idx-house">주거·웨딩</a><a href="../index.html?cat=%EC%83%9D%ED%99%9C%C2%B7%EA%B5%AC%EB%8F%85#idx-life">생활·구독</a><a href="../index.html?cat=%EB%AC%B8%EC%84%9C%C2%B7%EC%9D%BC%EC%A0%95#idx-doc">문서·일정</a></p>
       <p>기준일 <span data-기준일>2026년 12월</span> · 운영 도토리사원 · 입력값은 서버로 전송하지 않습니다</p>
       <p class="disclaimer">이 사이트의 모든 계산 결과는 공개된 요율과 단순화한 가정에 따른 <strong>참고용 추정치</strong>입니다. 세금·요금·환급 여부는 개인의 실제 조건과 관계 기관의 최종 결정에 따라 달라질 수 있으며, 계산 결과를 근거로 한 신고·계약·투자 판단의 책임은 이용자에게 있습니다. 공식 기준은 국세청 홈택스, 한국전력공사, 국토교통부, 서울시 등 원문을 확인하세요.</p>
       <p>© <span data-year>2026</span> 도토리랩. 직접 만든 무료 도구이며, 어떤 금융기관과도 제휴 관계가 없습니다.</p>
-      <div class="site-footer__badges"><a href="https://www.mangomarket.ai.kr/service/dotorilab?ref=dotorilab&amp;src=badge" target="_blank" rel="noopener"><img src="https://www.mangomarket.ai.kr/assets/img/bm/badge-light.svg" alt="도토리랩 - 로그인 없이 쓰는 생활·세금 계산기 37종 - 검은망고 등록 서비스" width="220" height="48" /></a></div>
+      <div class="site-footer__badges"><a href="https://www.mangomarket.ai.kr/service/dotorilab?ref=dotorilab&amp;src=badge" target="_blank" rel="noopener"><img src="https://www.mangomarket.ai.kr/assets/img/bm/badge-light.svg" alt="도토리랩 - 로그인 없이 쓰는 생활·세금 계산기 34종 - 검은망고 등록 서비스" width="220" height="48" /></a></div>
     </div>
   </footer>
   <dialog class="search-modal" id="search-modal" data-search-modal aria-label="도구 검색">
@@ -615,7 +920,7 @@
       </div>
       <p class="search-modal__cap" data-search-modal-cap hidden></p>
       <div class="search-modal__list" id="search-modal-results" data-search-modal-results role="listbox" aria-label="도구 검색 결과"></div>
-      <p class="search-modal__empty" data-search-modal-empty hidden>맞는 도구가 없습니다. 다른 단어로 찾아보세요. <button type="button" class="search-modal__all" data-search-all>도구 37종 전체 보기 →</button></p>
+      <p class="search-modal__empty" data-search-modal-empty hidden>맞는 도구가 없습니다. 다른 단어로 찾아보세요. <button type="button" class="search-modal__all" data-search-all>도구 34종 전체 보기 →</button></p>
       <p class="search-modal__hint">↑↓ 이동 · Enter 열기 · Esc 닫기</p>
     </div>
   </dialog>
@@ -626,6 +931,9 @@
   <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/dday.js"></script>
   <script src="../assets/js/page-dday.js"></script>
+  <script src="../assets/js/career.js"></script>
+  <script src="../assets/js/page-career.js"></script>
+  <script src="../assets/js/mode-tabs.js"></script>
   <script src="../assets/js/dotori-viz.js"></script>
   <script src="../assets/js/dotori-boost-b4.js"></script>
   <script src="../assets/js/insight-data.js"></script>

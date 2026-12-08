@@ -8397,3 +8397,61 @@ table.data th.is-nowrap { white-space: nowrap; }
 
 /* 45) 빈 상태 — 값 자리는 '—'만 남기고 단위는 감춘다 ('—원' 어색함 제거) */
 body.calc-empty .result-value small { visibility: hidden; }
+
+/* 46) 통합 페이지 탭 — 한 도구 안에서 계산 종류를 바꾼다 (12-08) */
+.mode-tabs {
+  margin: 2px 0 18px;
+}
+.mode-tabs .segment {
+  width: 100%;
+  max-width: 100%;
+}
+.mode-tabs .segment--wrap button {
+  flex: 1 1 auto;
+  min-height: 42px;
+}
+.mode-panel[hidden] {
+  display: none !important;
+}
+.mode-panel.is-active {
+  animation: modeFade 0.22s ease both;
+}
+@keyframes modeFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mode-panel.is-active { animation: none; }
+}
+.mode-panel__head {
+  margin: 4px 0 14px;
+}
+.mode-panel__title {
+  margin: 0 0 6px;
+  font-size: 21px;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.mode-panel__note {
+  margin: 0;
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.mode-panel__lead {
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.mode-panel__lead b {
+  color: var(--ink);
+}
+@media (max-width: 480px) {
+  .mode-panel__title { font-size: 19px; }
+  .mode-panel__lead { font-size: 13.5px; }
+}
