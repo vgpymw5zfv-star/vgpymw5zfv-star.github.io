@@ -8575,3 +8575,8 @@ body.has-pwa-banner { padding-bottom: 0; }
   }
   .sa-row .field-label { min-height: 0; }
 }
+
+/* 단위가격 비교 — 상품 카드의 좁은 2열 배치 (2026-12-08) */
+@media (max-width: 560px) {
+  .up-item .field-row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
