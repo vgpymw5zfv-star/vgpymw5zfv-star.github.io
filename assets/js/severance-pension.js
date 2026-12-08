@@ -92,12 +92,14 @@
         out.diff.textContent = (diff >= 0 ? "+" : "−") + won(Math.abs(diff));
         out.diff.style.color = diff >= 0 ? "var(--blue-dark, #1b64da)" : "var(--navy, #191f28)";
       }
-      if (out.be) out.be.textContent = pct(be * 100);
+      if (out.be) out.be.textContent = w > 0 ? pct(be * 100) : "—";
       if (out.finalWage) out.finalWage.textContent = won(p.finalWage);
       if (out.paid) out.paid.textContent = won(p.paid);
       if (out.gain) out.gain.textContent = won(p.gain);
 
-      if (out.note) {
+      if (out.note && w <= 0) {
+        out.note.textContent = "현재 월급을 넣으면 두 제도의 차이와 손익분기 수익률이 계산됩니다.";
+      } else if (out.note) {
         out.note.textContent =
           "DC형 운용수익률이 연 " + pct(be * 100) + "보다 높으면 DC가, 낮으면 DB가 유리합니다. " +
           "지금 넣은 " + pct(r * 100) + " 기준으로는 " + (diff >= 0 ? "DC가 " : "DB가 ") +
