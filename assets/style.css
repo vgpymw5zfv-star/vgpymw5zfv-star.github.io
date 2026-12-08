@@ -8402,6 +8402,10 @@ body.calc-empty .result-value small { visibility: hidden; }
 /* 46) 통합 페이지 탭 — 한 도구 안에서 계산 종류를 바꾼다 (12-08) */
 .mode-tabs {
   margin: 2px 0 18px;
+  scroll-margin-top: calc(var(--header-h) + 14px);
+}
+.mode-panel {
+  scroll-margin-top: calc(var(--header-h) + 14px);
 }
 .mode-tabs .segment {
   width: 100%;

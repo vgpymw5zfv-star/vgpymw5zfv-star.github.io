@@ -2730,6 +2730,10 @@
     var groups = $$("[data-home-group]", root);
     var total = items.length;
     var timer = null;
+    /* 검색을 지웠을 때 처음 상태(대개 접힘, ?cat= 로 연 것 포함)로 되돌리기 위해 기억한다 */
+    var baseOpen = groups.map(function (g) {
+      return !!(g && g.open);
+    });
 
     function apply() {
       var q = (input && input.value ? input.value : "").trim().toLowerCase();
@@ -2757,11 +2761,19 @@
         if (ok) shown += 1;
       });
 
-      groups.forEach(function (g) {
+      groups.forEach(function (g, gi) {
         var left = g.querySelectorAll("[data-home-item]:not([hidden])").length;
         g.hidden = left === 0;
         var badge = g.querySelector("[data-home-group-count]");
         if (badge) badge.textContent = String(left);
+        /* 접힌 분야 안에서 매칭된 항목이 보이도록, 검색 중에는 결과가 있는 분야를 펼친다 */
+        if ("open" in g) {
+          if (q) {
+            g.open = left > 0;
+          } else {
+            g.open = baseOpen[gi];
+          }
+        }
       });
 
       if (countEl) countEl.textContent = String(q ? shown : total);
@@ -2810,9 +2822,10 @@
     try {
       var want = new URLSearchParams(window.location.search).get("cat");
       if (want) {
-        groups.forEach(function (g) {
+        groups.forEach(function (g, gi) {
           if (g.getAttribute("data-cat") === want && "open" in g) {
             g.open = true;
+            baseOpen[gi] = true; /* 검색을 지워도 이 분야는 열린 채로 둔다 */
             window.setTimeout(function () { g.scrollIntoView({ block: "start" }); }, 60);
           }
         });

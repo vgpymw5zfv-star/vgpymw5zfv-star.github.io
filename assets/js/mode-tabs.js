@@ -70,7 +70,7 @@
     doc.dispatchEvent(new CustomEvent("dotori:mode", { detail: { mode: key } }));
 
     if (opts.scroll) {
-      var target = doc.querySelector('[data-mode-panel="' + key + '"]');
+      var target = doc.querySelector(".mode-tabs") || doc.querySelector('[data-mode-panel="' + key + '"]');
       if (target) {
         var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         try {
