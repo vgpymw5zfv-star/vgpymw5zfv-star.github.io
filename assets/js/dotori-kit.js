@@ -559,6 +559,13 @@
     var s = slug || (doc.body && doc.body.getAttribute("data-slug")) || "";
     var spec = SPEC[s];
     if (!spec) return true;
+    /* 통합 페이지에서 다른 탭을 보고 있으면, 본문 탭의 필수 입력 판정을 적용하지 않는다
+       (예: 글자수 페이지의 '금액 한글' 탭 — 글자수 입력칸이 비어 있어도 결과가 나온다) */
+    var mode = doc.body ? doc.body.getAttribute("data-page-mode") : "";
+    if (mode && mode !== "__main") {
+      setEmpty(false);
+      return true;
+    }
     var res = check(s);
     setEmpty(!res.ok, res.msg);
     return res.ok;
@@ -609,7 +616,8 @@
         restoreDemo();
         return;
       }
-      if (t && t.closest && t.closest("[data-segment], .chip, [data-preset]")) schedule();
+      /* 계산기 안의 버튼(예시 넣기·행 추가 등)이 값을 채우는 경우도 다시 판정한다 */
+      if (t && t.closest && t.closest("[data-segment], .chip, [data-preset], .calc-col button, .calc-col [data-check]")) schedule();
     });
     // 첫 렌더(페이지 JS)까지 기다렸다가 한 번 더 확인
     root.setTimeout(function () {
@@ -619,6 +627,10 @@
     root.setTimeout(function () {
       refresh(slug);
     }, 900);
+    /* 통합 페이지 탭 전환 — 돌아오면 본문 탭 기준으로 다시 판정한다 */
+    doc.addEventListener("dotori:mode", function () {
+      schedule();
+    });
     refresh(slug);
     clampScan();
   }
