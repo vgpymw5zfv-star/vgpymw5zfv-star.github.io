@@ -407,32 +407,6 @@
       });
     }
 
-    /* 이전 공유 링크 호환 —
-       2.2% 선택 칸이 생기기 전에는 ?s= 의 g1 이 '받을 금액으로 역산'(ft-mode)이었다.
-       지금은 g1 이 원천징수율(ft-year), g2 가 ft-mode 라서 옛 링크를 바로잡아 준다. */
-    function migrateLegacyShare() {
-      var m = (window.location.search || "").match(/[?&]s=([^&]*)/);
-      if (!m) return;
-      var raw;
-      try {
-        raw = decodeURIComponent(m[1]);
-      } catch (e) {
-        return;
-      }
-      if (!raw || /(^|~)g2:/.test(raw)) return;
-      var legacy = raw.match(/(^|~)g1:(\d+)/);
-      if (!legacy || !el.mode) return;
-      var btn = el.mode.querySelectorAll("button[data-value]")[Number(legacy[2])];
-      if (!btn) return;
-      window.setTimeout(function () {
-        btn.click();
-        var cur = el.year && el.year.querySelector("button[data-value='current']");
-        if (cur && cur.getAttribute("aria-pressed") !== "true") cur.click();
-        paint();
-      }, 80);
-    }
-
-    migrateLegacyShare();
     paint();
     paintAnnual();
   }
