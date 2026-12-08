@@ -8482,3 +8482,8 @@ body.calc-empty .result-value small { visibility: hidden; }
   table { font-size: 9.5pt; }
   .more-panel__body, .fold__body { display: block !important; }
 }
+
+/* 48) 두 칸 배치에서 숫자가 길어 잘리는 입력은 한 줄 전체를 쓴다 (월 급여 등) */
+.field-row > .field--wide {
+  grid-column: 1 / -1;
+}
