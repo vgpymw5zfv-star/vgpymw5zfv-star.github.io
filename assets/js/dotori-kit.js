@@ -199,7 +199,23 @@
       }
     }
     var dds = card.querySelectorAll(".result-row dd");
-    for (var j = 0; j < dds.length; j += 1) dds[j].textContent = "—";
+    for (var j = 0; j < dds.length; j += 1) {
+      var dd = dds[j];
+      /* 값 노드(span[id])가 있으면 구조를 남긴다 — textContent 로 지우면 페이지 JS 가
+         값을 채울 자리까지 사라져, 다시 계산해도 '—' 에서 돌아오지 못한다. */
+      var slots = dd.querySelectorAll("[id]");
+      if (slots.length) {
+        for (var s = 0; s < slots.length; s += 1) {
+          if (slots[s].tagName === "SMALL" || slots[s].className.indexOf("muted-sm") >= 0) slots[s].textContent = "";
+          else slots[s].textContent = "—";
+        }
+        Array.prototype.forEach.call(dd.querySelectorAll("small, .muted-sm"), function (n) {
+          if (!n.id) n.textContent = "";
+        });
+      } else {
+        dd.textContent = "—";
+      }
+    }
     var pill = card.querySelector(".pill");
     if (pill) pill.textContent = "—";
     var sub = card.querySelector(".result-sub");
