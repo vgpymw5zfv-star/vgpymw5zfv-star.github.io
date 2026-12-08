@@ -82,6 +82,10 @@
     writeRecent(list);
   }
 
+  function clearBannerSpace() {
+    if (doc.body) doc.body.classList.remove("has-pwa-banner");
+  }
+
   function clearRecent() {
     var ls = store();
     if (ls) {
@@ -205,7 +209,13 @@
         ? ""
         : '<button type="button" class="pwa-install__btn" data-pwa-install>추가</button>') +
       '<button type="button" class="pwa-install__close" data-pwa-close aria-label="닫기">×</button>';
-    doc.body.appendChild(el);
+    /* 화면을 덮는 고정 배너 대신 본문 끝에 붙여, 글이 가려지지 않게 한다 */
+    var host = doc.querySelector("[data-pwa-host]") || doc.querySelector("main") || doc.body;
+    if (host === doc.body) {
+      doc.body.appendChild(el);
+    } else {
+      host.appendChild(el);
+    }
     el.addEventListener("click", function (e) {
       if (e.target.closest("[data-pwa-close]")) {
         var ls = store();
@@ -215,6 +225,7 @@
           } catch (err) {}
         }
         el.parentNode.removeChild(el);
+        clearBannerSpace();
         return;
       }
       if (e.target.closest("[data-pwa-install]")) {
@@ -223,6 +234,7 @@
           deferredPrompt.userChoice.then(function () {
             deferredPrompt = null;
             if (el.parentNode) el.parentNode.removeChild(el);
+            clearBannerSpace();
           });
         }
       }
