@@ -80,6 +80,12 @@
       var diff = p.dc - p.db;
       var be = breakEven(w, n, g);
 
+      if (presets) {
+        Array.prototype.forEach.call(presets.querySelectorAll("button[data-years]"), function (b) {
+          b.setAttribute("aria-pressed", Number(b.getAttribute("data-years")) === n ? "true" : "false");
+        });
+      }
+
       if (out.db) out.db.textContent = won(p.db);
       if (out.dc) out.dc.textContent = won(p.dc);
       if (out.diff) {
@@ -121,6 +127,22 @@
       el.addEventListener("input", paint);
       el.addEventListener("change", paint);
     });
+
+    /* 근속연수 빠른 선택 — 5·10·20·30년 */
+    var presets = $("sevp-presets");
+    if (presets) {
+      presets.addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-years]");
+        if (!b) return;
+        Array.prototype.forEach.call(presets.querySelectorAll("button"), function (x) {
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        if (years) {
+          years.value = b.getAttribute("data-years");
+          years.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+      });
+    }
     paint();
   }
 
