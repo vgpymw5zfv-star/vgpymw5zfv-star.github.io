@@ -15,6 +15,8 @@
   var h1Node = doc.querySelector(".page-head h1");
   var baseH1 = h1Node ? h1Node.textContent : "";
   var baseTitle = doc.title;
+  var leadNode = doc.querySelector(".page-head .lead");
+  var baseLead = leadNode ? leadNode.innerHTML : "";
 
   function list() {
     return Array.prototype.map.call(panels, function (p) {
@@ -47,6 +49,10 @@
     if (h1Node && panel) {
       var h1 = panel.getAttribute("data-h1");
       h1Node.textContent = h1 || baseH1;
+    }
+    if (leadNode) {
+      var leadSrc = panel ? panel.querySelector("[data-mode-lead]") : null;
+      leadNode.innerHTML = leadSrc ? leadSrc.innerHTML : baseLead;
     }
     if (panel && panel.getAttribute("data-doc-title")) {
       doc.title = panel.getAttribute("data-doc-title");
