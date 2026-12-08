@@ -90,10 +90,13 @@
 
   function shareUrl() {
     var u = new root.URL(root.location.href);
+    /* 통합 페이지의 탭(?mode=)은 공유 링크에도 남긴다 — 받은 사람이 같은 탭에서 보도록 */
+    var keepMode = u.searchParams.get("mode") || u.searchParams.get("m") || "";
     u.search = "";
     u.hash = "";
     var s = encode();
     if (s) u.searchParams.set("s", s);
+    if (keepMode) u.searchParams.set("mode", keepMode);
     var out = u.toString();
     if (out.length > URL_LIMIT) {
       // 긴 텍스트 입력은 링크에서 제외하고 다시 만든다
