@@ -7980,7 +7980,8 @@ section h2 { font-size: 20px; }
 /* 3) 결과 버튼 — 복사(파랑) 하나 + 캡처·링크·공유(회색 3칸) */
 .result-actions { display: grid; gap: 12px; margin-top: 20px; }
 .result-actions .result-action { height: 48px; }
-.result-actions__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.result-actions__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 400px) { .result-actions__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .result-actions__row .result-action {
   height: 44px;
   padding: 0 6px;

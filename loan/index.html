@@ -381,6 +381,104 @@
                       <div data-why></div>
           </div>
 
+          <div class="field-group" id="refi-card" style="margin-top:18px">
+            <div class="field-group__title">
+              <h2 id="refi-title">대환대출 — 갈아타면 이득일까?</h2>
+            </div>
+            <p class="field-help" style="margin:0 0 14px">기존 대출을 다른 금리로 갈아탈 때 <b>남은 기간 이자 절감</b>과 <b>중도상환수수료·부대비용</b>을 함께 비교합니다.</p>
+
+            <div class="field-row">
+              <label class="field" for="refi-balance">
+                <span class="field-label">남은 대출 잔액</span>
+                <span class="field-control">
+                  <input id="refi-balance" type="number" inputmode="numeric" min="0" step="100" value="20000">
+                  <span class="field-unit">만원</span>
+                </span>
+              </label>
+              <label class="field" for="refi-years">
+                <span class="field-label">남은 기간</span>
+                <span class="field-control">
+                  <input id="refi-years" type="number" inputmode="numeric" min="1" max="50" step="1" value="20">
+                  <span class="field-unit">년</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="field-row" style="margin-top:14px">
+              <label class="field" for="refi-old-rate">
+                <span class="field-label">기존 금리</span>
+                <span class="field-control">
+                  <input id="refi-old-rate" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="4.5">
+                  <span class="field-unit">%</span>
+                </span>
+              </label>
+              <label class="field" for="refi-new-rate">
+                <span class="field-label">새 금리</span>
+                <span class="field-control">
+                  <input id="refi-new-rate" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="3.6">
+                  <span class="field-unit">%</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="field-row" style="margin-top:14px">
+              <label class="field" for="refi-fee">
+                <span class="field-label">중도상환수수료율</span>
+                <span class="field-control">
+                  <input id="refi-fee" type="number" inputmode="decimal" min="0" max="5" step="0.01" value="0.7">
+                  <span class="field-unit">%</span>
+                </span>
+                <span class="field-help">3년 기준·잔여일수 비례</span>
+              </label>
+              <label class="field" for="refi-cost">
+                <span class="field-label">부대비용 <small>인지세·설정비 등</small></span>
+                <span class="field-control">
+                  <input id="refi-cost" type="number" inputmode="numeric" min="0" step="1" value="30">
+                  <span class="field-unit">만원</span>
+                </span>
+              </label>
+            </div>
+
+            <dl class="kv-rows" style="margin-top:18px">
+              <div class="kv-row">
+                <dt>월 납입액 <small class="muted-sm">기존 → 새 대출</small></dt>
+                <dd id="refi-monthly">—</dd>
+              </div>
+              <div class="kv-row">
+                <dt>남은 기간 총 이자</dt>
+                <dd id="refi-interest">—</dd>
+              </div>
+              <div class="kv-row">
+                <dt>중도상환수수료 + 부대비용</dt>
+                <dd id="refi-cost-out">—</dd>
+              </div>
+              <div class="kv-row kv-row--strong">
+                <dt>갈아타면 남는 돈</dt>
+                <dd id="refi-net">—</dd>
+              </div>
+              <div class="kv-row">
+                <dt>손익분기</dt>
+                <dd id="refi-breakeven">—</dd>
+              </div>
+            </dl>
+            <p class="result-note" id="refi-note" style="margin-top:12px">원리금균등·거치 없음 가정입니다. 실제 심사 조건(신용등급·담보가치·우대금리)에 따라 달라집니다.</p>
+
+            <div class="table-wrap" style="margin-top:16px">
+              <table class="data" id="refi-table">
+                <caption>새 금리별 손익 — 같은 잔액·기간에서 금리만 바꾼 값</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" class="is-text">새 금리</th>
+                    <th scope="col">월 절감</th>
+                    <th scope="col">이자 절감</th>
+                    <th scope="col">비용 반영 순이익</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
           <div id="loan-warnings" class="stack"></div>
         </div>
       </div>
@@ -1071,6 +1169,7 @@
   <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/loan.js"></script>
   <script src="../assets/js/page-loan.js"></script>
+  <script src="../assets/js/refinance.js"></script>
   <script src="../assets/js/prepayment-fee.js"></script>
   <script src="../assets/js/page-prepayment-fee.js"></script>
   <script src="../assets/js/mode-tabs.js"></script>

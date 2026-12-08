@@ -3764,7 +3764,7 @@
         if (!x || !(x.principalMan > 0)) return [];
         var p = Math.round(x.principalMan);
         return [
-          { href: "../prepayment-fee/?loan=" + p * 10000 + "&rate=" + x.rate, label: "중도상환수수료" },
+          { href: "../loan/?mode=prepayment-fee&loan=" + p * 10000 + "&rate=" + x.rate, label: "중도상환수수료" },
           { href: "../housing/?loan=" + p + "&rate=" + x.rate, label: "전세 vs 월세" },
           { href: "../lease-check/", label: "전세 안전 점검" }
         ];

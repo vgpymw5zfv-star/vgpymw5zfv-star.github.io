@@ -2653,7 +2653,7 @@
       monthly: "sa-income",
       links: function () {
         return [
-          { href: "../ai-cost/", label: "AI 구독 조합" },
+          { href: "../subscription-audit/?mode=ai-cost", label: "AI 구독 조합" },
           { href: "../electricity/", label: "전기세" },
           { href: "../heating/", label: "난방비" }
         ];
