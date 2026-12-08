@@ -14,6 +14,8 @@
       years: document.getElementById("rent-years"),
       householder: document.getElementById("rent-householder"),
       housing: document.getElementById("rent-housing"),
+      movein: document.getElementById("rent-movein"),
+      contract: document.getElementById("rent-contract"),
       compare: document.getElementById("rent-compare"),
       warnings: document.getElementById("rent-warnings"),
       example: document.getElementById("rent-example-table")
@@ -46,6 +48,8 @@
         months: UI.toNumber(el.months, 12),
         householder: el.householder ? el.householder.checked : true,
         housingOk: el.housing ? el.housing.checked : true,
+        moveIn: el.movein ? el.movein.checked : true,
+        contractOk: el.contract ? el.contract.checked : true,
         years: Number(el.years.value || 5)
       });
 
@@ -137,7 +141,7 @@
         .join("");
     }
 
-    [el.salary, el.rent, el.months, el.years, el.householder, el.housing]
+    [el.salary, el.rent, el.months, el.years, el.householder, el.housing, el.movein, el.contract]
       .filter(Boolean)
       .forEach(function (node) {
         node.addEventListener("change", render);

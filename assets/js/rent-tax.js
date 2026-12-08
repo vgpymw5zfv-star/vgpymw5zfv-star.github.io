@@ -37,6 +37,8 @@
    *  months     연 납부 개월 수 (1~12)
    *  householder 무주택 세대주 여부
    *  housingOk  기준시가 4억 이하 또는 국민주택규모(85㎡) 이하 여부
+   *  moveIn     임대차계약서 주소지로 전입신고(주민등록 주소 일치) 여부
+   *  contractOk 임대차계약이 본인 또는 기본공제대상자 명의인지
    *  years      경정청구 연수 (1~5)
    */
   function compute(input) {
@@ -46,6 +48,8 @@
     var months = Core.clamp(Math.round(Core.num(opts.months, 12, 0, 12)), 0, 12);
     var householder = opts.householder === undefined ? true : !!opts.householder;
     var housingOk = opts.housingOk === undefined ? true : !!opts.housingOk;
+    var moveIn = opts.moveIn === undefined ? true : !!opts.moveIn;
+    var contractOk = opts.contractOk === undefined ? true : !!opts.contractOk;
     var years = Core.clamp(Math.round(Core.num(opts.years, 5, 1, 5)), 1, 5);
 
     var annualRentMan = rent * months;
@@ -55,7 +59,7 @@
 
     /* ---- 1) 월세 세액공제 ---- */
     var creditBaseMan = Math.min(annualRentMan, C.RENT_CREDIT_CAP);
-    var creditEligible = rentalCheck(householder, housingOk, rate, annualRentMan);
+    var creditEligible = rentalCheck(householder, housingOk, moveIn, contractOk, rate, annualRentMan);
     var creditTaxMan = creditEligible ? creditBaseMan * rate : 0;
     var creditTaxWon = Math.round(creditTaxMan * 10000);
     var creditLocalWon = Math.round(creditTaxWon * C.LOCAL_TAX_RATE);
@@ -73,6 +77,16 @@
     if (!housingOk) {
       creditReasons.push(
         "기준시가 4억원 초과이면서 국민주택규모(85㎡)를 넘는 주택은 월세 세액공제 대상이 아닙니다."
+      );
+    }
+    if (!moveIn) {
+      creditReasons.push(
+        "임대차계약서 주소지로 전입신고가 되어 있어야 합니다. 주민등록 주소와 계약서 주소가 다르면 세액공제를 받을 수 없습니다."
+      );
+    }
+    if (!contractOk) {
+      creditReasons.push(
+        "임대차계약이 본인 또는 본인의 기본공제대상자 명의여야 합니다. 다른 사람 명의 계약은 공제되지 않습니다."
       );
     }
     if (annualRentMan <= 0) {
@@ -139,8 +153,8 @@
     };
   }
 
-  function rentalCheck(householder, housingOk, rate, annualRentMan) {
-    return !!householder && !!housingOk && rate > 0 && annualRentMan > 0;
+  function rentalCheck(householder, housingOk, moveIn, contractOk, rate, annualRentMan) {
+    return !!householder && !!housingOk && !!moveIn && !!contractOk && rate > 0 && annualRentMan > 0;
   }
 
   return { compute: compute, creditRate: creditRate, cashReceiptLimit: cashReceiptLimit };
