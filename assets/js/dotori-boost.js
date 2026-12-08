@@ -731,15 +731,26 @@
       if (amount === null || amount <= 0) return null;
       var type = seg("ft-type") || "business";
       var mode = seg("ft-mode") || "gross";
-      var gross = mode === "net" ? D.solveNet(amount, type) : amount;
+      var year = seg("ft-year") || "current";
+      var rate = type === "business" && year === "next" ? D.C.BUSINESS_RATE_NEXT : D.C.BUSINESS_RATE;
+      var gross = mode === "net" ? D.solveNet(amount, type, rate) : amount;
       if (!(gross > 0)) return null;
-      var r = D.calc(gross, type);
+      var r = D.calc(gross, type, rate);
+      var pair = D.compareRate(gross);
       var alt = D.calc(gross, type === "other" ? "business" : "other");
       var ratePct = r.gross > 0 ? (r.withheld / r.gross) * 100 : 0;
 
+      var isNext = rate === D.C.BUSINESS_RATE_NEXT;
       var grade =
         type === "business"
-          ? { grade: "A", tone: "ok", label: "사업소득 3.3%", note: "5월 종합소득세에서 경비율을 적용해 정산합니다." }
+          ? {
+              grade: "A",
+              tone: "ok",
+              label: isNext ? "사업소득 2.2% (2027~)" : "사업소득 3.3%",
+              note: isNext
+                ? "2027년 1월 지급분부터 적용되는 개정 세율입니다. 5월 정산에서는 경비율로 다시 계산합니다."
+                : "5월 종합소득세에서 경비율을 적용해 정산합니다."
+            }
           : { grade: "B", tone: "info", label: "기타소득 8.8%", note: "필요경비 60%를 인정하고 남은 소득에 22%를 뗍니다." };
 
       var insights = [];
@@ -749,6 +760,12 @@
       if (type === "business") {
         insights.push(
           "5월 종합소득세에서는 수입에서 경비율(인적용역 단순경비율)을 뺀 소득에 세율을 적용합니다. 경비율이 높은 업종이면 원천징수보다 적게 낼 수 있습니다."
+        );
+        insights.push(
+          (isNext ? "현행 3.3%였다면" : "2027년 1월 지급분부터 2.2%가 되면") +
+            " 원천징수 " + won(isNext ? pair.current.withheld : pair.next.withheld) +
+            ", 실수령 " + won(isNext ? pair.current.net : pair.next.net) +
+            " — 지금 계산보다 " + won(Math.abs(pair.withheldDiff)) + " 차이입니다."
         );
         insights.push(
           "같은 금액을 기타소득 8.8%로 처리하면 원천징수 " + won(alt.withheld) + " — 사업소득보다 " + won(Math.max(0, alt.withheld - r.withheld)) + " 많습니다."
@@ -766,10 +783,10 @@
         why: [
           { label: "세전 지급액", expr: mode === "net" ? "실수령 " + won(amount) + "에서 역산" : "계약서·견적서 금액", value: won(r.gross) },
           type === "business"
-            ? { label: "소득세 3%", expr: won(r.gross) + " × 3% (10원 미만 절사)", value: won(r.incomeTax) }
+            ? { label: "소득세 " + (isNext ? "2%" : "3%"), expr: won(r.gross) + " × " + (isNext ? "2%" : "3%") + " (10원 미만 절사)", value: won(r.incomeTax) }
             : { label: "필요경비 60%", expr: won(r.gross) + " × 60%", value: won(r.expense) },
           type === "business"
-            ? { label: "지방소득세 0.3%", expr: won(r.incomeTax) + " × 10%", value: won(r.localTax) }
+            ? { label: "지방소득세 " + (isNext ? "0.2%" : "0.3%"), expr: won(r.incomeTax) + " × 10%", value: won(r.localTax) }
             : { label: "소득세 20%", expr: "소득금액 " + won(r.income) + " × 20%", value: won(r.incomeTax) },
           type === "business"
             ? { label: "원천징수 합계", expr: won(r.incomeTax) + " + " + won(r.localTax), value: won(r.withheld) }
@@ -793,10 +810,11 @@
           },
           {
             type: "bars",
-            caption: "같은 지급액, 3.3% vs 8.8%",
-            note: "소득 구분을 바꿨을 때의 원천징수액과 실수령액입니다.",
+            caption: "같은 지급액, 3.3% · 2.2% · 8.8%",
+            note: "세율을 바꿨을 때의 원천징수액입니다. 2.2%는 2027년 1월 지급분부터입니다.",
             rows: [
-              { label: "3.3% 원천징수", value: D.calc(gross, "business").withheld, tone: "amber" },
+              { label: "3.3% 원천징수", value: pair.current.withheld, tone: "amber" },
+              { label: "2.2% 원천징수", value: pair.next.withheld, tone: "blue" },
               { label: "8.8% 원천징수", value: D.calc(gross, "other").withheld, tone: "pale" }
             ]
           }

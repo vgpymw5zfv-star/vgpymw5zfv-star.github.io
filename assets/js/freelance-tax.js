@@ -1,7 +1,9 @@
 /* ==========================================================================
-   프리랜서 3.3% 원천징수 · 실수령액 계산기 — 순수 계산 코어
+   프리랜서 원천징수 · 실수령액 계산기 — 순수 계산 코어
    - 사업소득(인적용역) 3.3% = 소득세 3%(소득세법 §129①3)
      + 개인지방소득세 0.3%(지방세법 §103의13①, 소득세의 10%)
+   - 2027년 1월 지급분부터 2.2% = 소득세 2% + 지방소득세 0.2%
+     (2026.12.2 국회 본회의 통과 소득세법 개정안 · 공포 전)
    - 기타소득 8.8% = 필요경비 60%(소득세법 시행령 §87) → 소득금액 40%
      → 원천징수세율 20% → 8% + 지방소득세 0.8%
    - 10원 미만 절사(국고금 관리법 §47)를 소득세·지방소득세 각각에 적용
@@ -18,8 +20,10 @@
   "use strict";
 
   var C = {
-    /* 소득세법 §129①3 — 원천징수대상 사업소득 3% */
+    /* 소득세법 §129①3 — 원천징수대상 사업소득 3% (현행) */
     BUSINESS_RATE: 0.03,
+    /* 2026.12.2 국회 본회의 통과 개정안 — 2027.1.1 이후 지급분부터 2% */
+    BUSINESS_RATE_NEXT: 0.02,
     /* 지방세법 §103의13① — 원천징수 소득세의 10% */
     LOCAL_RATE: 0.1,
     /* 소득세법 시행령 §87 — 일시적 인적용역 기타소득 필요경비 60% */
@@ -30,6 +34,8 @@
     SPLIT_MIN_INCOME: 50000,
     /* 종합소득 기본공제 1인당 150만원 */
     BASIC_DEDUCTION: 1500000,
+    /* 소득세법 §59의4 — 표준세액공제 7만원 */
+    STANDARD_CREDIT: 70000,
     /* 인적용역 단순경비율 초과율이 붙는 수입금액 기준(4천만원) */
     SIMPLE_OVER_LIMIT: 40000000
   };
@@ -79,6 +85,14 @@
     return comma(n) + "원";
   }
 
+  /* 부호를 붙인 금액 — 비교표의 차액 표시용 */
+  function signed(n) {
+    var v = Math.round(num(n, 0));
+    if (v > 0) return "+" + comma(v) + "원";
+    if (v < 0) return "−" + comma(-v) + "원";
+    return "0원";
+  }
+
   /* 10원 미만 절사 (국고금 관리법 §47) */
   function floor10(n) {
     if (!isFinite(n)) return 0;
@@ -104,13 +118,16 @@
     return 0.45;
   }
 
-  /* 사업소득(인적용역) 3.3% 원천징수 */
-  function business(gross) {
+  /* 사업소득(인적용역) 원천징수 — taxRate 를 주지 않으면 현행 3%(=3.3%) */
+  function business(gross, taxRate) {
+    var r = taxRate === undefined || taxRate === null ? C.BUSINESS_RATE : num(taxRate, C.BUSINESS_RATE);
     var g = Math.max(0, Math.round(num(gross, 0)));
-    var tax = floor10(g * C.BUSINESS_RATE);
+    var tax = floor10(g * r);
     var local = floor10(tax * C.LOCAL_RATE);
     return {
       type: "business",
+      taxRate: r,
+      taxRatePct: r * 100,
       gross: g,
       expense: 0,
       income: g,
@@ -135,6 +152,8 @@
     }
     return {
       type: "other",
+      taxRate: C.OTHER_RATE * C.OTHER_EXPENSE_RATE,
+      taxRatePct: C.OTHER_RATE * C.OTHER_EXPENSE_RATE * 100,
       gross: g,
       expense: expense,
       income: income,
@@ -147,8 +166,22 @@
     };
   }
 
-  function calc(gross, type) {
-    return type === "other" ? other(gross) : business(gross);
+  function calc(gross, type, taxRate) {
+    return type === "other" ? other(gross) : business(gross, taxRate);
+  }
+
+  /* 3.3%(현행)과 2.2%(2027 개편)를 같은 지급액에서 나란히 계산 */
+  function compareRate(gross) {
+    var now = business(gross, C.BUSINESS_RATE);
+    var next = business(gross, C.BUSINESS_RATE_NEXT);
+    return {
+      gross: now.gross,
+      current: now,
+      next: next,
+      withheldDiff: now.withheld - next.withheld,
+      netDiff: next.net - now.net,
+      year12: (now.withheld - next.withheld) * 12
+    };
   }
 
   /**
@@ -156,13 +189,14 @@
    * 10원 미만 절사 때문에 단순히 ÷0.967 하면 1~10원 어긋난다.
    * 가장 작은 지급액부터 훑어 목표 실수령액을 처음 넘기는 금액을 찾는다.
    */
-  function solveNet(targetNet, type) {
+  function solveNet(targetNet, type, taxRate) {
     var target = Math.max(0, Math.round(num(targetNet, 0)));
     if (target <= 0) return 0;
-    var ratio = type === "other" ? 1 - 0.088 : 1 - 0.033;
+    var r = type === "other" ? 0.088 : taxRate === C.BUSINESS_RATE_NEXT ? 0.022 : 0.033;
+    var ratio = 1 - r;
     var start = Math.max(0, Math.floor(target / ratio) - 40);
     for (var g = start; g <= start + 400; g += 1) {
-      if (calc(g, type).net >= target) return g;
+      if (calc(g, type, taxRate).net >= target) return g;
     }
     return Math.ceil(target / ratio);
   }
@@ -176,32 +210,37 @@
 
   /**
    * 5월 종합소득세 간이 추정 (사업소득만 있는 경우)
-   * @param {object} p {gross, baseRate(%), overRate(%), dependents}
+   * @param {object} p {gross, baseRate(%), overRate(%), dependents, taxRate}
    */
   function annualSettle(p) {
     p = p || {};
     var gross = Math.max(0, Math.round(num(p.gross, 0)));
     var basePct = num(p.baseRate, 58.4);
     var overPct = num(p.overRate, 41.8);
-    var baseRate = basePct / 100;
-    var overRate = overPct / 100;
     var dependents = Math.max(1, Math.round(num(p.dependents, 1)));
+    var taxRate = p.taxRate === undefined || p.taxRate === null ? C.BUSINESS_RATE : num(p.taxRate, C.BUSINESS_RATE);
 
     if (gross <= 0) {
       return {
         gross: 0,
         base: 0,
         over: 0,
+        baseRate: basePct,
+        overRate: overPct,
         expense: 0,
         income: 0,
         deduction: 0,
         taxable: 0,
         computedTax: 0,
+        credit: 0,
+        decided: 0,
         localTax: 0,
+        totalTax: 0,
         prepaid: 0,
         diff: 0,
         marginalRate: 0,
-        dependents: dependents
+        dependents: dependents,
+        taxRate: taxRate
       };
     }
 
@@ -214,9 +253,11 @@
     var deduction = Math.min(income, C.BASIC_DEDUCTION * dependents);
     var taxable = Math.max(0, income - deduction);
     var computed = incomeTax(taxable);
-    var local = floor10(computed * C.LOCAL_RATE);
-    var prepaid = business(gross).withheld;
-    var diff = computed + local - prepaid;
+    var credit = Math.min(computed, C.STANDARD_CREDIT);
+    var decided = Math.max(0, computed - credit);
+    var local = floor10(decided * C.LOCAL_RATE);
+    var prepaid = business(gross, taxRate).withheld;
+    var diff = decided + local - prepaid;
 
     return {
       gross: gross,
@@ -229,11 +270,27 @@
       deduction: deduction,
       taxable: taxable,
       computedTax: computed,
+      credit: credit,
+      decided: decided,
       localTax: local,
+      totalTax: decided + local,
       prepaid: prepaid,
       diff: diff,
       marginalRate: marginalRate(taxable),
-      dependents: dependents
+      dependents: dependents,
+      taxRate: taxRate
+    };
+  }
+
+  /* 5월 정산을 현행 3.3%와 개편 2.2% 두 가지로 함께 추정 */
+  function annualCompare(p) {
+    var now = annualSettle(Object.assign({}, p, { taxRate: C.BUSINESS_RATE }));
+    var next = annualSettle(Object.assign({}, p, { taxRate: C.BUSINESS_RATE_NEXT }));
+    return {
+      current: now,
+      next: next,
+      prepaidDiff: now.prepaid - next.prepaid,
+      refundDiff: next.diff - now.diff
     };
   }
 
@@ -251,23 +308,39 @@
       lines.push("· 실수령액 " + won(r.net));
       if (r.exempt) lines.push("· 기타소득금액 5만원 이하 — 원천징수 0원");
     } else {
-      lines.push("사업소득 3.3% 원천징수");
+      var isNext = Math.abs(r.taxRate - C.BUSINESS_RATE_NEXT) < 1e-9;
+      lines.push("사업소득 " + (isNext ? "2.2%" : "3.3%") + " 원천징수");
       lines.push("· 지급액(세전) " + won(r.gross));
-      lines.push("· 소득세 3% " + won(r.incomeTax) + " + 지방소득세 0.3% " + won(r.localTax));
+      lines.push(
+        "· 소득세 " + (isNext ? "2%" : "3%") + " " + won(r.incomeTax) + " + 지방소득세 " + (isNext ? "0.2%" : "0.3%") + " " + won(r.localTax)
+      );
       lines.push("· 원천징수 합계 " + won(r.withheld) + " (" + (r.rate * 100).toFixed(1) + "%)");
       lines.push("· 실수령액 " + won(r.net));
-    }
-    if (state.annual && state.annual.gross > 0) {
+      var cmp = compareRate(r.gross);
       lines.push("");
-      lines.push("5월 종합소득세 간이 추정 (연 수입 " + won(state.annual.gross) + ")");
-      lines.push("· 필요경비 " + won(state.annual.expense) + " → 소득금액 " + won(state.annual.income));
-      lines.push("· 과세표준 " + won(state.annual.taxable));
-      lines.push("· 산출세액 " + won(state.annual.computedTax) + " + 지방소득세 " + won(state.annual.localTax));
-      lines.push("· 기납부(3.3%) " + won(state.annual.prepaid));
+      lines.push(isNext ? "현행 3.3%라면" : "2027년 2.2%로 바뀌면");
       lines.push(
-        state.annual.diff >= 0
-          ? "· 추가 납부 약 " + won(state.annual.diff)
-          : "· 환급 예상 약 " + won(-state.annual.diff)
+        "· 원천징수 " + won(isNext ? cmp.current.withheld : cmp.next.withheld) + " (" + signed(isNext ? cmp.current.withheld - r.withheld : cmp.next.withheld - r.withheld) + ")"
+      );
+      lines.push(
+        "· 실수령액 " + won(isNext ? cmp.current.net : cmp.next.net) + " (" + signed(isNext ? cmp.current.net - r.net : cmp.next.net - r.net) + ")"
+      );
+      lines.push(
+        "· 2027.1 지급분부터 2.2%(2026.12.2 국회 본회의 통과·공포 전)"
+      );
+    }
+    if (state.annual && state.annual.current && state.annual.current.gross > 0) {
+      var a = state.annual.current;
+      var b = state.annual.next;
+      lines.push("");
+      lines.push("5월 종합소득세 간이 추정 (연 수입 " + won(a.gross) + ")");
+      lines.push("· 필요경비 " + won(a.expense) + " → 소득금액 " + won(a.income));
+      lines.push("· 과세표준 " + won(a.taxable));
+      lines.push("· 결정세액 " + won(a.totalTax) + " (산출 " + won(a.computedTax) + " − 표준세액공제 " + won(a.credit) + " + 지방소득세 " + won(a.localTax) + ")");
+      lines.push("· 미리 낸 세금 3.3% " + won(a.prepaid) + " / 2.2% " + won(b.prepaid));
+      lines.push(
+        "· 5월 정산 3.3% " + (a.diff >= 0 ? "추가 납부 " + won(a.diff) : "환급 " + won(-a.diff)) +
+          " / 2.2% " + (b.diff >= 0 ? "추가 납부 " + won(b.diff) : "환급 " + won(-b.diff))
       );
     }
     lines.push("도토리랩 · 2026년 12월 기준");
@@ -281,15 +354,18 @@
     num: num,
     comma: comma,
     won: won,
+    signed: signed,
     floor10: floor10,
     incomeTax: incomeTax,
     marginalRate: marginalRate,
     business: business,
     other: other,
     calc: calc,
+    compareRate: compareRate,
     solveNet: solveNet,
     roundUpTo: roundUpTo,
     annualSettle: annualSettle,
+    annualCompare: annualCompare,
     summary: summary
   };
 });

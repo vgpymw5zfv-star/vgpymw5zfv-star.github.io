@@ -6736,6 +6736,57 @@ body.calc-empty .result-col > *:not(.result-card) {
   font-weight: 700;
 }
 
+/* --- 결과 카드 안 세율 비교 (3.3% vs 2.2%) --- */
+.rate-cmp {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.rate-cmp__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 4px;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  word-break: break-all;
+}
+
+.rate-cmp__tag {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--blue-dark);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.rate-cmp .ab-table th,
+.rate-cmp .ab-table td {
+  padding: 9px 3px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.rate-cmp .ab-table thead th {
+  font-size: 10.5px;
+}
+
+.rate-cmp .ab-table th[scope="row"] {
+  font-size: 12px;
+}
+
+.rate-cmp .ab-note {
+  margin-top: 10px;
+  font-size: 11.5px;
+}
+
 /* --- 인사이트 --- */
 .insight-list {
   display: grid;

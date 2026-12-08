@@ -1,7 +1,8 @@
-/* 프리랜서 3.3% 원천징수 계산기 — 페이지 연결
-   - 사업소득 3.3% / 기타소득 8.8% 전환
+/* 프리랜서 원천징수 계산기 — 페이지 연결
+   - 사업소득 3.3%(현행) / 2.2%(2027 개편) · 기타소득 8.8% 전환
+   - 같은 지급액에서 3.3%와 2.2%를 나란히 비교
    - 세전 → 실수령, 받을 금액 → 세전 역산
-   - 연간 수입·업종 경비율로 5월 종합소득세 간이 추정
+   - 연간 수입·업종 경비율로 5월 종합소득세 간이 추정(두 세율 동시)
 */
 (function () {
   "use strict";
@@ -58,6 +59,8 @@
   function init() {
     var el = {
       type: $id("ft-type"),
+      year: $id("ft-year"),
+      yearWrap: $id("ft-year-wrap"),
       mode: $id("ft-mode"),
       amount: $id("ft-amount"),
       amountLabel: $id("ft-amount-label"),
@@ -83,6 +86,15 @@
       roundRow: $id("ft-round-row"),
       round: $id("ft-round"),
       note: $id("ft-note"),
+      cmp: $id("ft-cmp"),
+      cmpTitle: $id("ft-cmp-title"),
+      cmpW33: $id("ft-cmp-w33"),
+      cmpN33: $id("ft-cmp-n33"),
+      cmpW22: $id("ft-cmp-w22"),
+      cmpN22: $id("ft-cmp-n22"),
+      cmpDw: $id("ft-cmp-dw"),
+      cmpDn: $id("ft-cmp-dn"),
+      cmpNote: $id("ft-cmp-note"),
       anGross: $id("ft-an-gross"),
       anJob: $id("ft-an-job"),
       anDeps: $id("ft-an-deps"),
@@ -96,23 +108,39 @@
       anDeduction: $id("ft-an-deduction"),
       anTaxable: $id("ft-an-taxable"),
       anTax: $id("ft-an-tax"),
+      anCredit: $id("ft-an-credit"),
       anLocal: $id("ft-an-local"),
+      anDecided: $id("ft-an-decided"),
       anPrepaid: $id("ft-an-prepaid"),
+      anPrepaidNext: $id("ft-an-prepaid-next"),
       anDiff: $id("ft-an-diff"),
-      anDiffLabel: $id("ft-an-diff-label") || $id("ff-an-diff-label"),
-      anMarginal: $id("ft-an-marginal")
+      anDiffNext: $id("ft-an-diff-next"),
+      anMarginal: $id("ft-an-marginal"),
+      anNote: $id("ft-an-note"),
+      anGap: $id("ft-an-gap")
     };
 
     if (!el.amount) return;
 
     var last = null;
+    var lastAnnual = null;
 
     function typeValue() {
       return (UI.segmentValue(el.type) || "business") === "other" ? "other" : "business";
     }
 
+    function yearValue() {
+      return (UI.segmentValue(el.year) || "current") === "next" ? "next" : "current";
+    }
+
     function modeValue() {
       return (UI.segmentValue(el.mode) || "gross") === "net" ? "net" : "gross";
+    }
+
+    /* 기타소득 8.8%는 이번 개정 대상이 아니므로 항상 현행 세율 그대로 */
+    function taxRate(type, year) {
+      if (type !== "business") return F.C.BUSINESS_RATE;
+      return year === "next" ? F.C.BUSINESS_RATE_NEXT : F.C.BUSINESS_RATE;
     }
 
     function anRates() {
@@ -127,17 +155,23 @@
       return { base: preset.base, over: preset.over };
     }
 
+    function diffText(diff) {
+      return diff >= 0 ? "추가 납부 " + F.won(diff) : "환급 " + F.won(-diff);
+    }
+
     function paintAnnual() {
       if (!el.anGross) return;
       var rates = anRates();
       var deps = el.anDeps ? Number(el.anDeps.value) || 1 : 1;
       var gross = F.num(el.anGross.value, 0);
-      var a = F.annualSettle({
+      var pair = F.annualCompare({
         gross: gross,
         baseRate: rates.base,
         overRate: rates.over,
         dependents: deps
       });
+      var a = pair.current;
+      var b = pair.next;
 
       if (el.anDirect) el.anDirect.hidden = !(el.anJob && el.anJob.value === "direct");
 
@@ -153,33 +187,66 @@
       setText(el.anDeduction, gross > 0 ? F.won(a.deduction) : "—");
       setText(el.anTaxable, gross > 0 ? F.won(a.taxable) : "—");
       setText(el.anTax, gross > 0 ? F.won(a.computedTax) : "—");
-      setText(
-        el.anMarginal,
-        gross > 0 ? "한계 " + (a.marginalRate * 100).toFixed(0) + "%" : "—"
-      );
+      setText(el.anCredit, gross > 0 ? "−" + F.won(a.credit) : "—");
+      setText(el.anMarginal, gross > 0 ? "한계 " + (a.marginalRate * 100).toFixed(0) + "%" : "—");
       setText(el.anLocal, gross > 0 ? F.won(a.localTax) : "—");
+      setText(el.anDecided, gross > 0 ? F.won(a.totalTax) : "—");
       setText(el.anPrepaid, gross > 0 ? F.won(a.prepaid) : "—");
+      setText(el.anPrepaidNext, gross > 0 ? F.won(b.prepaid) : "—");
+      setText(el.anDiff, gross > 0 ? diffText(a.diff) : "—");
+      setText(el.anDiffNext, gross > 0 ? diffText(b.diff) : "—");
 
-      if (gross <= 0) {
-        setText(el.anDiff, "—");
-        return;
+      if (gross > 0 && el.anGap) {
+        var gap = a.prepaid - b.prepaid;
+        el.anGap.hidden = false;
+        setText(
+          el.anGap,
+          "2.2%로 바뀌면 미리 뗀 세금이 " + F.won(gap) + " 줄어, 5월에 " +
+            (a.diff < 0 ? "돌려받는 금액이 " + F.won(gap) + " 줄어듭니다" : "더 내는 금액이 " + F.won(gap) + " 늘어납니다") +
+            ". 결정세액 " + F.won(a.totalTax) + "은 두 경우 모두 같습니다."
+        );
+      } else if (el.anGap) {
+        el.anGap.hidden = true;
       }
-      if (a.diff >= 0) {
-        setText(el.anDiffLabel, "5월 추가 납부 (추정)");
-        setText(el.anDiff, F.won(a.diff));
-      } else {
-        setText(el.anDiffLabel, "5월 환급 예상 (추정)");
-        setText(el.anDiff, F.won(-a.diff));
-      }
-      lastAnnual = a;
+
+      lastAnnual = gross > 0 ? pair : null;
     }
 
-    var lastAnnual = null;
+    function paintCompare(gross) {
+      if (!el.cmp) return;
+      var isBusiness = typeValue() === "business";
+      if (!isBusiness || !(gross > 0)) {
+        el.cmp.hidden = true;
+        return;
+      }
+      var c = F.compareRate(gross);
+      el.cmp.hidden = false;
+      setText(el.cmpW33, F.won(c.current.withheld));
+      setText(el.cmpN33, F.won(c.current.net));
+      setText(el.cmpW22, F.won(c.next.withheld));
+      setText(el.cmpN22, F.won(c.next.net));
+      setText(el.cmpDw, "−" + F.won(c.withheldDiff));
+      setText(el.cmpDn, "+" + F.won(c.netDiff));
+      if (el.cmpTitle) {
+        el.cmpTitle.textContent = "같은 " + F.won(gross) + " — 3.3%와 2.2%";
+      }
+      if (el.cmpNote) {
+        setText(
+          el.cmpNote,
+          "2027년 1월 지급분부터 2.2%(소득세 2% + 지방소득세 0.2%). 이 금액을 1년에 12번 받으면 " +
+            F.won(c.year12) + "이 덜 빠지고, 그만큼 5월 종합소득세에서 돌려받을 돈이 줄어듭니다."
+        );
+      }
+    }
 
     function paint() {
       var type = typeValue();
+      var year = type === "business" ? yearValue() : "current";
       var mode = modeValue();
+      var rate = taxRate(type, year);
       var input = F.num(el.amount.value, 0);
+
+      if (el.yearWrap) el.yearWrap.hidden = type !== "business";
 
       if (el.amountLabel) setText(el.amountLabel, mode === "net" ? "받고 싶은 금액" : "세전 지급액");
       if (el.amountHelp) {
@@ -199,24 +266,33 @@
           }
         );
         if (el.roundRow) el.roundRow.hidden = true;
+        paintCompare(0);
         last = null;
         return;
       }
 
-      var gross = mode === "net" ? F.solveNet(input, type) : Math.round(input);
-      var r = F.calc(gross, type);
+      var gross = mode === "net" ? F.solveNet(input, type, rate) : Math.round(input);
+      var r = F.calc(gross, type, rate);
       var isOther = type === "other";
 
       if (isOther) {
         if (el.expenseRow) el.expenseRow.hidden = false;
         if (el.incomeRow) el.incomeRow.hidden = false;
         setText(el.taxRate, "20%");
-        setText(el.note, "일시적 인적용역 기타소득은 지급액의 60%를 필요경비로 인정하고, 남은 40%에 20%를 적용합니다. 기타소득금액이 5만원 이하(지급액 12.5만원 이하)면 0원입니다.");
+        setText(
+          el.note,
+          "일시적 인적용역 기타소득은 지급액의 60%를 필요경비로 인정하고, 남은 40%에 20%를 적용합니다. 기타소득금액이 5만원 이하(지급액 12.5만원 이하)면 0원입니다. 이번 2.2% 개정과는 관계가 없습니다."
+        );
       } else {
         if (el.expenseRow) el.expenseRow.hidden = true;
         if (el.incomeRow) el.incomeRow.hidden = true;
-        setText(el.taxRate, "3%");
-        setText(el.note, "소득세 3%와 그 10%인 지방소득세 0.3%를 합쳐 3.3%를 뗍니다. 두 세금 각각에서 10원 미만은 버립니다.");
+        setText(el.taxRate, year === "next" ? "2%" : "3%");
+        setText(
+          el.note,
+          year === "next"
+            ? "2027년 1월 1일 이후 지급분부터 소득세 2%와 그 10%인 지방소득세 0.2%를 합쳐 2.2%를 뗍니다. 2026년 12월 2일 국회 본회의를 통과한 개정안이라 공포·시행 절차가 남아 있습니다."
+            : "소득세 3%와 그 10%인 지방소득세 0.3%를 합쳐 3.3%를 뗍니다. 두 세금 각각에서 10원 미만은 버립니다. 2026년 12월 지급분까지는 이 세율입니다."
+        );
       }
 
       setText(el.gross, F.won(r.gross));
@@ -237,29 +313,23 @@
         );
         if (el.roundRow) {
           var rounded = F.roundUpTo(r.gross, 1000);
-          var rr = F.calc(rounded, type);
+          var rr = F.calc(rounded, type, rate);
           el.roundRow.hidden = rounded === r.gross;
           setText(el.round, F.won(rounded) + " (실수령 " + F.won(rr.net) + ")");
         }
       } else {
-        setText(el.resultLabel, "실수령액");
+        setText(el.resultLabel, isOther ? "실수령액" : "실수령액(" + (year === "next" ? "2.2%" : "3.3%") + ")");
         UI.countTo(el.value, r.net, F.won, 420);
         setText(
           el.sub,
-          "세전 " +
-            F.won(r.gross) +
-            " → " +
-            (isOther ? "소득세 " + F.won(r.incomeTax) + " + " : "소득세 " + F.won(r.incomeTax) + " + ") +
-            "지방소득세 " +
-            F.won(r.localTax) +
-            " = " +
-            F.won(r.withheld) +
-            " 공제"
+          "세전 " + F.won(r.gross) + " → 소득세 " + F.won(r.incomeTax) + " + 지방소득세 " + F.won(r.localTax) + " = " + F.won(r.withheld) + " 공제"
         );
         if (el.roundRow) el.roundRow.hidden = true;
       }
 
-      last = { type: type, mode: mode, result: r };
+      paintCompare(gross);
+
+      last = { type: type, year: year, mode: mode, result: r };
       if (window.DotoriNotifyResize) window.DotoriNotifyResize();
     }
 
@@ -276,6 +346,7 @@
     });
 
     if (el.type) UI.bindSegment(el.type, paint);
+    if (el.year) UI.bindSegment(el.year, paint);
     if (el.mode) UI.bindSegment(el.mode, paint);
 
     if (el.quick) {
@@ -293,6 +364,13 @@
         if (el.anGross) el.anGross.value = "30,000,000";
         if (el.anJob) el.anJob.value = "4";
         if (el.anDeps) el.anDeps.value = "1";
+        [el.type, el.year, el.mode].forEach(function (group) {
+          if (!group) return;
+          var first = group.querySelector("button[data-value]");
+          Array.prototype.forEach.call(group.querySelectorAll("button[data-value]"), function (b) {
+            b.setAttribute("aria-pressed", b === first ? "true" : "false");
+          });
+        });
         paint();
         paintAnnual();
         if (el.status) el.status.textContent = "예시 값으로 되돌렸습니다.";
