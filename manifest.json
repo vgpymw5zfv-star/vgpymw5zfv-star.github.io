@@ -1,7 +1,7 @@
 {
-  "name": "도토리랩 — 생활 계산 도구 35",
+  "name": "도토리랩 — 생활 계산 도구 32",
   "short_name": "도토리랩",
-  "description": "연봉·퇴직금·전세·대출·카드공제·전기요금까지 2026년 12월 기준 공식 요율로 계산하는 무료 도구 35종. 입력값은 브라우저 안에서만 계산합니다.",
+  "description": "연봉·퇴직금·전세·대출·카드공제·전기요금까지 2026년 12월 기준 공식 요율로 계산하는 무료 도구 32종. 입력값은 브라우저 안에서만 계산합니다.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "/",
@@ -10,7 +10,11 @@
   "orientation": "portrait-primary",
   "background_color": "#FFFFFF",
   "theme_color": "#3182f6",
-  "categories": ["finance", "productivity", "utilities"],
+  "categories": [
+    "finance",
+    "productivity",
+    "utilities"
+  ],
   "icons": [
     {
       "src": "/assets/icons/icon-192.png",
