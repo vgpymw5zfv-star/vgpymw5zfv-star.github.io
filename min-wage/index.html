@@ -377,6 +377,37 @@
             <span id="mw-warn-text">최저임금에 미달합니다.</span>
           </div>
 
+          <div class="field-group" id="mw-goal">
+            <div class="field-group__title">
+              <h2 id="mw-goal-title">받고 싶은 월급이 있다면 — 필요한 시급</h2>
+            </div>
+            <p class="field-help" style="margin:0 0 14px">지금 근무 조건(1일 시간·주 근무일수) 그대로, 원하는 <b>월급(세전)</b>을 받으려면 시급이 얼마여야 하는지 역산합니다.</p>
+
+            <label class="field" for="mw-target">
+              <span class="field-label">목표 월급 (세전)</span>
+              <span class="field-control">
+                <input id="mw-target" type="number" inputmode="numeric" min="0" step="10000" value="2500000">
+                <span class="field-unit">원</span>
+              </span>
+            </label>
+
+            <dl class="kv-rows" style="margin-top:16px">
+              <div class="kv-row kv-row--strong">
+                <dt>필요한 시급</dt>
+                <dd id="mw-goal-rate">—</dd>
+              </div>
+              <div class="kv-row">
+                <dt>그때 주급 (주휴 포함)</dt>
+                <dd id="mw-goal-week">—</dd>
+              </div>
+              <div class="kv-row">
+                <dt>최저임금 대비</dt>
+                <dd id="mw-goal-vs">—</dd>
+              </div>
+            </dl>
+            <p class="result-note" id="mw-goal-note" style="margin-top:12px">같은 조건에서 시급을 올려 계산한 금액입니다(원 단위 올림).</p>
+          </div>
+
           <div class="field-group">
             <div class="field-group__title">
               <h2>급여 확인용 요약</h2>
@@ -978,6 +1009,7 @@
   <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/min-wage.js"></script>
   <script src="../assets/js/page-min-wage.js"></script>
+  <script src="../assets/js/min-wage-goal.js"></script>
   <script src="../assets/js/overtime-pay.js"></script>
   <script src="../assets/js/page-overtime-pay.js"></script>
   <script src="../assets/js/mode-tabs.js"></script>
