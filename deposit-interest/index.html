@@ -296,6 +296,50 @@
             <div data-why></div>
           </div>
 
+          <div class="field-group" id="di-goal" style="margin-top:16px">
+            <div class="field-group__title">
+              <h2 id="di-goal-title">목표 금액이 있다면 — 매달 얼마씩 넣어야 할까?</h2>
+            </div>
+            <p class="field-help" style="margin:0 0 14px">위에서 고른 기간·금리·세금 기준으로, 목표한 <b>세후 만기 금액</b>을 만들려면 필요한 금액을 역산합니다.</p>
+
+            <div class="field-row">
+              <label class="field" for="di-target">
+                <span class="field-label">목표 세후 만기 금액</span>
+                <span class="field-control">
+                  <input id="di-target" type="number" inputmode="numeric" min="0" step="10000" value="10000000">
+                  <span class="field-unit">원</span>
+                </span>
+              </label>
+              <label class="field" for="di-target-mode">
+                <span class="field-label">역산 기준</span>
+                <span class="field-control">
+                  <select id="di-target-mode">
+                    <option value="auto" selected>위에서 고른 상품 그대로</option>
+                    <option value="deposit">목돈 예금 — 필요한 원금</option>
+                    <option value="savings">적금 — 필요한 월 납입액</option>
+                  </select>
+                </span>
+                <span class="field-help">같은 기간·금리를 씁니다</span>
+              </label>
+            </div>
+
+            <dl class="kv-rows" style="margin-top:16px">
+              <div class="kv-row kv-row--strong">
+                <dt>필요한 금액</dt>
+                <dd id="di-goal-out">—</dd>
+              </div>
+              <div class="kv-row">
+                <dt>그때 총 납입액</dt>
+                <dd id="di-goal-pay">—</dd>
+              </div>
+              <div class="kv-row">
+                <dt>세후 이자</dt>
+                <dd id="di-goal-interest">—</dd>
+              </div>
+            </dl>
+            <p class="result-note" id="di-goal-note" style="margin-top:12px">목표 금액이 현재 조건의 만기 수령액보다 크면 필요한 금액이 계산되고, 이미 넘으면 0원으로 표시됩니다.</p>
+          </div>
+
           <div class="notice notice--warn" id="di-warn" style="margin-top:16px" hidden>
             <span class="notice__icon" aria-hidden="true">!</span>
             <span id="di-warn-text">이자·배당이 연 2,000만원을 넘으면 금융소득종합과세 대상이 됩니다.</span>
@@ -606,6 +650,7 @@
   <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/deposit-interest.js"></script>
   <script src="../assets/js/page-deposit-interest.js"></script>
+  <script src="../assets/js/deposit-goal.js"></script>
   <script src="../assets/js/dotori-viz.js"></script>
   <script src="../assets/js/dotori-boost.js"></script>
   <script src="../assets/js/insight-data.js"></script>
