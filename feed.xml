@@ -5,7 +5,7 @@
     <link>https://vgpymw5zfv-star.github.io/</link>
     <description>2026년 12월 기준 공식 요율로 계산하는 무료 도구 32종</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 08 Dec 2026 18:55:36 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 18:56:48 +0900</lastBuildDate>
     <item>
       <title>도토리 툴즈 — 연봉·세금·전세·이사·스드메·생활비 무료 도구 32종</title>
       <link>https://vgpymw5zfv-star.github.io/</link>
@@ -58,7 +58,7 @@
       <title>퇴직금 3년 vs 5년 실수령 — 퇴직소득세·IRP 감면 (2026) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/severance/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/severance/</guid>
-      <description>입사일·퇴사일과 월급으로 퇴직금(1일 평균임금×30일×근속일수/365), 미사용 연차수당, 퇴직소득세·지방소득세를 뺀 실수령액을 계산합니다. IRP 연금 수령 시 30~40% 감면 절세액까지 비교. 2026년 12월 기준.</description>
+      <description>입사일·퇴사일과 월급으로 퇴직금(1일 평균임금×30일×근속일수/365), 미사용 연차수당, 퇴직소득세·지방소득세를 뺀 실수령액을 계산합니다. IRP 연금 감면과 퇴직연금 DB형·DC형 비교까지. 2026년 12월 기준.</description>
     </item>
     <item>
       <title>중형차 월 유지비 46만 — 대중교통과 5년 누적 차이 (2026) | 도토리 툴즈</title>
@@ -76,7 +76,7 @@
       <title>대출 이자·중도상환수수료 계산 — 상환방식 4종 비교 (2026) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/loan/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/loan/</guid>
-      <description>3억원을 연 4%로 30년 갚으면 총이자 2억 1,560만원. 원리금균등·원금균등·체증식·만기일시를 나란히 비교하고, 중도상환수수료(갚는 금액×요율×잔여일수÷기간)와 면제일·은행별 공시 요율까지 같은 화면에서 계산합니다. 2026년 12월 기준.</description>
+      <description>3억원을 연 4%로 30년 갚으면 총이자 2억 1,560만원. 원리금균등·원금균등·체증식·만기일시를 나란히 비교하고, 중도상환수수료(갚는 금액×요율×잔여일수÷기간)·대환 손익·중도상환 절감액까지 같은 화면에서 계산합니다. 2026년 12월 기준.</description>
     </item>
     <item>
       <title>운영 소개 · 계산 기준 | 도토리 툴즈</title>
@@ -208,7 +208,7 @@
       <title>국민연금 30년 가입 예상 수령액 — 2026 A값 319만 기준 | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/pension/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/pension/</guid>
-      <description>출생연도·가입기간·평균소득(B값)으로 2026년 A값 3,193,511원과 비례상수 1.29를 적용한 국민연금 노령연금 예상 수령액을 계산합니다. 가입기간 지급률, 부양가족연금, 조기 5년 70%·연기 5년 136%와 손익분기 나이까지.</description>
+      <description>출생연도·가입기간·평균소득(B값)으로 2026년 A값 3,193,511원과 비례상수 1.29를 적용한 국민연금 노령연금 예상 수령액을 계산합니다. 가입기간 지급률, 부양가족연금, 조기·연기 손익분기, 추납(추가납부) 보험료와 월 연금 증가·본전 기간까지.</description>
     </item>
     <item>
       <title>1GB 다운로드 시간 — 100 Mbps면 1분 29초 (2026) | 도토리 툴즈</title>
