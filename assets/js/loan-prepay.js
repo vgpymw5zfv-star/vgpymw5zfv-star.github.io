@@ -72,6 +72,10 @@
       var r = li.interestRate / 100 / 12;
 
       if (!rows.length || (li.method !== "equal" && li.method !== "principal")) {
+        ["saved", "fee", "net", "months", "after"].forEach(function (k) {
+          if (out[k]) out[k].textContent = "—";
+        });
+        if (out.table) out.table.innerHTML = "";
         if (out.note)
           out.note.textContent =
             "원리금균등·원금균등 상환에서 계산합니다. 만기일시·체증식은 중도상환 효과가 다르게 나타납니다.";
