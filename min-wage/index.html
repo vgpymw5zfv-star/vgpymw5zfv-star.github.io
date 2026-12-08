@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>2026 최저임금 주휴수당 포함 월급 — 주 15시간 기준 (시급 10,320원) | 도토리 툴즈</title>
-<meta name="description" content="2026년 최저임금 시급 10,320원(월 2,156,880원), 2027년 10,700원(월 2,236,300원) 기준으로 1일 근무시간·주 근무일수만 넣으면 주휴수당·주급·월급·연봉이 바로 나옵니다. 최저임금 미달 여부와 부족액, ‘주휴수당 포함 시급’의 실제 기본시급까지 계산합니다.">
+<title>최저임금·주휴수당 + 야근·휴일 가산수당 — 시급 10,320원 (2026) | 도토리 툴즈</title>
+<meta name="description" content="2026년 최저임금 시급 10,320원(월 2,156,880원) 기준으로 주휴수당·주급·월급·연봉을 계산하고, 같은 화면에서 연장(1.5배)·야간(2배)·휴일 가산수당까지 더해 실제 받을 금액을 확인합니다. 최저임금 미달 여부와 ‘주휴수당 포함 시급’의 실제 기본시급도.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -21,15 +21,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="도토리 툴즈">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="주 15시간과 16시간, 주휴 포함 월급 차이는?">
-<meta property="og:description" content="2026년 최저임금 시급 10,320원(월 2,156,880원), 2027년 10,700원(월 2,236,300원) 기준으로 1일 근무시간·주 근무일수만 넣으면 주휴수당·주급·월급·연봉이 바로 나옵니다. 최저임금 미달 여부와 부족액, ‘주휴수당 포함 시급’의 실제 기본시급까지 계산합니다.">
+<meta property="og:title" content="시급·주휴수당 · 야근 1.5배 계산">
+<meta property="og:description" content="2026년 최저임금 시급 10,320원(월 2,156,880원) 기준으로 주휴수당·주급·월급·연봉을 계산하고, 같은 화면에서 연장(1.5배)·야간(2배)·휴일 가산수당까지 더해 실제 받을 금액을 확인합니다. 최저임금 미달 여부와 ‘주휴수당 포함 시급’의 실제 기본시급도.">
 <meta property="og:url" content="https://vgpymw5zfv-star.github.io/min-wage/">
 <meta property="og:image" content="https://vgpymw5zfv-star.github.io/assets/og/min-wage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="주 15시간과 16시간, 주휴 포함 월급 차이는?">
-<meta name="twitter:description" content="2026년 최저임금 시급 10,320원(월 2,156,880원), 2027년 10,700원(월 2,236,300원) 기준으로 1일 근무시간·주 근무일수만 넣으면 주휴수당·주급·월급·연봉이 바로 나옵니다. 최저임금 미달 여부와 부족액, ‘주휴수당 포함 시급’의 실제 기본시급까지 계산합니다.">
+<meta name="twitter:title" content="시급·주휴수당 · 야근 1.5배 계산">
+<meta name="twitter:description" content="2026년 최저임금 시급 10,320원(월 2,156,880원) 기준으로 주휴수당·주급·월급·연봉을 계산하고, 같은 화면에서 연장(1.5배)·야간(2배)·휴일 가산수당까지 더해 실제 받을 금액을 확인합니다. 최저임금 미달 여부와 ‘주휴수당 포함 시급’의 실제 기본시급도.">
 <meta name="twitter:image" content="https://vgpymw5zfv-star.github.io/assets/og/min-wage.png">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -44,7 +44,7 @@
       "@type": "WebApplication",
       "name": "2026 최저임금 · 주휴수당 계산기",
       "url": "https://vgpymw5zfv-star.github.io/min-wage/",
-      "description": "2026년 최저임금 시급 10,320원(월 2,156,880원), 2027년 10,700원(월 2,236,300원) 기준으로 1일 근무시간·주 근무일수만 넣으면 주휴수당·주급·월급·연봉이 바로 나옵니다. 최저임금 미달 여부와 부족액, ‘주휴수당 포함 시급’의 실제 기본시급까지 계산합니다.",
+      "description": "2026년 최저임금 시급 10,320원(월 2,156,880원) 기준으로 주휴수당·주급·월급·연봉을 계산하고, 같은 화면에서 연장(1.5배)·야간(2배)·휴일 가산수당까지 더해 실제 받을 금액을 확인합니다. 최저임금 미달 여부와 ‘주휴수당 포함 시급’의 실제 기본시급도.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "browserRequirements": "JavaScript 지원 브라우저",
@@ -148,6 +148,70 @@
             "@type": "Answer",
             "text": "그 주의 소정근로일을 개근하고 주휴일까지 근로관계가 이어지면 주휴수당이 발생합니다. 마지막 근무일 다음 날 바로 근로관계가 끝나면 발생하지 않는 경우가 많으므로, 급여명세서의 주휴수당 항목을 확인하고 다르면 사업주에게 근거를 요청하세요."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "야근수당은 왜 1.5배인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "평일 근무시간 이후에 일한 연장근로에는 통상임금의 50% 이상을 가산해야 합니다(근로기준법 §56①). 내가 받는 통상시급 1시간분(1.0)에 가산 0.5가 붙어 1.5배가 됩니다. 월급제라면 소정근로 임금은 월급에 이미 들어 있으므로, 연장한 시간만큼 1.5배를 더 받는 구조입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "밤 10시 이후에 일하면 얼마나 더 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "밤 10시부터 다음 날 오전 6시 사이의 야간근로에는 50%가 한 번 더 붙습니다(§56③). 연장근로가 밤 10시를 넘겼다면 그 시간은 1.5배가 아니라 2배입니다. 야간 전담 근무처럼 소정근로시간 안에 밤 근무가 들어 있으면 0.5배만 추가됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "휴일근무는 8시간을 넘기면 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "휴일근로는 8시간 이내 1.5배, 8시간을 넘긴 시간부터 2배입니다(§56②). 휴일 밤에 일했다면 휴일 가산 1.5배에 야간 0.5배가 더해져 2배, 휴일 8시간을 넘긴 밤 시간은 야간 0.5배까지 더해 2.5배가 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "5인 미만 사업장도 가산수당을 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "법으로 보장되는 가산수당은 상시 5인 이상 사업장에만 적용됩니다. 근로기준법 시행령 별표 1에 §56이 들어 있지 않기 때문입니다. 다만 근로계약서·취업규칙에 가산을 약정했다면 그 약정이 우선이므로, 계약서를 먼저 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "통상임금에는 무엇이 들어가나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "정기적·일률적·고정적으로 지급하는 임금이 들어갑니다. 기본급과 매달 같은 금액으로 나오는 직책수당·근속수당·자격수당, 전 직원에게 같은 금액을 주는 식대가 대표적입니다. 성과급, 연장·야간수당, 실비 성격의 출장비·차량유지비는 보통 빠집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "월급을 209시간으로 나누는 이유가 뭔가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주 40시간 근무자의 월 소정근로시간은 (주 40시간 + 주휴 8시간) × 4.345주 = 약 209시간입니다. 주휴수당이 월급에 포함되어 있으니 분모에도 주휴를 넣어야 시급이 맞습니다. 주 174시간(40×4.345)으로 나누면 통상시급이 20% 가깝게 낮아집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "시급제 아르바이트도 같은 계산인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 시급제는 계약서의 시급이 곧 통상시급이라 나누지 않고, 그 시급에 배수를 곱합니다. 2026년 최저임금은 10,320원이고, 이 시급으로 연장근로를 하면 1시간에 15,480원(1.5배)입니다. 주 15시간 미만이면 주휴수당은 별개로 발생하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "몇 년 전 야근수당도 지금 청구할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "임금채권 소멸시효는 3년입니다(근로기준법 §49). 지난 3년치까지 정산을 요구할 수 있으니, 급여명세서·출퇴근 기록·업무 메신저 기록을 모아 두세요. 회사가 거부하면 고용노동부 상담(1350)이나 노동청 진정으로 확인할 수 있습니다."
+          }
         }
       ]
     }
@@ -164,7 +228,7 @@
         <span class="brand__full">도토리랩</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
-        <a class="nav-home" href="../index.html">도구 34개</a>
+        <a class="nav-home" href="../index.html">도구 32개</a>
         <a class="nav-home" href="../about/">소개</a>
         <button type="button" class="nav-search" data-nav-search aria-label="도구 검색" aria-haspopup="dialog" aria-controls="search-modal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span class="nav-search__text">검색</span></button>
       </nav>
@@ -178,6 +242,15 @@
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
         <p class="lead">1일 근무시간과 1주 근무일수만 넣으면 <b>주휴수당</b>과 <b>주휴 포함 월급</b>이 바로 나옵니다. 2026년 최저임금 <b>시급 10,320원</b>(월 2,156,880원)을 기준으로 미달 여부와 부족액을 확인하고, 2027년 <b>10,700원</b> 기준도 함께 볼 수 있습니다.</p>
       </section>
+
+      <div class="mode-tabs">
+          <div class="segment segment--wrap" data-segment="page-mode" role="group" aria-label="계산 종류">
+            <button type="button" data-value="__main" aria-pressed="true">최저임금·주휴수당</button>
+            <button type="button" data-value="overtime-pay" aria-pressed="false">야근·휴일수당</button>
+          </div>
+        </div>
+
+      <div class="mode-panel is-active" data-mode-panel="__main" role="tabpanel">
 
       <div class="calc-layout">
         <div class="calc-col">
@@ -429,7 +502,7 @@
         <p class="result-note" style="margin:16px 0 0">월급은 고용노동부 최저임금 월 환산액과 같은 비례(<b>(주 소정근로 + 주휴) × 209 ÷ 48</b>)로 계산했습니다. 주 40시간이면 209시간, 월 2,156,880원으로 고시 금액과 같습니다.</p>
       </section>
 </div></details>
-        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">8개</span></summary><div class="fold__body">
+        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">16개</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>자주 묻는 질문</h2>
@@ -467,6 +540,38 @@
         <summary>퇴사하는 주에도 주휴수당이 나오나요?</summary>
         <p>그 주의 소정근로일을 개근하고 주휴일까지 근로관계가 이어지면 주휴수당이 발생합니다. 마지막 근무일 다음 날 바로 근로관계가 끝나면 발생하지 않는 경우가 많으므로, 급여명세서의 주휴수당 항목을 확인하고 다르면 사업주에게 근거를 요청하세요.</p>
       </details>
+      <details>
+        <summary>야근수당은 왜 1.5배인가요?</summary>
+        <p>평일 근무시간 이후에 일한 연장근로에는 통상임금의 50% 이상을 가산해야 합니다(근로기준법 §56①). 내가 받는 통상시급 1시간분(1.0)에 가산 0.5가 붙어 1.5배가 됩니다. 월급제라면 소정근로 임금은 월급에 이미 들어 있으므로, 연장한 시간만큼 1.5배를 더 받는 구조입니다.</p>
+      </details>
+      <details>
+        <summary>밤 10시 이후에 일하면 얼마나 더 받나요?</summary>
+        <p>밤 10시부터 다음 날 오전 6시 사이의 야간근로에는 50%가 한 번 더 붙습니다(§56③). 연장근로가 밤 10시를 넘겼다면 그 시간은 1.5배가 아니라 2배입니다. 야간 전담 근무처럼 소정근로시간 안에 밤 근무가 들어 있으면 0.5배만 추가됩니다.</p>
+      </details>
+      <details>
+        <summary>휴일근무는 8시간을 넘기면 얼마인가요?</summary>
+        <p>휴일근로는 8시간 이내 1.5배, 8시간을 넘긴 시간부터 2배입니다(§56②). 휴일 밤에 일했다면 휴일 가산 1.5배에 야간 0.5배가 더해져 2배, 휴일 8시간을 넘긴 밤 시간은 야간 0.5배까지 더해 2.5배가 됩니다.</p>
+      </details>
+      <details>
+        <summary>5인 미만 사업장도 가산수당을 받을 수 있나요?</summary>
+        <p>법으로 보장되는 가산수당은 상시 5인 이상 사업장에만 적용됩니다. 근로기준법 시행령 별표 1에 §56이 들어 있지 않기 때문입니다. 다만 근로계약서·취업규칙에 가산을 약정했다면 그 약정이 우선이므로, 계약서를 먼저 확인하세요.</p>
+      </details>
+      <details>
+        <summary>통상임금에는 무엇이 들어가나요?</summary>
+        <p>정기적·일률적·고정적으로 지급하는 임금이 들어갑니다. 기본급과 매달 같은 금액으로 나오는 직책수당·근속수당·자격수당, 전 직원에게 같은 금액을 주는 식대가 대표적입니다. 성과급, 연장·야간수당, 실비 성격의 출장비·차량유지비는 보통 빠집니다.</p>
+      </details>
+      <details>
+        <summary>월급을 209시간으로 나누는 이유가 뭔가요?</summary>
+        <p>주 40시간 근무자의 월 소정근로시간은 (주 40시간 + 주휴 8시간) × 4.345주 = 약 209시간입니다. 주휴수당이 월급에 포함되어 있으니 분모에도 주휴를 넣어야 시급이 맞습니다. 주 174시간(40×4.345)으로 나누면 통상시급이 20% 가깝게 낮아집니다.</p>
+      </details>
+      <details>
+        <summary>시급제 아르바이트도 같은 계산인가요?</summary>
+        <p>네. 시급제는 계약서의 시급이 곧 통상시급이라 나누지 않고, 그 시급에 배수를 곱합니다. 2026년 최저임금은 10,320원이고, 이 시급으로 연장근로를 하면 1시간에 15,480원(1.5배)입니다. 주 15시간 미만이면 주휴수당은 별개로 발생하지 않습니다.</p>
+      </details>
+      <details>
+        <summary>몇 년 전 야근수당도 지금 청구할 수 있나요?</summary>
+        <p>임금채권 소멸시효는 3년입니다(근로기준법 §49). 지난 3년치까지 정산을 요구할 수 있으니, 급여명세서·출퇴근 기록·업무 메신저 기록을 모아 두세요. 회사가 거부하면 고용노동부 상담(1350)이나 노동청 진정으로 확인할 수 있습니다.</p>
+      </details>
     </div>
       </section>
 </div></details>
@@ -476,15 +581,6 @@
           <h2>함께 쓰면 좋은 도구</h2>
         </div>
         <div class="grid grid--2" data-related>
-        <a class="calc-card" href="../overtime-pay/">
-          <div class="calc-card__top">
-            <span class="calc-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.4 2"/></svg></span>
-            <span class="calc-card__tag">직장·급여</span>
-          </div>
-          <h3>연장·야간·휴일 가산수당 계산기 · 1.5배·2배</h3>
-          <p>월 통상임금과 이번 달 연장·야간·휴일 근로시간만 넣으면 근로기준법 §56 가산율로 추가 지급액이 나옵니다. 연장 1.5배, 휴일 8시간 초과 2배, 연장 겸 야간 2배, 5인 미만 사업장 비교까지.</p>
-          <div class="calc-card__foot"><span>계산기 열기</span><span class="arrow" aria-hidden="true">→</span></div>
-        </a>
         <a class="calc-card" href="../salary/">
           <div class="calc-card__top">
             <span class="calc-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18"/><circle cx="16.8" cy="15" r="1.1" fill="currentColor"/></svg></span>
@@ -512,8 +608,17 @@
           <p>입사일·퇴사일과 월급만 넣으면 퇴직금, 미사용 연차수당, 퇴직소득세를 뺀 실수령액과 IRP 절세액까지 나옵니다.</p>
           <div class="calc-card__foot"><span>계산기 열기</span><span class="arrow" aria-hidden="true">→</span></div>
         </a>
+        <a class="calc-card" href="../unemployment/">
+          <div class="calc-card__top">
+            <span class="calc-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18"/><circle cx="16.8" cy="15" r="1.1" fill="currentColor"/></svg></span>
+            <span class="calc-card__tag">직장·급여</span>
+          </div>
+          <h3>2026 실업급여(구직급여)</h3>
+          <p>퇴직 전 3개월 월급·나이·가입기간으로 2026년 상한 68,100원·하한 66,048원을 적용한 수급액과 총 수령액을 계산합니다.</p>
+          <div class="calc-card__foot"><span>계산기 열기</span><span class="arrow" aria-hidden="true">→</span></div>
+        </a>
       </div>
-      <p class="related-all"><a href="../sitemap/">도구 34종 전체 목록 보기</a></p>
+      <p class="related-all"><a href="../sitemap/">도구 32종 전체 목록 보기</a></p>
       </section>
 <section class="section embed-share" data-embed-share>
         <div class="section-head">
@@ -534,6 +639,278 @@
 </div></details>
       </section>
 
+      </div>
+
+      <section class="mode-panel" data-mode-panel="overtime-pay" hidden data-h1="연장·야간·휴일이 겹치면 가산수당은 몇 배일까?" data-doc-title="야근수당 1.5배 계산 — 연장·야간 겹치면 2배 (2026) | 도토리 툴즈" aria-labelledby="mode-overtime-pay-title">
+        <header class="mode-panel__head">
+          <h2 class="mode-panel__title" id="mode-overtime-pay-title">연장·야간·휴일 가산수당 — 1.5배·2배 얼마인가</h2>
+          <p class="mode-panel__note">시급과 근무 시간으로 연장(1.5배)·야간(2배)·휴일(1.5~2배) 가산수당과 주급·월급을 계산합니다.</p>
+        </header>
+        <p class="mode-panel__lead">월 통상임금(또는 시급)과 이번 달 <b>연장·야간·휴일 근로시간</b>을 넣으면 근로기준법 §56의 가산율(연장 50%·야간 50%·휴일 8시간 초과 100%)을 적용한 <b>추가 지급액</b>이 바로 나옵니다. 야근수당이 1.5배인지 2배인지 헷갈릴 때, 급여명세서와 대조할 때 쓰세요. 입력한 금액은 서버로 전송되지 않습니다.</p>
+      
+
+      <div class="calc-layout">
+        <div class="calc-col">
+          <div class="field-group">
+            <div class="field-group__title">
+              <h2><span class="step-no">1</span>급여 기준</h2>
+              <span class="pill">2026년 기준</span>
+            </div>
+
+            <p class="field-label" style="margin:0 0 11px">급여 형태</p>
+            <div class="segment segment--wrap" id="ot-mode" role="group" aria-label="급여 형태">
+              <button type="button" data-value="monthly" aria-pressed="true">월급제</button>
+              <button type="button" data-value="hourly" aria-pressed="false">시급제</button>
+            </div>
+
+            <label class="field" for="ot-salary" id="ot-salary-field" style="margin-top:18px">
+              <span class="field-label">월 통상임금(원)</span>
+              <span class="field-control">
+                <input id="ot-salary" type="text" inputmode="numeric" autocomplete="off" value="3000000">
+                <span class="field-unit">원</span>
+              </span>
+              <span class="field-help">기본급 + 매달 똑같이 나오는 고정수당. 성과급·연장수당처럼 달라지는 돈은 빼는 것이 보통입니다.</span>
+            </label>
+
+            <label class="field" for="ot-hourly" id="ot-hourly-field" style="margin-top:18px" hidden>
+              <span class="field-label">시급(원)</span>
+              <span class="field-control">
+                <input id="ot-hourly" type="text" inputmode="numeric" autocomplete="off" value="10320">
+                <span class="field-unit">원</span>
+              </span>
+              <span class="field-help">계약서에 적힌 시급(통상시급). 2026년 최저임금은 10,320원입니다.</span>
+            </label>
+
+            <label class="field" for="ot-week" style="margin-top:16px">
+              <span class="field-label">1주 소정근로시간 <small>계약서 기준</small></span>
+              <span class="field-control">
+                <input id="ot-week" type="text" inputmode="numeric" autocomplete="off" value="40">
+                <span class="field-unit">시간</span>
+              </span>
+              <span class="field-help">주 40시간이면 월 209시간, 주 20시간이면 월 104시간으로 환산합니다(주휴 포함).</span>
+            </label>
+
+            <p class="field-label" style="margin:22px 0 11px">사업장 규모</p>
+            <div class="segment" id="ot-size" role="group" aria-label="사업장 규모">
+              <button type="button" data-value="five" aria-pressed="true">상시 5인 이상</button>
+              <button type="button" data-value="small" aria-pressed="false">5인 미만</button>
+            </div>
+            <p class="field-help" style="margin-top:11px">가산수당은 근로기준법 §56이 적용되는 상시 5인 이상 사업장에서 법으로 보장됩니다.</p>
+          </div>
+
+          <div class="field-group">
+            <div class="field-group__title">
+              <h2><span class="step-no">2</span>이번 달 근로시간</h2>
+            </div>
+
+            <div class="field-row">
+              <label class="field" for="ot-ext">
+                <span class="field-label">연장근로</span>
+                <span class="field-control">
+                  <input id="ot-ext" type="text" inputmode="decimal" autocomplete="off" value="10">
+                  <span class="field-unit">시간</span>
+                </span>
+                <span class="field-help">1일 8시간·주 40시간을 넘긴 시간</span>
+              </label>
+              <label class="field" for="ot-night-ext">
+                <span class="field-label">그중 야간 <small>22~06시</small></span>
+                <span class="field-control">
+                  <input id="ot-night-ext" type="text" inputmode="decimal" autocomplete="off" value="0">
+                  <span class="field-unit">시간</span>
+                </span>
+                <span class="field-help">연장 중 밤 10시 이후에 한 시간</span>
+              </label>
+            </div>
+
+            <div class="field-row" style="margin-top:16px">
+              <label class="field" for="ot-hol">
+                <span class="field-label">휴일근로 <small>8시간 이내</small></span>
+                <span class="field-control">
+                  <input id="ot-hol" type="text" inputmode="decimal" autocomplete="off" value="0">
+                  <span class="field-unit">시간</span>
+                </span>
+                <span class="field-help">주휴일·공휴일 근무</span>
+              </label>
+              <label class="field" for="ot-hol-over">
+                <span class="field-label">휴일근로 <small>8시간 초과</small></span>
+                <span class="field-control">
+                  <input id="ot-hol-over" type="text" inputmode="decimal" autocomplete="off" value="0">
+                  <span class="field-unit">시간</span>
+                </span>
+                <span class="field-help">8시간을 넘긴 시간부터 2배</span>
+              </label>
+            </div>
+
+            <div class="field-row" style="margin-top:16px">
+              <label class="field" for="ot-night-hol">
+                <span class="field-label">휴일 중 야간</span>
+                <span class="field-control">
+                  <input id="ot-night-hol" type="text" inputmode="decimal" autocomplete="off" value="0">
+                  <span class="field-unit">시간</span>
+                </span>
+                <span class="field-help">휴일 근무 중 22~06시</span>
+              </label>
+              <label class="field" for="ot-night-reg">
+                <span class="field-label">소정근로 내 야간</span>
+                <span class="field-control">
+                  <input id="ot-night-reg" type="text" inputmode="decimal" autocomplete="off" value="0">
+                  <span class="field-unit">시간</span>
+                </span>
+                <span class="field-help">야간 전담·교대 근무 시간</span>
+              </label>
+            </div>
+
+            <p class="field-help" style="margin-top:12px">모두 이번 달 합계로 넣습니다. 야간은 연장·휴일과 겹치면 두 가산이 각각 붙습니다(연장 + 야간 = 2배).</p>
+          </div>
+        </div>
+
+        <div class="result-col">
+          <div class="result-card" aria-live="polite">
+            <p class="result-card__label">이번 달 추가 지급액 <small>세전</small></p>
+            <p class="result-value"><span id="ot-value">—</span></p>
+            <p class="result-sub" id="ot-sub">통상시급을 넣으면 바로 계산됩니다.</p>
+
+            <dl class="result-rows" style="margin-top:22px">
+              <div class="result-row">
+                <dt>통상시급</dt>
+                <dd id="ot-rate">—</dd>
+              </div>
+              <div class="result-row">
+                <dt>월 소정근로시간</dt>
+                <dd id="ot-month-hours">—</dd>
+              </div>
+              <div class="result-row">
+                <dt>연장근로수당</dt>
+                <dd id="ot-pay-ext">—</dd>
+              </div>
+              <div class="result-row">
+                <dt>휴일근로수당</dt>
+                <dd id="ot-pay-hol">—</dd>
+              </div>
+              <div class="result-row">
+                <dt>야간 가산</dt>
+                <dd id="ot-pay-night">—</dd>
+              </div>
+              <div class="result-row">
+                <dt>그중 가산금</dt>
+                <dd id="ot-premium">—</dd>
+              </div>
+              <div class="result-row result-row--strong">
+                <dt>합계</dt>
+                <dd id="ot-total">—</dd>
+              </div>
+            </dl>
+
+            <p class="result-note" id="ot-note">월급제는 월 통상임금 ÷ 209시간으로 통상시급을 구하고, 연장·휴일은 1.5배(8시간 초과 2배), 야간은 0.5배를 더합니다.</p>
+            
+            
+            
+          </div>
+
+          <div class="notice notice--warn" id="ot-warn" style="margin-top:16px" hidden>
+            <span class="notice__icon" aria-hidden="true">!</span>
+            <span id="ot-warn-text">연장근로가 주 12시간 한도를 넘었습니다.</span>
+          </div>
+
+          <div class="field-group">
+            <div class="field-group__title">
+              <h2>급여명세서 확인용 요약</h2>
+              <button type="button" class="btn-ghost" id="ot-copy">요약 복사</button>
+            </div>
+            <label class="sr-only" for="ot-text">가산수당 계산 요약</label>
+            <textarea id="ot-text" class="text-box" rows="12" spellcheck="false" placeholder="계산하면 여기에 연장·야간·휴일수당 요약이 채워집니다."></textarea>
+            <p class="field-help" id="ot-status" role="status" aria-live="polite" style="margin-top:11px">계산하면 급여 담당자에게 보낼 요약이 만들어집니다.</p>
+          </div>
+        </div>
+      </div>
+
+      
+
+      
+
+      
+
+      
+
+      <section class="section" aria-labelledby="ot-rate-title">
+        <div class="section-head">
+          <h2 id="ot-rate-title">근로 유형별 1시간 단가</h2>
+          <p>지금 입력한 통상시급 기준입니다. 가산은 ‘이상’이라 회사 규정이 더 높으면 그쪽을 적용합니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data" id="ot-table-rates">
+            <caption>2026년 근로기준법 §56 가산율 — 통상시급 × 배수</caption>
+            <thead>
+              <tr>
+                <th scope="col">근로 유형</th>
+                <th scope="col">배수</th>
+                <th scope="col">1시간당</th>
+                <th scope="col">언제</th>
+              </tr>
+            </thead>
+            <tbody id="ot-table-rates-body"></tbody>
+          </table>
+        </div>
+        <p class="result-note" style="margin:16px 0 0">상시 5인 미만 사업장은 가산 규정이 적용되지 않아 모두 1배입니다. 연장근로를 했는데 1.5배가 아니라 1배만 들어왔다면 사업장 규모부터 확인하세요.</p>
+      </section>
+
+      <section class="section" aria-labelledby="ot-ex-title">
+        <div class="section-head">
+          <h2 id="ot-ex-title">자주 나오는 조합 금액</h2>
+          <p>이번 달 근로시간을 모르겠다면, 실제로 일한 시간을 아래 값에 견줘 보세요.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data table--text" id="ot-table-ex">
+            <caption>통상시급과 5인 이상 여부를 반영한 예상 금액 (세전)</caption>
+            <thead>
+              <tr>
+                <th scope="col">근무</th>
+                <th scope="col">계산</th>
+                <th scope="col">금액</th>
+              </tr>
+            </thead>
+            <tbody id="ot-table-ex-body"></tbody>
+          </table>
+        </div>
+        <div class="prose" style="margin-top:22px">
+          <p><strong>야근수당이 1.5배인 이유는 두 가지가 겹쳐서입니다.</strong> 연장근로에는 50%가 가산되고, 밤 10시 이후에는 야간 가산 50%가 한 번 더 붙습니다. 그래서 평일 밤 10시~12시에 일한 2시간은 통상시급의 2배가 됩니다. 휴일 밤에 일했다면 휴일 가산(1.5배)에 야간 가산(0.5배)이 더해져 2배, 휴일 8시간을 넘긴 밤 시간은 2.5배입니다.</p>
+          <p><strong>휴일근로는 ‘일한 시간만큼의 임금’에 가산이 붙습니다.</strong> 휴일은 원래 일하지 않는 날이라 그날 근무는 1배 임금 자체가 추가로 발생하고, 여기에 8시간 이내 0.5배·초과 1배가 가산됩니다. 반면 월급제의 연장근로는 월급에 이미 포함된 소정근로를 넘긴 시간이라 1.5배 전액을 더 받습니다.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="ot-tip-title">
+        <div class="section-head">
+          <h2 id="ot-tip-title">금액이 안 맞을 때 확인할 것</h2>
+        </div>
+        <div class="prose">
+          <p><strong>1. 통상임금에 무엇이 들어갔나.</strong> 기본급에 매달 고정으로 나오는 직책수당·근속수당·자격수당은 통상임금입니다. 반대로 성과급, 연장·야간수당, 실비 성격의 식대·차량유지비는 빠지는 것이 보통입니다. 회사가 기본급만으로 시급을 계산했다면 단가가 낮아집니다.</p>
+          <p><strong>2. 209시간으로 나눴나.</strong> 주 40시간 근무자의 통상시급은 월 통상임금 ÷ 209시간입니다. 174시간(40×4.345)으로 나누면 시급이 20% 가까이 낮아집니다. 단시간 근로자는 (주 소정근로 + 비례 주휴) × 4.345로 계산합니다.</p>
+          <p><strong>3. 휴게시간을 뺀 실근로시간인가.</strong> 연장·야간·휴일 시간은 실제로 일한 시간 기준입니다. 점심시간·휴게시간은 빠집니다.</p>
+          <p><strong>4. 포괄임금제라면.</strong> 계약서에 ‘연장수당 포함’으로 정했더라도, 실제 연장시간이 계약에 반영된 시간보다 많으면 차액을 청구할 수 있습니다. 근무일지·출퇴근 기록을 남겨 두세요.</p>
+          <p><strong>5. 청구 기한은 3년입니다.</strong> 임금채권 소멸시효는 3년(근로기준법 §49)이라, 지난 3년치까지 정산을 요구할 수 있습니다. 회사가 계산을 거부하면 고용노동부 진정(1350)으로 확인하세요.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>공식 출처</h2>
+        </div>
+        <ul class="source-list">
+          <li><a href="https://www.law.go.kr/법령/근로기준법" target="_blank" rel="noopener">근로기준법 제56조 — 연장·야간·휴일 근로의 가산임금</a> <span>법제처 국가법령정보센터</span></li>
+          <li><a href="https://www.law.go.kr/법령/근로기준법시행령" target="_blank" rel="noopener">근로기준법 시행령 제6조 — 통상임금의 범위</a> <span>법제처 국가법령정보센터</span></li>
+          <li><a href="https://www.moel.go.kr" target="_blank" rel="noopener">고용노동부 — 가산수당·연장근로 한도 안내</a> <span>moel.go.kr</span></li>
+          <li><a href="https://www.moel.go.kr" target="_blank" rel="noopener">고용노동부 고객상담센터 1350 — 임금 체불 진정</a> <span>moel.go.kr</span></li>
+        </ul>
+      </section>
+
+      
+
+      
+
+      
+
+      </section>
+
       <div class="embed-footer"><a href="https://vgpymw5zfv-star.github.io/min-wage/" target="_blank" rel="noopener">도토리랩 전체 보기 ↗</a></div>
     </div>
   </main>
@@ -549,14 +926,14 @@
           <a class="site-footer__ext" href="https://dreamboat.kr/discover/dotorilab-salary-take-home-year-end-tax-calculators" target="_blank" rel="noopener">드림보트 소개 ↗</a>
           <a href="../privacy/">개인정보처리방침</a>
           <a href="../contact/">문의</a>
-          <a href="../sitemap/">전체 도구 34개</a>
+          <a href="../sitemap/">전체 도구 32개</a>
         </nav>
       </div>
       <p class="site-footer__cats">도구: <a href="../index.html?cat=%EC%84%B8%EA%B8%88%C2%B7%EC%A0%88%EC%84%B8#idx-tax">세금·절세</a><a href="../index.html?cat=%EC%A7%81%EC%9E%A5%C2%B7%EA%B8%89%EC%97%AC#idx-work">직장·급여</a><a href="../index.html?cat=%EC%A3%BC%EA%B1%B0%C2%B7%EC%9B%A8%EB%94%A9#idx-house">주거·웨딩</a><a href="../index.html?cat=%EC%83%9D%ED%99%9C%C2%B7%EA%B5%AC%EB%8F%85#idx-life">생활·구독</a><a href="../index.html?cat=%EB%AC%B8%EC%84%9C%C2%B7%EC%9D%BC%EC%A0%95#idx-doc">문서·일정</a></p>
       <p>기준일 <span data-기준일>2026년 12월</span> · 운영 도토리사원 · 입력값은 서버로 전송하지 않습니다</p>
       <p class="disclaimer">이 사이트의 모든 계산 결과는 공개된 요율과 단순화한 가정에 따른 <strong>참고용 추정치</strong>입니다. 세금·요금·환급 여부는 개인의 실제 조건과 관계 기관의 최종 결정에 따라 달라질 수 있으며, 계산 결과를 근거로 한 신고·계약·투자 판단의 책임은 이용자에게 있습니다. 공식 기준은 국세청 홈택스, 한국전력공사, 국토교통부, 서울시 등 원문을 확인하세요.</p>
       <p>© <span data-year>2026</span> 도토리랩. 직접 만든 무료 도구이며, 어떤 금융기관과도 제휴 관계가 없습니다.</p>
-      <div class="site-footer__badges"><a href="https://www.mangomarket.ai.kr/service/dotorilab?ref=dotorilab&amp;src=badge" target="_blank" rel="noopener"><img src="https://www.mangomarket.ai.kr/assets/img/bm/badge-light.svg" alt="도토리랩 - 로그인 없이 쓰는 생활·세금 계산기 34종 - 검은망고 등록 서비스" width="220" height="48" /></a></div>
+      <div class="site-footer__badges"><a href="https://www.mangomarket.ai.kr/service/dotorilab?ref=dotorilab&amp;src=badge" target="_blank" rel="noopener"><img src="https://www.mangomarket.ai.kr/assets/img/bm/badge-light.svg" alt="도토리랩 - 로그인 없이 쓰는 생활·세금 계산기 32종 - 검은망고 등록 서비스" width="220" height="48" /></a></div>
     </div>
   </footer>
   <dialog class="search-modal" id="search-modal" data-search-modal aria-label="도구 검색">
@@ -572,7 +949,7 @@
       </div>
       <p class="search-modal__cap" data-search-modal-cap hidden></p>
       <div class="search-modal__list" id="search-modal-results" data-search-modal-results role="listbox" aria-label="도구 검색 결과"></div>
-      <p class="search-modal__empty" data-search-modal-empty hidden>맞는 도구가 없습니다. 다른 단어로 찾아보세요. <button type="button" class="search-modal__all" data-search-all>도구 34종 전체 보기 →</button></p>
+      <p class="search-modal__empty" data-search-modal-empty hidden>맞는 도구가 없습니다. 다른 단어로 찾아보세요. <button type="button" class="search-modal__all" data-search-all>도구 32종 전체 보기 →</button></p>
       <p class="search-modal__hint">↑↓ 이동 · Enter 열기 · Esc 닫기</p>
     </div>
   </dialog>
@@ -583,6 +960,9 @@
   <script src="../assets/js/dotori-kit.js"></script>
   <script src="../assets/js/min-wage.js"></script>
   <script src="../assets/js/page-min-wage.js"></script>
+  <script src="../assets/js/overtime-pay.js"></script>
+  <script src="../assets/js/page-overtime-pay.js"></script>
+  <script src="../assets/js/mode-tabs.js"></script>
   <script src="../assets/js/dotori-viz.js"></script>
   <script src="../assets/js/dotori-boost.js"></script>
   <script src="../assets/js/insight-data.js"></script>

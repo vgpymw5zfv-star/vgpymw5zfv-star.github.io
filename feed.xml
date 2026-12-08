@@ -3,14 +3,14 @@
   <channel>
     <title>도토리 툴즈</title>
     <link>https://vgpymw5zfv-star.github.io/</link>
-    <description>2026년 12월 기준 공식 요율로 계산하는 무료 도구 34종</description>
+    <description>2026년 12월 기준 공식 요율로 계산하는 무료 도구 32종</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 08 Dec 2026 15:29:18 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 15:43:49 +0900</lastBuildDate>
     <item>
-      <title>도토리 툴즈 — 연봉·세금·전세·이사·스드메·생활비 무료 도구 34종</title>
+      <title>도토리 툴즈 — 연봉·세금·전세·이사·스드메·생활비 무료 도구 32종</title>
       <link>https://vgpymw5zfv-star.github.io/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/</guid>
-      <description>2026 연봉 실수령액·최저임금 주휴수당·연장·야간·휴일 가산수당·퇴직금·연말정산 공제·신용카드 소득공제·국민연금·전세 vs 월세·대출 이자·청약 가점·스드메 추가금 탐지기·전기세·난방비·실업급여·K-패스·고정비 진단·이사 체크리스트·중고거래 안전 점검·파일 전송 시간까지 무료 도구 34종. 결혼·월급·전세·고정비 4상황 묶음으로 2026년 12월 공식 요율 그대로 브라우저에서 바로 계산하고, 입력값은 서버로 전송하지 않습니다.</description>
+      <description>2026 연봉 실수령액·최저임금 주휴수당·연장·야간·휴일 가산수당·퇴직금·연말정산 공제·신용카드 소득공제·국민연금·전세 vs 월세·대출 이자·청약 가점·스드메 추가금 탐지기·전기세·난방비·실업급여·K-패스·고정비 진단·이사 체크리스트·중고거래 안전 점검·파일 전송 시간까지 무료 도구 32종. 결혼·월급·전세·고정비 4상황 묶음으로 2026년 12월 공식 요율 그대로 브라우저에서 바로 계산하고, 입력값은 서버로 전송하지 않습니다.</description>
     </item>
     <item>
       <title>중소기업 청년 소득세 감면 90% — 5년 경정청구 환급액 (2026) | 도토리 툴즈</title>
@@ -73,10 +73,10 @@
       <description>퇴직 전 3개월 월급·나이·고용보험 가입기간으로 2026년 실업급여(구직급여) 1일 수급액, 소정급여일수, 총 수령액, 조기재취업수당을 계산합니다. 1일 상한 68,100원·하한 66,048원(8시간) 적용.</description>
     </item>
     <item>
-      <title>주담대 3억 30년 4% — 원리금균등 vs 원금균등 총이자 (2026) | 도토리 툴즈</title>
+      <title>대출 이자·중도상환수수료 계산 — 상환방식 4종 비교 (2026) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/loan/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/loan/</guid>
-      <description>3억원을 연 4%로 30년 갚으면 총이자 2억 1,560만원입니다. 원리금균등·원금균등·체증식·만기일시의 첫 달 납입액과 총이자, 연도별 잔액을 나란히 비교합니다. 2026년 12월 기준.</description>
+      <description>3억원을 연 4%로 30년 갚으면 총이자 2억 1,560만원. 원리금균등·원금균등·체증식·만기일시를 나란히 비교하고, 중도상환수수료(갚는 금액×요율×잔여일수÷기간)와 면제일·은행별 공시 요율까지 같은 화면에서 계산합니다. 2026년 12월 기준.</description>
     </item>
     <item>
       <title>운영 소개 · 계산 기준 | 도토리 툴즈</title>
@@ -100,7 +100,7 @@
       <title>사이트맵 · 전체 페이지 한눈에 | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/sitemap/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/sitemap/</guid>
-      <description>도토리 툴즈의 모든 페이지를 한 곳에서 확인하세요. 무료 도구 34종(세금·절세 7, 직장·급여 6, 주거·웨딩 9, 생활·구독 8, 문서·일정 4)과 운영 소개, 개인정보처리방침, 문의 페이지, 검색엔진용 sitemap.xml·robots.txt 안내까지 정리했습니다.</description>
+      <description>도토리 툴즈의 모든 페이지를 한 곳에서 확인하세요. 무료 도구 32종(세금·절세 7, 직장·급여 5, 주거·웨딩 8, 생활·구독 8, 문서·일정 4)과 운영 소개, 개인정보처리방침, 문의 페이지, 검색엔진용 sitemap.xml·robots.txt 안내까지 정리했습니다.</description>
     </item>
     <item>
       <title>전세가율 80%·90% 기준 — HUG 가입 가능 여부 점검 (2026) | 도토리 툴즈</title>
@@ -175,16 +175,10 @@
       <description>관리비·통신비·보험·구독료를 한 표에 모아 월·연 고정비와 월 실수령 대비 비율을 계산합니다. ChatGPT·Claude·Gemini·Perplexity 조합의 월 비용과 기능 중복까지 같은 화면에서 비교하고, 3·6개월·매년 결제는 월로 환산합니다.</description>
     </item>
     <item>
-      <title>중도상환수수료 3년 규칙 — 잔여일수별 수수료 (2026) | 도토리 툴즈</title>
-      <link>https://vgpymw5zfv-star.github.io/prepayment-fee/</link>
-      <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/prepayment-fee/</guid>
-      <description>중도상환수수료는 상환금액 × 요율 × 잔여일수 ÷ 부과기간입니다. 계약일부터 3년이 지나면 부과할 수 없어, 상환 시점별 수수료와 지금 갚기·기다리기 차이를 계산합니다. 2026년 12월 기준.</description>
-    </item>
-    <item>
-      <title>2026 최저임금 주휴수당 포함 월급 — 주 15시간 기준 (시급 10,320원) | 도토리 툴즈</title>
+      <title>최저임금·주휴수당 + 야근·휴일 가산수당 — 시급 10,320원 (2026) | 도토리 툴즈</title>
       <link>https://vgpymw5zfv-star.github.io/min-wage/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/min-wage/</guid>
-      <description>2026년 최저임금 시급 10,320원(월 2,156,880원), 2027년 10,700원(월 2,236,300원) 기준으로 1일 근무시간·주 근무일수만 넣으면 주휴수당·주급·월급·연봉이 바로 나옵니다. 최저임금 미달 여부와 부족액, ‘주휴수당 포함 시급’의 실제 기본시급까지 계산합니다.</description>
+      <description>2026년 최저임금 시급 10,320원(월 2,156,880원) 기준으로 주휴수당·주급·월급·연봉을 계산하고, 같은 화면에서 연장(1.5배)·야간(2배)·휴일 가산수당까지 더해 실제 받을 금액을 확인합니다. 최저임금 미달 여부와 ‘주휴수당 포함 시급’의 실제 기본시급도.</description>
     </item>
     <item>
       <title>예금 1,000만원 3% 1년 이자 — 세후 15.4% 공제 (2026) | 도토리 툴즈</title>
@@ -197,12 +191,6 @@
       <link>https://vgpymw5zfv-star.github.io/broker-fee/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/broker-fee/</guid>
       <description>6억원 매매 중개보수 상한은 240만원(부가세 포함 264만원)입니다. 구간별 상한요율과 9억원 경계의 요율 변화, 월세 보증금+월차임×100 환산까지 계산합니다. 2026년 12월 기준.</description>
-    </item>
-    <item>
-      <title>야근수당 1.5배 계산 — 연장·야간 겹치면 2배 (2026) | 도토리 툴즈</title>
-      <link>https://vgpymw5zfv-star.github.io/overtime-pay/</link>
-      <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/overtime-pay/</guid>
-      <description>월 통상임금(또는 시급)과 연장·야간·휴일 근로시간으로 2026년 근로기준법 §56 가산수당을 계산합니다. 연장 1.5배, 야간 0.5배 추가, 휴일 8시간 이내 1.5배·초과 2배, 연장 겸 야간 2배. 월 소정근로시간 209시간 환산과 5인 미만 사업장 비교까지.</description>
     </item>
     <item>
       <title>전입신고 14일·확정일자 — 이사 D-30 일정 계산 (2026) | 도토리 툴즈</title>
