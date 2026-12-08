@@ -247,6 +247,15 @@
       var input = F.num(el.amount.value, 0);
 
       if (el.yearWrap) el.yearWrap.hidden = type !== "business";
+      /* 기타소득 8.8%에는 세율 선택이 의미가 없으니 현행으로 되돌려 둔다(공유 링크에도 남지 않게) */
+      if (type !== "business" && el.year) {
+        var curBtn = el.year.querySelector("button[data-value='current']");
+        if (curBtn && curBtn.getAttribute("aria-pressed") !== "true") {
+          Array.prototype.forEach.call(el.year.querySelectorAll("button[data-value]"), function (b) {
+            b.setAttribute("aria-pressed", b === curBtn ? "true" : "false");
+          });
+        }
+      }
 
       if (el.amountLabel) setText(el.amountLabel, mode === "net" ? "받고 싶은 금액" : "세전 지급액");
       if (el.amountHelp) {
@@ -296,8 +305,9 @@
       }
 
       setText(el.gross, F.won(r.gross));
-      setText(el.expense, F.won(r.expense));
-      setText(el.income, F.won(r.income));
+      /* 숨긴 행은 '—'로 둔다 — 카톡 3줄 복사가 숨은 행의 0원을 읽지 않도록 */
+      setText(el.expense, isOther ? F.won(r.expense) : "—");
+      setText(el.income, isOther ? F.won(r.income) : "—");
       setText(el.tax, F.won(r.incomeTax));
       setText(el.local, F.won(r.localTax));
       setText(el.withheld, F.won(r.withheld));
@@ -397,6 +407,32 @@
       });
     }
 
+    /* 이전 공유 링크 호환 —
+       2.2% 선택 칸이 생기기 전에는 ?s= 의 g1 이 '받을 금액으로 역산'(ft-mode)이었다.
+       지금은 g1 이 원천징수율(ft-year), g2 가 ft-mode 라서 옛 링크를 바로잡아 준다. */
+    function migrateLegacyShare() {
+      var m = (window.location.search || "").match(/[?&]s=([^&]*)/);
+      if (!m) return;
+      var raw;
+      try {
+        raw = decodeURIComponent(m[1]);
+      } catch (e) {
+        return;
+      }
+      if (!raw || /(^|~)g2:/.test(raw)) return;
+      var legacy = raw.match(/(^|~)g1:(\d+)/);
+      if (!legacy || !el.mode) return;
+      var btn = el.mode.querySelectorAll("button[data-value]")[Number(legacy[2])];
+      if (!btn) return;
+      window.setTimeout(function () {
+        btn.click();
+        var cur = el.year && el.year.querySelector("button[data-value='current']");
+        if (cur && cur.getAttribute("aria-pressed") !== "true") cur.click();
+        paint();
+      }, 80);
+    }
+
+    migrateLegacyShare();
     paint();
     paintAnnual();
   }
