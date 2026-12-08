@@ -24,7 +24,12 @@
   /* ---------------- 입력 수집 ---------------- */
 
   function scope() {
-    return $(".calc-col") || $("main") || doc.body;
+    /* 통합 페이지(탭)에서는 지금 보이는 패널 안에서만 입력을 모은다.
+       예전에는 문서의 첫 .calc-col 을 잡아, 야근·중도상환·경력 같은
+       두 번째 탭에서 공유하면 다른 탭의 값이 링크에 담겼다. */
+    var panel = $("[data-mode-panel]:not([hidden])");
+    var ctx = panel || doc;
+    return $(".calc-col", ctx) || $(".calc-layout", ctx) || $("main", ctx) || ctx;
   }
 
   function fieldNodes() {
