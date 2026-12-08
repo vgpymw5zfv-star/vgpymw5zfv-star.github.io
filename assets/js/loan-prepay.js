@@ -20,15 +20,17 @@
     return Math.round(n).toLocaleString("ko-KR") + "원";
   }
 
-  /* 남은 잔액에서 같은 납입액으로 갚아 나갈 때의 {이자합, 개월} */
-  function run(balance, monthlyRate, pay, limit) {
+  /* 남은 잔액을 같은 방식으로 갚아 나갈 때의 {이자합, 개월}
+     - pay > 0  : 원리금균등 — 매달 같은 납입액
+     - princi > 0 : 원금균등 — 매달 같은 원금 + 남은 잔액의 이자 */
+  function run(balance, monthlyRate, pay, limit, princi) {
     var interest = 0;
     var m = 0;
     var bal = balance;
-    if (pay <= bal * monthlyRate) return { interest: Infinity, months: Infinity };
+    if (!princi && pay <= bal * monthlyRate) return { interest: Infinity, months: Infinity };
     while (bal > 0.5 && m < limit) {
       var it = bal * monthlyRate;
-      var pr = pay - it;
+      var pr = princi ? princi : pay - it;
       if (pr <= 0) return { interest: Infinity, months: Infinity };
       if (pr > bal) pr = bal;
       bal -= pr;
@@ -87,12 +89,14 @@
       var balAt = rows[m - 1].balance; /* m개월 납입 후 잔액 */
       var x = Math.max(0, Math.min(balAt, num(amount, 5000) * MAN));
 
-      /* 남은 기간의 기준 이자 — 같은 납입액으로 끝까지 갚을 때 */
+      /* 남은 기간의 기준 이자 — 같은 방식(같은 납입액·같은 원금)으로 끝까지 갚을 때 */
+      var princi = li.method === "principal" ? rows[Math.min(n - 1, m)].principal : 0;
       var pay = rows[Math.min(n - 1, m)].payment;
-      var baseRest = run(balAt, r, pay, n + 1);
+      if (princi && princi <= 0) princi = balAt / Math.max(1, n - m);
+      var baseRest = run(balAt, r, pay, n + 1, princi);
 
       var newBal = balAt - x;
-      var newer = newBal <= 0 ? { interest: 0, months: 0 } : run(newBal, r, pay, n * 2);
+      var newer = newBal <= 0 ? { interest: 0, months: 0 } : run(newBal, r, pay, n * 2, princi);
 
       var saved = baseRest.interest - newer.interest;
       /* 수수료: 3년(36개월) 이내 상환분에 잔여기간 비례 — 36개월이 지나면 0 */
@@ -136,7 +140,7 @@
             })
             .map(function (man) {
               var xx = man * MAN;
-              var nr = run(balAt - xx, r, pay, n * 2);
+              var nr = run(balAt - xx, r, pay, n * 2, princi);
               var sv = baseRest.interest - nr.interest;
               var fe = m >= 36 ? 0 : xx * (num(feeRate, 1.2) / 100) * ((36 - m) / 36);
               return (
