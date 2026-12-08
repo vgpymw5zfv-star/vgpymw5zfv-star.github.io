@@ -200,14 +200,6 @@ window.DOTORI_INSIGHT = {
 "parts": [],
 "badge": "전세가율 {t:lease-debt} · HUG {t:lease-hug}"
 },
-"prepayment-fee": {
-"parts": [],
-"badge": "{t:pf-benefit}"
-},
-"ai-cost": {
-"parts": [],
-"badge": "무료 조합 쓰면 연 {t:ai-free-saving} 절약"
-},
 "broker-fee": {
 "parts": [
 [
@@ -220,10 +212,6 @@ window.DOTORI_INSIGHT = {
 ]
 ],
 "badge": "부가세 포함 총 {t:bf-total}"
-},
-"overtime-pay": {
-"parts": [],
-"badge": "통상시급 {t:ot-rate} · 가산금 {t:ot-premium}"
 },
 "card-deduction": {
 "parts": [
