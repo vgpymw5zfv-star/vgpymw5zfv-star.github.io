@@ -219,6 +219,27 @@
     }
 
     applyPersona();
+    paintDaysLeft();
+  }
+
+
+  /* 12월 31일까지 남은 날 — 정적 페이지라도 오늘 기준으로 세어 준다 */
+  function paintDaysLeft() {
+    var el = document.getElementById("yc-days-left");
+    if (!el) return;
+    var now = new Date();
+    var end = new Date(now.getFullYear(), 11, 31);
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var days = Math.round((end - today) / 86400000);
+    if (now.getMonth() !== 11) {
+      el.textContent = "올해 12월 31일이 기준일입니다.";
+      return;
+    }
+    if (days <= 0) {
+      el.textContent = "오늘이 12월 31일입니다. 오늘 쓴 돈까지 인정됩니다.";
+    } else {
+      el.textContent = "오늘부터 12월 31일까지 " + days + "일 남았습니다.";
+    }
   }
 
   if (document.readyState === "loading") {
