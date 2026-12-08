@@ -1,7 +1,7 @@
 /* 도토리랩 서비스워커 — 빌드할 때마다 VERSION 이 갱신된다 (build.py)
    규칙: HTML·문서는 network-first (항상 최신 계산기), 정적 자산은 cache-first.
    잘못된 캐시로 옛 계산기가 남지 않도록 activate 에서 이전 캐시를 모두 지운다. */
-const VERSION = "20261208192352";
+const VERSION = "20261208192605";
 const CACHE = "dotori-" + VERSION;
 const OFFLINE_URL = "/404.html";
 
