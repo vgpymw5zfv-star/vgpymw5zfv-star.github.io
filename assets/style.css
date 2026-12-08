@@ -2806,6 +2806,27 @@ body.is-nav-open .calc-jump {
   background: var(--surface);
 }
 
+/* 고정비 진단 — 항목 카드 머리의 '정리 후보' 토글 (2026-12-08) */
+.sa-row__tools { display: flex; align-items: center; gap: 8px; }
+.sa-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--sub);
+  cursor: pointer;
+  user-select: none;
+}
+.sa-flag input { width: 14px; height: 14px; margin: 0; accent-color: var(--blue); }
+.sa-flag:has(input:checked) { border-color: #bcd9ff; background: #f2f8ff; color: var(--blue-dark); }
+.sa-row__tools .btn-ghost[hidden] { display: none; }
+
+
 .up-item + .up-item {
   margin-top: 12px;
 }
@@ -8545,3 +8566,12 @@ body > .pwa-install {
   main .pwa-install { margin-inline: auto; }
 }
 body.has-pwa-banner { padding-bottom: 0; }
+
+/* 고정비 진단 항목 — 좁은 화면에서도 주기·분류는 두 칸으로 (2026-12-08) */
+@media (max-width: 560px) {
+  .sa-row .field-row:has(select) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 10px;
+  }
+  .sa-row .field-label { min-height: 0; }
+}

@@ -107,7 +107,13 @@
       wrap.innerHTML =
         '<div class="sa-row__head">' +
         '<span class="sa-row__no">항목</span>' +
+        '<div class="sa-row__tools">' +
+        '<label class="sa-flag" title="해지하면 얼마가 남는지 계산합니다">' +
+        '<input type="checkbox" data-k="cancel">' +
+        "<span>정리 후보</span>" +
+        "</label>" +
         '<button type="button" class="btn-ghost sa-remove">삭제</button>' +
+        "</div>" +
         "</div>" +
         '<div class="field-row">' +
         '<label class="field">' +
@@ -132,11 +138,7 @@
         catOptions +
         "</select></span>" +
         "</label>" +
-        "</div>" +
-        '<label class="check" style="margin-top:10px">' +
-        '<input type="checkbox" data-k="cancel">' +
-        '<span class="check__label">정리 후보<span class="check__desc">해지하면 얼마가 남는지 계산합니다</span></span>' +
-        "</label>";
+        "</div>";
 
       var name = wrap.querySelector('[data-k="name"]');
       var amount = wrap.querySelector('[data-k="amount"]');
