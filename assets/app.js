@@ -1071,9 +1071,14 @@
       var captureBtn = actionButton("capture", "이미지 저장", "");
       var linkBtn = actionButton("link", "링크 복사", "");
       var shareBtn = actionButton("share", "공유", "");
+      var printBtn = actionButton("print", "인쇄", "");
       /* 링크·공유는 dotori-share.js 의 data-share-action 핸들러가 처리한다 */
       linkBtn.setAttribute("data-share-action", "link");
       shareBtn.setAttribute("data-share-action", "native");
+      printBtn.setAttribute("data-print", "1");
+      printBtn.addEventListener("click", function () {
+        window.print();
+      });
       var subRow = document.createElement("div");
       subRow.className = "result-actions__row";
       var status = document.createElement("span");
@@ -1103,6 +1108,7 @@
       subRow.appendChild(captureBtn);
       subRow.appendChild(linkBtn);
       subRow.appendChild(shareBtn);
+      subRow.appendChild(printBtn);
       row.appendChild(subRow);
       row.appendChild(status);
       card.appendChild(row);
@@ -3302,6 +3308,36 @@
   function radioValue(name, fallback) {
     var checked = document.querySelector('input[name="' + name + '"]:checked');
     return checked ? checked.value : fallback;
+  }
+
+  /* ---------------- 인쇄(PDF) — 접힌 표·설명까지 펼쳐서 인쇄한다 ---------------- */
+
+  var printOpened = [];
+  function openForPrint() {
+    printOpened = [];
+    var nodes = document.querySelectorAll("details:not([open])");
+    for (var i = 0; i < nodes.length; i += 1) {
+      nodes[i].open = true;
+      printOpened.push(nodes[i]);
+    }
+  }
+  function closeAfterPrint() {
+    /* 사용자가 직접 펼친 것과 섞이지 않도록, 인쇄 전에 닫혀 있던 것만 다시 닫는다 */
+    for (var i = 0; i < printOpened.length; i += 1) printOpened[i].open = false;
+    printOpened = [];
+  }
+  if (window.matchMedia) {
+    if (window.addEventListener) {
+      window.addEventListener("beforeprint", openForPrint);
+      window.addEventListener("afterprint", closeAfterPrint);
+    }
+    var mq = window.matchMedia("print");
+    if (mq && mq.addEventListener) {
+      mq.addEventListener("change", function (e) {
+        if (e.matches) openForPrint();
+        else closeAfterPrint();
+      });
+    }
   }
 
   window.DotoriUI = {

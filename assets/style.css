@@ -8455,3 +8455,25 @@ body.calc-empty .result-value small { visibility: hidden; }
   .mode-panel__title { font-size: 19px; }
   .mode-panel__lead { font-size: 13.5px; }
 }
+
+/* 47) 인쇄 · PDF 저장 — 결과와 근거 표만 남기고 화면용 장식은 숨긴다 (12-08) */
+@media print {
+  :root { --bg: #ffffff; --surface: #ffffff; --shadow: none; --shadow-sm: none; }
+  html, body { background: #fff !important; color: #000; }
+  .site-header, .site-nav, .header-actions, .search-modal, .search-btn,
+  .site-footer, .ads-slot, .tistory-cta, .blog-banner, .embed-share, .embed-footer,
+  .result-actions, .result-capture, .share-bar, .copy-row, .toast, .promo, .fab,
+  .mode-tabs, [data-share-block], [data-blog-banner], .home-hero, .related-cards,
+  .presets, [data-input-reset], .input-reset, .btn-ghost,
+  .more-panel__chev, .nav-backdrop, .search-open { display: none !important; }
+  .container { max-width: none; padding: 0; }
+  main { padding: 0 !important; }
+  .calc-layout { display: block !important; }
+  .calc-col, .result-col { width: auto !important; max-width: none !important; }
+  .result-card { border: 1px solid #d1d6db !important; box-shadow: none !important; }
+  .page-head h1 { font-size: 20pt; }
+  section, .field-group, .result-card, table, details { break-inside: avoid; page-break-inside: avoid; }
+  a[href^="http"]::after { content: ""; }
+  table { font-size: 9.5pt; }
+  .more-panel__body, .fold__body { display: block !important; }
+}
