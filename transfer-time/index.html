@@ -217,7 +217,7 @@
                   <option value="mbs">MB/s</option>
                 </select>
               </span>
-              <span class="field-help">요금제에 적힌 숫자(100M·500M·1G)를 그대로 넣으세요. 파일을 <b>보낼 때</b>는 통신사 안내의 <b>업로드 속도</b>를 넣어야 정확합니다.</span>
+              <span class="field-help">요금제에 적힌 숫자(100M·500M·1G)를 그대로 넣으세요. 올리기 속도가 다르면 아래 ‘업로드 속도’를 따로 넣으면 됩니다.</span>
             </label>
 
             <div class="field-row" style="margin-top:16px">
@@ -236,6 +236,15 @@
                 <span class="field-help">이 시간 안에 보내려면 필요한 속도</span>
               </label>
             </div>
+
+            <label class="field" for="tt-up" style="margin-top:16px">
+              <span class="field-label">업로드 속도 <small>선택</small></span>
+              <span class="field-control">
+                <input id="tt-up" type="number" inputmode="decimal" min="0" max="100000" step="10" placeholder="예: 100">
+                <span class="field-unit">Mbps</span>
+              </span>
+              <span class="field-help">내려받기와 올리기 속도가 다른 요금제라면 여기에 올리기 속도를 넣으세요. 비우면 위 회선 속도로 계산합니다.</span>
+            </label>
           </div>
         </div>
 
@@ -263,19 +272,25 @@
                 <dt>실제 속도 반영 차이</dt>
                 <dd id="tt-over">+9초 (10% 손실)</dd>
               </div>
-              <div class="result-row">
-                <dt>1분에 보내는 양</dt>
-                <dd id="tt-permin">678 MB</dd>
-              </div>
               <div class="result-row result-row--strong">
                 <dt>목표 시간에 맞추려면</dt>
                 <dd id="tt-target-out">14 Mbps</dd>
+              </div></dl>
+            <details class="result-more" data-result-more><summary class="result-more__summary"><span>상세 내역 더보기</span><svg class="more-panel__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary><dl class="result-rows result-rows--more">
+              <div class="result-row">
+                <dt>1분에 보내는 양</dt>
+                <dd id="tt-permin">678 MB</dd>
               </div>
               <div class="result-row">
                 <dt>파일 크기(바이트)</dt>
                 <dd id="tt-bytes">1.1 GB (1,073,741,824 B)</dd>
               </div>
-            </dl>
+              <div class="result-row" id="tt-up-row" hidden>
+                <dt>올려보낼 때 (업로드 기준)</dt>
+                <dd id="tt-up-out">—</dd>
+              </div>
+              </dl>
+            </details>
             <p class="result-note" id="tt-note">파일 1 GB(1,073,741,824B) ÷ 100 Mbps(=100 Mbps) × 90% = 95.4초</p>
           </div>
         </div>

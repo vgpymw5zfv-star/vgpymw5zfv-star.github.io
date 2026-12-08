@@ -38,6 +38,9 @@
       speedUnit: $id("tt-speed-unit"),
       eff: $id("tt-eff"),
       target: $id("tt-target"),
+      up: $id("tt-up"),
+      upRow: $id("tt-up-row"),
+      upOut: $id("tt-up-out"),
       time: $id("tt-time"),
       sub: $id("tt-sub"),
       effMbs: $id("tt-eff-mbs"),
@@ -179,7 +182,35 @@
       );
     }
 
-    UI.onInput([el.size, el.sizeUnit, el.speed, el.speedUnit, el.eff, el.target], update, 40);
+    /* 업로드 속도를 따로 넣으면 '올려보낼 때' 시간을 한 줄 더 보여 준다 */
+    function paintUpload() {
+      if (!el.upRow || !el.upOut) return;
+      var up = T.toNumber(el.up ? el.up.value : null);
+      if (!up || up <= 0) {
+        el.upRow.hidden = true;
+        return;
+      }
+      var o = options();
+      var r = T.compute({
+        size: o.size,
+        sizeUnit: o.sizeUnit,
+        binary: o.binary,
+        speed: up,
+        speedUnit: "mbps",
+        efficiency: o.efficiency,
+        targetMin: o.targetMin
+      });
+      el.upRow.hidden = !r;
+      if (r) setText(el.upOut, T.duration(r.realSec) + " · " + T.speedLabel(r.effMBs) + " 실효");
+    }
+
+    var baseUpdate = update;
+    update = function () {
+      baseUpdate();
+      paintUpload();
+    };
+
+    UI.onInput([el.size, el.sizeUnit, el.speed, el.speedUnit, el.eff, el.target, el.up], update, 40);
     if (el.basis) el.basis.addEventListener("click", update);
     update();
   }
