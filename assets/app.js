@@ -2759,10 +2759,27 @@
         return;
       }
       resultsBox.innerHTML = "";
+      var NUM_ONLY = /^[\d.,]+(만|억|천|백|원|%|세|살|년|개월|일|시간|평|kwh|gb|mb)?$/i;
+      if (!matchedLis.length && NUM_ONLY.test(q)) {
+        var order = ["salary", "electricity", "deposit-interest", "loan"];
+        if (/kwh/i.test(q)) order = ["electricity", "heating", "subscription-audit"];
+        else if (/(gb|mb)/i.test(q)) order = ["transfer-time", "subscription-audit", "unit-price"];
+        else if (/평/.test(q)) order = ["pyeong", "housing", "broker-fee"];
+        else if (/(만|억|원)/.test(q)) order = ["salary", "deposit-interest", "loan", "housing"];
+        var cap = document.createElement("p");
+        cap.className = "h-search-results__hint";
+        cap.textContent = "숫자만으로 찾았어요. ‘연봉 4000’, ‘300kWh’처럼 단위를 붙이면 더 정확합니다.";
+        resultsBox.appendChild(cap);
+        order.forEach(function (slug) {
+          var a2 = root.querySelector('[data-home-item] a[href$="' + slug + '/"]');
+          var li2 = a2 ? a2.closest("[data-home-item]") : null;
+          if (li2 && matchedLis.indexOf(li2) === -1) matchedLis.push(li2);
+        });
+      }
       if (!matchedLis.length) {
         var emp = document.createElement("div");
         emp.className = "h-search-results__empty";
-        emp.innerHTML = '<span>"' + q.replace(/[<>&"]/g, "") + '"에 맞는 도구가 없습니다.</span><a href="#idx-all">전체 32종 보기 →</a>';
+        emp.innerHTML = '<span>"' + q.replace(/[<>&"]/g, "") + '"에 맞는 도구가 없습니다.</span><a href="#idx-all">전체 도구 보기 →</a>';
         resultsBox.appendChild(emp);
         resultsBox.hidden = false;
         return;
@@ -2832,6 +2849,25 @@
           matchedLis.push(li);
         }
       });
+
+      function scoreOf(li) {
+        var nm = li.querySelector(".h-idx-item__nm");
+        var name = (nm ? nm.textContent : "").toLowerCase();
+        var ds = li.querySelector(".h-idx-item__ds");
+        var desc = (ds ? ds.textContent : "").toLowerCase();
+        var hay = (li.getAttribute("data-search") || "").toLowerCase();
+        var sc = 0;
+        if (q && name === q) sc += 200;
+        if (q && name.indexOf(q) === 0) sc += 120;
+        else if (q && name.indexOf(q) >= 0) sc += 90;
+        if (q && desc.indexOf(q) >= 0) sc += 30;
+        if (q && hay.indexOf(q) >= 0) sc += 10;
+        words.forEach(function (w) {
+          if (name.indexOf(w) >= 0) sc += 40;
+        });
+        return sc;
+      }
+      if (q) matchedLis.sort(function (a, b) { return scoreOf(b) - scoreOf(a); });
 
       renderQuickResults(q, matchedLis);
 

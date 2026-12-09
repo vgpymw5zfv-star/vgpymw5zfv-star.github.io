@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 건강보험료 계산기 — 월급 350만원이면 본인부담 142,350원 | 도토리 툴즈</title>
+<meta name="description" content="2026년 건강보험료율 7.19%와 장기요양 0.9448%로 직장가입자 본인부담·회사부담을 계산합니다. 보수외소득 연 2,000만원 초과 추가보험료와 피부양자 자격(소득 2,000만·재산 과표 5.4억) 유지·위험·상실 판정까지 한 화면에.">
+<meta name="author" content="도토리사원">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="도토리랩">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<meta name="format-detection" content="telephone=no">
+<meta name="google-site-verification" content="_dxc0C2kiFi1gcrJOmOw2CYSbvuWM6zPb_HV6ua8Irc">
+<meta name="naver-site-verification" content="8cae25a2a99bf6fc06dd7b48bcecf8f519ab032f">
+<meta name="ows-verify" content="b7ca4f2b838244db9088e5144db5ceb1">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://vgpymw5zfv-star.github.io/health-insurance/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="도토리 툴즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="월급 350만원 · 건강보험료 본인부담 142,350원">
+<meta property="og:description" content="2026년 건강보험료율 7.19%와 장기요양 0.9448%로 직장가입자 본인부담·회사부담을 계산합니다. 보수외소득 연 2,000만원 초과 추가보험료와 피부양자 자격(소득 2,000만·재산 과표 5.4억) 유지·위험·상실 판정까지 한 화면에.">
+<meta property="og:url" content="https://vgpymw5zfv-star.github.io/health-insurance/">
+<meta property="og:image" content="https://vgpymw5zfv-star.github.io/assets/og/health-insurance.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="월급 350만원 · 건강보험료 본인부담 142,350원">
+<meta name="twitter:description" content="2026년 건강보험료율 7.19%와 장기요양 0.9448%로 직장가입자 본인부담·회사부담을 계산합니다. 보수외소득 연 2,000만원 초과 추가보험료와 피부양자 자격(소득 2,000만·재산 과표 5.4억) 유지·위험·상실 판정까지 한 화면에.">
+<meta name="twitter:image" content="https://vgpymw5zfv-star.github.io/assets/og/health-insurance.png">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2026 건강보험료 계산기 · 직장가입자 본인·회사 부담",
+      "url": "https://vgpymw5zfv-star.github.io/health-insurance/",
+      "description": "2026년 건강보험료율 7.19%와 장기요양 0.9448%로 직장가입자 본인부담·회사부담을 계산합니다. 보수외소득 연 2,000만원 초과 추가보험료와 피부양자 자격(소득 2,000만·재산 과표 5.4억) 유지·위험·상실 판정까지 한 화면에.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "JavaScript 지원 브라우저",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "도토리사원"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "도토리 툴즈",
+        "url": "https://vgpymw5zfv-star.github.io/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://vgpymw5zfv-star.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "건강보험료",
+          "item": "https://vgpymw5zfv-star.github.io/health-insurance/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "건강보험료는 왜 회사와 반씩 내나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "직장가입자는 가입자와 사용자가 보험료를 50%씩 부담합니다(국민건강보험법 제13조). 2026년 건강보험료율 7.19%의 절반인 3.595%가 월급에서 빠지고, 같은 금액을 회사가 냅니다. 장기요양보험료도 본인과 회사가 절반씩 부담합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "식대·차량보조도 보수월액에 들어가나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "비과세 항목은 보수월액에서 빠집니다. 식대는 월 20만원까지, 자가운전보조금은 월 20만원까지 비과세이고, 그 초과분은 보수에 포함됩니다. 급여명세서의 ‘과세 대상 급여’를 기준으로 넣으면 계산과 비슷해집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "보수외소득이 2,000만원을 넘으면 얼마나 더 내나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "초과분을 12로 나눈 금액에 7.19%를 곱해 매달 추가로 냅니다. 본인 100% 부담입니다. 연 3,000만원이면 (3,000만−2,000만)÷12×7.19%로 월 59,910원, 1년에 71만 8,920원입니다. 1~10월은 전전년도, 11~12월은 전년도 소득 자료로 반영됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "피부양자에서 떨어지면 보험료가 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "지역가입자로 전환되어 소득월액×7.19%에 재산부과점수×211.5원을 더한 보험료가 나옵니다. 소득이 적어도 재산이 있으면 월 10만원 안팎부터 부과될 수 있습니다. 퇴사 후라면 퇴직 전 보험료의 100%를 최대 36개월 내는 임의계속가입과 비교해 보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "재산 5.4억원은 공시가격인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 재산세 과세표준입니다. 주택은 공시가격에 공정시장가액비율을 곱해 과표를 정하므로, 공시가격 9억원 아파트도 과표는 5.4억원 이하일 수 있습니다. 재산세 고지서의 ‘과세표준’을 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "장기요양보험료는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "건강보험료에 13.14%를 곱합니다. 2026년 장기요양보험료율 0.9448%는 소득 대비 요율이라, 보수월액 기준으로는 0.472%와 같습니다. 월급 350만원이면 건강보험료 125,820원에 요양보험료 16,530원이 붙습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "계산 결과와 실제 고지서가 다른 이유는?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "보수월액 상한·하한, 보수외소득 반영 시점, 연말정산식 보험료 정산, 10원 미만 절사 방식이 적용되기 때문입니다. 이 계산기는 2026년 요율로 단순 계산한 추정치이므로, 정확한 금액은 급여명세서나 국민건강보험공단 앱에서 확인하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-slug="health-insurance">
+  <a class="skip-link" href="#main">본문 바로가기</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="../index.html" aria-label="도토리랩 홈">
+        <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8v1.9"/><path d="M5.9 9.1c0-2.5 2.7-4.5 6.1-4.5s6.1 2 6.1 4.5c0 .5-.4.9-.9.9H6.8c-.5 0-.9-.4-.9-.9z"/><path d="M7.3 10.9h9.4c0 4.4-1.9 8.6-4.7 10.2-2.8-1.6-4.7-5.8-4.7-10.2z"/></svg></span>
+        <span class="brand__full">도토리랩</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <a class="nav-home" href="../index.html">도구 34개</a>
+        <a class="nav-home" href="../about/">소개</a>
+        <button type="button" class="nav-search" data-nav-search aria-label="도구 검색" aria-haspopup="dialog" aria-controls="search-modal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span class="nav-search__text">검색</span></button>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="container">
+      <section class="page-head">
+        <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">건강보험료</span></nav>
+        <h1>건강보험료, 월급에서 얼마 빠지나?</h1>
+        <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
+        <p class="lead">2026년 건강보험료율 7.19%로 직장가입자 본인부담과 회사부담을 나눠 계산하고, 보수외소득 추가보험료와 피부양자 자격까지 한 화면에서 확인합니다.</p>
+      </section>
+
+      <div class="calc-layout">
+        <div class="calc-col">
+          <div class="field-group">
+            <div class="field-group__title">
+              <h2><span class="step-no">1</span>보수월액</h2>
+              <small>급여명세서의 과세 대상 월급</small>
+            </div>
+
+            <div class="filters" style="margin-bottom:18px" data-hi-salary-chips role="group" aria-label="월 급여 빠른 설정">
+              <button type="button" class="chip" data-hi-salary="2500000" aria-pressed="false">250만원</button>
+              <button type="button" class="chip" data-hi-salary="3000000" aria-pressed="false">300만원</button>
+              <button type="button" class="chip" data-hi-salary="3500000" aria-pressed="true">350만원</button>
+              <button type="button" class="chip" data-hi-salary="5000000" aria-pressed="false">500만원</button>
+              <button type="button" class="chip" data-hi-salary="7000000" aria-pressed="false">700만원</button>
+            </div>
+
+            <label class="field" for="hi-salary">
+              <span class="field-label">보수월액 <small>비과세 제외</small></span>
+              <span class="field-control">
+                <input id="hi-salary" type="number" inputmode="numeric" min="0" max="200000000" step="10000" value="3500000">
+                <span class="field-unit">원</span>
+              </span>
+              <span class="field-help">식대 20만원처럼 비과세인 항목은 빼고, 과세 대상 월급만 넣습니다. 건강보험공단 고지서의 ‘보수월액’과 같습니다.</span>
+            </label>
+
+            <div class="notice">
+              <span class="notice__icon" aria-hidden="true">i</span>
+              <span>건강보험료 7.19%를 회사와 절반씩 내므로, 월급에서 빠지는 본인부담은 <b>3.595%</b>입니다.</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-group__title">
+              <h2><span class="step-no">2</span>보수외소득 <small>선택</small></h2>
+              <small>이자·배당·임대·연금</small>
+            </div>
+
+            <div class="filters" style="margin-bottom:18px" data-hi-extra-chips role="group" aria-label="보수외소득 빠른 설정">
+              <button type="button" class="chip" data-hi-extra="0" aria-pressed="true">없음</button>
+              <button type="button" class="chip" data-hi-extra="15000000" aria-pressed="false">1,500만</button>
+              <button type="button" class="chip" data-hi-extra="20000000" aria-pressed="false">2,000만</button>
+              <button type="button" class="chip" data-hi-extra="30000000" aria-pressed="false">3,000만</button>
+              <button type="button" class="chip" data-hi-extra="50000000" aria-pressed="false">5,000만</button>
+            </div>
+
+            <label class="field" for="hi-extra-income">
+              <span class="field-label">연간 보수외소득</span>
+              <span class="field-control">
+                <input id="hi-extra-income" type="number" inputmode="numeric" min="0" max="1000000000" step="1000000" value="0">
+                <span class="field-unit">원</span>
+              </span>
+              <span class="field-help">연 2,000만원을 넘는 부분에만 월 보험료가 붙습니다. 초과분 ÷ 12 × 7.19%를 본인이 100% 부담합니다.</span>
+            </label>
+
+            <div class="notice">
+              <span class="notice__icon" aria-hidden="true">i</span>
+              <span>금융소득이 2,000만원을 넘으면 건보료가 따로 나옵니다. 계산 결과의 ‘보수외소득 추가보험료’가 그 금액입니다.</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-group__title">
+              <h2><span class="step-no">3</span>피부양자 자격 판정</h2>
+              <small>부모·배우자가 직장가입자에 묶여 있는 경우</small>
+            </div>
+
+            <label class="field" for="hi-dep-rel">
+              <span class="field-label">관계</span>
+              <span class="field-control">
+                <select id="hi-dep-rel">
+                  <option value="parent" selected>직계존속 (부모·조부모)</option>
+                  <option value="spouse">배우자</option>
+                  <option value="child">직계비속 (자녀)</option>
+                  <option value="sibling">형제자매</option>
+                </select>
+              </span>
+              <span class="field-help">형제자매는 재산 1.8억원 이하에 65세 이상·30세 미만·장애인 요건까지 맞아야 합니다.</span>
+            </label>
+
+            <div class="field-row">
+              <label class="field" for="hi-dep-income">
+                <span class="field-label">연 소득 합계</span>
+                <span class="field-control">
+                  <input id="hi-dep-income" type="number" inputmode="numeric" min="0" max="1000000000" step="1000000" value="0">
+                  <span class="field-unit">원</span>
+                </span>
+                <span class="field-help">사업·금융·연금·근로소득 전부</span>
+              </label>
+              <label class="field" for="hi-dep-property">
+                <span class="field-label">재산세 과표 합계</span>
+                <span class="field-control">
+                  <input id="hi-dep-property" type="number" inputmode="numeric" min="0" max="10000000000" step="10000000" value="0">
+                  <span class="field-unit">원</span>
+                </span>
+                <span class="field-help">공시가격이 아니라 과세표준</span>
+              </label>
+            </div>
+
+            <label class="check">
+              <input type="checkbox" id="hi-dep-business">
+              <span>
+                <span class="check__label">사업소득이 연 500만원을 넘습니다</span>
+                <span class="check__desc">사업자등록이 없어도 주택임대소득이 있으면 피부양자에서 빠집니다.</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="result-col">
+          <div class="result-card" aria-live="polite">
+            <p class="result-empty" data-result-empty hidden aria-live="polite"></p>
+            <p class="result-card__label">월급에서 빠지는 건강보험료 (본인)</p>
+            <p class="result-value"><span id="hi-total">0</span><small>원</small></p>
+            <p class="result-sub" id="hi-sub">보수월액 3,500,000원 · 건강 3.595% + 요양 13.14%</p>
+            <p class="pill pill--blue" id="hi-pill" style="margin-top:14px">직장가입자 · 본인부담</p>
+
+            <dl class="result-rows">
+              <div class="result-row">
+                <dt>건강보험료 (본인)</dt>
+                <dd id="hi-row-health">0원</dd>
+              </div>
+              <div class="result-row">
+                <dt>장기요양보험료 (본인)</dt>
+                <dd id="hi-row-ltc">0원</dd>
+              </div>
+              <div class="result-row">
+                <dt>회사 부담 합계</dt>
+                <dd id="hi-row-company">0원</dd>
+              </div>
+              <div class="result-row">
+                <dt>보수외소득 추가보험료</dt>
+                <dd id="hi-row-extra">없음</dd>
+              </div>
+              <div class="result-row">
+                <dt>연간 본인부담</dt>
+                <dd id="hi-row-annual">0원</dd>
+              </div>
+              <div class="result-row">
+                <dt>소득 대비 부담률</dt>
+                <dd id="hi-row-eff">0%</dd>
+              </div>
+            </dl>
+
+            <p class="result-note" id="hi-note">2026년 건강보험료율 7.19%의 절반이 본인부담입니다. 장기요양보험료는 건강보험료의 13.14%(소득 대비 0.9448%)이고, 10원 미만은 절사했습니다.</p>
+            <div id="hi-why" data-why-block></div>
+          </div>
+
+          <div class="dep-card" id="hi-dep-card" aria-live="polite">
+            <p class="result-card__label">피부양자 자격 판정</p>
+            <p class="dep-card__verdict" id="hi-dep-verdict">유지</p>
+            <p class="result-sub" id="hi-dep-sub">지금 조건이면 피부양자로 남을 수 있습니다.</p>
+            <ul class="dep-list" id="hi-dep-list"></ul>
+            <p class="result-note">소득은 연 2,000만원, 재산은 과세표준 5.4억원(5.4~9억 구간은 소득 1,000만원)이 기준입니다. 실제 판정은 공단 확인 자료로 이뤄집니다.</p>
+          </div>
+        </div>
+      </div>
+      <aside class="ts-cta" aria-label="티스토리 도토리사원의 재테크 연구소 관련 글">
+        <div class="ts-cta__card">
+          <span class="ts-cta__blog">티스토리 · 도토리사원의 재테크 연구소</span>
+          <a class="ts-cta__link" href="https://news67.tistory.com/48" target="_blank" rel="noopener">
+            <span class="ts-cta__title">자세히 보기 · 금융소득 2,000만원 넘으면 건보료 연 163만원부터 나옵니다</span>
+            <span class="ts-cta__go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h13"/><path d="M11.5 5l5 5-5 5"/></svg></span>
+          </a>
+          <a class="ts-cta__link" href="https://news67.tistory.com/17" target="_blank" rel="noopener">
+            <span class="ts-cta__title">자세히 보기 · 퇴사 후 건강보험 임의계속가입 vs 지역가입자 금액 비교</span>
+            <span class="ts-cta__go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h13"/><path d="M11.5 5l5 5-5 5"/></svg></span>
+          </a>
+        </div>
+      </aside>
+      <section class="more-card" aria-label="더 알아보기">
+        <details class="fold fold--group"><summary><span class="fold__t">계산 근거 · 주의할 점</span></summary><div class="fold__body">
+<section class="section">
+        <div class="section-head">
+          <h2>청구서와 계산기가 다른 이유</h2>
+        </div>
+        <div class="prose">
+          <p>계산기는 <strong>보수월액 × 3.595%</strong>로 본인부담을 추정합니다. 실제 고지서는 보수월액 상한·하한, 보수외소득 반영 시점(1~10월은 전전년도, 11~12월은 전년도 자료), 연말정산식 보험료 정산, 10원 미만 절사 방식에 따라 몇십 원에서 몇만 원까지 달라질 수 있습니다. 급여명세서의 ‘건강보험’과 ‘장기요양’ 항목을 함께 비교해 보세요.</p>
+          <p>회사 부담분은 급여명세서에 나오지 않는 경우가 많지만, 본인과 같은 금액을 회사가 냅니다. 월급 350만원이면 본인 142,350원, 회사 142,350원으로 <strong>한 달에 총 284,700원</strong>이 건강보험에 들어갑니다.</p>
+        </div>
+      </section>
+<section class="section">
+        <div class="section-head">
+          <h2>피부양자에서 떨어지면 어떻게 되나</h2>
+        </div>
+        <div class="prose">
+          <p>피부양자 자격을 잃으면 <strong>지역가입자</strong>로 전환됩니다. 지역보험료는 소득월액 × 7.19%에 재산부과점수 × 211.5원을 더해 매기므로, 소득이 적어도 재산이 있으면 월 10만원 안팎부터 나올 수 있습니다. 퇴사 후에는 임의계속가입(퇴직 전 보험료의 100%를 최대 36개월)과 지역가입자 전환을 비교해 보세요.</p>
+          <p>부부가 모두 피부양자일 때 한 사람이라도 소득 요건을 넘으면 <strong>부부 모두</strong> 자격이 상실됩니다. 5.4억 초과~9억 구간은 연 소득 1,000만원이 경계라, 이자·배당이 조금만 늘어도 바로 상실될 수 있습니다.</p>
+        </div>
+      </section>
+<section class="section">
+        <div class="section-head">
+          <h2>공식 출처</h2>
+        </div>
+        <ul class="source-list">
+          <li><a href="https://www.nhis.or.kr/nhis/etc/20251204_banner_pop01.do" target="_blank" rel="noopener">국민건강보험공단 — 2026년도 보험료율 인상 안내</a> <span>7.19% · 0.9448% · 211.5원</span></li>
+          <li><a href="https://www.mohw.go.kr/board.es?act=view&amp;bid=0027&amp;list_no=1487279" target="_blank" rel="noopener">보건복지부 — 2026년 건강보험료율 7.19%로 결정</a> <span>보도자료</span></li>
+          <li><a href="https://www.nhis.or.kr/nhis/policy/wbhada07400m01.do" target="_blank" rel="noopener">국민건강보험 — 피부양자 자격의 소득·재산요건</a> <span>시행규칙 별표 1의2</span></li>
+        </ul>
+      </section>
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">더 알아보기</span></summary><div class="fold__body">
+<section class="section">
+        <div class="section-head">
+          <h2>2026년에 달라진 것</h2>
+        </div>
+        <div class="prose">
+          <p>건강보험료율이 7.09%에서 <strong>7.19%</strong>로 0.1%p(전년 대비 1.48%) 올랐습니다. 월평균 보험료(본인부담)는 158,464원에서 160,699원으로 2,235원 늘어납니다. 장기요양보험료율도 0.9182%에서 <strong>0.9448%</strong>로 오르면서, 건강보험료 대비 13.14%를 함께 냅니다.</p>
+          <p>지역가입자 재산보험료부과점수당 금액은 211.5원이고, 상한 4,591,740원·하한 20,160원이 적용됩니다. 직장가입자인데 보수외소득이 연 2,000만원을 넘으면 초과분의 1/12에 7.19%를 곱한 금액을 매달 추가로 냅니다.</p>
+        </div>
+      </section>
+</div></details>
+        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">7개</span></summary><div class="fold__body">
+<section class="section">
+        <div class="section-head">
+          <h2>자주 묻는 질문</h2>
+        </div>
+        <div class="faq">
+      <details>
+        <summary>건강보험료는 왜 회사와 반씩 내나요?</summary>
+        <p>직장가입자는 가입자와 사용자가 보험료를 50%씩 부담합니다(국민건강보험법 제13조). 2026년 건강보험료율 7.19%의 절반인 3.595%가 월급에서 빠지고, 같은 금액을 회사가 냅니다. 장기요양보험료도 본인과 회사가 절반씩 부담합니다.</p>
+      </details>
+      <details>
+        <summary>식대·차량보조도 보수월액에 들어가나요?</summary>
+        <p>비과세 항목은 보수월액에서 빠집니다. 식대는 월 20만원까지, 자가운전보조금은 월 20만원까지 비과세이고, 그 초과분은 보수에 포함됩니다. 급여명세서의 ‘과세 대상 급여’를 기준으로 넣으면 계산과 비슷해집니다.</p>
+      </details>
+      <details>
+        <summary>보수외소득이 2,000만원을 넘으면 얼마나 더 내나요?</summary>
+        <p>초과분을 12로 나눈 금액에 7.19%를 곱해 매달 추가로 냅니다. 본인 100% 부담입니다. 연 3,000만원이면 (3,000만−2,000만)÷12×7.19%로 월 59,910원, 1년에 71만 8,920원입니다. 1~10월은 전전년도, 11~12월은 전년도 소득 자료로 반영됩니다.</p>
+      </details>
+      <details>
+        <summary>피부양자에서 떨어지면 보험료가 얼마인가요?</summary>
+        <p>지역가입자로 전환되어 소득월액×7.19%에 재산부과점수×211.5원을 더한 보험료가 나옵니다. 소득이 적어도 재산이 있으면 월 10만원 안팎부터 부과될 수 있습니다. 퇴사 후라면 퇴직 전 보험료의 100%를 최대 36개월 내는 임의계속가입과 비교해 보세요.</p>
+      </details>
+      <details>
+        <summary>재산 5.4억원은 공시가격인가요?</summary>
+        <p>아니요. 재산세 과세표준입니다. 주택은 공시가격에 공정시장가액비율을 곱해 과표를 정하므로, 공시가격 9억원 아파트도 과표는 5.4억원 이하일 수 있습니다. 재산세 고지서의 ‘과세표준’을 확인하세요.</p>
+      </details>
+      <details>
+        <summary>장기요양보험료는 어떻게 계산하나요?</summary>
+        <p>건강보험료에 13.14%를 곱합니다. 2026년 장기요양보험료율 0.9448%는 소득 대비 요율이라, 보수월액 기준으로는 0.472%와 같습니다. 월급 350만원이면 건강보험료 125,820원에 요양보험료 16,530원이 붙습니다.</p>
+      </details>
+      <details>
+        <summary>계산 결과와 실제 고지서가 다른 이유는?</summary>
+        <p>보수월액 상한·하한, 보수외소득 반영 시점, 연말정산식 보험료 정산, 10원 미만 절사 방식이 적용되기 때문입니다. 이 계산기는 2026년 요율로 단순 계산한 추정치이므로, 정확한 금액은 급여명세서나 국민건강보험공단 앱에서 확인하세요.</p>
+      </details>
+    </div>
+      </section>
+</div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">관련 도구 · 퍼가기</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
+<section class="section">
+        <div class="section-head">
+          <h2>함께 쓰면 좋은 도구</h2>
+        </div>
+        <div class="grid grid--2" data-related>
+        <a class="calc-card" href="../salary/">
+          <div class="calc-card__top">
+            <span class="calc-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18"/><circle cx="16.8" cy="15" r="1.1" fill="currentColor"/></svg></span>
+            <span class="calc-card__tag">직장·급여</span>
+          </div>
+          <h3>2026 연봉 실수령액 · 4대보험·소득세</h3>
+          <p>연봉·비과세·부양가족만 넣으면 4대보험과 소득세를 뺀 월 실수령액이 바로 나옵니다. 중소기업 90% 감면까지.</p>
+          <div class="calc-card__foot"><span>계산기 열기</span><span class="arrow" aria-hidden="true">→</span></div>
+        </a>
+        <a class="calc-card" href="../severance/">
+          <div class="calc-card__top">
+            <span class="calc-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+            <span class="calc-card__tag">직장·급여</span>
+          </div>
+          <h3>퇴직금 · 퇴직소득세 실수령 & 연차수당</h3>
+          <p>입사일·퇴사일과 월급만 넣으면 퇴직금, 미사용 연차수당, 퇴직소득세를 뺀 실수령액과 IRP 절세액까지 나옵니다.</p>
+          <div class="calc-card__foot"><span>계산기 열기</span><span class="arrow" aria-hidden="true">→</span></div>
+        </a>
+        <a class="calc-card" href="../annual-leave/">
+          <div class="calc-card__top">
+            <span class="calc-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-8.5 8.5h17A8.5 8.5 0 0 0 12 3.5z"/><path d="M12 3.5v8.5"/><path d="M12 12v6.2a2.3 2.3 0 0 0 4.6 0"/></svg></span>
+            <span class="calc-card__tag">직장·급여</span>
+          </div>
+          <h3>연차 일수 · 미사용 연차수당 계산기</h3>
+          <p>입사일과 기준일로 2026년 근로기준법 기준 연차 일수와 사용기한을 계산하고, 월 통상임금으로 1일 통상임금과 미사용 연차수당을 구합니다.</p>
+          <div class="calc-card__foot"><span>계산기 열기</span><span class="arrow" aria-hidden="true">→</span></div>
+        </a>
+        <a class="calc-card" href="../min-wage/">
+          <div class="calc-card__top">
+            <span class="calc-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.4 2"/></svg></span>
+            <span class="calc-card__tag">직장·급여</span>
+          </div>
+          <h3>2026 최저임금 · 주휴수당 계산기 (시급→월급)</h3>
+          <p>1일 근무시간·주 근무일수만 넣으면 주휴수당과 주휴 포함 월급이 바로 나옵니다. 2026년 10,320원·2027년 10,700원 기준 최저임금 미달 여부와 부족액, ‘주휴수당 포함 시급’의 실제 기본시급까지.</p>
+          <div class="calc-card__foot"><span>계산기 열기</span><span class="arrow" aria-hidden="true">→</span></div>
+        </a>
+      </div>
+      <p class="related-all"><a href="../sitemap/">도구 34종 전체 목록 보기</a></p>
+      </section>
+<section class="section embed-share" data-embed-share>
+        <div class="section-head">
+          <h2>이 계산기 퍼가기</h2>
+          <p>블로그·노션에 붙이면 방문자가 그 자리에서 바로 계산할 수 있습니다. 아래 코드에 출처 링크가 함께 들어 있습니다.</p>
+        </div>
+        <div class="embed-share__box">
+          <label class="sr-only" for="embed-code-health-insurance">임베드 코드</label>
+          <textarea id="embed-code-health-insurance" class="embed-share__code" rows="3" readonly spellcheck="false">&lt;iframe src=&quot;https://vgpymw5zfv-star.github.io/health-insurance/?embed=1&quot; width=&quot;100%&quot; height=&quot;640&quot; loading=&quot;lazy&quot; style=&quot;border:0;max-width:720px;border-radius:16px&quot; title=&quot;건강보험료·피부양자 — 도토리랩&quot;&gt;&lt;/iframe&gt;&lt;p&gt;&lt;a href=&quot;https://vgpymw5zfv-star.github.io/health-insurance/&quot;&gt;건강보험료·피부양자&lt;/a&gt; · 도토리랩&lt;/p&gt;</textarea>
+          <div class="embed-share__actions">
+            <button type="button" class="btn-ghost" data-copy-target="#embed-code-health-insurance" data-copy-done="복사됨">iframe 코드 복사</button>
+            <button type="button" class="btn-ghost" data-copy-text="https://vgpymw5zfv-star.github.io/health-insurance/?embed=1" data-copy-done="복사됨">노션용 URL 복사</button>
+            <a class="embed-share__open" href="https://vgpymw5zfv-star.github.io/health-insurance/?embed=1" target="_blank" rel="noopener">임베드 미리보기 ↗</a>
+          </div>
+          <p class="embed-share__note">권장 높이 640px · 노션은 <b>/embed</b> 블록에 URL을 붙여넣으세요. 입력값은 방문자 브라우저 안에서만 계산됩니다.</p>
+        </div>
+      </section>
+</div></details>
+      </section>
+
+      <div class="embed-footer"><a href="https://vgpymw5zfv-star.github.io/health-insurance/" target="_blank" rel="noopener">도토리랩 전체 보기 ↗</a></div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__top">
+        <a class="site-footer__brand" href="../index.html">
+          <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8v1.9"/><path d="M5.9 9.1c0-2.5 2.7-4.5 6.1-4.5s6.1 2 6.1 4.5c0 .5-.4.9-.9.9H6.8c-.5 0-.9-.4-.9-.9z"/><path d="M7.3 10.9h9.4c0 4.4-1.9 8.6-4.7 10.2-2.8-1.6-4.7-5.8-4.7-10.2z"/></svg></span>
+          <span>도토리랩</span>
+        </a>
+        <nav aria-label="사이트 정보">
+          <a href="../about/">운영 소개</a>
+          <a class="site-footer__ext" href="https://dreamboat.kr/discover/dotorilab-salary-take-home-year-end-tax-calculators" target="_blank" rel="noopener">드림보트 소개 ↗</a>
+          <a href="../privacy/">개인정보처리방침</a>
+          <a href="../contact/">문의</a>
+          <a href="../sitemap/">전체 도구 34개</a>
+        </nav>
+      </div>
+      <p class="site-footer__cats">도구: <a href="../index.html?cat=%EC%84%B8%EA%B8%88%C2%B7%EC%A0%88%EC%84%B8#idx-tax">세금·절세</a><a href="../index.html?cat=%EC%A7%81%EC%9E%A5%C2%B7%EA%B8%89%EC%97%AC#idx-work">직장·급여</a><a href="../index.html?cat=%EC%A3%BC%EA%B1%B0%C2%B7%EC%9B%A8%EB%94%A9#idx-house">주거·웨딩</a><a href="../index.html?cat=%EC%83%9D%ED%99%9C%C2%B7%EA%B5%AC%EB%8F%85#idx-life">생활·구독</a><a href="../index.html?cat=%EB%AC%B8%EC%84%9C%C2%B7%EC%9D%BC%EC%A0%95#idx-doc">문서·일정</a></p>
+      <p>기준일 <span data-기준일>2026년 12월</span> · 운영 도토리사원 · 입력값은 서버로 전송하지 않습니다</p>
+      <p class="disclaimer">이 사이트의 모든 계산 결과는 공개된 요율과 단순화한 가정에 따른 <strong>참고용 추정치</strong>입니다. 세금·요금·환급 여부는 개인의 실제 조건과 관계 기관의 최종 결정에 따라 달라질 수 있으며, 계산 결과를 근거로 한 신고·계약·투자 판단의 책임은 이용자에게 있습니다. 공식 기준은 국세청 홈택스, 한국전력공사, 국토교통부, 서울시 등 원문을 확인하세요.</p>
+      <p>© <span data-year>2026</span> 도토리랩. 직접 만든 무료 도구이며, 어떤 금융기관과도 제휴 관계가 없습니다.</p>
+      <div class="site-footer__badges"><a href="https://www.mangomarket.ai.kr/service/dotorilab?ref=dotorilab&amp;src=badge" target="_blank" rel="noopener"><img src="https://www.mangomarket.ai.kr/assets/img/bm/badge-light.svg" alt="도토리랩 - 로그인 없이 쓰는 생활·세금 계산기 34종 - 검은망고 등록 서비스" width="220" height="48" /></a></div>
+    </div>
+  </footer>
+  <dialog class="search-modal" id="search-modal" data-search-modal aria-label="도구 검색">
+    <div class="search-modal__box">
+      <div class="search-modal__field">
+        <span class="search-modal__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
+        <label class="sr-only" for="search-modal-input">도구 검색</label>
+        <input id="search-modal-input" class="search-modal__input" type="search" data-search-modal-input
+          placeholder="계산기 검색 (예: 주휴수당)"
+          autocomplete="off" spellcheck="false" aria-controls="search-modal-results"
+          aria-expanded="false" role="combobox" aria-autocomplete="list">
+        <button type="button" class="search-modal__close" data-search-modal-close aria-label="검색 닫기">닫기</button>
+      </div>
+      <p class="search-modal__cap" data-search-modal-cap hidden></p>
+      <div class="search-modal__list" id="search-modal-results" data-search-modal-results role="listbox" aria-label="도구 검색 결과"></div>
+      <p class="search-modal__empty" data-search-modal-empty hidden>맞는 도구가 없습니다. 다른 단어로 찾아보세요. <button type="button" class="search-modal__all" data-search-all>도구 34종 전체 보기 →</button></p>
+      <p class="search-modal__hint">↑↓ 이동 · Enter 열기 · Esc 닫기</p>
+    </div>
+  </dialog>
+  <script src="../assets/site-config.js"></script>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/app.js"></script>
+  <script src="../assets/js/dotori-core.js"></script>
+  <script src="../assets/js/dotori-kit.js"></script>
+  <script src="../assets/js/health-insurance.js"></script>
+  <script src="../assets/js/page-health.js"></script>
+  <script src="../assets/js/insight-data.js"></script>
+  <script src="../assets/js/result-insight.js"></script>
+  <script src="../assets/js/dotori-share.js"></script>
+  <script src="../assets/js/dotori-pwa.js"></script>
+</body>
+</html>
