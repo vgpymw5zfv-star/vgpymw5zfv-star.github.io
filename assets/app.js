@@ -2352,9 +2352,16 @@
     var supportsDialog = typeof modal.showModal === "function";
     var heroInput = $("[data-tool-search]");
 
+    var NUM_TOKEN = /^\d+([.,]\d+)?(만|억|천|백|원|%|세|살|년|개월|일|시간|평|kwh|gb|mb)?$/i;
+    function parseWords(q) {
+      var raw = String(q || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+      var nonNum = raw.filter(function (w) { return !NUM_TOKEN.test(w); });
+      return nonNum.length ? nonNum : raw;
+    }
+
     function matches(item, q) {
       if (!q) return true;
-      var words = q.split(/\s+/).filter(Boolean);
+      var words = parseWords(q);
       var hay = (item.n + " " + item.t + " " + item.c + " " + item.k).toLowerCase();
       var cho = null;
       var compact = null;
@@ -2722,7 +2729,9 @@
   function initHomeIndex() {
     var root = $("[data-home-index]");
     if (!root) return;
+    var form = $("[data-home-search-form]", root);
     var input = $("[data-home-index-input]", root);
+    var resultsBox = $("[data-home-search-results]", root);
     var clearBtn = $("[data-home-index-clear]", root);
     var countEl = $("[data-home-index-count]", root);
     var empty = $("[data-home-index-empty]", root);
@@ -2730,19 +2739,76 @@
     var groups = $$("[data-home-group]", root);
     var total = items.length;
     var timer = null;
+    var NUM_TOKEN = /^\d+([.,]\d+)?(만|억|천|백|원|%|세|살|년|개월|일|시간|평|kwh|gb|mb)?$/i;
     /* 검색을 지웠을 때 처음 상태(대개 접힘, ?cat= 로 연 것 포함)로 되돌리기 위해 기억한다 */
     var baseOpen = groups.map(function (g) {
       return !!(g && g.open);
     });
 
+    function parseWords(q) {
+      var raw = q ? q.split(/\s+/).filter(Boolean) : [];
+      var nonNum = raw.filter(function (w) { return !NUM_TOKEN.test(w); });
+      return nonNum.length ? nonNum : raw;
+    }
+
+    function renderQuickResults(q, matchedLis) {
+      if (!resultsBox) return;
+      if (!q) {
+        resultsBox.innerHTML = "";
+        resultsBox.hidden = true;
+        return;
+      }
+      resultsBox.innerHTML = "";
+      if (!matchedLis.length) {
+        var emp = document.createElement("div");
+        emp.className = "h-search-results__empty";
+        emp.innerHTML = '<span>"' + q.replace(/[<>&"]/g, "") + '"에 맞는 도구가 없습니다.</span><a href="#idx-all">전체 32종 보기 →</a>';
+        resultsBox.appendChild(emp);
+        resultsBox.hidden = false;
+        return;
+      }
+      matchedLis.slice(0, 7).forEach(function (li) {
+        var link = li.querySelector("a.h-idx-item");
+        if (!link) return;
+        var a = document.createElement("a");
+        a.className = "h-search-results__item";
+        a.href = link.getAttribute("href");
+        var main = document.createElement("span");
+        main.className = "h-search-results__main";
+        var t = document.createElement("span");
+        t.className = "h-search-results__title";
+        var nm = link.querySelector(".h-idx-item__nm");
+        t.textContent = nm ? nm.textContent : link.textContent;
+        var d = document.createElement("span");
+        d.className = "h-search-results__desc";
+        var ds = link.querySelector(".h-idx-item__ds");
+        d.textContent = ds ? ds.textContent : "";
+        main.appendChild(t);
+        if (d.textContent) main.appendChild(d);
+        a.appendChild(main);
+        var grp = li.closest("[data-home-group]");
+        var catSum = grp ? grp.querySelector("summary") : null;
+        if (catSum) {
+          var badge = document.createElement("span");
+          badge.className = "h-search-results__cat";
+          badge.textContent = catSum.childNodes[0] ? catSum.childNodes[0].textContent.trim() : "";
+          if (badge.textContent) a.appendChild(badge);
+        }
+        resultsBox.appendChild(a);
+      });
+      resultsBox.hidden = false;
+    }
+
     function apply() {
       var q = (input && input.value ? input.value : "").trim().toLowerCase();
-      var words = q ? q.split(/\s+/).filter(Boolean) : [];
+      var words = parseWords(q);
       var shown = 0;
+      var matchedLis = [];
 
       items.forEach(function (li) {
-        var hay = li.getAttribute("data-search") || "";
+        var hay = (li.getAttribute("data-search") || "").toLowerCase();
         var cho = null;
+        var compact = null;
         var ok = true;
         for (var i = 0; i < words.length; i += 1) {
           var w = words[i];
@@ -2753,13 +2819,21 @@
               break;
             }
           } else if (hay.indexOf(w) === -1) {
-            ok = false;
-            break;
+            if (compact === null) compact = hay.replace(/\s+/g, "");
+            if (compact.indexOf(w) === -1) {
+              ok = false;
+              break;
+            }
           }
         }
         li.hidden = !ok;
-        if (ok) shown += 1;
+        if (ok) {
+          shown += 1;
+          matchedLis.push(li);
+        }
       });
+
+      renderQuickResults(q, matchedLis);
 
       groups.forEach(function (g, gi) {
         var left = g.querySelectorAll("[data-home-item]:not([hidden])").length;
@@ -2785,6 +2859,19 @@
     function schedule() {
       if (timer) window.clearTimeout(timer);
       timer = window.setTimeout(apply, 40);
+    }
+
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        apply();
+        var first = resultsBox ? resultsBox.querySelector("a.h-search-results__item") : null;
+        if (first && first.getAttribute("href")) {
+          window.location.href = first.getAttribute("href");
+        } else if (input) {
+          input.focus();
+        }
+      });
     }
 
     if (input) {

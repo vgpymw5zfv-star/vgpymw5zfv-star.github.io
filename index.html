@@ -315,12 +315,13 @@
           <h1 id="h-title">오늘 계산할 건<br class="h-br">뭐예요?</h1>
           <p class="h-lead">연봉 실수령액부터 전세 손익분기, 스드메 추가금, 중고거래 안전 점검까지. 32개 도구가 3초 안에 답을 냅니다. 입력한 금액은 브라우저 안에서만 계산합니다.</p>
 
-          <form class="h-search" role="search" data-home-search-form onsubmit="return false">
+          <form class="h-search" role="search" data-home-search-form>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
             <label class="sr-only" for="home-search">도구 검색</label>
             <input id="home-search" type="search" placeholder="예: 연봉 4000, 주휴수당" autocomplete="off" spellcheck="false" data-home-index-input>
             <button class="h-search__go" type="submit">찾기</button>
           </form>
+          <div class="h-search-results" data-home-search-results hidden aria-live="polite"></div>
 
           <div class="h-quick">
             <span class="h-quick__label">자주 찾는</span>
