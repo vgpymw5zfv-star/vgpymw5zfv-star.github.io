@@ -1,5 +1,5 @@
 /* ==========================================================================
-   도토리 툴즈 — 중앙 설정 파일
+   도토리랩 — 중앙 설정 파일
    --------------------------------------------------------------------------
    이 파일 하나만 고치면 사이트 전체에 반영됩니다. (각 페이지 수정 불필요)
    1) ADSENSE_CLIENT_ID 에 "ca-pub-..." 를 넣으면 모든 페이지 <head>에
@@ -48,7 +48,7 @@ window.DOTORI_CONFIG = {
        loan     → /loan/
      ---------------------------------------------------------------------- */
   BLOG_BANNER: {
-    enabled: false,
+    enabled: true,
     label: "도토리사원 블로그",
     title: "계산만으로는 부족할 때 — 실제 사용기와 절약 기록",
     text: "자취·소형가전·연말정산, 숫자로 검증한 글만 모아 두었습니다.",
@@ -108,6 +108,48 @@ window.DOTORI_CONFIG = {
         title: "유튜브 프리미엄 라이트 가격 vs 프리미엄, 구독료 정리 기준",
         href: "https://blog.naver.com/dotorisawon/224484731723",
         cta: "도토리노트 글 보기"
+      },
+      cheongyak: {
+        label: "도토리사원 티스토리",
+        title: "청약 가점 84점, 혼자 사는 무주택자는 54점이 한계입니다",
+        href: "https://news67.tistory.com/44",
+        cta: "티스토리 글 보기"
+      },
+      "health-insurance": {
+        label: "도토리사원 티스토리",
+        title: "금융소득 2,000만원 넘으면 건보료 연 163만원부터 나옵니다",
+        href: "https://news67.tistory.com/48",
+        cta: "티스토리 글 보기"
+      },
+      "deposit-interest": {
+        label: "도토리사원 티스토리",
+        title: "정기예금 금리 4%대, 1억 세후 351만원은 우대조건에서 갈립니다",
+        href: "https://news67.tistory.com/45",
+        cta: "티스토리 글 보기"
+      },
+      "freelance-tax": {
+        label: "도토리사원 티스토리",
+        title: "3.3% 원천징수 내년 2.2%, 환급 40만원이 14만원 됩니다",
+        href: "https://news67.tistory.com/46",
+        cta: "티스토리 글 보기"
+      },
+      electricity: {
+        label: "도토리노트",
+        title: "가열식 가습기 전기세, 초음파보다 한 달 1만 3,600원 더 냅니다",
+        href: "https://blog.naver.com/dotorisawon/224510718965",
+        cta: "도토리노트 글 보기"
+      },
+      salary: {
+        label: "도토리사원 티스토리",
+        title: "연말정산·세금·청약 글 모아보기",
+        href: "https://news67.tistory.com",
+        cta: "티스토리 글 보기"
+      },
+      "year-end-check": {
+        label: "도토리사원 티스토리",
+        title: "연말정산·세금·청약 글 모아보기",
+        href: "https://news67.tistory.com",
+        cta: "티스토리 글 보기"
       }
     }
   },

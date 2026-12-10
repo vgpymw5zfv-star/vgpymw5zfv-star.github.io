@@ -267,6 +267,16 @@
   function renderBanner() {
     var banner = bannerFor(pageSlug());
     var hosts = $$("[data-blog-banner]");
+    /* 배너 자리가 없는 계산기 페이지는 결과 카드 바로 아래에 만든다 */
+    if (!hosts.length && banner.enabled && banner.href) {
+      var card = $(".result-card");
+      if (card && card.parentNode) {
+        var host = document.createElement("div");
+        host.setAttribute("data-blog-banner", "");
+        card.parentNode.insertBefore(host, card.nextSibling);
+        hosts = [host];
+      }
+    }
     if (!hosts.length) return;
 
     if (!banner.enabled || !banner.href) {
@@ -3252,6 +3262,50 @@
     update();
   }
 
+  /* ---------------- GA4 상호작용 이벤트 ----------------
+   * 입력값은 보내지 않는다. 도구 슬러그와 행동 종류만 기록해
+   * 계산 완료율과 다음 페이지 이동을 측정한다.
+   * ------------------------------------------------------------ */
+  function initAnalyticsEvents() {
+    function track(name, params) {
+      try {
+        if (typeof window.gtag === "function") {
+          var p = params || {};
+          p.tool_slug = pageSlug() || "home";
+          window.gtag("event", name, p);
+        }
+      } catch (e) {}
+    }
+    var inputTracked = false;
+    document.addEventListener("input", function (e) {
+      if (inputTracked) return;
+      if (e.target && e.target.closest && e.target.closest(".calc-col")) {
+        inputTracked = true;
+        track("calc_input_start");
+      }
+    }, true);
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest("[data-preset]")) track("preset_click");
+      var a = t.closest("a[href]");
+      if (a) {
+        var href = a.getAttribute("href") || "";
+        if (/blog\.naver\.com|news67\.tistory\.com/.test(href)) {
+          track("blog_click", { link_url: href.split("?")[0] });
+        } else if (a.closest("[data-related]") || a.classList.contains("calc-card")) {
+          track("related_tool_click", { link_url: href.split("?")[0] });
+        }
+      }
+      var btn = t.closest(".result-card button, [data-share-action]");
+      if (btn) {
+        track("result_action", {
+          action_label: (btn.textContent || "").trim().slice(0, 40)
+        });
+      }
+    }, true);
+  }
+
   /* ---------------- 시작 ---------------- */
 
   function init() {
@@ -3282,6 +3336,7 @@
     watchTableScroll();
     injectAdsense();
     injectGA4();
+    initAnalyticsEvents();
     labelTables();
     /* 계산 결과 표는 입력 뒤에 다시 그려지므로, 새 표가 생길 때마다 이름표를 채운다 */
     window.setTimeout(labelTables, 1200);
