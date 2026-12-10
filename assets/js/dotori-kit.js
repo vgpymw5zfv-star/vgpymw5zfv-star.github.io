@@ -431,9 +431,9 @@
       fn: function () {
         var birth = doc.getElementById("ck-birth");
         var b = birth ? birth.value : "";
-        var base = doc.getElementById("ck-base");
+        var join = doc.getElementById("ck-join");
         if (!b) return { ok: false, msg: "생년월일을 입력하면 청약 가점이 계산됩니다" };
-        if (base && !base.value) return { ok: false, msg: "청약통장 가입일을 입력하면 가점이 계산됩니다" };
+        if (join && !join.value) return { ok: false, msg: "청약통장 가입일을 입력하면 가점이 계산됩니다" };
         return { ok: true };
       }
     },

@@ -3332,10 +3332,9 @@
   }
 
   /**
-   * 핵심 금액 카운트업 (220~280ms, rAF)
-   * - prefers-reduced-motion 이면 즉시 최종값
-   * - 애니메이션 도중 다시 호출되면 이전 프레임을 중단하고 새 값으로 이어간다
-   * - 종료 시점에는 항상 목표값과 정확히 일치한다
+   * 핵심 금액 표시
+   * - 카운트업 중간값이 상세 금액과 다르게 보이거나 캡처되는 일을 막기 위해
+   *   항상 즉시 최종값을 표시한다
    */
   function countTo(id, value, formatter, duration, finalText) {
     var el = typeof id === "string" ? document.getElementById(id) : id;
@@ -3361,7 +3360,10 @@
     }
 
     var dur = typeof duration === "number" ? duration : 260;
-    var token = (el._countToken = (el._countToken || 0) + 1);
+    el._countToken = (el._countToken || 0) + 1;
+
+    /* 중간값을 거치지 않고 즉시 최종값으로 표시한다 */
+    el.textContent = finalValue;
 
     /* 결과 카드에 짧은 강조 효과 */
     var card = el.closest ? el.closest(".result-card") : null;
@@ -3372,31 +3374,6 @@
         card.classList.remove("is-changing");
       }, dur + 140);
     }
-
-    if (Math.abs(to - from) < 0.5) {
-      el.textContent = finalValue;
-      return;
-    }
-
-    var start = null;
-    function frame(now) {
-      if (el._countToken !== token) return;
-      if (start === null) start = now;
-      var t = Math.min(1, (now - start) / dur);
-      var eased = 1 - Math.pow(1 - t, 3);
-      el.textContent = format(from + (to - from) * eased);
-      if (t < 1) {
-        window.requestAnimationFrame(frame);
-      } else {
-        el.textContent = finalValue;
-      }
-    }
-    window.requestAnimationFrame(frame);
-
-    /* 안전망: 탭이 백그라운드로 가 rAF가 멈춰도 최종값은 보장 */
-    window.setTimeout(function () {
-      if (el._countToken === token) el.textContent = finalValue;
-    }, dur + 120);
   }
 
   /** 세그먼트 버튼 그룹 바인딩 */
