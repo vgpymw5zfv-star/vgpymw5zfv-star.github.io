@@ -1,6 +1,6 @@
 # 🌰 도토리랩 Dotori Lab (dotori-calc)
 
-직장인·자취생 생활비·절세·주거 계산기·체크·문서 도구 32종 — **순수 정적 사이트(HTML + CSS + Vanilla JS)**.
+직장인·자취생 생활비·절세·주거 계산기·체크·문서 도구 34종 — **순수 정적 사이트(HTML + CSS + Vanilla JS)**.
 
 > 2026-12-08 통합: 단편 도구 5종(경력기간·AI 구독·금액 한글·중도상환수수료·야근수당)을 관련 페이지의 **탭**으로 합쳤습니다.
 > 기존 URL(`/career/` `/ai-cost/` `/amount-korean/` `/prepayment-fee/` `/overtime-pay/`)은 404 대신 통합 페이지로 이동하는 리다이렉트(noindex + canonical)로 남아 있습니다.

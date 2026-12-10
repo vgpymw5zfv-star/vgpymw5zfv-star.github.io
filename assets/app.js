@@ -1511,7 +1511,7 @@
     }
 
     function matchCategory(item) {
-      /* 검색어가 있으면 분야와 상관없이 32종 전체에서 찾는다 */
+      /* 검색어가 있으면 분야와 상관없이 34종 전체에서 찾는다 */
       if (query) return true;
       return item.tabs.indexOf(current) !== -1;
     }
