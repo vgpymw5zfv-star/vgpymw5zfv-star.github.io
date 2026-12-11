@@ -8714,3 +8714,11 @@ table.data:not(.table--text):not(.table--words) tbody td:first-child { width: 34
   .h-hero h1 { white-space: nowrap; }
   .h-hero .h-br { display: none; }
 }
+
+/* ===== 결과 카드 강조 + 다음 행동 (2026-12-11) ===== */
+.result-card{padding:28px 24px !important}
+.result-value{font-size:clamp(38px,9vw,52px) !important;line-height:1.15 !important;word-break:keep-all}
+.next-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.next-actions__btn{flex:1 1 160px;text-align:center;padding:14px 16px;border:1px solid #d1d6db;border-radius:12px;font-weight:700;text-decoration:none;color:inherit;background:#fff}
+.next-actions__btn--primary{background:#2f6f4e;border-color:#2f6f4e;color:#fff}
+@media (max-width:480px){.result-card{padding:22px 18px !important}.next-actions__btn{flex-basis:100%}}

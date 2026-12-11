@@ -3542,3 +3542,65 @@
     radioValue: radioValue
   };
 })();
+
+/* ===== 숫자 입력 쉼표 + 결과 다음 행동 (2026-12-11) ===== */
+(function(){
+  "use strict";
+  function fmt(raw){
+    if(raw==null) return "";
+    var s=String(raw).replace(/,/g,"").trim();
+    if(s===""||s==="-"||s===".") return s;
+    var neg=s.charAt(0)==="-"; if(neg)s=s.slice(1);
+    var parts=s.split("."); var int=parts[0].replace(/\D/g,"");
+    if(int==="") int="0";
+    int=int.replace(/^0+(?=\d)/,"");
+    var grouped=int.replace(/\B(?=(\d{3})+(?!\d))/g,",");
+    var out=(neg?"-":"")+grouped;
+    if(parts.length>1) out+="."+parts.slice(1).join("").replace(/\D/g,"");
+    return out;
+  }
+  function clean(v){return String(v==null?"":v).replace(/,/g,"");}
+  var desc=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,"value");
+  function enhance(input){
+    if(input.dataset.commaDone) return; input.dataset.commaDone="1";
+    var decimal=(input.getAttribute("step")||"").indexOf(".")!==-1||input.inputMode==="decimal";
+    input.type="text"; input.inputMode=decimal?"decimal":"numeric";
+    input.setAttribute("autocomplete","off");
+    Object.defineProperty(input,"value",{
+      configurable:true, enumerable:true,
+      get:function(){return clean(desc.get.call(this));},
+      set:function(v){desc.set.call(this,fmt(v));}
+    });
+    desc.set.call(input,fmt(desc.get.call(input)));
+    input.addEventListener("input",function(){
+      var el=this, pos=el.selectionStart, before=desc.get.call(el);
+      var sig=before.slice(0,pos==null?before.length:pos).replace(/,/g,"").length;
+      var formatted=fmt(before);
+      if(formatted!==before){
+        desc.set.call(el,formatted);
+        var i=0,c=0;
+        while(i<formatted.length&&c<sig){if(formatted[i]!==",")c++;i++;}
+        try{el.setSelectionRange(i,i);}catch(e){}
+      }
+    });
+  }
+  function enhanceAll(root){
+    (root||document).querySelectorAll('input[type="number"]:not([data-no-comma])').forEach(enhance);
+  }
+  function nextActions(){
+    var card=document.querySelector(".result-card");
+    if(!card||document.querySelector(".next-actions")) return;
+    var rel=document.querySelector("[data-related] a[href]");
+    var blog=document.querySelector('a[href*="news67.tistory.com"]');
+    if(!rel&&!blog) return;
+    var wrap=document.createElement("div"); wrap.className="next-actions";
+    if(rel){var a=document.createElement("a");a.className="next-actions__btn next-actions__btn--primary";
+      a.href=rel.href;a.textContent="관련 도구: "+(rel.textContent||"").trim().split("\n")[0].slice(0,28);wrap.appendChild(a);}
+    if(blog){var b=document.createElement("a");b.className="next-actions__btn";
+      b.href=blog.href;b.textContent="블로그 글 보기";wrap.appendChild(b);}
+    card.insertAdjacentElement("afterend",wrap);
+  }
+  function init(){enhanceAll(document);nextActions();
+    if(window.MutationObserver){new MutationObserver(function(){enhanceAll(document);}).observe(document.body,{childList:true,subtree:true});}}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
