@@ -150,6 +150,36 @@ window.DOTORI_CONFIG = {
         title: "연말정산·세금·청약 글 모아보기",
         href: "https://news67.tistory.com",
         cta: "티스토리 글 보기"
+      },
+      "overseas-stock-tax": {
+        label: "도토리사원 티스토리",
+        title: "해외주식 세금, 양도세 250만원 공제는 12월 31일에 사라집니다",
+        href: "https://news67.tistory.com/49",
+        cta: "티스토리 글 보기"
+      },
+      "year-end-refund": {
+        label: "도토리사원 티스토리",
+        title: "연말정산·세금·청약 글 모아보기",
+        href: "https://news67.tistory.com",
+        cta: "티스토리 글 보기"
+      },
+      isa: {
+        label: "도토리사원 티스토리",
+        title: "2026 ISA 계좌 비과세 한도와 만기 연금 전환 세액공제 정리",
+        href: "https://news67.tistory.com/6",
+        cta: "티스토리 글 보기"
+      },
+      "car-tax": {
+        label: "도토리노트",
+        title: "스마트 자취·소형가전·전기세 절약 글 모아보기",
+        href: "https://blog.naver.com/dotorisawon",
+        cta: "도토리노트 글 보기"
+      },
+      "parental-leave": {
+        label: "도토리사원 티스토리",
+        title: "연말정산·세금·청약 글 모아보기",
+        href: "https://news67.tistory.com",
+        cta: "티스토리 글 보기"
       }
     }
   },
