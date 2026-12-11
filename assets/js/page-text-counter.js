@@ -135,7 +135,7 @@
         countEls.sheets,
         info.charsWithSpace === 0
           ? "0매"
-          : info.manuscriptSheets.toFixed(1) + "매 · " + info.manuscriptSheetsCeil + "장"
+          : info.manuscriptSheets.toFixed(1) + "매 (올림 " + info.manuscriptSheetsCeil + "매)"
       );
       setText(countEls.words, info.words.toLocaleString("ko-KR") + "개");
       setText(countEls.sentences, info.sentences.toLocaleString("ko-KR") + "문장");

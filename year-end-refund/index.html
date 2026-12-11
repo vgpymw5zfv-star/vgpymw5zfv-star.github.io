@@ -86,7 +86,7 @@
 
       <div class="calc-layout">
         <div class="calc-col">
-          <div class="presets" role="group" aria-label="자주 쓰는 값 빠른 설정"><span class="presets__label">빠른 설정</span><button type="button" class="preset" data-preset="[[&quot;yer-salary&quot;, &quot;40000000&quot;]]">총급여 4,000만</button><button type="button" class="preset" data-preset="[[&quot;yer-salary&quot;, &quot;60000000&quot;]]">총급여 6,000만</button><button type="button" class="preset" data-preset="[[&quot;yer-salary&quot;, &quot;80000000&quot;]]">총급여 8,000만</button></div><div class="field-group"><div class="field-group__title"><h2><span class="step-no">1</span>총급여와 기납부세액</h2><span class="pill">2026년 기준</span></div>
+          <div class="presets" role="group" aria-label="자주 쓰는 값 빠른 설정"><span class="presets__label">빠른 설정</span><button type="button" class="preset" data-preset="[[&quot;yer-salary&quot;, &quot;40000000&quot;],[&quot;yer-paid&quot;, &quot;2600000&quot;]]">총급여 4,000만</button><button type="button" class="preset" data-preset="[[&quot;yer-salary&quot;, &quot;60000000&quot;],[&quot;yer-paid&quot;, &quot;5700000&quot;]]">총급여 6,000만</button><button type="button" class="preset" data-preset="[[&quot;yer-salary&quot;, &quot;80000000&quot;],[&quot;yer-paid&quot;, &quot;10500000&quot;]]">총급여 8,000만</button></div><div class="field-group"><div class="field-group__title"><h2><span class="step-no">1</span>총급여와 기납부세액</h2><span class="pill">2026년 기준</span></div>
             <label class="field" for="yer-salary">
               <span class="field-label">총급여(원)</span>
               <span class="field-control">
@@ -132,7 +132,7 @@
           
           <div class="result-card" aria-live="polite">
             <p class="result-empty" data-result-empty hidden aria-live="polite"></p>
-            <p class="result-card__label">예상 환급액 (추정)</p>
+            <p class="result-card__label" id="yer-refund-label">예상 환급액 (추정)</p>
             <p class="result-value"><span id="yer-refund">—</span></p>
             <p class="result-sub" id="yer-sub">총급여와 기납부세액을 넣으면 환급 추정이 나옵니다.</p>
             <dl class="result-rows" style="margin-top:22px"><div class="result-row"><dt>근로소득금액</dt><dd id="yer-income">—</dd></div><div class="result-row"><dt>과세표준</dt><dd id="yer-base">—</dd></div><div class="result-row"><dt>산출세액</dt><dd id="yer-calc-tax">—</dd></div><div class="result-row"><dt>세액공제 합계</dt><dd id="yer-credit">—</dd></div><div class="result-row result-row--strong"><dt>결정세액 (지방세 포함)</dt><dd id="yer-final">—</dd></div></dl>
@@ -295,7 +295,8 @@
     var credit=Math.min(calcTax,earnedCredit+pensionCredit+other);
     var finalTax=Math.max(0,calcTax-credit)*1.10;
     var diff=paid-finalTax;
-    set('yer-refund',(diff>=0?'':'-')+fmt(Math.abs(diff)));
+    set('yer-refund-label', diff>=0 ? '예상 환급액 (추정)' : '예상 추가납부액 (추정)');
+    set('yer-refund',fmt(Math.abs(diff)));
     set('yer-income',fmt(income));
     set('yer-base',fmt(base));
     set('yer-calc-tax',fmt(calcTax));

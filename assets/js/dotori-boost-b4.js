@@ -834,7 +834,7 @@
         why.push({
           label: "50% 기준선",
           expr: "실수령 " + won(r.income) + " × 50%",
-          value: won(r.cap) + (r.over > 0 ? " (초과 " + won(r.over) + ")" : " (여유 " + won(-r.over) + ")")
+          value: won(r.cap) + (r.over > 0 ? " (초과 " + won(r.over) + ")" : " (여유 " + won(r.headroom) + ")")
         });
       }
       if (r.cancel.count > 0) {
@@ -941,7 +941,7 @@
             "월 실수령 " + won(r.income) + "의 <b>" + pct1(r.ratio) + "%</b>가 고정비입니다. " +
             (r.ratio > 50
               ? "50% 기준선보다 " + won(r.over) + " 많습니다."
-              : "50% 기준선까지 " + won(-r.over) + " 여유가 있습니다.")
+              : "50% 기준선까지 " + won(r.headroom) + " 여유가 있습니다.")
         });
       } else {
         insights.push("월 실수령액을 넣으면 50/30/20 기준으로 비율을 진단합니다.");
@@ -1133,7 +1133,7 @@
               label: "같은 용량 결제액",
               a: won((best.totalBase / best.per) * best.unitPrice),
               b: won((best.totalBase / second.per) * second.unitPrice),
-              diff: "−" + won((best.totalBase / best.per) * best.unitPrice - (best.totalBase / second.per) * second.unitPrice)
+              diff: "−" + won((best.totalBase / second.per) * second.unitPrice - (best.totalBase / best.per) * best.unitPrice)
             }
           ],
           note: "용량이 다르면 총액이 아니라 단가로 비교해야 합니다."
@@ -1288,13 +1288,14 @@
       };
 
       /* ---- A/B — 정산 단위 100원 vs 1,000원 ---- */
+      var r100 = D.compute(names, rounds, 100);
       var r1000 = D.compute(names, rounds, 1000);
       var ab = {
         switchLabel: "정산 단위 100원 vs 1,000원 (끝전은 결제자 부담)",
         caption: "정산 단위에 따른 1인 부담 차이",
         heads: ["A · 100원", "B · 1,000원"],
         rows: [
-          { label: "1인 부담(최대)", a: won(maxShare(r, 100)), b: won(maxShare(r, 1000)), diff: won(maxShare(r, 1000) - maxShare(r, 100)) },
+          { label: "1인 부담(최대)", a: won(maxShare(r100)), b: won(maxShare(r1000)), diff: won(maxShare(r1000) - maxShare(r100)) },
           { label: "결제자 부담", a: won(r.rounds.filter(function (x) { return !x.empty; }).reduce(function (a, x) { return a + x.payerShare; }, 0)), b: won(r1000.rounds.filter(function (x) { return !x.empty; }).reduce(function (a, x) { return a + x.payerShare; }, 0)), diff: "—" },
           { label: "총 결제 금액", a: won(r.totalAmount), b: won(r1000.totalAmount), diff: "동일" }
         ],
@@ -1344,14 +1345,12 @@
     }
   };
 
-  function maxShare(r, unit) {
-    /* 차수별 1인 부담(올림) 중 가장 큰 값 — 정산 단위 비교용 */
+  function maxShare(r) {
+    /* 모든 차수를 합친 1인 총 부담액(owed) 중 가장 큰 값 — 정산 단위 비교용.
+       차수별 1인 부담의 최대값과는 다르다(여러 차수 참석자는 합산된다). */
     var m = 0;
-    var u = unit || 1;
-    (r.rounds || []).forEach(function (x) {
-      if (x.empty) return;
-      var per = x.count > 0 ? Math.ceil(x.amount / x.count / u - 1e-9) * u : 0;
-      if (per > m) m = per;
+    (r.balances || []).forEach(function (b) {
+      if (b.owed > m) m = b.owed;
     });
     return m;
   }
@@ -2043,7 +2042,7 @@
         "<b>" + comma(a.charsWithSpace) + "자</b>(공백 제외 " + comma(a.charsNoSpace) + "자) · EUC-KR <b>" + comma(euc) +
           "B</b> · UTF-8 " + comma(utf8) + "B입니다."
       );
-      insights.push("200자 원고지 " + comma(a.manuscriptSheetsCeil) + "매 분량이고, 읽는 데 약 " + a.readLabel + " 걸립니다.");
+      insights.push("200자 원고지 올림 " + comma(a.manuscriptSheetsCeil) + "매 분량이고, 읽는 데 약 " + a.readLabel + " 걸립니다.");
       if (a.sentences > 0) {
         insights.push("문장 " + comma(a.sentences) + "개 · 단어 " + comma(a.words) + "개, 문장 평균 " + comma(a.perSentence) + "자입니다.");
       }
@@ -2325,7 +2324,7 @@
       /* ---- 실전 예시 ---- */
       var exRows = [
         ["수리 요청", "정중한 업무용", "LMS", "하자 내용·방문 시간을 함께"],
-        ["연차·병가", "정중한 업무용", "SMS", "사용 일시와 인수인계"],
+        ["연차·병가", "정중한 업무용", "LMS", "사용 일시와 인수인계"],
         ["퇴사 의사", "정중한 업무용", "LMS", "마지막 근무일, 30일 전 관행"],
         ["환불 요청", "부드러운 카톡용", "LMS", "주문번호·수령일·사유"]
       ];

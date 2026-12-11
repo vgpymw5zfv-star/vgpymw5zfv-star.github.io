@@ -174,6 +174,8 @@
       climatePay: climatePay,
       climateSaving: climateSaving,
       cheaper: cheaper,
+      /* 산출 근거의 '차이' — byTrips 와 같은 이름으로 내보낸다 (없으면 0원으로 표시됨) */
+      diff: diff,
       bestSaving: bestSaving,
       monthlyBestSaving: bestSaving,
       yearlyBestSaving: bestSaving * 12,

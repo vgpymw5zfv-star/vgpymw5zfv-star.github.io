@@ -263,9 +263,19 @@
         el.post,
         shortKorean(r.postEndIso) + sub(r.postFee ? "· " + won(r.postFee) : "· 무료")
       );
+      /* 지난 법정 기한이 있으면 미래 일정보다 먼저 '가장 급한 마감'으로 보여 준다
+         (r.next는 지난 항목을 건너뛰므로 경고와 모순될 수 있다) */
+      var overdue = [];
+      if (r.juminPassed) overdue.push({ title: "전입신고 법정 기한", left: r.juminLeft });
+      if (r.reportPassed) overdue.push({ title: "주택 임대차 신고 기한", left: r.reportLeft });
+      overdue.sort(function (a, b) {
+        return a.left - b.left;
+      });
       setHTML(
         el.next,
-        r.next
+        overdue.length
+          ? overdue[0].title + sub("· 기한 지남 D+" + Math.abs(overdue[0].left))
+          : r.next
           ? r.next.title + sub(r.next.dday === 0 ? "· 오늘" : "· D-" + r.next.dday)
           : "남은 할 일이 없습니다"
       );
@@ -362,6 +372,8 @@
     }
 
     paint();
+    /* 기본 날짜를 채운 뒤라 빈 상태 판정을 다시 해 초기 결과를 바로 보여 준다 */
+    if (window.DotoriKit && window.DotoriKit.refresh) window.DotoriKit.refresh();
   }
 
   if (document.readyState === "loading") {

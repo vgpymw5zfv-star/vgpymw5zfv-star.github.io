@@ -105,6 +105,7 @@
         remaining: null,
         cap: null,
         over: null,
+        headroom: null,
         status: null,
         levels: []
       };
@@ -168,6 +169,8 @@
     var ratio = income > 0 ? (monthly / income) * 100 : null;
     var cap = income > 0 ? income * 0.5 : null;
     var over = income > 0 ? Math.max(0, monthly - cap) : null;
+    /* 기준선까지 남은 여유 — over 는 0에서 잘리므로 -over 로는 구할 수 없다 */
+    var headroom = income > 0 ? Math.max(0, cap - monthly) : null;
     var remaining = income > 0 ? income - monthly : null;
     var subscribeMonthly = buckets.subscribe ? buckets.subscribe.monthly : 0;
 
@@ -202,6 +205,7 @@
       remaining: remaining,
       cap: cap,
       over: over,
+      headroom: headroom,
       status: status,
       levels: levels
     };

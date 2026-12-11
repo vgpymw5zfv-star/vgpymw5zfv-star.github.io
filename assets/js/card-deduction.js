@@ -148,7 +148,9 @@
       minUse: minUse,
       minGap: Math.max(0, minUse - total), // 최저사용금액까지 남은 금액
       subject: floorWon(subject),
-      noDeduction: Math.max(0, total - deduction), // 공제로 돌아오지 않는 사용액
+      // 공제받지 못한 공제액 = 최저사용금액 구간에서 제외된 공제액 + 한도 초과로 잘린 공제액
+      // (사용액이 아님 — 공제액에서 사용액을 빼면 의미가 없음. 산출 공제액 raw = deduction + noDeduction)
+      noDeduction: Math.max(0, floorWon(raw) - deduction),
       baseLimit: lim.base,
       extraCap: lim.extraCap,
       extraSource: floorWon(extraSource),
@@ -194,7 +196,7 @@
         (r.traditional ? " · 전통시장 " + won(r.traditional) : "") +
         (r.transit ? " · 대중교통 " + won(r.transit) : "") +
         (r.culture ? " · 문화체육 " + won(r.culture) : "") + ")",
-      "· 공제 대상 금액: " + won(r.subject),
+      "· 한도 적용 전 공제액: " + won(r.subject),
       "· 기본한도: " + won(r.baseLimit) + (r.extra ? " + 추가 " + won(r.extra) : ""),
       "· 2026년 소득공제액: " + won(r.deduction),
       "· 공제율은 신용 15% · 체크·현금 30% · 전통시장·대중교통 40% · 문화체육 30%"

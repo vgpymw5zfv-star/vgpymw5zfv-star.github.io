@@ -542,6 +542,8 @@
     renderPeople();
     renderRounds();
     paint();
+    /* 참석자·차수를 그린 뒤라 빈 상태 판정을 다시 해 초기 결과를 바로 보여 준다 */
+    if (window.DotoriKit && window.DotoriKit.refresh) window.DotoriKit.refresh();
 
     /* 공용 '입력 초기화' — 참석자·차수를 처음 예시로 되돌린다 */
     (window.DotoriResetHooks = window.DotoriResetHooks || []).push(function () {

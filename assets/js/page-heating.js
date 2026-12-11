@@ -411,7 +411,7 @@
         },
         {
           label: "기본요금",
-          expr: r.type === "gas" ? "주택용 기본요금" : "면적 기준 기본요금",
+          expr: r.type === "gas" ? "주택용 기본요금" : numLabel(r.areaM2, 0) + "㎡ × 52.40원",
           value: Core.won(r.base)
         },
         {
@@ -419,17 +419,19 @@
           expr:
             r.type === "gas" && r.splitApplies
               ? "취사 516MJ까지 " + r.cookingRate.toFixed(4) + "원/MJ · 초과분 " + r.heatingRate.toFixed(4) + "원/MJ"
-              : "사용열량 × 단가",
+              : r.type === "gas"
+                ? numLabel(r.mj, 1) + "MJ × " + r.cookingRate.toFixed(4) + "원/MJ"
+                : numLabel(r.mcal, 0) + "Mcal × " + r.rate.toFixed(2) + "원/Mcal",
           value: Core.won(r.energy)
         },
         {
           label: "부가세 10%",
-          expr: "(기본요금 + 사용열량 요금) × 10% (10원 미만 절사)",
+          expr: "(기본요금 + 사용열량 요금) × 10%",
           value: Core.won(r.vat)
         },
         {
           label: "이번 달 청구액",
-          expr: "공식 요금표 기준 합계",
+          expr: "기본요금 + 사용요금 + 부가세 (합계 10원 미만 절사)",
           value: Core.won(r.total)
         }
       ];

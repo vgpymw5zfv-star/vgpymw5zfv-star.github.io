@@ -192,6 +192,7 @@
       reportIso: iso(report),
       reportKorean: korean(report),
       reportRequired: needReport,
+      reportLeft: diffDays(today, report),
       reportPassed: needReport && today > report,
       reportBeforeMove: needReport && report < move,
       reportLabel:
@@ -229,6 +230,15 @@
     lines.push("· 확정일자: " + r.fixedIso + " (이사 당일 권장)");
     lines.push("· 임대차 신고: " + (r.reportRequired ? r.reportKorean + " 까지 (계약일 +30일)" : r.reportLabel));
     lines.push("· 우편물 전송: " + r.postEndKorean + " 까지 (" + (r.postFee ? won(r.postFee) : "동일 권역 3개월 무료") + ")");
+    var overdue = [];
+    if (r.juminPassed) overdue.push({ title: "전입신고 법정 기한", left: r.juminLeft });
+    if (r.reportPassed) overdue.push({ title: "주택 임대차 신고 기한", left: r.reportLeft });
+    overdue.sort(function (a, b) {
+      return a.left - b.left;
+    });
+    if (overdue.length) {
+      lines.push("· 가장 급한 마감: " + overdue[0].title + " (기한 지남 D+" + Math.abs(overdue[0].left) + ")");
+    }
     if (r.next) {
       lines.push("· 다음 할 일: " + r.next.title + " (" + (r.next.dday === 0 ? "오늘" : "D-" + r.next.dday) + ")");
     }

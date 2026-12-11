@@ -317,6 +317,9 @@
     baseEl.addEventListener("change", paintUpcoming);
 
     paintAll();
+    /* 기본 날짜를 채운 뒤라 빈 상태 판정을 다시 해 초기 결과를 바로 보여 준다
+       (공통 가드가 값 채우기 전에 빈 상태로 판정했을 수 있다) */
+    if (window.DotoriKit && window.DotoriKit.refresh) window.DotoriKit.refresh();
   }
 
   if (document.readyState === "loading") {

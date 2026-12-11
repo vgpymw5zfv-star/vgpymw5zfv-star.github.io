@@ -59,7 +59,11 @@
     return r;
   }
 
-  function paint() {
+  /* 자동으로 채운 목표 연봉 — 연봉 프리셋·입력으로 현재 연봉이 바뀌면 함께 따라간다.
+     사용자가 목표 연봉을 직접 고치면 null 로 풀려 그 값을 존중한다. */
+  var autoTargetMan = null;
+
+  function paint(source) {
     if (!el("salary-raise")) return;
     var S = window.DotoriSalary;
     var out = {
@@ -75,7 +79,15 @@
     }
 
     var opts = baseOpts();
-    /* 현재 연봉(만원) — 월급 모드·역산 모드에서는 화면 값을 연봉으로 환산 */
+    if (opts.flow === "reverse") {
+      /* 역산 모드의 입력은 월 실수령액(원)이라 연봉 인상 비교의 기준이 아니다 */
+      ["now", "after", "diff", "year"].forEach(function (k) {
+        if (out[k]) out[k].textContent = "—";
+      });
+      if (out.note) out.note.textContent = "실수령→연봉 역산 모드에서는 인상 시뮬레이션을 계산하지 않습니다. 연봉 입력 모드로 바꾸면 계산됩니다.";
+      return;
+    }
+    /* 현재 연봉(만원) — 월급 모드에서는 화면 값을 연봉으로 환산 */
     var currentMan;
     if (opts.mode === "monthly") {
       currentMan = num("salary-amount", 0) * 12;
@@ -91,8 +103,32 @@
       return;
     }
 
+    var targetEl = el("salary-raise-target");
+    var rateEl = el("salary-raise-rate");
     var targetMan = num("salary-raise-target", 0);
     var rate = num("salary-raise-rate", 5);
+    /* 처음 화면의 목표(현재 연봉 × (1+인상률))는 자동값으로 본다 */
+    if (source !== "target" && autoTargetMan === null && targetMan > 0 &&
+        targetMan === Math.round(currentMan * (1 + rate / 100))) {
+      autoTargetMan = targetMan;
+    }
+    if (source === "rate") {
+      /* 인상률을 고치면 목표 연봉을 그 비율로 다시 채운다 (목표가 인상률을 덮지 않게) */
+      targetMan = Math.round(currentMan * (1 + rate / 100));
+      autoTargetMan = targetMan;
+      if (targetEl) targetEl.value = String(targetMan);
+    } else if (source === "target") {
+      autoTargetMan = null;
+      if (rateEl && targetMan > 0) {
+        rateEl.value = String(Math.round((targetMan / currentMan - 1) * 1000) / 10);
+      }
+    } else if (targetMan > 0 && (targetMan <= currentMan || targetMan === autoTargetMan)) {
+      /* 연봉 프리셋·입력으로 현재 연봉이 목표 이상이 되면 인상분이 음수가 되지 않게
+         목표를 현재 연봉 × (1 + 인상률)로 올린다. 자동값이던 목표도 같은 비율로 따라간다. */
+      targetMan = Math.round(currentMan * (1 + rate / 100));
+      autoTargetMan = targetMan;
+      if (targetEl) targetEl.value = String(targetMan);
+    }
     var nextMan = targetMan && targetMan > 0 ? targetMan : Math.round(currentMan * (1 + rate / 100));
 
     var now = netOf(S, opts, currentMan);
@@ -119,18 +155,17 @@
     ["salary-raise-rate", "salary-raise-target", "salary-amount", "salary-nontax", "salary-dependents", "salary-children"].forEach(function (id) {
       var n = el(id);
       if (!n) return;
-      n.addEventListener("input", paint);
-      n.addEventListener("change", paint);
+      var source = id === "salary-raise-rate" ? "rate" : id === "salary-raise-target" ? "target" : "base";
+      n.addEventListener("input", function () { paint(source); });
+      n.addEventListener("change", function () { paint(source); });
     });
     ["salary-flow", "salary-mode", "salary-severance", "salary-withhold"].forEach(function (id) {
       var g = doc.querySelector('[data-segment="' + id + '"]');
       if (!g) return;
-      g.addEventListener("click", function () {
-        window.setTimeout(paint, 60);
-      });
+      g.addEventListener("click", function () { paint("base"); });
     });
-    if (el("salary-sme")) el("salary-sme").addEventListener("change", paint);
-    doc.addEventListener("dotori:mode", paint);
+    if (el("salary-sme")) el("salary-sme").addEventListener("change", function () { paint("base"); });
+    doc.addEventListener("dotori:mode", function () { paint("base"); });
     paint();
     window.setTimeout(paint, 350);
   }

@@ -73,14 +73,15 @@
       var rows = res.rows || (res.schedule && res.schedule.rows) || [];
       var r = li.interestRate / 100 / 12;
 
-      if (!rows.length || (li.method !== "equal" && li.method !== "principal")) {
+      var isBullet = li.method === "bullet";
+      if (!rows.length || (!isBullet && li.method !== "equal" && li.method !== "principal")) {
         ["saved", "fee", "net", "months", "after"].forEach(function (k) {
           if (out[k]) out[k].textContent = "—";
         });
         if (out.table) out.table.innerHTML = "";
         if (out.note)
           out.note.textContent =
-            "원리금균등·원금균등 상환에서 계산합니다. 만기일시·체증식은 중도상환 효과가 다르게 나타납니다.";
+            "원리금균등·원금균등·만기일시 상환에서 계산합니다. 체증식은 중도상환 효과가 다르게 나타납니다.";
         return;
       }
 
@@ -89,16 +90,24 @@
       var balAt = rows[m - 1].balance; /* m개월 납입 후 잔액 */
       var x = Math.max(0, Math.min(balAt, num(amount, 5000) * MAN));
 
-      /* 남은 기간의 기준 이자 — 같은 방식(같은 납입액·같은 원금)으로 끝까지 갚을 때 */
-      var princi = li.method === "principal" ? rows[Math.min(n - 1, m)].principal : 0;
-      var pay = rows[Math.min(n - 1, m)].payment;
-      if (princi && princi <= 0) princi = balAt / Math.max(1, n - m);
-      var baseRest = run(balAt, r, pay, n + 1, princi);
-
       var newBal = balAt - x;
-      var newer = newBal <= 0 ? { interest: 0, months: 0 } : run(newBal, r, pay, n * 2, princi);
-
-      var saved = baseRest.interest - newer.interest;
+      var saved, afterInterest, cutMonths, pay = 0, princi = 0;
+      if (isBullet) {
+        /* 만기일시: 기간은 그대로, 갚은 만큼 만기까지의 월 이자가 줄어든다 */
+        saved = x * r * (n - m);
+        afterInterest = newBal * r * (n - m);
+        cutMonths = 0;
+      } else {
+        /* 남은 기간의 기준 이자 — 같은 방식(같은 납입액·같은 원금)으로 끝까지 갚을 때 */
+        princi = li.method === "principal" ? rows[Math.min(n - 1, m)].principal : 0;
+        pay = rows[Math.min(n - 1, m)].payment;
+        if (princi && princi <= 0) princi = balAt / Math.max(1, n - m);
+        var baseRest = run(balAt, r, pay, n + 1, princi);
+        var newer = newBal <= 0 ? { interest: 0, months: 0 } : run(newBal, r, pay, n * 2, princi);
+        saved = baseRest.interest - newer.interest;
+        afterInterest = newer.interest;
+        cutMonths = Math.max(0, baseRest.months - newer.months);
+      }
       /* 수수료: 3년(36개월) 이내 상환분에 잔여기간 비례 — 36개월이 지나면 0 */
       var fee = m >= 36 ? 0 : x * (num(feeRate, 1.2) / 100) * ((36 - m) / 36);
       var net = saved - fee;
@@ -110,10 +119,9 @@
         out.net.style.color = net >= 0 ? "var(--blue-dark, #1b64da)" : "var(--navy, #191f28)";
       }
       if (out.months) {
-        var cut = Math.max(0, baseRest.months - newer.months);
-        out.months.textContent = cut ? cut + "개월 단축" : "그대로";
+        out.months.textContent = cutMonths ? cutMonths + "개월 단축" : "그대로";
       }
-      if (out.after) out.after.textContent = won(newer.interest);
+      if (out.after) out.after.textContent = won(afterInterest);
 
       if (out.note) {
         out.note.textContent =
@@ -128,7 +136,10 @@
           (net >= 0 ? "" : "−") +
           won(Math.abs(net)) +
           " — " +
-          (net >= 0 ? "갚는 쪽이 유리합니다." : "지금 갚으면 수수료가 더 큽니다.");
+          (net >= 0 ? "갚는 쪽이 유리합니다." : "지금 갚으면 수수료가 더 큽니다.") +
+          (isBullet
+            ? " 만기일시는 기간이 줄지 않고 만기 상환액이 " + won(newBal) + "으로 줄며, 만기까지 월 이자가 " + won(x * r) + "씩 줄어듭니다."
+            : "");
       }
 
       if (out.table) {
@@ -140,8 +151,14 @@
             })
             .map(function (man) {
               var xx = man * MAN;
-              var nr = run(balAt - xx, r, pay, n * 2, princi);
-              var sv = baseRest.interest - nr.interest;
+              var sv;
+              if (isBullet) {
+                sv = xx * r * (n - m);
+              } else {
+                var nr = run(balAt - xx, r, pay, n * 2, princi);
+                var base = run(balAt, r, pay, n + 1, princi);
+                sv = base.interest - nr.interest;
+              }
               var fe = m >= 36 ? 0 : xx * (num(feeRate, 1.2) / 100) * ((36 - m) / 36);
               return (
                 "<tr><th scope=\"row\">" +

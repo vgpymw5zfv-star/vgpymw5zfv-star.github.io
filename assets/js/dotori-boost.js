@@ -624,8 +624,6 @@
       var s70 = Math.min(r.determinedWon * 0.7, cap);
       var t90 = Math.round(s90 * 1.1);
       var t70 = Math.round(s70 * 1.1);
-      var diff1 = t90 - t70;
-      var diff5 = diff1 * r.years;
 
       var grade =
         r.totalRefund >= 10000000
@@ -700,8 +698,8 @@
           heads: ["A · 90%", "B · 70%"],
           rows: [
             { label: "1년 소득세 감면", a: won(Math.round(s90)), b: won(Math.round(s70)) },
-            { label: "1년 합계 (지방세 포함)", a: won(t90), b: won(t70), diff: "+" + won(diff1) },
-            { label: r.years + "년 합계", a: won(t90 * r.years), b: won(t70 * r.years), diff: "+" + won(diff5) }
+            { label: "1년 합계 (지방세 포함)", a: won(t90), b: won(t70) },
+            { label: r.years + "년 합계", a: won(t90 * r.years), b: won(t70 * r.years) }
           ],
           note:
             t90 === t70
@@ -1026,10 +1024,10 @@
       var rep = r.replacement;
       var grade =
         rep >= 50
-          ? { grade: "A", tone: "ok", label: "소득대체율 " + pct1(rep) + "%", note: "은퇴 전 소득의 절반 이상을 연금으로 받는 계산입니다." }
+          ? { grade: "A", tone: "ok", label: "소득대체율 " + pct1(rep) + "% (B값 대비)", note: "B값(가입기간 평균소득)의 절반 이상을 연금으로 받는 계산입니다." }
           : rep >= 30
-          ? { grade: "B", tone: "info", label: "소득대체율 " + pct1(rep) + "%", note: "가입기간을 늘리면 대체율이 올라갑니다." }
-          : { grade: "C", tone: "warn", label: "소득대체율 " + pct1(rep) + "%", note: "가입기간이 짧거나 소득월액이 큽니다. 추가 납입을 검토하세요." };
+          ? { grade: "B", tone: "info", label: "소득대체율 " + pct1(rep) + "% (B값 대비)", note: "가입기간을 늘리면 대체율이 올라갑니다." }
+          : { grade: "C", tone: "warn", label: "소득대체율 " + pct1(rep) + "% (B값 대비)", note: "가입기간이 짧거나 B값이 큽니다. 추가 납입을 검토하세요." };
 
       var insights = [];
       if (!r.eligible) {
@@ -1039,7 +1037,7 @@
           "수급 개시 " + r.startAgeActual + "세, 예상 월 수령액 <b>" + won(r.adjustedMonthly) + "</b>입니다."
         );
         insights.push(
-          "소득대체율은 <b>" + pct1(rep) + "%</b> — 은퇴 전 월 소득 " + won(b) + " 기준입니다."
+          "소득대체율은 <b>" + pct1(rep) + "%</b> — 예상 월 수령액을 B값(가입기간 평균소득 " + won(b) + ")으로 나눈 값으로, 결과 카드와 같은 기준입니다."
         );
       }
       if (r.breakEvenAge) {
@@ -1083,10 +1081,11 @@
           { label: "가입기간 지급률", expr: "20년 이상 100% · 10~20년 50%+", value: pct1(r.paymentRate * 100) + "%" },
           { label: "부양가족연금", expr: (checked("pn-spouse") ? "배우자 " : "") + (pick("pn-family", 0) > 0 ? "자녀·부모 " + pick("pn-family", 0) + "명" : "") || "없음", value: "월 " + won(r.familyMonthly) },
           { label: "수령 시기 조정", expr: mode === "normal" ? "정상 수령" : (mode === "early" ? "조기 " : "연기 ") + shift + "년", value: "×" + r.factor.toFixed(3) },
-          { label: "예상 월 수령액", expr: "기본연금액 × 지급률 × 조정 + 부양가족", value: won(r.adjustedMonthly) }
+          { label: "예상 월 수령액", expr: "기본연금액 × 지급률 × 조정 + 부양가족", value: won(r.adjustedMonthly) },
+          { label: "소득대체율 (B값 대비)", expr: "예상 월 수령액 " + won(r.adjustedMonthly) + " ÷ B값 " + won(r.b), value: pct1(rep) + "%" }
         ],
         whyNote:
-          "2026년 A값 3,193,511원과 소득대체율 43%(비례상수 1.29) 기준입니다. 실제 수령액은 가입 이력과 소득 변동에 따라 달라집니다.",
+          "2026년 A값 3,193,511원과 비례상수 1.29(제도상 소득대체율 43%) 기준입니다. 위 소득대체율은 결과 카드와 같은 B값 대비 값이며, 실제 수령액은 가입 이력과 소득 변동에 따라 달라집니다.",
         grade: grade,
         loss: mode !== "normal" && r.breakEvenAge ? "정상 수령과 비교해 " + Math.round(r.breakEvenAge) + "세가 손익분기입니다." : "",
         charts: [
@@ -1125,12 +1124,12 @@
         insights: insights,
         examples: {
           caption: "가입기간별 예상 월 수령액 (월 소득 300만원 · 1990년생 기준)",
-          head: ["가입기간", "지급률", "월 수령액(정상)", "소득대체율"],
+          head: ["가입기간", "지급률", "월 수령액(정상)", "소득대체율 (B값 300만원 대비)"],
           rows: [10, 15, 20, 30, 40].map(function (y) {
             var x = D.calc({ birthYear: 1990, months: y * 12, b: 3000000, a: D.A_2026, spouse: false, family: 0, mode: "normal" });
             return [y + "년", pct1(x.paymentRate * 100) + "%", wonMan(x.normalMonthly), pct1(x.replacement) + "%"];
           }),
-          note: "20년을 넘기면 초과 1년당 5%가 더해지고, 가입기간 지급률은 100%로 유지됩니다."
+          note: "이 표는 B값 300만원 고정 예시라 위 결과 카드의 소득대체율과 다를 수 있습니다. 20년을 넘기면 초과 1년당 5%가 더해지고, 가입기간 지급률은 100%로 유지됩니다."
         }
       };
     }
@@ -2048,7 +2047,9 @@
         type: "stack",
         caption: "퇴직금 구성",
         note: r.eligible
-          ? "퇴직금 " + won(r.pay) + "에서 세금을 뺀 실수령 구조입니다."
+          ? ((r.leaveAllowance || 0) > 0
+              ? "세전 합계(퇴직금 " + won(r.pay) + " + 미사용 연차수당 " + won(r.leaveAllowance) + ")에서 세금을 뺀 실수령 구조입니다."
+              : "퇴직금 " + won(r.pay) + "에서 세금을 뺀 실수령 구조입니다.")
           : "1년 미만이라 퇴직금은 발생하지 않습니다. 세금은 1년 가정 예시입니다.",
         segments: [
           { label: "실수령", value: Math.max(0, r.net), tone: "blue", text: won(r.net) },
@@ -2087,9 +2088,9 @@
           { label: "퇴직소득세", a: won(r.tax.incomeTax), b: won(irpSel.incomeTax) },
           { label: "지방소득세", a: won(r.tax.localTax), b: won(irpSel.localTax) },
           { label: "세금 합계", a: won(r.tax.total), b: won(irpSel.total), diff: "−" + won(Math.max(0, r.tax.total - irpSel.total)) },
-          { label: "실수령액", a: won(Math.max(0, r.pay - r.tax.total)), b: won(irpSel.net) }
+          { label: "실수령액 (퇴직금만)", a: won(Math.max(0, r.pay - r.tax.total)), b: won(irpSel.net) }
         ],
-        note: "감면은 IRP·연금저축에서 연금수령한도 안에서 연금으로 받을 때만 적용됩니다. 중도 인출하면 퇴직소득세가 그대로 부과됩니다."
+        note: "위 실수령액은 퇴직금만 기준이라 미사용 연차수당이 제외되어 있어, 연차수당을 포함한 맨 위 실수령액과 다릅니다. 감면은 IRP·연금저축에서 연금수령한도 안에서 연금으로 받을 때만 적용됩니다. 중도 인출하면 퇴직소득세가 그대로 부과됩니다."
       };
 
       var insights = [];
@@ -2100,7 +2101,9 @@
         });
       } else {
         insights.push(
-          "퇴직금 <b>" + won(r.pay) + "</b>에서 세금 " + won(r.tax.total) + "을 빼면 실수령 <b>" + won(r.net) + "</b>입니다."
+          (r.leaveAllowance || 0) > 0
+            ? "세전 합계(퇴직금 <b>" + won(r.pay) + "</b> + 미사용 연차수당 <b>" + won(r.leaveAllowance) + "</b>)에서 세금 " + won(r.tax.total) + "을 빼면 실수령 <b>" + won(r.net) + "</b>입니다."
+            : "퇴직금 <b>" + won(r.pay) + "</b>에서 세금 " + won(r.tax.total) + "을 빼면 실수령 <b>" + won(r.net) + "</b>입니다."
         );
       }
       insights.push(
@@ -2646,9 +2649,11 @@
         whyNote:
           "대출 금리 " + r.loanRatePercent + "%, 기회비용 수익률 " + r.returnPercent + "%로 계산했습니다. 보증금 반환 위험·보증료·이사비는 넣지 않았습니다.",
         grade: grade,
+        /* 2년 누적은 헤드라인과 같은 total24(월 주거비 차이×24)를 쓴다.
+           (월세−손익분기)×24 로 구하면 세액공제만큼 실제 차이보다 커진다 */
         loss:
           r.winner === "jeonse" && wRent > 0
-            ? "월세가 손익분기보다 " + won(wRent * 10000 - r.breakEvenWolse) + " 높아 2년 누적 " + won(wRent * 10000 - r.breakEvenWolse > 0 ? (wRent * 10000 - r.breakEvenWolse) * 24 : 0) + " 차이입니다."
+            ? "월세가 손익분기보다 " + won(wRent * 10000 - r.breakEvenWolse) + " 높아 2년 누적 " + won(r.total24) + " 차이입니다."
             : "",
         charts: [
           {
@@ -2742,7 +2747,16 @@
         }
       }
       if (gradual && equal) {
-        insights.push("체증식은 첫 달 " + won(gradual.firstPayment) + "로 시작해 원리금균등(" + won(equal.firstPayment) + ")보다 낮지만, 총이자는 " + won(Math.max(0, gradual.totalInterest - equal.totalInterest)) + " 많습니다.");
+        /* 기간이 짧으면 체증식 첫 달이 원리금균등보다 높고 총이자가 적을 수도 있다 — 실제 부호대로 쓴다 */
+        var gFirstDiff = gradual.firstPayment - equal.firstPayment;
+        var gIntDiff = gradual.totalInterest - equal.totalInterest;
+        insights.push(
+          "체증식은 첫 달 " + won(gradual.firstPayment) + "로 원리금균등(" + won(equal.firstPayment) + ")보다 " +
+            (gFirstDiff === 0 ? "같게 시작하고" : won(Math.abs(gFirstDiff)) + (gFirstDiff < 0 ? " 낮게 시작하고" : " 높게 시작하고")) +
+            ", 총이자는 " +
+            (gIntDiff === 0 ? "같습니다." : won(Math.abs(gIntDiff)) + (gIntDiff > 0 ? " 많습니다." : " 적습니다.")) +
+            (gFirstDiff > 0 ? " 기간이 짧으면 초기 납입액이 원리금균등보다 높을 수 있습니다." : "")
+        );
       }
       if (bullet) {
         insights.push("만기일시는 월 이자 " + won(bullet.firstPayment) + "만 내다 만기에 원금 " + won(r.principal) + "을 갚습니다. 이자 비중이 " + pctOf(bullet.interestRatio * 100, 0) + "입니다.");
@@ -2768,8 +2782,10 @@
         return { y: y === 0 ? pr.principal : row ? row.balance : 0 };
       });
 
-      var abYears = Math.min(50, Math.round(r.years * 4 / 3));
+      var abYears = years >= 50 ? 40 : Math.min(50, Math.max(years + 1, Math.round(years * 4 / 3)));
       var abR = D.compute(Object.assign({}, input, { years: abYears }));
+      var abTitle = el("loan-ab-title");
+      if (abTitle) abTitle.textContent = "A vs B — " + years + "년 vs " + abYears + "년";
 
       var exRows = [
         { p: 30000, rate: 4, yrs: 30 },
@@ -2825,14 +2841,14 @@
         ],
         ab: {
           rowHead: "구분",
-          heads: ["A · " + r.years + "년", "B · " + abYears + "년"],
-          switchLabel: "기간만 " + abYears + "년으로 바꾼 값입니다(다른 조건 그대로).",
+          heads: ["A · " + years + "년", "B · " + abYears + "년"],
+          switchLabel: "기간만 " + years + "년에서 " + abYears + "년으로 바꾼 값입니다(다른 조건 그대로).",
           rows: [
             { label: "첫 달 납입", a: won(r.firstPayment), b: won(abR.firstPayment), diff: won(Math.abs(abR.firstPayment - r.firstPayment)) },
             { label: "총 이자", a: won(r.totalInterest), b: won(abR.totalInterest), diff: (abR.totalInterest < r.totalInterest ? "−" : "+") + won(Math.abs(abR.totalInterest - r.totalInterest)) },
             { label: "총 납입", a: won(r.totalPayment), b: won(abR.totalPayment), diff: (abR.totalPayment < r.totalPayment ? "−" : "+") + won(Math.abs(abR.totalPayment - r.totalPayment)) }
           ],
-          note: "기간을 늘리면 월 부담은 줄고 총이자는 늘어납니다."
+          note: abYears > years ? "기간을 늘리면 월 부담은 줄고 총이자는 늘어납니다." : "기간을 줄이면 월 부담은 늘고 총이자는 줄어듭니다."
         },
         insights: insights,
         examples: {
@@ -3117,9 +3133,12 @@
         insights.push("부양가족 " + r.dependent.count + "명으로 " + r.dependent.score + "점입니다. 등본에 3년 이상 함께 등재된 직계존속·미혼 자녀 1명마다 5점입니다.");
       }
       if (r.next) {
+        var nextRemain = r.next.months > 0
+          ? r.next.months + "개월" + (r.next.days > 0 ? " " + r.next.days + "일" : "")
+          : r.next.days + "일";
         insights.push(r.next.kind === "noHouse"
-          ? "무주택기간 다음 구간까지 " + r.next.months + "개월(" + r.next.date + ") 남았습니다."
-          : "청약통장 다음 구간까지 " + r.next.months + "개월(" + r.next.date + ") 남았습니다. 해지하면 6개월 미만(1점)부터 다시 시작합니다.");
+          ? "무주택기간 다음 구간까지 " + nextRemain + "(" + r.next.date + ") 남았습니다."
+          : "청약통장 다음 구간까지 " + nextRemain + "(" + r.next.date + ") 남았습니다. 해지하면 6개월 미만(1점)부터 다시 시작합니다.");
       }
 
       var exRows = [
@@ -3407,8 +3426,10 @@
         });
       }
 
-      var below = D.calc(Object.assign({}, opts, { price: 890000000, deposit: 890000000 }));
-      var above = D.calc(Object.assign({}, opts, { price: 910000000, deposit: 910000000 }));
+      /* A vs B 는 표제·설명대로 '주택 매매 9억 경계' 고정 비교다. 지금 입력이
+         전세·월세·오피스텔이어도 그 요율을 끌어오지 않도록 거래·물건·협의요율을 고정한다 */
+      var below = D.calc(Object.assign({}, opts, { kind: "house", deal: "sale", customRate: "", price: 890000000, deposit: 890000000 }));
+      var above = D.calc(Object.assign({}, opts, { kind: "house", deal: "sale", customRate: "", price: 910000000, deposit: 910000000 }));
 
       var exRows = [
         { deal: "sale", kind: "house", price: 600000000, deposit: 0, monthly: 0, label: "매매 6억" },
@@ -3512,7 +3533,15 @@
       insights.push(r.reportRequired
         ? "보증금 " + manLabel3(deposit) + "·월세 " + rent + "만원으로 임대차 신고 대상입니다. 계약일 +30일인 " + r.reportKorean + "까지 신고해야 합니다(전입신고 때 계약서를 내면 갈음)."
         : "보증금 6천만원 이하·월세 30만원 이하라 임대차 신고 대상은 아니지만, 전입신고와 확정일자는 그대로 챙겨야 합니다.");
-      if (r.next) {
+      var overdue = [];
+      if (r.juminPassed) overdue.push({ title: "전입신고 법정 기한", left: r.juminLeft });
+      if (r.reportPassed) overdue.push({ title: "주택 임대차 신고 기한", left: r.reportLeft });
+      overdue.sort(function (a, b) {
+        return a.left - b.left;
+      });
+      if (overdue.length) {
+        insights.push("가장 급한 마감은 ‘" + overdue[0].title + "’(기한 지남 D+" + Math.abs(overdue[0].left) + ")입니다. 지금 바로 처리하세요.");
+      } else if (r.next) {
         insights.push("가장 가까운 할 일은 ‘" + r.next.title + "’(" + (r.next.dday === 0 ? "오늘" : "D-" + r.next.dday) + ")입니다.");
       }
 
@@ -3991,8 +4020,14 @@
 
   var timer = null;
   function schedule() {
-    if (timer) root.clearTimeout(timer);
-    timer = root.setTimeout(paint, 180);
+    /* 180ms 디바운스면 결과 카드와 산출 근거·등급이 서로 다른 입력값으로 보인다.
+       같은 프레임 안의 연속 이벤트만 합치고 다음 프레임에 바로 다시 그린다. */
+    if (timer) return;
+    var raf = root.requestAnimationFrame || function (fn) { return root.setTimeout(fn, 16); };
+    timer = raf(function () {
+      timer = null;
+      paint();
+    });
   }
 
   function init() {

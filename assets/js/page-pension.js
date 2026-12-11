@@ -223,7 +223,7 @@
       }
     }
 
-    UI.onInput([el.birth, el.years, el.months, el.b, el.a, el.family], paint);
+    UI.onInput([el.birth, el.years, el.months, el.b, el.a, el.family], paint, 0);
 
     function bindThousands(input) {
       if (!input) return;

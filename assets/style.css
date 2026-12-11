@@ -8667,3 +8667,50 @@ body.calc-empty .result-col > .dep-card {
 .sdm-faq { display: grid; gap: 18px; }
 .sdm-faq__item h3 { margin: 0 0 6px; font-size: 14.5px; font-weight: 700; color: var(--ink); }
 .sdm-faq__item p { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--sub); }
+
+/* 41) PC 점검 공통 수정 (2026-12-11) — 세그먼트·표·결과값·데스크톱 배치 */
+/* 세그먼트: 버튼이 같은 너비로 늘어나 선택 알약이 글자 너비만큼만 잡히지 않게 */
+.segment { display: flex; width: 100%; overflow-x: auto; scrollbar-width: none; }
+.segment::-webkit-scrollbar { display: none; }
+.segment button { flex: 1 1 0; min-width: max-content; text-align: center; }
+.segment.segment--wrap { overflow-x: visible; }
+.segment.segment--wrap button { flex: 1 1 0; min-width: max-content; }
+@media (max-width: 640px) {
+  .segment button { flex: 1 1 0; min-width: max-content; padding: 10px 8px; }
+  .segment.segment--wrap button { min-width: 0; width: 100%; }
+}
+
+/* 숫자 표: 첫 열만 왼쪽, 나머지 숫자 셀 오른쪽 정렬 + 열 너비 균형 */
+table.data:not(.table--text):not(.table--words) thead th:not(:first-child),
+table.data:not(.table--text):not(.table--words) tbody td:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+table.data:not(.table--text):not(.table--words) tbody th:first-child,
+table.data:not(.table--text):not(.table--words) tbody td:first-child { width: 34%; }
+
+/* A vs B 4열 표: 열 너비 고정, 차이 셀 줄바꿈 방지 */
+.ab-table { table-layout: fixed; min-width: 540px; }
+.ab-table th[scope="row"], .ab-table thead th:first-child { width: 28%; }
+.ab-table td, .ab-table thead th { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ab-table td.is-diff { white-space: nowrap; }
+
+/* 결과 목록 날짜·금액 값 줄바꿈 방지 */
+.result-row dd { white-space: nowrap; }
+.result-row dt { min-width: 0; }
+
+/* 데스크톱: 결과 카드 sticky + 화면 높이 안에서 스크롤 */
+@media (min-width: 901px) {
+  .calc-layout { align-items: start; }
+  .result-col {
+    position: sticky;
+    top: calc(var(--header-h) + var(--safe-top) + 16px);
+    max-height: calc(100vh - var(--header-h) - var(--safe-top) - 32px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .h-hero { max-width: 900px; }
+  .h-hero h1 { white-space: nowrap; }
+  .h-hero .h-br { display: none; }
+}

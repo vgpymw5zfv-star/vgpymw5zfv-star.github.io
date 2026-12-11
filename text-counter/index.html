@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>글자수·바이트 & 금액 한글 변환기 — SMS 90B·일금 ○○원정 (2026) | 도토리랩</title>
-<meta name="description" content="붙여넣은 글의 글자수(공백 포함·제외), UTF-8·EUC-KR 바이트, 200자 원고지 매수, SMS 90B·LMS 2,000B 규격을 계산하고, 숫자 금액을 계약서 ‘일금 ○○원정’·갖은자로 바꿔 줍니다. 한글 금액을 숫자로 되돌려 대조하는 역변환까지.">
+<meta name="description" content="붙여넣은 글의 글자수(공백 포함·제외), UTF-8·EUC-KR 바이트, 200자 원고지 매수, SMS 90B·LMS 2,000B 규격을 계산하고, 숫자 금액을 계약서 ‘일금 ○○원정’·갖은자로 바꿔 줍니다. 한글 금액을 숫자로 되돌려 대조하는 역변환까지 제공합니다.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -22,14 +22,14 @@
 <meta property="og:site_name" content="도토리랩">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="글자수·바이트 · 금액 한글 변환">
-<meta property="og:description" content="붙여넣은 글의 글자수(공백 포함·제외), UTF-8·EUC-KR 바이트, 200자 원고지 매수, SMS 90B·LMS 2,000B 규격을 계산하고, 숫자 금액을 계약서 ‘일금 ○○원정’·갖은자로 바꿔 줍니다. 한글 금액을 숫자로 되돌려 대조하는 역변환까지.">
+<meta property="og:description" content="붙여넣은 글의 글자수(공백 포함·제외), UTF-8·EUC-KR 바이트, 200자 원고지 매수, SMS 90B·LMS 2,000B 규격을 계산하고, 숫자 금액을 계약서 ‘일금 ○○원정’·갖은자로 바꿔 줍니다. 한글 금액을 숫자로 되돌려 대조하는 역변환까지 제공합니다.">
 <meta property="og:url" content="https://vgpymw5zfv-star.github.io/text-counter/">
 <meta property="og:image" content="https://vgpymw5zfv-star.github.io/assets/og/text-counter.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="글자수·바이트 · 금액 한글 변환">
-<meta name="twitter:description" content="붙여넣은 글의 글자수(공백 포함·제외), UTF-8·EUC-KR 바이트, 200자 원고지 매수, SMS 90B·LMS 2,000B 규격을 계산하고, 숫자 금액을 계약서 ‘일금 ○○원정’·갖은자로 바꿔 줍니다. 한글 금액을 숫자로 되돌려 대조하는 역변환까지.">
+<meta name="twitter:description" content="붙여넣은 글의 글자수(공백 포함·제외), UTF-8·EUC-KR 바이트, 200자 원고지 매수, SMS 90B·LMS 2,000B 규격을 계산하고, 숫자 금액을 계약서 ‘일금 ○○원정’·갖은자로 바꿔 줍니다. 한글 금액을 숫자로 되돌려 대조하는 역변환까지 제공합니다.">
 <meta name="twitter:image" content="https://vgpymw5zfv-star.github.io/assets/og/text-counter.png">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -44,7 +44,7 @@
       "@type": "WebApplication",
       "name": "글자수·바이트 계산기 (SMS·원고지)",
       "url": "https://vgpymw5zfv-star.github.io/text-counter/",
-      "description": "붙여넣은 글의 글자수(공백 포함·제외), UTF-8·EUC-KR 바이트, 200자 원고지 매수, SMS 90B·LMS 2,000B 규격을 계산하고, 숫자 금액을 계약서 ‘일금 ○○원정’·갖은자로 바꿔 줍니다. 한글 금액을 숫자로 되돌려 대조하는 역변환까지.",
+      "description": "붙여넣은 글의 글자수(공백 포함·제외), UTF-8·EUC-KR 바이트, 200자 원고지 매수, SMS 90B·LMS 2,000B 규격을 계산하고, 숫자 금액을 계약서 ‘일금 ○○원정’·갖은자로 바꿔 줍니다. 한글 금액을 숫자로 되돌려 대조하는 역변환까지 제공합니다.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "browserRequirements": "JavaScript 지원 브라우저",
@@ -130,7 +130,7 @@
           "name": "200자 원고지 매수는 어떻게 계산하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "200자 원고지 1매를 공백 포함 200자로 보고, 글자수를 200으로 나눠 소수 첫째 자리까지 표시합니다. 장수는 올림합니다. 실제 원고지는 줄바꿈·들여쓰기로 칸을 더 쓰므로 인쇄 매수는 조금 늘어날 수 있습니다."
+            "text": "200자 원고지 1매를 공백 포함 200자로 보고, 글자수를 200으로 나눠 소수 첫째 자리까지 표시합니다. 필요한 매수는 올림합니다. 실제 원고지는 줄바꿈·들여쓰기로 칸을 더 쓰므로 인쇄 매수는 조금 늘어날 수 있습니다."
           }
         },
         {
@@ -505,7 +505,7 @@
       </details>
       <details>
         <summary>200자 원고지 매수는 어떻게 계산하나요?</summary>
-        <p>200자 원고지 1매를 공백 포함 200자로 보고, 글자수를 200으로 나눠 소수 첫째 자리까지 표시합니다. 장수는 올림합니다. 실제 원고지는 줄바꿈·들여쓰기로 칸을 더 쓰므로 인쇄 매수는 조금 늘어날 수 있습니다.</p>
+        <p>200자 원고지 1매를 공백 포함 200자로 보고, 글자수를 200으로 나눠 소수 첫째 자리까지 표시합니다. 필요한 매수는 올림합니다. 실제 원고지는 줄바꿈·들여쓰기로 칸을 더 쓰므로 인쇄 매수는 조금 늘어날 수 있습니다.</p>
       </details>
       <details>
         <summary>정리한 글이 원본과 달라졌는데 되돌릴 수 있나요?</summary>

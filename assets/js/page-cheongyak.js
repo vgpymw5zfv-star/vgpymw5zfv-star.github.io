@@ -271,11 +271,15 @@
       if (r.owned) {
         setText(els.next, "가점제 대상 아님");
       } else if (r.next) {
+        var remain =
+          r.next.months > 0
+            ? r.next.months + "개월" + (r.next.days > 0 ? " " + r.next.days + "일" : "") + " 남음"
+            : r.next.days + "일 남음";
         setText(
           els.next,
           r.next.kind === "noHouse"
-            ? r.next.years + "년(" + r.next.date + ") · " + r.next.months + "개월 남음"
-            : "통장 " + r.next.years + "년(" + r.next.date + ") · " + r.next.months + "개월 남음"
+            ? r.next.years + "년(" + r.next.date + ") · " + remain
+            : "통장 " + r.next.years + "년(" + r.next.date + ") · " + remain
         );
       } else if (r.noHouse.score >= 32 && r.account.score >= 17) {
         setText(els.next, "두 항목 만점");

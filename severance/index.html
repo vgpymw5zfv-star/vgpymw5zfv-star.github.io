@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>퇴직금 3년 vs 5년 실수령 — 퇴직소득세·IRP 감면 (2026) | 도토리랩</title>
-<meta name="description" content="입사일·퇴사일과 월급으로 퇴직금(1일 평균임금×30일×근속일수/365), 미사용 연차수당, 퇴직소득세·지방소득세를 뺀 실수령액을 계산합니다. IRP 연금 감면과 퇴직연금 DB형·DC형 비교까지. 2026년 12월 기준.">
+<meta name="description" content="입사일·퇴사일과 월급으로 퇴직금(1일 평균임금×30일×근속일수/365), 미사용 연차수당, 퇴직소득세·지방소득세를 뺀 실수령액을 계산합니다. IRP 연금 감면과 퇴직연금 DB형·DC형 비교까지 계산합니다. 2026년 12월 기준.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -22,14 +22,14 @@
 <meta property="og:site_name" content="도토리랩">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="퇴직금 5년, 세금 빼면 실수령은?">
-<meta property="og:description" content="입사일·퇴사일과 월급으로 퇴직금(1일 평균임금×30일×근속일수/365), 미사용 연차수당, 퇴직소득세·지방소득세를 뺀 실수령액을 계산합니다. IRP 연금 감면과 퇴직연금 DB형·DC형 비교까지. 2026년 12월 기준.">
+<meta property="og:description" content="입사일·퇴사일과 월급으로 퇴직금(1일 평균임금×30일×근속일수/365), 미사용 연차수당, 퇴직소득세·지방소득세를 뺀 실수령액을 계산합니다. IRP 연금 감면과 퇴직연금 DB형·DC형 비교까지 계산합니다. 2026년 12월 기준.">
 <meta property="og:url" content="https://vgpymw5zfv-star.github.io/severance/">
 <meta property="og:image" content="https://vgpymw5zfv-star.github.io/assets/og/severance.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="퇴직금 5년, 세금 빼면 실수령은?">
-<meta name="twitter:description" content="입사일·퇴사일과 월급으로 퇴직금(1일 평균임금×30일×근속일수/365), 미사용 연차수당, 퇴직소득세·지방소득세를 뺀 실수령액을 계산합니다. IRP 연금 감면과 퇴직연금 DB형·DC형 비교까지. 2026년 12월 기준.">
+<meta name="twitter:description" content="입사일·퇴사일과 월급으로 퇴직금(1일 평균임금×30일×근속일수/365), 미사용 연차수당, 퇴직소득세·지방소득세를 뺀 실수령액을 계산합니다. IRP 연금 감면과 퇴직연금 DB형·DC형 비교까지 계산합니다. 2026년 12월 기준.">
 <meta name="twitter:image" content="https://vgpymw5zfv-star.github.io/assets/og/severance.png">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -44,7 +44,7 @@
       "@type": "WebApplication",
       "name": "퇴직금 · 퇴직소득세 실수령 계산기",
       "url": "https://vgpymw5zfv-star.github.io/severance/",
-      "description": "입사일·퇴사일과 월급으로 퇴직금(1일 평균임금×30일×근속일수/365), 미사용 연차수당, 퇴직소득세·지방소득세를 뺀 실수령액을 계산합니다. IRP 연금 감면과 퇴직연금 DB형·DC형 비교까지. 2026년 12월 기준.",
+      "description": "입사일·퇴사일과 월급으로 퇴직금(1일 평균임금×30일×근속일수/365), 미사용 연차수당, 퇴직소득세·지방소득세를 뺀 실수령액을 계산합니다. IRP 연금 감면과 퇴직연금 DB형·DC형 비교까지 계산합니다. 2026년 12월 기준.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "browserRequirements": "JavaScript 지원 브라우저",
@@ -374,7 +374,7 @@
         <div class="result-col">
           <div class="result-card" aria-live="polite">
             <p class="result-empty" data-result-empty hidden aria-live="polite"></p>
-            <p class="result-card__label">퇴직금 실수령액</p>
+            <p class="result-card__label">실수령액 (미사용 연차수당 포함)</p>
             <p class="result-value"><span id="sev-net">0</span><small>원</small></p>
             <p class="result-sub" id="sev-sub">세전 퇴직금 0원 · 퇴직소득세 0원</p>
             <div class="result-insight" data-insight="severance" hidden><p class="result-insight__badge"><span class="result-insight__dot" aria-hidden="true"></span><span data-insight-badge></span></p><div class="result-insight__bar" data-insight-bar role="img" aria-label="결과 구성 비율" hidden></div><ul class="result-insight__legend" data-insight-legend hidden></ul></div>

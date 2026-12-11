@@ -2330,13 +2330,28 @@
       });
     });
 
-    /* 직접 값을 고치면 프리셋 강조는 옅어진다 */
-    document.addEventListener("input", function (e) {
-      if (!e.target || !e.target.id) return;
+    /* 직접 값을 고치면 프리셋 강조는 옅어진다 (입력·선택·세그먼트 클릭 모두) */
+    function clearPresetActive(id) {
+      if (!id) return;
       buttons.forEach(function (b) {
         var data = b.getAttribute("data-preset") || "";
-        if (data.indexOf('"' + e.target.id + '"') !== -1) b.classList.remove("is-active");
+        if (data.indexOf('"' + id + '"') !== -1) b.classList.remove("is-active");
       });
+    }
+    document.addEventListener("input", function (e) {
+      if (e.target) clearPresetActive(e.target.id);
+    });
+    document.addEventListener("change", function (e) {
+      if (e.target) clearPresetActive(e.target.id);
+    });
+    document.addEventListener("click", function (e) {
+      var seg = e.target && e.target.closest
+        ? e.target.closest("button[data-value],button[data-unit],button[data-tone],button[data-amount],button[data-fare]")
+        : null;
+      if (!seg || seg.hasAttribute("data-preset")) return;
+      var host = seg.parentElement;
+      while (host && !host.id) host = host.parentElement;
+      if (host) clearPresetActive(host.id);
     });
   }
 
@@ -3461,6 +3476,11 @@
     }
     function schedule() {
       if (timer) window.clearTimeout(timer);
+      /* delay 0 = 디바운스 없이 입력 직후 바로 계산 (결과 카드 지연 방지) */
+      if (wait <= 0) {
+        fire();
+        return;
+      }
       timer = window.setTimeout(fire, wait);
     }
     elements.forEach(function (el) {

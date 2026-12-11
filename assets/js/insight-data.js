@@ -220,11 +220,11 @@ window.DOTORI_INSIGHT = {
 "cd-deduction"
 ],
 [
-"공제 못 받은 사용액",
+"못 받은 공제액 (최저사용·한도)",
 "cd-no-deduction"
 ]
 ],
-"badge": "쓴 돈의 {pct}%가 공제"
+"badge": "산출 공제액의 {pct}%를 받습니다"
 },
 "pension": {
 "parts": [],

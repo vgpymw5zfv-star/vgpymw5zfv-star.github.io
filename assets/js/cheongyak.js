@@ -241,20 +241,39 @@
 
     var total = nh.score + dep.score + acct.score;
 
-    /* 다음 구간까지 남은 기간 */
+    /* 다음 구간까지 남은 기간 — 만 개월만 세면 1개월 미만 남은 경우 "0개월"이 되므로 일수까지 함께 담는다 */
+    function nextCandidate(kind, years, date) {
+      if (!date || date.getTime() <= base.getTime()) return null;
+      var span = diffMonthsDays(base, date);
+      return {
+        kind: kind,
+        years: years,
+        date: toISO(date),
+        months: span.months,
+        days: span.days,
+        totalDays: span.totalDays
+      };
+    }
     var next = null;
     if (!nh.zeroReason && nh.months >= 12 && nh.score < MAX_NO_HOUSE) {
       var nextYears = Math.floor(nh.months / 12) + 1;
-      var nextDate = addYears(start, nextYears);
-      next = { kind: "noHouse", years: nextYears, date: toISO(nextDate), months: diffMonthsDays(base, nextDate).months };
+      next = nextCandidate("noHouse", nextYears, addYears(start, nextYears));
     }
-    if ((!next || next.months > 0) && joinDate && acct.score < MAX_ACCOUNT && months >= 12) {
+    if (joinDate && acct.score < MAX_ACCOUNT && months >= 12) {
       var nextAcctYears = Math.floor(months / 12) + 1;
-      var nextAcctDate = addMonths(joinDate, nextAcctYears * 12);
-      var gap = diffMonthsDays(base, nextAcctDate).months;
-      if (!next || gap < next.months) {
-        next = { kind: "account", years: nextAcctYears, date: toISO(nextAcctDate), months: gap };
-      }
+      /* 미성년 인정 상한(60개월)을 넘는 가입기간만큼 실제 도달일이 늦어진다.
+         인정 개월수가 60개월 이하 구간이면 가입일 기준 그대로 도달한다. */
+      var adultDate = addYears(birth, 19);
+      var minorExcess =
+        nextAcctYears * 12 > 60 && adultDate.getTime() > joinDate.getTime()
+          ? Math.max(0, diffMonthsDays(joinDate, adultDate).months - 60)
+          : 0;
+      var acctNext = nextCandidate(
+        "account",
+        nextAcctYears,
+        addMonths(joinDate, nextAcctYears * 12 + minorExcess)
+      );
+      if (acctNext && (!next || acctNext.totalDays < next.totalDays)) next = acctNext;
     }
 
     return {

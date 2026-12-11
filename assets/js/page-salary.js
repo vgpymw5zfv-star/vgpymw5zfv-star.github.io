@@ -370,7 +370,7 @@
       if (window.DotoriNotifyResize) window.DotoriNotifyResize();
     }
 
-    UI.onInput([el.amount, el.nontax, el.dependents, el.children, el.sme], render, 60);
+    UI.onInput([el.amount, el.nontax, el.dependents, el.children, el.sme], render, 0);
     if (el.sme) el.sme.addEventListener("change", render);
     updateFlowUI(currentFlow());
 

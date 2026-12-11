@@ -155,8 +155,8 @@
       node.addEventListener("change", render);
     });
     if (el.method) el.method.addEventListener("change", render);
-    UI.onInput([el.principal, el.rate, el.years, el.grace], render, 100);
-    UI.onInput([el.growth], render, 120);
+    UI.onInput([el.principal, el.rate, el.years, el.grace], render, 0);
+    UI.onInput([el.growth], render, 0);
 
     render();
   }

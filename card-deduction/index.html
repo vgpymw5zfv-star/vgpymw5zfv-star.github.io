@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>신용카드 vs 체크카드 소득공제 — 총급여 25% 손익분기 (2026) | 도토리랩</title>
-<meta name="description" content="총급여와 신용카드·체크카드·현금영수증·전통시장·대중교통 사용액으로 2026년 귀속 연말정산 소득공제액과 예상 절세액을 계산합니다. 최저사용금액 총급여 25%, 공제율 신용 15%·체크 30%·전통시장·대중교통 40%, 기본한도 300만·250만 원과 자녀 가산까지.">
+<meta name="description" content="총급여와 신용카드·체크카드·현금영수증·전통시장·대중교통 사용액으로 2026년 귀속 연말정산 소득공제액과 예상 절세액을 계산합니다. 최저사용금액 총급여 25%, 공제율 신용 15%·체크 30%·전통시장·대중교통 40%, 기본한도 300만·250만 원과 자녀 가산까지 반영합니다.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -22,14 +22,14 @@
 <meta property="og:site_name" content="도토리랩">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="카드값 1,500만 썼는데 공제는 얼마? 2026 연말정산">
-<meta property="og:description" content="총급여와 신용카드·체크카드·현금영수증·전통시장·대중교통 사용액으로 2026년 귀속 연말정산 소득공제액과 예상 절세액을 계산합니다. 최저사용금액 총급여 25%, 공제율 신용 15%·체크 30%·전통시장·대중교통 40%, 기본한도 300만·250만 원과 자녀 가산까지.">
+<meta property="og:description" content="총급여와 신용카드·체크카드·현금영수증·전통시장·대중교통 사용액으로 2026년 귀속 연말정산 소득공제액과 예상 절세액을 계산합니다. 최저사용금액 총급여 25%, 공제율 신용 15%·체크 30%·전통시장·대중교통 40%, 기본한도 300만·250만 원과 자녀 가산까지 반영합니다.">
 <meta property="og:url" content="https://vgpymw5zfv-star.github.io/card-deduction/">
 <meta property="og:image" content="https://vgpymw5zfv-star.github.io/assets/og/card-deduction.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="카드값 1,500만 썼는데 공제는 얼마? 2026 연말정산">
-<meta name="twitter:description" content="총급여와 신용카드·체크카드·현금영수증·전통시장·대중교통 사용액으로 2026년 귀속 연말정산 소득공제액과 예상 절세액을 계산합니다. 최저사용금액 총급여 25%, 공제율 신용 15%·체크 30%·전통시장·대중교통 40%, 기본한도 300만·250만 원과 자녀 가산까지.">
+<meta name="twitter:description" content="총급여와 신용카드·체크카드·현금영수증·전통시장·대중교통 사용액으로 2026년 귀속 연말정산 소득공제액과 예상 절세액을 계산합니다. 최저사용금액 총급여 25%, 공제율 신용 15%·체크 30%·전통시장·대중교통 40%, 기본한도 300만·250만 원과 자녀 가산까지 반영합니다.">
 <meta name="twitter:image" content="https://vgpymw5zfv-star.github.io/assets/og/card-deduction.png">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -44,7 +44,7 @@
       "@type": "WebApplication",
       "name": "신용카드·체크카드 소득공제 계산기",
       "url": "https://vgpymw5zfv-star.github.io/card-deduction/",
-      "description": "총급여와 신용카드·체크카드·현금영수증·전통시장·대중교통 사용액으로 2026년 귀속 연말정산 소득공제액과 예상 절세액을 계산합니다. 최저사용금액 총급여 25%, 공제율 신용 15%·체크 30%·전통시장·대중교통 40%, 기본한도 300만·250만 원과 자녀 가산까지.",
+      "description": "총급여와 신용카드·체크카드·현금영수증·전통시장·대중교통 사용액으로 2026년 귀속 연말정산 소득공제액과 예상 절세액을 계산합니다. 최저사용금액 총급여 25%, 공제율 신용 15%·체크 30%·전통시장·대중교통 40%, 기본한도 300만·250만 원과 자녀 가산까지 반영합니다.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "browserRequirements": "JavaScript 지원 브라우저",
@@ -288,7 +288,7 @@
                 <dd id="cd-used-total">—</dd>
               </div>
               <div class="result-row">
-                <dt>공제 대상 사용액</dt>
+                <dt>한도 적용 전 공제액</dt>
                 <dd id="cd-subject">—</dd>
               </div>
               <div class="result-row result-row--strong">
@@ -300,7 +300,7 @@
                 <dd id="cd-limit">—</dd>
               </div>
               <div class="result-row">
-                <dt>공제 못 받은 사용액</dt>
+                <dt>못 받은 공제액 <span style="opacity:.75">· 최저사용·한도</span></dt>
                 <dd id="cd-no-deduction">—</dd>
               </div>
             </dl>

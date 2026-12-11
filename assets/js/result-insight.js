@@ -22,6 +22,9 @@
   var card = box.closest ? box.closest(".result-card") : null;
   var timer = 0;
   var lastHTML = "";
+  var lastBadge = null;
+  var lastLegend = null;
+  var lastBarLabel = null;
 
   function el(id) {
     return document.getElementById(id);
@@ -120,12 +123,17 @@
 
     var badgeText = fill(cfg.badge, parts, values, total);
     var showBadge = !!badgeText;
-    if (badgeWrap) badgeWrap.hidden = !showBadge;
-    if (badgeEl) badgeEl.textContent = badgeText;
+    /* 값이 그대로면 DOM 을 건드리지 않는다 — 자기 변경이 MutationObserver 를
+       다시 깨워 렌더가 끝없이 반복되는 것을 막고, 지연 없이 바로 갱신할 수 있다 */
+    if (badgeWrap && badgeWrap.hidden === showBadge) badgeWrap.hidden = !showBadge;
+    if (badgeEl && badgeText !== lastBadge) {
+      badgeEl.textContent = badgeText;
+      lastBadge = badgeText;
+    }
 
     var showBar = ok && parts.length >= 2 && total > 0;
     if (barEl) {
-      barEl.hidden = !showBar;
+      if (barEl.hidden === showBar) barEl.hidden = !showBar;
       if (showBar) {
         var html = "";
         var label = parts
@@ -133,7 +141,10 @@
             return name + " " + pct((values[i] / total) * 100) + "%";
           })
           .join(", ");
-        barEl.setAttribute("aria-label", "구성 비율 — " + label);
+        if (label !== lastBarLabel) {
+          barEl.setAttribute("aria-label", "구성 비율 — " + label);
+          lastBarLabel = label;
+        }
         parts.forEach(function (name, i) {
           var w = Math.max(2, Math.round((values[i] / total) * 100));
           html +=
@@ -151,7 +162,7 @@
     }
 
     if (legendEl) {
-      legendEl.hidden = !showBar;
+      if (legendEl.hidden === showBar) legendEl.hidden = !showBar;
       if (showBar) {
         var items = "";
         parts.forEach(function (name, i) {
@@ -164,11 +175,15 @@
             text(raw[i][1]) +
             "</b></li>";
         });
-        legendEl.innerHTML = items;
+        if (items !== lastLegend) {
+          legendEl.innerHTML = items;
+          lastLegend = items;
+        }
       }
     }
 
-    box.hidden = !(showBadge || showBar);
+    var showBox = showBadge || showBar;
+    if (box.hidden === showBox) box.hidden = !showBox;
   }
 
   function schedule() {
@@ -179,7 +194,10 @@
       } catch (e) {
         /* 값 구조가 예상과 달라도 페이지 동작은 막지 않는다 */
       }
-    }, 220);
+      /* 결과 카드의 다른 숫자와 같은 시점에 보이도록 지연 없이 갱신한다.
+         입력 직후(페이지 재계산 전)에 먼저 돌면 옛 값을 읽지만, 재계산으로
+         카드 DOM 이 바뀌는 순간 MutationObserver 가 다시 불러 최신값으로 맞춘다. */
+    }, 0);
   }
 
   if (typeof MutationObserver === "function" && card) {

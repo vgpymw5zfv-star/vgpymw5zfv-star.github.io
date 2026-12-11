@@ -50,7 +50,7 @@ window.DOTORI_CONFIG = {
   BLOG_BANNER: {
     enabled: true,
     label: "도토리사원 블로그",
-    title: "계산만으로는 부족할 때 — 실제 사용기와 절약 기록",
+    title: "계산만으로는 부족할 때 — 실제 사용기와 절약 기록.",
     text: "자취·소형가전·연말정산, 숫자로 검증한 글만 모아 두었습니다.",
     href: "https://blog.naver.com/dotorisawon",
     cta: "블로그 보기",

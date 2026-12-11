@@ -58,7 +58,9 @@
       UI.setText("sev-net", Core.won(r.net));
       UI.setText(
         "sev-sub",
-        "세전 퇴직금 " + Core.won(r.pay) + " · 퇴직소득세 " + Core.won(r.tax.total)
+        "세전 퇴직금 " + Core.won(r.pay) +
+          (r.leaveAllowance > 0 ? " + 미사용 연차수당 " + Core.won(r.leaveAllowance) : "") +
+          " · 퇴직소득세 " + Core.won(r.tax.total)
       );
       UI.setText("sev-gross", Core.won(r.gross));
       UI.setText("sev-leave", Core.won(r.leaveAllowance));
@@ -144,8 +146,8 @@
           value: Core.won(r.tax.total)
         },
         {
-          label: "실수령액",
-          expr: "세전 합계 " + Core.won(r.gross) + " − 세금 " + Core.won(r.tax.total),
+          label: "실수령액 (연차수당 포함)",
+          expr: "세전 합계(퇴직금+연차수당) " + Core.won(r.gross) + " − 세금 " + Core.won(r.tax.total),
           value: Core.won(r.net)
         }
       ];
