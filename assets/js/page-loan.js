@@ -51,12 +51,20 @@
       UI.setText("loan-avg", Core.won(r.avgPayment));
       UI.setText("loan-total", Core.won(r.totalPayment));
       UI.setText("loan-interest", Core.won(r.totalInterest));
-      UI.setText("loan-ratio", (r.interestRatio * 100).toFixed(1) + "%");
+      UI.setText("loan-ratio", (r.totalPayment > 0 ? (r.totalInterest / r.totalPayment) * 100 : 0).toFixed(1) + "%");
       UI.setText("loan-repay-first", Core.won(r.firstRepayPayment));
 
       if (el.growthField) el.growthField.hidden = r.method !== "gradual";
       if (el.warnings) {
-        el.warnings.innerHTML = r.warnings
+        var warnList = r.warnings.slice();
+        var rawPrincipal = UI.toNumber(el.principal, 30000);
+        if (rawPrincipal > 1000000) {
+          warnList.unshift(
+            "입력한 원금 " + rawPrincipal.toLocaleString("en-US") +
+            "만원은 상한 1,000,000만원(100억원)으로 계산했습니다."
+          );
+        }
+        el.warnings.innerHTML = warnList
           .map(function (w) {
             return (
               '<div class="notice notice--warn"><span class="notice__icon" aria-hidden="true">!</span><span>' +
