@@ -8754,3 +8754,115 @@ table.data:not(.table--text):not(.table--words) tbody td:first-child { width: 34
 .h-block h2 { margin: 0 0 16px; }
 .h-block__head { margin-bottom: 16px; }
 .h-block__head h2 { margin-bottom: 0; }
+
+/* ===== 42) 전체 가독성 개편 (2026-12-11) — 쉽고 명확하게 =====
+   공통 규칙만으로 전 페이지 적용. 앞 블록들의 작은 글자(!important 포함)를
+   이 블록에서 최종 확정한다. */
+:root {
+  --ink: #141a22;
+  --sub: #37414f;
+  --muted: #556272;
+  --line: #dde3e9;
+  --line-strong: #c3ccd6;
+}
+body { font-size: 17px; line-height: 1.75; }
+p, li, dd, dt { line-height: 1.75; }
+small, .muted, .field-help, .result-note, .h-search-results__hint {
+  color: var(--sub);
+}
+
+/* 제목 위계 */
+.page-head h1, h1 { font-size: clamp(28px, 6vw, 36px); line-height: 1.3; font-weight: 800; }
+h2, .h-block h2, .field-group__title h2 { font-size: 21px; line-height: 1.4; font-weight: 800; }
+h3 { font-size: 18px; line-height: 1.45; font-weight: 700; }
+.page-head { padding: 36px 0 26px; }
+.page-head p, .page-head__desc { font-size: 17px; line-height: 1.75; color: var(--sub); }
+
+/* 카드·섹션 간격 */
+.card, .calc-col { padding: 28px 26px; }
+.h-block { margin-top: 72px; }
+.h-block h2 { margin: 0 0 20px !important; }
+.h-block__head { margin-bottom: 20px !important; }
+.h-block__head h2 { margin-bottom: 0 !important; }
+.field-group + .field-group { margin-top: 36px; }
+.field + .field, .field-row + .field, .field + .field-row { margin-top: 22px; }
+
+/* 입력: 라벨 크고 굵게, 입력칸 높이·글자 확보 */
+.field-label { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+.field-label small, .field-label .muted-sm { font-size: 14px; font-weight: 500; color: var(--muted); }
+.field-control { min-height: 56px; border: 1.5px solid var(--line-strong); border-radius: 14px; }
+.field-control input, .field-control select, .field-control textarea {
+  font-size: 18px; font-weight: 600; min-height: 54px; padding: 12px 14px;
+}
+.field-unit, .field-unit-inline { font-size: 15px; font-weight: 600; color: var(--sub); }
+.field-help { font-size: 14.5px; line-height: 1.65; margin-top: 8px; }
+.presets__label { font-size: 14.5px; font-weight: 700; color: var(--sub); }
+.preset, .chip { min-height: 44px; padding: 10px 16px; font-size: 15px; font-weight: 600; }
+.segment button { min-height: 48px; font-size: 15.5px; font-weight: 600; padding: 12px 10px; }
+.check__label, .choice__label { font-size: 16px; line-height: 1.6; }
+
+/* 결과: 숫자 더 크고 굵게, 행 간격 넓게 */
+.result-card { padding: 32px 28px !important; }
+.result-card__label { font-size: 15px; font-weight: 700; color: var(--sub); }
+.result-value { font-size: clamp(40px, 9vw, 56px) !important; font-weight: 800; line-height: 1.15 !important; }
+.result-sub, .result-insight { font-size: 16px; line-height: 1.7; color: var(--sub); }
+.result-row { padding: 13px 0; gap: 16px; }
+.result-row dt { font-size: 15.5px; color: var(--sub); line-height: 1.6; }
+.result-row dd { font-size: 16.5px; font-weight: 700; color: var(--ink); }
+.result-note { font-size: 14.5px; line-height: 1.7; }
+
+/* 표: 셀 여백·글자 키우기 (앞 블록 13px !important 덮음) */
+table.data th, table.data td, th, td {
+  font-size: 15px !important; line-height: 1.6; padding: 13px 14px;
+}
+table.data thead th { font-weight: 800; color: var(--ink); }
+caption, figcaption, .viz__caption, .table-hint, .ab-note { font-size: 14px !important; color: var(--sub); line-height: 1.65; }
+.table-scroll, .ab-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* 버튼 터치 영역 */
+button, .btn, .btn-ghost, .next-actions__btn, a.btn {
+  min-height: 48px; font-size: 16px; font-weight: 700;
+}
+.btn-ghost { padding: 12px 18px; }
+.next-actions__btn { padding: 16px; }
+
+/* 목록·링크·푸터 보조 글자 */
+.h-idx-item__nm, .h-rows__t, .h-card__k { font-size: 16.5px; font-weight: 700; }
+.h-idx-item__ds, .h-rows__d, .h-card__d { font-size: 14.5px; color: var(--sub); line-height: 1.65; }
+.source-list, .source-list li, .source-list a, .source-list span, .source-list b { font-size: 14.5px !important; line-height: 1.65; }
+.site-footer li, .site-footer .disclaimer, .share-bar__note { font-size: 14.5px !important; line-height: 1.7; color: var(--sub); }
+.faq summary { font-size: 17px; font-weight: 700; min-height: 68px; padding: 6px 22px; }
+.faq details p { font-size: 16px; line-height: 1.8; color: var(--sub); padding: 0 22px 24px; }
+
+/* 헤더 검색 + FAQ 테두리 재확정 (특이도·!important로 앞 규칙 확실히 덮음) */
+.site-nav { gap: 8px !important; }
+.site-nav .nav-search {
+  width: auto !important; height: 44px !important; min-width: 0 !important;
+  padding: 0 16px !important; margin-left: 0 !important;
+  border: 1.5px solid var(--line-strong) !important; border-radius: 12px !important;
+  background: #fff !important; color: var(--sub) !important;
+  display: inline-flex !important; align-items: center; gap: 7px;
+}
+.site-nav .nav-search:hover { background: var(--surface-2) !important; color: var(--ink) !important; }
+.site-nav .nav-search svg { width: 17px !important; height: 17px !important; }
+.site-nav .nav-search__text, .nav-search__text {
+  display: inline !important; font-size: 15.5px !important; font-weight: 700;
+}
+.faq details { border: 1.5px solid var(--line) !important; border-radius: 16px; background: #fff; }
+.faq details:last-child { border-bottom: 1.5px solid var(--line) !important; }
+.faq summary { border-radius: 16px; }
+.faq details[open] summary { border-radius: 16px 16px 0 0; }
+
+/* 모바일: 깨짐 방지 — 여백은 줄이되 글자는 유지 */
+@media (max-width: 640px) {
+  body { font-size: 16.5px; line-height: 1.72; }
+  .card, .calc-col { padding: 24px 20px; }
+  .result-card { padding: 26px 20px !important; }
+  .h-block { margin-top: 56px; }
+  .h-block h2 { margin-bottom: 18px !important; }
+  table.data th, table.data td, th, td { font-size: 14.5px !important; padding: 11px 12px; }
+  .site-nav { gap: 6px !important; }
+  .site-nav .nav-search { height: 42px !important; padding: 0 12px !important; }
+  .faq summary { padding: 6px 18px; }
+  .faq details p { padding: 0 18px 22px; }
+}

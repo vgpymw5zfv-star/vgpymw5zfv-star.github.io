@@ -1,7 +1,7 @@
 /* 도토리랩 서비스워커 — 빌드할 때마다 VERSION 이 갱신된다 (build.py)
    규칙: HTML·문서는 network-first (항상 최신 계산기), 정적 자산은 cache-first.
    잘못된 캐시로 옛 계산기가 남지 않도록 activate 에서 이전 캐시를 모두 지운다. */
-const VERSION = "20261211110000";
+const VERSION = "20261211120000";
 const CACHE = "dotori-" + VERSION;
 const OFFLINE_URL = "/404.html";
 
@@ -82,7 +82,23 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // 정적 자산: cache-first + 백그라운드 갱신
+  // CSS/JS: network-first — 배포 직후 옛 스타일·스크립트가 남지 않게
+  if (/\.(css|js)$/.test(url.pathname)) {
+    event.respondWith(
+      fetch(request)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(request, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match(request))
+    );
+    return;
+  }
+
+  // 그 밖의 정적 자산: cache-first + 백그라운드 갱신
   event.respondWith(
     caches.match(request).then((hit) => {
       if (hit) {
