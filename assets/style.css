@@ -9017,6 +9017,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: .55; cursor: not-a
   }
 }
 .next-actions__btn { background: #fff; border-color: var(--line-strong); color: var(--ink); }
+.next-actions__btn.next-actions__btn--primary { background: var(--blue); border-color: var(--blue); color: #fff; }
 @media (hover: hover) {
   .next-actions__btn:hover { background: var(--blue-soft); border-color: #c9defc; color: var(--blue-dark); }
   .next-actions__btn--primary:hover { background: var(--blue-dark); border-color: var(--blue-dark); color: #fff; }
