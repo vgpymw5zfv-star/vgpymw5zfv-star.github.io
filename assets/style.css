@@ -8720,7 +8720,7 @@ table.data:not(.table--text):not(.table--words) tbody td:first-child { width: 34
 .result-value{font-size:clamp(38px,9vw,52px) !important;line-height:1.15 !important;word-break:keep-all}
 .next-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
 .next-actions__btn{flex:1 1 160px;text-align:center;padding:14px 16px;border:1px solid #d1d6db;border-radius:12px;font-weight:700;text-decoration:none;color:inherit;background:#fff}
-.next-actions__btn--primary{background:#2f6f4e;border-color:#2f6f4e;color:#fff}
+.next-actions__btn--primary{background:var(--blue);border-color:var(--blue);color:#fff}
 @media (max-width:480px){.result-card{padding:22px 18px !important}.next-actions__btn{flex-basis:100%}}
 
 
@@ -8998,3 +8998,33 @@ input:disabled, select:disabled, textarea:disabled { opacity: .55; cursor: not-a
   *, *::before, *::after { transition: none !important; }
   .calc-card:hover, .h-card:hover, button:active { transform: none; }
 }
+
+/* ===== 50) 버튼 색상 통일 (2026-12-14) — 파랑 계열 하나로 =====
+   주요 버튼은 --blue, 보조 버튼은 흰색/연회색, 선택·완료 상태는 --blue-soft.
+   초록(--green)은 버튼에 쓰지 않고 결과 수치·배지 같은 상태 표시에만 남긴다. */
+.btn-primary, .next-actions__btn--primary,
+.result-action[data-action="copy"],
+.capture-modal__btns .result-action[data-capture-share],
+.pwa-install__btn {
+  background: var(--blue); border-color: var(--blue); color: #fff;
+}
+@media (hover: hover) {
+  .btn-primary:hover, .next-actions__btn--primary:hover,
+  .result-action[data-action="copy"]:hover,
+  .capture-modal__btns .result-action[data-capture-share]:hover,
+  .pwa-install__btn:hover {
+    background: var(--blue-dark); border-color: var(--blue-dark); color: #fff; filter: none;
+  }
+}
+.next-actions__btn { background: #fff; border-color: var(--line-strong); color: var(--ink); }
+@media (hover: hover) {
+  .next-actions__btn:hover { background: var(--blue-soft); border-color: #c9defc; color: var(--blue-dark); }
+  .next-actions__btn--primary:hover { background: var(--blue-dark); border-color: var(--blue-dark); color: #fff; }
+}
+.btn-ghost.is-copied, .btn-ghost.is-done,
+.result-action.is-done {
+  background: var(--blue-soft); border-color: #c9defc; color: var(--blue-dark);
+}
+.banner__cta, .ts-cta__go { background: var(--blue-soft); color: var(--blue-dark); }
+@media (hover: hover) { .banner__cta:hover, .ts-cta__go:hover { background: #dbeaff; color: var(--blue-dark); } }
+
