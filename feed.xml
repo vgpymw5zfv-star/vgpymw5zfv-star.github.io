@@ -3,14 +3,14 @@
   <channel>
     <title>도토리랩</title>
     <link>https://vgpymw5zfv-star.github.io/</link>
-    <description>2026년 12월 기준 공식 요율로 계산하는 무료 도구 39종</description>
+    <description>2026년 12월 기준 공식 요율로 계산하는 무료 도구 40종</description>
     <language>ko</language>
     <lastBuildDate>Thu, 10 Dec 2026 09:40:22 +0900</lastBuildDate>
     <item>
-      <title>도토리랩 — 연봉·세금·전세·이사·스드메·생활비 무료 도구 39종</title>
+      <title>도토리랩 — 연봉·세금·전세·이사·스드메·생활비 무료 도구 40종</title>
       <link>https://vgpymw5zfv-star.github.io/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/</guid>
-      <description>2026 연봉 실수령액·최저임금 주휴수당·퇴직금·연말정산·전세 vs 월세·대출 이자·청약 가점·스드메 추가금·전기세·난방비·실업급여·고정비 진단까지 무료 도구 39종. 2026년 12월 공식 요율로 브라우저에서 바로 계산하고, 입력값은 서버로 보내지 않습니다.</description>
+      <description>2026 연봉 실수령액·최저임금 주휴수당·퇴직금·연말정산·전세 vs 월세·대출 이자·청약 가점·스드메 추가금·전기세·난방비·실업급여·고정비 진단까지 무료 도구 40종. 2026년 12월 공식 요율로 브라우저에서 바로 계산하고, 입력값은 서버로 보내지 않습니다.</description>
     </item>
     <item>
       <title>중소기업 청년 소득세 감면 90% — 5년 경정청구 환급액 (2026) | 도토리랩</title>
@@ -100,7 +100,7 @@
       <title>사이트맵 · 전체 페이지 한눈에 | 도토리랩</title>
       <link>https://vgpymw5zfv-star.github.io/sitemap/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/sitemap/</guid>
-      <description>도토리랩의 모든 페이지를 한 곳에서 확인하세요. 무료 도구 39종(세금·절세 12, 직장·급여 7, 주거·웨딩 8, 생활·구독 9, 문서·일정 4)과 운영 소개, 개인정보처리방침, 문의 페이지, 검색엔진용 sitemap.xml·robots.txt 안내까지 정리했습니다.</description>
+      <description>도토리랩의 모든 페이지를 한 곳에서 확인하세요. 무료 도구 40종(세금·절세 12, 직장·급여 7, 주거·웨딩 8, 생활·구독 9, 문서·일정 4)과 운영 소개, 개인정보처리방침, 문의 페이지, 검색엔진용 sitemap.xml·robots.txt 안내까지 정리했습니다.</description>
     </item>
     <item>
       <title>전세가율 80%·90% 기준 — HUG 가입 가능 여부 점검 (2026) | 도토리랩</title>
@@ -233,6 +233,12 @@
       <link>https://vgpymw5zfv-star.github.io/gift-tax/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/gift-tax/</guid>
       <description>관계별 증여재산공제(배우자 6억·직계존속 5천만·미성년 2천만)와 10년 합산, 10~50% 누진세율, 신고세액공제 3%로 증여세를 계산합니다. 혼인·출산 공제 1억과 12월 증여 시점까지 2026년 기준으로 정리했습니다.</description>
+    </item>
+      <item>
+      <title>주택 취득세 계산기 — 6억 이하 1%·9억 초과 3%, 중과 8% (2026) | 도토리랩</title>
+      <link>https://vgpymw5zfv-star.github.io/acquisition-tax/</link>
+      <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/acquisition-tax/</guid>
+      <description>취득가액과 취득 후 주택 수로 취득세·지방교육세·농어촌특별세를 합친 총 납부액을 계산합니다. 조정대상지역 2주택 8%·3주택 12% 중과, 생애최초 감면 200만·300만원, 신고·납부 기한까지 2026년 12월 기준.</description>
     </item>
   </channel>
 </rss>
