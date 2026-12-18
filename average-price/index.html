@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>주식 물타기·평단가 계산기 — 추가 매수 후 평균 단가와 목표 평단 (2026) | 도토리랩</title>
+<meta name="description" content="보유 수량과 평균단가, 추가 매수 가격과 수량(또는 금액)을 넣으면 새 평균단가와 총 투자금, 평단가 인하폭을 바로 계산합니다. 목표 평단가에 도달하기 위해 필요한 추가 수량·금액과 금액별 시나리오 표, 현재가 평가손익까지. 2026년 12월 기준.">
+<meta name="author" content="도토리사원">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="도토리랩">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<meta name="format-detection" content="telephone=no">
+<meta name="google-site-verification" content="_dxc0C2kiFi1gcrJOmOw2CYSbvuWM6zPb_HV6ua8Irc">
+<meta name="naver-site-verification" content="8cae25a2a99bf6fc06dd7b48bcecf8f519ab032f">
+<meta name="ows-verify" content="b7ca4f2b838244db9088e5144db5ceb1">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://vgpymw5zfv-star.github.io/average-price/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="도토리랩">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="주식 물타기, 추가 매수하면 평단가 얼마로 내려갈까?">
+<meta property="og:description" content="보유 수량과 평균단가, 추가 매수 가격과 수량(또는 금액)을 넣으면 새 평균단가와 총 투자금, 평단가 인하폭을 바로 계산합니다. 목표 평단가에 도달하기 위해 필요한 추가 수량·금액과 금액별 시나리오 표, 현재가 평가손익까지. 2026년 12월 기준.">
+<meta property="og:url" content="https://vgpymw5zfv-star.github.io/average-price/">
+<meta property="og:image" content="https://vgpymw5zfv-star.github.io/assets/og/average-price.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="주식 물타기, 추가 매수하면 평단가 얼마로 내려갈까?">
+<meta name="twitter:description" content="보유 수량과 평균단가, 추가 매수 가격과 수량(또는 금액)을 넣으면 새 평균단가와 총 투자금, 평단가 인하폭을 바로 계산합니다. 목표 평단가에 도달하기 위해 필요한 추가 수량·금액과 금액별 시나리오 표, 현재가 평가손익까지. 2026년 12월 기준.">
+<meta name="twitter:image" content="https://vgpymw5zfv-star.github.io/assets/og/average-price.png">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "주식 평단가·물타기 계산기",
+      "url": "https://vgpymw5zfv-star.github.io/average-price/",
+      "description": "보유 수량과 평균단가, 추가 매수 가격과 수량(또는 금액)을 넣으면 새 평균단가와 총 투자금, 평단가 인하폭을 바로 계산합니다. 목표 평단가에 도달하기 위해 필요한 추가 수량·금액과 금액별 시나리오 표, 현재가 평가손익까지. 2026년 12월 기준.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "JavaScript 지원 브라우저",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "도토리사원"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "도토리랩",
+        "url": "https://vgpymw5zfv-star.github.io/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://vgpymw5zfv-star.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "주식 평단가·물타기",
+          "item": "https://vgpymw5zfv-star.github.io/average-price/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "물타기 후 평균단가는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기존 보유 금액(수량 × 평단가)에 추가 매수 금액(수량 × 매수가)을 더한 뒤 합친 수량으로 나눕니다. 100주를 10,000원에 갖고 있는데 8,000원에 100주를 더 사면 (1,000,000 + 800,000) ÷ 200 = 9,000원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "수수료와 세금도 넣어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 계산기는 단가와 수량만으로 평단가를 계산합니다. 증권사 수수료와 거래세는 보통 소액이지만, 실제 평단가는 그만큼 조금 높아질 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "목표 평단까지 필요한 수량은 어떻게 알 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "목표 평단가를 현재 평단보다 낮게 넣으면 그 평단이 되기 위해 더 사야 할 수량과 금액을 계산합니다. 평단 10,000원에 100주를 갖고 있고 8,000원에 더 사서 9,000원으로 낮추려면 100주, 80만원이 필요합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "물타기는 언제 유리한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "평단가가 내려가는 속도는 추가 매수 비중이 클수록 빠르지만, 그만큼 한 종목에 들어가는 돈도 커집니다. 하락 추세인 종목은 사유를 확인한 뒤 더 사기보다는 분할 매수 한도와 손절 기준을 먼저 정해 두고 계산해 보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "평단가가 내려가면 손실이 줄어드나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "평단가가 내려가면 같은 가격에서도 손익분기점이 낮아지지만, 총 투자 원금이 늘어나므로 주가가 더 떨어질 때 손실 금액은 커질 수 있습니다. 현재 주가를 넣어 평가손익을 함께 확인하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-slug="average-price">
+  <a class="skip-link" href="#main">본문 바로가기</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="../index.html" aria-label="도토리랩 홈">
+        <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8v1.9"/><path d="M5.9 9.1c0-2.5 2.7-4.5 6.1-4.5s6.1 2 6.1 4.5c0 .5-.4.9-.9.9H6.8c-.5 0-.9-.4-.9-.9z"/><path d="M7.3 10.9h9.4c0 4.4-1.9 8.6-4.7 10.2-2.8-1.6-4.7-5.8-4.7-10.2z"/></svg></span>
+        <span class="brand__full">도토리랩</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <a class="nav-home" href="../index.html">도구 41개</a>
+        <a class="nav-home" href="../about/">소개</a>
+        <button type="button" class="nav-search" data-nav-search aria-label="도구 검색" aria-haspopup="dialog" aria-controls="search-modal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span class="nav-search__text">검색</span></button>
+      </nav>
+    </div>
+  </header>
+    <main id="main">
+    <div class="container">
+      <section class="page-head">
+        <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">주식 평단가·물타기</span></nav>
+        <h1>주식 물타기, 추가 매수하면 평단가 얼마로 내려갈까?</h1>
+        <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
+        <p class="lead">보유 수량과 <b>평균단가</b>, 추가로 살 <b>단가와 수량(또는 금액)</b>만 넣으면 추가 매수 뒤의 <b>새 평균단가</b>와 총 투자금이 바로 나옵니다. 목표 평단까지 더 사야 할 수량과 금액, 현재가 기준 평가손익까지 함께 확인하세요.</p>
+      </section>
+
+      <div class="calc-layout">
+        <div class="calc-col">
+          <div class="presets" role="group" aria-label="자주 쓰는 값 빠른 설정"><span class="presets__label">빠른 설정</span><button type="button" class="preset" data-preset="[[&quot;ap-avg&quot;, &quot;10000&quot;], [&quot;ap-qty&quot;, &quot;100&quot;], [&quot;ap-buy&quot;, &quot;8000&quot;], [&quot;ap-mode&quot;, &quot;qty&quot;], [&quot;ap-add-qty&quot;, &quot;100&quot;], [&quot;ap-target&quot;, &quot;9000&quot;], [&quot;ap-price&quot;, &quot;9000&quot;]]">1만 원·100주</button><button type="button" class="preset" data-preset="[[&quot;ap-avg&quot;, &quot;50000&quot;], [&quot;ap-qty&quot;, &quot;20&quot;], [&quot;ap-buy&quot;, &quot;40000&quot;], [&quot;ap-mode&quot;, &quot;qty&quot;], [&quot;ap-add-qty&quot;, &quot;20&quot;], [&quot;ap-target&quot;, &quot;45000&quot;], [&quot;ap-price&quot;, &quot;42000&quot;]]">5만 원·20주</button><button type="button" class="preset" data-preset="[[&quot;ap-avg&quot;, &quot;10000&quot;], [&quot;ap-qty&quot;, &quot;100&quot;], [&quot;ap-buy&quot;, &quot;8000&quot;], [&quot;ap-mode&quot;, &quot;amount&quot;], [&quot;ap-add-amt&quot;, &quot;800000&quot;], [&quot;ap-target&quot;, &quot;9000&quot;], [&quot;ap-price&quot;, &quot;9000&quot;]]">80만 원어치</button><button type="button" class="preset" data-preset="[[&quot;ap-avg&quot;, &quot;10000&quot;], [&quot;ap-qty&quot;, &quot;100&quot;], [&quot;ap-buy&quot;, &quot;7000&quot;], [&quot;ap-mode&quot;, &quot;amount&quot;], [&quot;ap-add-amt&quot;, &quot;500000&quot;], [&quot;ap-target&quot;, &quot;9000&quot;], [&quot;ap-price&quot;, &quot;7500&quot;]]">50만 원어치</button><button type="button" class="preset" data-preset="[[&quot;ap-avg&quot;, &quot;30000&quot;], [&quot;ap-qty&quot;, &quot;50&quot;], [&quot;ap-buy&quot;, &quot;21000&quot;], [&quot;ap-mode&quot;, &quot;qty&quot;], [&quot;ap-add-qty&quot;, &quot;50&quot;], [&quot;ap-target&quot;, &quot;25000&quot;], [&quot;ap-price&quot;, &quot;21000&quot;]]">-30% 하락 후</button></div>
+          <div class="field-group">
+            <div class="field-group__title">
+              <h2><span class="step-no">1</span>지금 갖고 있는 주식</h2>
+              <span class="pill">수수료 미반영</span>
+            </div>
+            <label class="field" for="ap-avg">
+              <span class="field-label">평균단가</span>
+              <span class="field-control">
+                <input id="ap-avg" type="number" inputmode="decimal" min="0" step="10" value="10000">
+                <span class="field-unit">원</span>
+              </span>
+              <span class="field-help">증권사 앱에 보이는 매입 평균단가를 넣으세요.</span>
+            </label>
+            <label class="field" for="ap-qty">
+              <span class="field-label">보유 수량</span>
+              <span class="field-control">
+                <input id="ap-qty" type="number" inputmode="decimal" min="0" step="1" value="100">
+                <span class="field-unit">주</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="field-group">
+            <div class="field-group__title">
+              <h2><span class="step-no">2</span>추가로 살 조건</h2>
+            </div>
+            <label class="field" for="ap-buy">
+              <span class="field-label">추가 매수 단가</span>
+              <span class="field-control">
+                <input id="ap-buy" type="number" inputmode="decimal" min="0" step="10" value="8000">
+                <span class="field-unit">원</span>
+              </span>
+              <span class="field-help">지금 평단보다 낮게 넣으면 평단가가 내려갑니다.</span>
+            </label>
+            <p class="field-label" style="margin:14px 0 11px">얼마나 더 살까요</p>
+            <div class="segment segment--wrap" id="ap-mode" data-segment="ap-mode" role="group" aria-label="추가 매수 방식"><button type="button" data-value="qty" aria-pressed="true">수량으로 넣기</button><button type="button" data-value="amount" aria-pressed="false">금액으로 넣기</button></div>
+            <label class="field" for="ap-add-qty" id="ap-add-qty-wrap" style="margin-top:12px">
+              <span class="field-label">추가 매수 수량</span>
+              <span class="field-control">
+                <input id="ap-add-qty" type="number" inputmode="decimal" min="0" step="1" value="100">
+                <span class="field-unit">주</span>
+              </span>
+            </label>
+            <label class="field" for="ap-add-amt" id="ap-add-amt-wrap" style="margin-top:12px">
+              <span class="field-label">추가 투자 금액</span>
+              <span class="field-control">
+                <input id="ap-add-amt" type="number" inputmode="numeric" min="0" step="10000" value="800000">
+                <span class="field-unit">원</span>
+              </span>
+              <span class="field-help">추가 매수 단가로 살 수 있는 수량을 자동으로 계산합니다.</span>
+            </label>
+          </div>
+
+          <div class="field-group">
+            <div class="field-group__title">
+              <h2><span class="step-no">3</span>목표와 현재가 <small>선택</small></h2>
+            </div>
+            <label class="field" for="ap-target">
+              <span class="field-label">목표 평단가</span>
+              <span class="field-control">
+                <input id="ap-target" type="number" inputmode="decimal" min="0" step="10" value="9000">
+                <span class="field-unit">원</span>
+              </span>
+              <span class="field-help">이 평단까지 낮추려면 더 사야 할 수량과 금액을 계산합니다.</span>
+            </label>
+            <label class="field" for="ap-price">
+              <span class="field-label">현재 주가</span>
+              <span class="field-control">
+                <input id="ap-price" type="number" inputmode="decimal" min="0" step="10" value="9000">
+                <span class="field-unit">원</span>
+              </span>
+              <span class="field-help">추가 매수 뒤 평가손익과 수익률을 함께 보여 줍니다.</span>
+            </label>
+          </div>
+        </div>
+        <div class="result-col">
+          <div class="result-card" aria-live="polite">
+            <p class="result-empty" data-result-empty hidden aria-live="polite"></p>
+            <p class="result-card__label">추가 매수 후 새 평균단가</p>
+            <p class="result-value"><span id="ap-new-avg">—</span></p>
+            <p class="result-sub" id="ap-sub">보유 수량·평단가와 추가 매수 조건을 넣으면 새 평단가가 나옵니다.</p>
+            <dl class="result-rows" style="margin-top:22px">
+              <div class="result-row"><dt>기존 투자금</dt><dd id="ap-old-amt">—</dd></div>
+              <div class="result-row"><dt>추가 투자금</dt><dd id="ap-add-out">—</dd></div>
+              <div class="result-row"><dt>총 투자금</dt><dd id="ap-total-amt">—</dd></div>
+              <div class="result-row"><dt>총 보유 수량</dt><dd id="ap-total-qty">—</dd></div>
+              <div class="result-row"><dt>평단가 인하</dt><dd id="ap-drop">—</dd></div>
+              <div class="result-row result-row--strong"><dt>목표 평단까지</dt><dd id="ap-target-out">—</dd></div>
+              <div class="result-row"><dt>현재가 평가손익</dt><dd id="ap-pnl">—</dd></div>
+            </dl>
+            <p class="result-note">증권사 수수료·거래세는 반영하지 않은 단순 평균입니다. 실제 평단가와는 소액 차이가 날 수 있습니다.</p>
+            <div class="grade" data-boost-grade hidden></div>
+            <div data-boost-loss hidden></div>
+            <div data-why></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="more-card" aria-label="더 알아보기">
+        <details class="fold fold--group"><summary><span class="fold__t">계산 근거 · 주의할 점</span></summary><div class="fold__body">
+          <section class="section">
+            <div class="section-head"><h2>계산 방법</h2></div>
+            <p>추가 매수 뒤 평균단가는 <b>(기존 수량 × 기존 평단가 + 추가 수량 × 추가 매수 단가) ÷ (기존 수량 + 추가 수량)</b>으로 계산합니다. 예를 들어 평단 10,000원에 100주를 갖고 있는데 8,000원에 100주를 더 사면 (1,000,000 + 800,000) ÷ 200 = <b>9,000원</b>이 됩니다.</p>
+            <p>금액으로 넣으면 추가 수량을 <b>추가 투자 금액 ÷ 추가 매수 단가</b>로 환산해 같은 식에 대입합니다. 목표 평단까지 필요한 추가 수량은 <b>(기존 평단 × 기존 수량 − 목표 평단 × 기존 수량) ÷ (목표 평단 − 추가 매수 단가)</b>로 구합니다. 추가 매수 단가가 목표 평단보다 낮아야 답이 나옵니다.</p>
+            <p>평단가가 내려가도 <b>총 투자 원금</b>은 늘어납니다. 같은 가격에서 손익분기점은 낮아지지만, 주가가 더 떨어지면 손실 금액은 오히려 커질 수 있으니 분할 매수 한도와 손절 기준을 함께 정해 두세요.</p>
+          </section>
+          <section class="section">
+            <div class="section-head"><h2>추가 매수 금액별 새 평단가</h2><p>지금 넣은 추가 매수 단가로 더 살 때, 금액별로 평단가가 얼마나 내려가는지 비교합니다.</p></div>
+            <div class="table-wrap">
+              <table class="data table--stack">
+                <caption>기존 보유 수량·평단가와 추가 매수 단가를 기준으로 계산합니다. 수수료·세금은 반영하지 않았습니다.</caption>
+                <thead>
+                  <tr><th scope="col">추가 매수 금액</th><th scope="col">더 사는 수량</th><th scope="col">새 평단가</th><th scope="col">평단 인하율</th></tr>
+                </thead>
+                <tbody id="ap-scen-body">
+                  <tr><th scope="row">100만원</th><td data-label="더 사는 수량">—</td><td data-label="새 평단가">—</td><td data-label="평단 인하율">—</td></tr>
+                  <tr><th scope="row">300만원</th><td data-label="더 사는 수량">—</td><td data-label="새 평단가">—</td><td data-label="평단 인하율">—</td></tr>
+                  <tr><th scope="row">500만원</th><td data-label="더 사는 수량">—</td><td data-label="새 평단가">—</td><td data-label="평단 인하율">—</td></tr>
+                  <tr><th scope="row">1,000만원</th><td data-label="더 사는 수량">—</td><td data-label="새 평단가">—</td><td data-label="평단 인하율">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section class="section">
+            <div class="section-head"><h2>공식 출처 · 참고</h2></div>
+            <ul class="source-list"><li><a href="https://www.krx.co.kr" target="_blank" rel="noopener">한국거래소 — 주식 매매·결제 제도 안내</a> <span>krx.co.kr</span></li><li><a href="https://www.fss.or.kr" target="_blank" rel="noopener">금융감독원 — 투자자 유의사항 및 금융교육 자료</a> <span>fss.or.kr</span></li></ul>
+          </section>
+        </div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">5개</span></summary><div class="fold__body">
+          <div class="faq">
+            <details><summary>물타기 후 평균단가는 어떻게 계산하나요?</summary><p>기존 보유 금액(수량 × 평단가)에 추가 매수 금액(수량 × 매수가)을 더한 뒤 합친 수량으로 나눕니다. 100주를 10,000원에 갖고 있는데 8,000원에 100주를 더 사면 (1,000,000 + 800,000) ÷ 200 = 9,000원입니다.</p></details>
+            <details><summary>수수료와 세금도 넣어야 하나요?</summary><p>이 계산기는 단가와 수량만으로 평단가를 계산합니다. 증권사 수수료와 거래세는 보통 소액이지만, 실제 평단가는 그만큼 조금 높아질 수 있습니다.</p></details>
+            <details><summary>목표 평단까지 필요한 수량은 어떻게 알 수 있나요?</summary><p>목표 평단가를 현재 평단보다 낮게 넣으면 그 평단이 되기 위해 더 사야 할 수량과 금액을 계산합니다. 평단 10,000원에 100주를 갖고 있고 8,000원에 더 사서 9,000원으로 낮추려면 100주, 80만원이 필요합니다.</p></details>
+            <details><summary>물타기는 언제 유리한가요?</summary><p>평단가가 내려가는 속도는 추가 매수 비중이 클수록 빠르지만, 그만큼 한 종목에 들어가는 돈도 커집니다. 하락 추세인 종목은 사유를 확인한 뒤 더 사기보다는 분할 매수 한도와 손절 기준을 먼저 정해 두고 계산해 보세요.</p></details>
+            <details><summary>평단가가 내려가면 손실이 줄어드나요?</summary><p>평단가가 내려가면 같은 가격에서도 손익분기점이 낮아지지만, 총 투자 원금이 늘어나므로 주가가 더 떨어질 때 손실 금액은 커질 수 있습니다. 현재 주가를 넣어 평가손익을 함께 확인하세요.</p></details>
+          </div>
+        </div></details>
+        <details class="fold fold--group"><summary><span class="fold__t">관련 도구 · 퍼가기</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
+          <section class="section">
+            <div class="section-head"><h2>함께 쓰면 좋은 도구</h2></div>
+            <div class="grid grid--2" data-related>
+        <a class="calc-card" href="../overseas-stock-tax/">
+          <div class="calc-card__top"><span class="calc-card__tag">세금·절세</span></div>
+          <p class="calc-card__name">해외주식 양도세 계산기</p>
+          <p class="calc-card__desc">250만원 공제 후 22%</p>
+          <div class="calc-card__foot"><span>계산기 열기</span><span class="arrow" aria-hidden="true">→</span></div>
+        </a>
+        <a class="calc-card" href="../isa/">
+          <div class="calc-card__top"><span class="calc-card__tag">세금·절세</span></div>
+          <p class="calc-card__name">ISA 비과세 계산기</p>
+          <p class="calc-card__desc">비과세 200만·400만 · 9.9%</p>
+          <div class="calc-card__foot"><span>계산기 열기</span><span class="arrow" aria-hidden="true">→</span></div>
+        </a>
+        <a class="calc-card" href="../deposit-interest/">
+          <div class="calc-card__top"><span class="calc-card__tag">세금·절세</span></div>
+          <p class="calc-card__name">예금·적금 이자 계산기</p>
+          <p class="calc-card__desc">이자소득세 15.4% · 세후 수령액</p>
+          <div class="calc-card__foot"><span>계산기 열기</span><span class="arrow" aria-hidden="true">→</span></div>
+        </a>
+        <a class="calc-card" href="../year-end-refund/">
+          <div class="calc-card__top"><span class="calc-card__tag">세금·절세</span></div>
+          <p class="calc-card__name">연말정산 환급 계산기</p>
+          <p class="calc-card__desc">환급·추가납부 추정</p>
+          <div class="calc-card__foot"><span>계산기 열기</span><span class="arrow" aria-hidden="true">→</span></div>
+        </a>
+            </div>
+            <p class="related-all"><a href="../sitemap/">도구 41종 전체 목록 보기</a></p>
+          </section>
+<section class="section embed-share" data-embed-share>
+        <div class="section-head">
+          <h2>이 계산기 퍼가기</h2>
+          <p>블로그·노션에 붙이면 방문자가 그 자리에서 바로 계산할 수 있습니다. 아래 코드에 출처 링크가 함께 들어 있습니다.</p>
+        </div>
+        <div class="embed-share__box">
+          <label class="sr-only" for="embed-code-average-price">임베드 코드</label>
+          <textarea id="embed-code-average-price" class="embed-share__code" rows="3" readonly spellcheck="false">&lt;iframe src=&quot;https://vgpymw5zfv-star.github.io/average-price/?embed=1&quot; width=&quot;100%&quot; height=&quot;640&quot; loading=&quot;lazy&quot; style=&quot;border:0;max-width:720px;border-radius:16px&quot; title=&quot;주식 평단가·물타기 계산기 — 도토리랩&quot;&gt;&lt;/iframe&gt;&lt;p&gt;&lt;a href=&quot;https://vgpymw5zfv-star.github.io/average-price/&quot;&gt;주식 평단가·물타기 계산기&lt;/a&gt; · 도토리랩&lt;/p&gt;</textarea>
+          <div class="embed-share__actions">
+            <button type="button" class="btn-ghost" data-copy-target="#embed-code-average-price" data-copy-done="복사됨">iframe 코드 복사</button>
+            <button type="button" class="btn-ghost" data-copy-text="https://vgpymw5zfv-star.github.io/average-price/?embed=1" data-copy-done="복사됨">노션용 URL 복사</button>
+            <a class="embed-share__open" href="https://vgpymw5zfv-star.github.io/average-price/?embed=1" target="_blank" rel="noopener">임베드 미리보기 ↗</a>
+          </div>
+          <p class="embed-share__note">권장 높이 640px · 노션은 <b>/embed</b> 블록에 URL을 붙여넣으세요. 입력값은 방문자 브라우저 안에서만 계산됩니다.</p>
+        </div>
+      </section>
+</div></details>
+      </section>
+
+      <div class="embed-footer"><a href="https://vgpymw5zfv-star.github.io/average-price/" target="_blank" rel="noopener">도토리랩 전체 보기 ↗</a></div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__top">
+        <a class="site-footer__brand" href="../index.html">
+          <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8v1.9"/><path d="M5.9 9.1c0-2.5 2.7-4.5 6.1-4.5s6.1 2 6.1 4.5c0 .5-.4.9-.9.9H6.8c-.5 0-.9-.4-.9-.9z"/><path d="M7.3 10.9h9.4c0 4.4-1.9 8.6-4.7 10.2-2.8-1.6-4.7-5.8-4.7-10.2z"/></svg></span>
+          <span>도토리랩</span>
+        </a>
+        <nav aria-label="사이트 정보">
+          <a href="../about/">운영 소개</a>
+          <a class="site-footer__ext" href="https://dreamboat.kr/discover/dotorilab-salary-take-home-year-end-tax-calculators" target="_blank" rel="noopener">드림보트 소개 ↗</a>
+          <a href="../privacy/">개인정보처리방침</a>
+          <a href="../contact/">문의</a>
+          <a class="site-footer__ext" href="https://blog.naver.com/dotorisawon" target="_blank" rel="noopener">도토리노트 ↗</a>
+          <a class="site-footer__ext" href="https://news67.tistory.com" target="_blank" rel="noopener">티스토리 ↗</a>
+          <a href="../sitemap/">전체 도구 41개</a>
+        </nav>
+      </div>
+      <p class="site-footer__cats">도구: <a href="../index.html?cat=%EC%84%B8%EA%B8%88%C2%B7%EC%A0%88%EC%84%B8#idx-tax">세금·절세</a><a href="../index.html?cat=%EC%A7%81%EC%9E%A5%C2%B7%EA%B8%89%EC%97%AC#idx-work">직장·급여</a><a href="../index.html?cat=%EC%A3%BC%EA%B1%B0%C2%B7%EC%9B%A8%EB%94%A9#idx-house">주거·웨딩</a><a href="../index.html?cat=%EC%83%9D%ED%99%9C%C2%B7%EA%B5%AC%EB%8F%85#idx-life">생활·구독</a><a href="../index.html?cat=%EB%AC%B8%EC%84%9C%C2%B7%EC%9D%BC%EC%A0%95#idx-doc">문서·일정</a></p>
+      <p>기준일 <span data-기준일>2026년 12월</span> · 운영 도토리사원 · 입력값은 서버로 전송하지 않습니다</p>
+      <p class="disclaimer">이 사이트의 모든 계산 결과는 공개된 요율과 단순화한 가정에 따른 <strong>참고용 추정치</strong>입니다. 세금·요금·환급 여부는 개인의 실제 조건과 관계 기관의 최종 결정에 따라 달라질 수 있으며, 계산 결과를 근거로 한 신고·계약·투자 판단의 책임은 이용자에게 있습니다. 공식 기준은 국세청 홈택스, 한국전력공사, 국토교통부, 서울시 등 원문을 확인하세요.</p>
+      <p>© <span data-year>2026</span> 도토리랩. 직접 만든 무료 도구이며, 어떤 금융기관과도 제휴 관계가 없습니다.</p>
+      <div class="site-footer__badges"><a href="https://www.mangomarket.ai.kr/service/dotorilab?ref=dotorilab&amp;src=badge" target="_blank" rel="noopener"><img src="https://www.mangomarket.ai.kr/assets/img/bm/badge-light.svg" alt="도토리랩 - 로그인 없이 쓰는 생활·세금 계산기 41종 - 검은망고 등록 서비스" width="220" height="48" /></a></div>
+    </div>
+  </footer>
+  <dialog class="search-modal" id="search-modal" data-search-modal aria-label="도구 검색">
+    <div class="search-modal__box">
+      <div class="search-modal__field">
+        <span class="search-modal__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
+        <label class="sr-only" for="search-modal-input">도구 검색</label>
+        <input id="search-modal-input" class="search-modal__input" type="search" data-search-modal-input
+          placeholder="계산기 검색 (예: 주휴수당)"
+          autocomplete="off" spellcheck="false" aria-controls="search-modal-results"
+          aria-expanded="false" role="combobox" aria-autocomplete="list">
+        <button type="button" class="search-modal__close" data-search-modal-close aria-label="검색 닫기">닫기</button>
+      </div>
+      <p class="search-modal__cap" data-search-modal-cap hidden></p>
+      <div class="search-modal__list" id="search-modal-results" data-search-modal-results role="listbox" aria-label="도구 검색 결과"></div>
+      <p class="search-modal__empty" data-search-modal-empty hidden>맞는 도구가 없습니다. 다른 단어로 찾아보세요. <button type="button" class="search-modal__all" data-search-all>도구 41종 전체 보기 →</button></p>
+      <p class="search-modal__hint">↑↓ 이동 · Enter 열기 · Esc 닫기</p>
+    </div>
+  </dialog>
+  <script src="../assets/site-config.js"></script>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/app.js"></script>
+  <script src="../assets/js/dotori-core.js"></script>
+  <script src="../assets/js/dotori-kit.js"></script>
+  <script src="../assets/js/dotori-viz.js"></script>
+  <script src="../assets/js/dotori-boost.js"></script>
+  <script src="../assets/js/insight-data.js"></script>
+  <script src="../assets/js/result-insight.js"></script>
+  <script src="../assets/js/dotori-share.js"></script>
+  <script src="../assets/js/dotori-pwa.js"></script>
+  <script>
+(function(){'use strict';
+
+  function seg(id){
+    var g=document.getElementById(id); if(!g) return '';
+    var b=g.querySelector('button[aria-pressed="true"]');
+    return b?b.getAttribute('data-value'):'';
+  }
+  function num(id){
+    var el=document.getElementById(id); if(!el) return 0;
+    var v=parseFloat(String(el.value).replace(/[^0-9.\-]/g,''));
+    return isFinite(v)&&v>0?v:0;
+  }
+  function set(id,t){var el=document.getElementById(id); if(el) el.textContent=t;}
+  function show(id,on){var el=document.getElementById(id); if(!el) return; el.style.display=on?'':'none';}
+  function won(n){return Math.round(n).toLocaleString('ko-KR')+'원';}
+  function price(n){
+    if(n>=1000) return Math.round(n).toLocaleString('ko-KR')+'원';
+    return (Math.round(n*100)/100).toLocaleString('ko-KR',{maximumFractionDigits:2})+'원';
+  }
+  function qtyText(n){
+    var r=Math.round(n*100)/100;
+    return r.toLocaleString('ko-KR',{maximumFractionDigits:2})+'주';
+  }
+  function pctText(n,digits){
+    var d=(digits==null?1:digits);
+    return Math.abs(n).toFixed(d);
+  }
+
+  function syncMode(){
+    var mode=seg('ap-mode')||'qty';
+    show('ap-add-qty-wrap', mode==='qty');
+    show('ap-add-amt-wrap', mode==='amount');
+  }
+
+  function calc(){
+    var avg=num('ap-avg'), qty=num('ap-qty');
+    var buy=num('ap-buy');
+    var mode=seg('ap-mode')||'qty';
+    var addQty = mode==='qty' ? num('ap-add-qty') : (buy>0 ? num('ap-add-amt')/buy : 0);
+    var addAmt = mode==='qty' ? addQty*buy : num('ap-add-amt');
+    var oldAmt=avg*qty;
+
+    if(!avg||!qty||!buy||addQty<=0){
+      set('ap-new-avg','—');
+      set('ap-sub','보유 수량·평단가와 추가 매수 조건을 넣으면 새 평단가가 나옵니다.');
+      ['ap-old-amt','ap-add-out','ap-total-amt','ap-total-qty','ap-drop','ap-target-out','ap-pnl'].forEach(function(id){set(id,'—');});
+      renderScenarios(avg,qty,buy);
+      return;
+    }
+
+    var totalQty=qty+addQty;
+    var totalAmt=oldAmt+addAmt;
+    var newAvg=totalAmt/totalQty;
+    var drop=avg-newAvg;
+    var dropPct=avg>0?drop/avg*100:0;
+
+    set('ap-new-avg',price(newAvg));
+    if(drop>0){
+      set('ap-sub','평단 '+price(avg)+' → '+price(newAvg)+' · '+pctText(dropPct)+'% 낮아집니다.');
+    } else if(drop<0){
+      set('ap-sub','추가 매수 단가가 평단보다 높아 평단이 '+pctText(dropPct)+'% 올라갑니다.');
+    } else {
+      set('ap-sub','평단이 기존과 같습니다.');
+    }
+
+    set('ap-old-amt',won(oldAmt));
+    set('ap-add-out',won(addAmt)+' ('+qtyText(addQty)+')');
+    set('ap-total-amt',won(totalAmt));
+    set('ap-total-qty',qtyText(totalQty));
+    set('ap-drop', (drop>0?'−':'+')+price(Math.abs(drop))+' ('+(drop>0?'−':'+')+pctText(dropPct)+'%)');
+
+    var target=num('ap-target');
+    if(target>0){
+      if(target>=avg){
+        set('ap-target-out','현재 평단보다 낮게 넣어 주세요');
+      } else if(buy>=target){
+        set('ap-target-out','추가 단가가 목표보다 낮아야 계산됩니다');
+      } else {
+        var needQty=(avg*qty - target*qty)/(target-buy);
+        if(needQty<=0){ set('ap-target-out','이미 목표 이하입니다'); }
+        else {
+          set('ap-target-out',qtyText(needQty)+' · '+won(needQty*buy));
+        }
+      }
+    } else {
+      set('ap-target-out','목표가를 넣으면 계산됩니다');
+    }
+
+    var cur=num('ap-price');
+    if(cur>0){
+      var diff=cur-newAvg;
+      var pnl=diff*totalQty;
+      var sign=pnl>0?'+':(pnl<0?'−':'');
+      set('ap-pnl', sign+won(Math.abs(pnl))+' ('+(diff>=0?'+':'−')+pctText(newAvg>0?diff/newAvg*100:0)+'%)');
+    } else {
+      set('ap-pnl','현재가를 넣으면 계산됩니다');
+    }
+
+    renderScenarios(avg,qty,buy);
+  }
+
+  function renderScenarios(avg,qty,buy){
+    var body=document.getElementById('ap-scen-body');
+    if(!body) return;
+    var rows=body.querySelectorAll('tr');
+    var amounts=[1000000,3000000,5000000,10000000];
+    if(!avg||!qty||!buy){
+      rows.forEach(function(tr){
+        var tds=tr.querySelectorAll('td');
+        tds.forEach(function(td){td.textContent='—';});
+      });
+      return;
+    }
+    var oldAmt=avg*qty;
+    rows.forEach(function(tr,i){
+      var amt=amounts[i];
+      if(amt==null){ tr.hidden=true; return; }
+      var addQ=amt/buy;
+      var tQty=qty+addQ;
+      var nAvg=(oldAmt+amt)/tQty;
+      var dPct=avg>0?(avg-nAvg)/avg*100:0;
+      var tds=tr.querySelectorAll('td');
+      if(tds[0]) tds[0].textContent=qtyText(addQ);
+      if(tds[1]) tds[1].textContent=price(nAvg);
+      if(tds[2]) tds[2].textContent=(dPct>=0?'−':'+')+pctText(dPct)+'%';
+    });
+  }
+
+  document.querySelectorAll('.segment').forEach(function(g){
+    g.addEventListener('click',function(e){
+      var b=e.target.closest('button[data-value]'); if(!b) return;
+      g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true');
+      syncMode(); calc();
+    });
+  });
+  ['ap-avg','ap-qty','ap-buy','ap-add-qty','ap-add-amt','ap-target','ap-price'].forEach(function(id){
+    var el=document.getElementById(id); if(!el) return;
+    el.addEventListener('input',calc); el.addEventListener('change',calc);
+  });
+
+  syncMode(); calc();
+})();
+  </script>
+</body>
+</html>
