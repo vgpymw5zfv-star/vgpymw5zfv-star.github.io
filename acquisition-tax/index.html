@@ -39,24 +39,127 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "주택 취득세 계산기",
-  "url": "https://vgpymw5zfv-star.github.io/acquisition-tax/",
-  "description": "취득가액과 취득 후 주택 수를 넣으면 취득세·지방교육세·농어촌특별세를 합친 총 납부액이 바로 나옵니다. 6억 초과~9억 구간 계산식 세율, 조정대상지역 2주택 8%·3주택 12% 중과, 생애최초 감면 200만·300만원, 신고·납부 기한까지 2026년 12월 기준.",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "All",
-  "browserRequirements": "JavaScript 지원 브라우저",
-  "inLanguage": "ko-KR",
-  "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "KRW"
-  },
-  "author": {
-    "@type": "Person",
-    "name": "도토리사원"
-  }
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "주택 취득세 계산기",
+      "url": "https://vgpymw5zfv-star.github.io/acquisition-tax/",
+      "description": "취득가액과 취득 후 주택 수를 넣으면 취득세·지방교육세·농어촌특별세를 합친 총 납부액이 바로 나옵니다. 6억 초과~9억 구간 계산식 세율, 조정대상지역 2주택 8%·3주택 12% 중과, 생애최초 감면 200만·300만원, 신고·납부 기한까지 2026년 12월 기준.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "JavaScript 지원 브라우저",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "도토리사원"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "도토리랩",
+        "url": "https://vgpymw5zfv-star.github.io/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://vgpymw5zfv-star.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "취득세",
+          "item": "https://vgpymw5zfv-star.github.io/acquisition-tax/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "6억원을 넘으면 왜 세금이 확 오르나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "6억원 이하는 1%인데, 6억원을 넘으면 세율 자체가 (가액 × 2/3억원 − 3)% 식으로 올라가기 때문입니다. 6억 1,000만원이면 1.07%, 7억원이면 1.67%, 9억원이면 3%가 됩니다. 6억원에서 1,000만원 오를 때 세금은 660만원에서 717만 9,700원으로 약 58만원 늘어납니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "무주택인데 8%가 나와요",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "중과는 ‘취득 후’ 세대 주택 수로 따집니다. 지금 1주택을 갖고 한 채를 더 사면 2주택으로 계산됩니다. 일시적 2주택(3년 안에 종전 집 처분)이거나 공시가격 1억원(수도권 밖 2억원) 이하 지방 저가주택은 주택 수에서 빠지거나 중과가 배제되니, 해당되면 주택 수를 낮춰 다시 계산해 보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "생애최초 감면은 누가 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "취득일 현재 본인과 배우자 모두 주택을 소유한 적이 없고, 12억원 이하 주택을 직접 살 목적으로 매매로 사면 받습니다. 소득 기준은 없습니다. 2028년 12월 31일까지 취득분이 대상이고, 감면 신청은 취득세 신고 때 함께 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "300만원 한도는 어떤 집인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전용면적 60㎡ 이하이면서 3억원(수도권 6억원) 이하인 연립·다세대 같은 공동주택(아파트 제외), 도시형 생활주택, 다가구주택의 60㎡ 이하 호수, 그리고 인구감소지역에 있는 주택입니다. 같은 59㎡라도 아파트면 200만원 한도입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "감면받고 3년 안에 팔면 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "감면받은 취득세를 전액 추징합니다. 취득일부터 3년 안에 매각·증여하거나 임대 등 다른 용도로 쓰면 해당됩니다. 반면 2026년 1월 1일 이후 취득분은 ‘3개월 안에 전입’ 요건이 추징 사유에서 빠졌습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "증여받으면 취득세가 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기본 3.5%에 지방교육세 0.3%가 붙어 3.8%입니다. 다만 조정대상지역에 있으면서 시가표준액 3억원 이상인 주택을 증여받으면 12%(합계 12.4%)로 중과되고, 1세대 1주택자가 그 집을 배우자·직계존비속에게 주면 3.5%가 유지됩니다. 판단 기준은 받는 사람이 아니라 주는 사람의 주택 수입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "상속은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2.8%에 지방교육세 0.16%를 더해 2.96%입니다. 상속인 가구가 국내에 그 주택 한 채만 갖게 되면 0.8%로 낮아지고 농어촌특별세도 비과세됩니다. 상속은 다주택 중과 대상이 아닙니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "오피스텔도 같은 세율인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 건축물대장에 주택이 아닌 주거용 오피스텔은 주택 유상거래 세율(1~3%)이 아니라 일반 유상취득 세율 4%가 적용됩니다. 생애최초 감면도 2026년 12월 현재는 주택만 대상이라 오피스텔은 받을 수 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "계산 금액이 고지서와 다르면요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 계산기는 표준세율과 단순화한 가정으로 추정합니다. 시·도 조례로 세율이 달라지거나, 지방 저가주택·일시적 2주택·감면 중복 같은 예외가 있으면 실제 고지액이 달라집니다. 신고 전에 위택스 모의계산이나 관할 시·군·구청 세무과에서 확인하세요."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>

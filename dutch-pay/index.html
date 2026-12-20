@@ -140,6 +140,14 @@
             "@type": "Answer",
             "text": "아니요. 모든 계산은 접속한 브라우저 안에서만 실행되고 이름·금액을 서버로 보내지 않습니다. 공유 링크에도 이름·금액이 담기지 않아, 링크를 받은 사람은 예시 값으로 채워진 계산기를 보게 됩니다."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "송금 수수료도 계산에 들어가나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 은행·간편송금 송금 수수료는 계산기에 포함하지 않습니다. 이 계산기는 참석자별 부담액과 서로 주고받을 금액의 상계만 계산하므로, 실제 송금 수수료는 이용하는 은행·간편송금 앱의 안내를 확인하세요."
+          }
         }
       ]
     }
@@ -286,6 +294,33 @@
           </ul>
         </div>
       </section>
+<section class="section" id="dutch-pay-sources" aria-labelledby="dutch-pay-sources-title">
+        <div class="section-head">
+          <h2 id="dutch-pay-sources-title">정산 기준과 송금 참고</h2>
+          <p>이 계산기가 무엇을 기준으로 나누고, 실제 송금 때 무엇을 확인해야 하는지 정리했습니다.</p>
+        </div>
+        <div class="prose">
+          <h3>계산 기준</h3>
+          <ul>
+            <li><strong>1인 부담</strong> = 그 차수 결제액 ÷ 그 차수 참석자 수. 정산 단위(1·10·100·1,000원)로 올림하고 남는 끝전은 그 차수의 결제자가 부담합니다. 부담액 합계는 결제액과 정확히 같아 미수금이 남지 않습니다.</li>
+            <li><strong>상계</strong>는 각자 (결제한 금액 − 부담할 금액)을 구해 받을 사람과 보낼 사람을 큰 금액부터 짝지어 실제 송금 건수를 줄이는 방식입니다. 차수를 합산한 뒤 한 번만 정산합니다.</li>
+            <li><strong>포함하지 않는 것</strong>: 은행·간편송금 송금 수수료, 봉사료·팁, 취소·노쇼 인원 정산, 상계 후 남는 1원 단위 끝전.</li>
+          </ul>
+          <h3>송금 전 확인과 착오송금 대비</h3>
+          <ul>
+            <li>여러 명에게 나눠 보낼 때는 <strong>이체 직전 계좌번호·예금주·금액 재확인</strong>이 중요합니다. 금융위원회·예금보험공사가 예금보험공사에 접수된 착오송금 14,717건을 분석한 결과(금융위원회 2024-05-08 보도자료), 스마트폰 앱(모바일뱅킹·간편송금)을 이용할 때 발생한 경우가 64.5%였고 계좌번호 입력 실수(66.8%)·최근 송금 목록 선택 실수(28.3%)가 주된 원인이었습니다.</li>
+            <li>잘못 보냈으면 <strong>이용한 금융회사·간편송금업체에 먼저 반환을 요청</strong>하고, 해결되지 않으면 예금보험공사 ‘착오송금 반환지원제도’를 쓸 수 있습니다. 대상은 <strong>건당 5만원 이상 1억원 이하</strong>, <strong>송금일부터 1년 이내</strong> 신청분이며, 사기·보이스피싱·지급정지·압류 계좌 등은 지원 대상에서 빠집니다.</li>
+            <li>은행·간편송금별 송금 수수료와 오픈뱅킹 이체 한도는 서비스마다 다르니, 큰 금액 정산은 보내기 전에 각 은행·앱의 수수료·한도 안내를 확인하세요.</li>
+          </ul>
+        </div>
+        <div class="section-head"><h2>공식 출처</h2></div>
+        <ul class="source-list">
+          <li><a href="https://www.fsc.go.kr/no010101/82243" target="_blank" rel="noopener">스마트폰 송금 실수 줄이는 예방 기능 강화 보도자료(2024-05-08) — 착오송금 분석·예금주 확인창</a> <span>금융위원회</span></li>
+          <li><a href="https://www.kdic.or.kr/sp/kmrs/kmrsItrdAplyTrgt/selectScrn.do" target="_blank" rel="noopener">착오송금반환지원 신청대상 — 5만원 이상 1억원 이하·1년 이내·금융회사 우선 요청</a> <span>예금보험공사</span></li>
+          <li><a href="https://portal.kfb.or.kr/compare/main.php" target="_blank" rel="noopener">은행 수수료 비교공시(예금·대출·기타 수수료)</a> <span>전국은행연합회 소비자포털</span></li>
+          <li><a href="https://www.openbanking.or.kr/" target="_blank" rel="noopener">오픈뱅킹 공동업무 안내</a> <span>금융결제원</span></li>
+        </ul>
+      </section>
 </div></details>
         <details class="fold fold--group"><summary><span class="fold__t">표 · 그래프로 비교</span></summary><div class="fold__body">
 <section class="section boost" id="dutch-pay-chart" data-boost-section hidden aria-labelledby="dutch-pay-chart-title">
@@ -412,7 +447,7 @@
         </div>
       </section>
 </div></details>
-        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">7개</span></summary><div class="fold__body">
+        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">8개</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>자주 묻는 질문</h2>
@@ -445,6 +480,10 @@
       <details>
         <summary>입력한 이름이 서버에 저장되나요?</summary>
         <p>아니요. 모든 계산은 접속한 브라우저 안에서만 실행되고 이름·금액을 서버로 보내지 않습니다. 공유 링크에도 이름·금액이 담기지 않아, 링크를 받은 사람은 예시 값으로 채워진 계산기를 보게 됩니다.</p>
+      </details>
+      <details>
+        <summary>송금 수수료도 계산에 들어가나요?</summary>
+        <p>아니요. 은행·간편송금 송금 수수료는 계산기에 포함하지 않습니다. 이 계산기는 참석자별 부담액과 서로 주고받을 금액의 상계만 계산하므로, 실제 송금 수수료는 이용하는 은행·간편송금 앱의 안내를 확인하세요.</p>
       </details>
     </div>
       </section>
