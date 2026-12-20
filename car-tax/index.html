@@ -39,24 +39,106 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "자동차세 연납 계산기",
-  "url": "https://vgpymw5zfv-star.github.io/car-tax/",
-  "description": "비영업용 승용차 배기량과 차령을 넣으면 자동차세 연세액, 지방교육세 30%, 1월 연납 공제액(공제 이자율 5%, 연세액의 약 4.58%)까지 계산합니다. 2026년 12월 기준.",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "All",
-  "browserRequirements": "JavaScript 지원 브라우저",
-  "inLanguage": "ko-KR",
-  "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "KRW"
-  },
-  "author": {
-    "@type": "Person",
-    "name": "도토리사원"
-  }
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "자동차세 연납 계산기",
+      "url": "https://vgpymw5zfv-star.github.io/car-tax/",
+      "description": "비영업용 승용차 배기량과 차령을 넣으면 자동차세 연세액, 지방교육세 30%, 1월 연납 공제액(공제 이자율 5%, 연세액의 약 4.58%)까지 계산합니다. 2026년 12월 기준.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "JavaScript 지원 브라우저",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "도토리사원"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "도토리랩",
+          "item": "https://vgpymw5zfv-star.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "자동차세 연납 계산기",
+          "item": "https://vgpymw5zfv-star.github.io/car-tax/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "연납 할인 10%는 아닌가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "10%는 법이 정한 상한입니다. 실제 공제 이자율은 5%이고, 남은 기간 세액에만 곱하므로 1월 연납 기준 연세액의 약 4.58%가 빠집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "전기차도 같은가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 전기차 등 그 밖의 승용자동차는 비영업용 연 10만원 정액입니다. 이 계산기는 배기량 과세 차량 기준입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "연납 후 차를 팔면요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "남은 기간분은 돌려받을 수 있습니다. 소유권이 바뀌면 일할 계산으로 정산됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "연납 신청 기간은 언제인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1월 연납은 보통 1월 16일부터 31일까지 위택스나 지자체에서 신청·납부합니다. 지역마다 일정이 조금 다를 수 있어 고지서와 위택스 안내를 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "경차·전기차도 같은가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "경차는 배기량 구간 세율이 낮고, 전기차 등 그 밖의 승용자동차는 비영업용 연 10만원 정액입니다. 이 계산기는 배기량 과세 차량 기준입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "6월·9월 연납도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 3월·6월·9월에도 연납할 수 있지만 남은 기간이 짧아 공제율이 약 3.77%·2.5%·1.25%로 줄어듭니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "고지서 금액과 다르면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "차령 경감, 소유 기간 일할 계산, 지자체 조례 차이로 달라질 수 있습니다. 실제 납부액은 고지서와 위택스 조회 금액이 기준입니다."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
@@ -131,12 +213,25 @@
             <p>차령이 3년 이상이면 매년 5%씩 최대 50%까지 경감됩니다. 연납 공제는 납부기한 다음 날부터 12월 31일까지의 세액에 공제 이자율 5%를 곱해 계산합니다(지방세법 제128조, 시행령 제125조). 1월 연납은 연세액의 약 4.58%, 3월은 약 3.77%, 6월은 2.5%, 9월은 1.25%가 줄어듭니다.</p>
           </section>
           <section class="section">
+            <div class="section-head"><h2>언제 쓰나요</h2></div>
+            <p>1월 연납으로 한 번에 낼지, 6월·12월 정기분으로 나눠 낼지 비교할 때 씁니다. 연납 공제는 남은 기간 세액에만 붙으므로 일찍 낼수록 공제액이 커집니다. 납부기한은 <a href="../dday/">D-day 계산기</a>로, 차량 유지비 전체는 <a href="../subscription-audit/">고정비·구독료 진단</a>으로 함께 점검하면 좋습니다.</p>
+          </section>
+          <section class="section">
+            <div class="section-head"><h2>숫자로 보는 예시</h2></div>
+            <div class="table-wrap"><table class="data"><thead><tr><th scope="col">차량 조건</th><th scope="col">연세액+지방교육세</th><th scope="col">1월 연납</th><th scope="col">공제액</th></tr></thead><tbody><tr><td>1,999cc · 1년차</td><td>519,740원</td><td>495,960원</td><td>23,780원 (약 4.58%)</td></tr><tr><td>1,999cc · 1년차, 6월 연납</td><td>519,740원</td><td>약 506,750원</td><td>약 2.5% 공제</td></tr></tbody></table></div>
+            <p>배기량 1,999cc, 차령 경감 없는 1년차 기준 예시입니다.</p>
+          </section>
+          <section class="section">
+            <div class="section-head"><h2>헷갈리기 쉬운 점</h2></div>
+            <p>연납 할인이 10%라는 말은 법이 정한 상한일 뿐입니다. 실제 공제 이자율은 5%이고 남은 기간 세액에만 곱하므로 1월 연납 기준 약 4.58%가 빠집니다. 전기차는 배기량 과세가 아니라 연 10만원 정액이라 이 계산기와 다릅니다.</p>
+          </section>
+          <section class="section">
             <div class="section-head"><h2>공식 출처</h2></div>
             <ul class="source-list"><li><a href="https://www.law.go.kr/법령/지방세법" target="_blank" rel="noopener">지방세법 제127조(과세표준과 세율)·제128조(연납 공제)</a> <span>법제처 국가법령정보센터</span></li><li><a href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스 — 자동차세 연납 신청·조회</a> <span>wetax.go.kr</span></li></ul>
           </section>
         </div></details>
         <details class="fold fold--group"><summary><span class="fold__t">자주 묻는 질문</span></summary><div class="fold__body">
-          <div class="faq"><details><summary>연납 할인 10%는 아닌가요?</summary><p>10%는 법이 정한 상한입니다. 실제 공제 이자율은 5%이고, 남은 기간 세액에만 곱하므로 1월 연납 기준 연세액의 약 4.58%가 빠집니다.</p></details><details><summary>전기차도 같은가요?</summary><p>아니요. 전기차 등 그 밖의 승용자동차는 비영업용 연 10만원 정액입니다. 이 계산기는 배기량 과세 차량 기준입니다.</p></details><details><summary>연납 후 차를 팔면요?</summary><p>남은 기간분은 돌려받을 수 있습니다. 소유권이 바뀌면 일할 계산으로 정산됩니다.</p></details></div>
+          <div class="faq"><details><summary>연납 할인 10%는 아닌가요?</summary><p>10%는 법이 정한 상한입니다. 실제 공제 이자율은 5%이고, 남은 기간 세액에만 곱하므로 1월 연납 기준 연세액의 약 4.58%가 빠집니다.</p></details><details><summary>전기차도 같은가요?</summary><p>아니요. 전기차 등 그 밖의 승용자동차는 비영업용 연 10만원 정액입니다. 이 계산기는 배기량 과세 차량 기준입니다.</p></details><details><summary>연납 후 차를 팔면요?</summary><p>남은 기간분은 돌려받을 수 있습니다. 소유권이 바뀌면 일할 계산으로 정산됩니다.</p></details><details><summary>연납 신청 기간은 언제인가요?</summary><p>1월 연납은 보통 1월 16일부터 31일까지 위택스나 지자체에서 신청·납부합니다. 지역마다 일정이 조금 다를 수 있어 고지서와 위택스 안내를 확인하세요.</p></details><details><summary>경차·전기차도 같은가요?</summary><p>경차는 배기량 구간 세율이 낮고, 전기차 등 그 밖의 승용자동차는 비영업용 연 10만원 정액입니다. 이 계산기는 배기량 과세 차량 기준입니다.</p></details><details><summary>6월·9월 연납도 되나요?</summary><p>네. 3월·6월·9월에도 연납할 수 있지만 남은 기간이 짧아 공제율이 약 3.77%·2.5%·1.25%로 줄어듭니다.</p></details><details><summary>고지서 금액과 다르면 어떻게 하나요?</summary><p>차령 경감, 소유 기간 일할 계산, 지자체 조례 차이로 달라질 수 있습니다. 실제 납부액은 고지서와 위택스 조회 금액이 기준입니다.</p></details></div>
         </div></details>
         <details class="fold fold--group"><summary><span class="fold__t">관련 도구 · 퍼가기</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
           <section class="section">
@@ -166,10 +261,10 @@
           <p class="calc-card__desc">간소화 누락 서류까지</p>
           <div class="calc-card__foot"><span>계산기 열기</span><span class="arrow" aria-hidden="true">→</span></div>
         </a>
-        <a class="calc-card" href="../average-price/">
+        <a class="calc-card" href="../dday/">
           <div class="calc-card__top"><span class="calc-card__tag">세금·절세</span></div>
-          <p class="calc-card__name">주식 평단가·물타기 계산기</p>
-          <p class="calc-card__desc">추가 매수 후 평단가·필요 금액</p>
+          <p class="calc-card__name">D-day 계산기</p>
+          <p class="calc-card__desc">연납·납부기한까지 남은 날</p>
           <div class="calc-card__foot"><span>계산기 열기</span><span class="arrow" aria-hidden="true">→</span></div>
         </a>
             </div>

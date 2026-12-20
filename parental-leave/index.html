@@ -39,24 +39,106 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "육아휴직 급여 계산기",
-  "url": "https://vgpymw5zfv-star.github.io/parental-leave/",
-  "description": "월 통상임금과 휴직 기간을 넣으면 1~3개월 상한 250만원, 4~6개월 200만원, 7개월부터 통상임금 80% 상한 160만원 기준으로 육아휴직 급여 총액을 계산합니다. 2026년 12월 기준.",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "All",
-  "browserRequirements": "JavaScript 지원 브라우저",
-  "inLanguage": "ko-KR",
-  "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "KRW"
-  },
-  "author": {
-    "@type": "Person",
-    "name": "도토리사원"
-  }
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "육아휴직 급여 계산기",
+      "url": "https://vgpymw5zfv-star.github.io/parental-leave/",
+      "description": "월 통상임금과 휴직 기간을 넣으면 1~3개월 상한 250만원, 4~6개월 200만원, 7개월부터 통상임금 80% 상한 160만원 기준으로 육아휴직 급여 총액을 계산합니다. 2026년 12월 기준.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "JavaScript 지원 브라우저",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "도토리사원"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "도토리랩",
+          "item": "https://vgpymw5zfv-star.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "육아휴직 급여 계산기",
+          "item": "https://vgpymw5zfv-star.github.io/parental-leave/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "통상임금은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "정기적·일률적으로 지급하기로 정한 임금입니다. 기본급과 고정 수당은 포함되고, 성과급이나 연장근로수당은 보통 빠집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "회사에서 돈을 받으면 줄어드나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "휴직 중 회사에서 받은 금품과 급여 합계가 월 통상임금을 넘으면 넘는 만큼 급여가 줄어들 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "부모급여와 같이 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네, 부모급여·아동수당과는 별개로 받습니다. 이 계산기에는 포함하지 않았습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "6+6 부모육아휴직제 조건은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "자녀 생후 18개월 이내에 부모가 모두 육아휴직을 쓰면 첫 6개월 상한이 단계적으로 올라갑니다. 해당 여부는 고용24에서 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "사후지급금은 없어졌나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 예전처럼 일부를 복직 후 받는 구조가 아니라 휴직 기간 중에 전액 지급되는 방식으로 바뀌었습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "신청 시점은 언제인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "휴직 시작 후 1개월이 지난 시점부터 신청할 수 있고, 휴직 종료 후 12개월 안에 신청해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "배우자와 동시에 휴직하면 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "동시 휴직도 가능하고, 조건을満た하면 6+6 부모육아휴직제 상한이 적용될 수 있습니다. 각자 고용보험 가입 요건을 확인하세요."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
@@ -131,12 +213,25 @@
             <p>자녀 생후 18개월 이내에 부모가 모두 휴직하면 6+6 부모육아휴직제로 첫 6개월 상한이 250·250·300·350·400·450만원까지 올라갑니다. 이 계산기는 일반·한부모 기준이며, 6+6 해당 여부는 고용24에서 확인하세요. 급여는 비과세이고 휴직 기간 중에 전액 지급됩니다.</p>
           </section>
           <section class="section">
+            <div class="section-head"><h2>언제 쓰나요</h2></div>
+            <p>육아휴직을 몇 개월 쓸지, 휴직 중 매달 얼마가 들어오는지 계획할 때 씁니다. 구간마다 상한이 달라 통상임금이 높아도 받는 금액은 상한에서 멈춥니다. 휴직 중 건강보험료는 <a href="../health-insurance/">건강보험료 계산기</a>, 종료일 관리는 <a href="../dday/">D-day 계산기</a>와 함께 확인하세요.</p>
+          </section>
+          <section class="section">
+            <div class="section-head"><h2>숫자로 보는 예시</h2></div>
+            <div class="table-wrap"><table class="data"><thead><tr><th scope="col">구간</th><th scope="col">지급률·상한</th><th scope="col">통상임금 300만원 기준</th></tr></thead><tbody><tr><td>1~3개월</td><td>100% · 상한 250만원</td><td>월 250만원 × 3 = 750만원</td></tr><tr><td>4~6개월</td><td>100% · 상한 200만원</td><td>월 200만원 × 3 = 600만원</td></tr><tr><td>7~12개월</td><td>80% · 상한 160만원</td><td>월 160만원 × 6 = 960만원</td></tr><tr><td>12개월 합계</td><td></td><td>총 2,310만원</td></tr></tbody></table></div>
+            <p>통상임금 300만원, 일반 기준 12개월 예시입니다. 통상임금 400만원이어도 상한 때문에 같은 금액입니다.</p>
+          </section>
+          <section class="section">
+            <div class="section-head"><h2>헷갈리기 쉬운 점</h2></div>
+            <p>급여는 통상임금에 지급률을 곱한 뒤 구간별 상한을 적용합니다. 그래서 통상임금이 300만원이든 400만원이든 12개월 총액은 2,310만원으로 같습니다. 부모급여·아동수당과는 별개로 받고, 휴직 중 회사에서 받은 금품이 많으면 급여가 줄어들 수 있습니다.</p>
+          </section>
+          <section class="section">
             <div class="section-head"><h2>공식 출처</h2></div>
             <ul class="source-list"><li><a href="https://www.law.go.kr/법령/고용보험법시행령" target="_blank" rel="noopener">고용보험법 시행령 제95조(육아휴직 급여)</a> <span>법제처 국가법령정보센터</span></li><li><a href="https://www.work24.go.kr" target="_blank" rel="noopener">고용24 — 육아휴직 급여 신청 안내</a> <span>work24.go.kr</span></li></ul>
           </section>
         </div></details>
         <details class="fold fold--group"><summary><span class="fold__t">자주 묻는 질문</span></summary><div class="fold__body">
-          <div class="faq"><details><summary>통상임금은 무엇인가요?</summary><p>정기적·일률적으로 지급하기로 정한 임금입니다. 기본급과 고정 수당은 포함되고, 성과급이나 연장근로수당은 보통 빠집니다.</p></details><details><summary>회사에서 돈을 받으면 줄어드나요?</summary><p>휴직 중 회사에서 받은 금품과 급여 합계가 월 통상임금을 넘으면 넘는 만큼 급여가 줄어들 수 있습니다.</p></details><details><summary>부모급여와 같이 받나요?</summary><p>네, 부모급여·아동수당과는 별개로 받습니다. 이 계산기에는 포함하지 않았습니다.</p></details></div>
+          <div class="faq"><details><summary>통상임금은 무엇인가요?</summary><p>정기적·일률적으로 지급하기로 정한 임금입니다. 기본급과 고정 수당은 포함되고, 성과급이나 연장근로수당은 보통 빠집니다.</p></details><details><summary>회사에서 돈을 받으면 줄어드나요?</summary><p>휴직 중 회사에서 받은 금품과 급여 합계가 월 통상임금을 넘으면 넘는 만큼 급여가 줄어들 수 있습니다.</p></details><details><summary>부모급여와 같이 받나요?</summary><p>네, 부모급여·아동수당과는 별개로 받습니다. 이 계산기에는 포함하지 않았습니다.</p></details><details><summary>6+6 부모육아휴직제 조건은 무엇인가요?</summary><p>자녀 생후 18개월 이내에 부모가 모두 육아휴직을 쓰면 첫 6개월 상한이 단계적으로 올라갑니다. 해당 여부는 고용24에서 확인하세요.</p></details><details><summary>사후지급금은 없어졌나요?</summary><p>네. 예전처럼 일부를 복직 후 받는 구조가 아니라 휴직 기간 중에 전액 지급되는 방식으로 바뀌었습니다.</p></details><details><summary>신청 시점은 언제인가요?</summary><p>휴직 시작 후 1개월이 지난 시점부터 신청할 수 있고, 휴직 종료 후 12개월 안에 신청해야 합니다.</p></details><details><summary>배우자와 동시에 휴직하면 어떻게 되나요?</summary><p>동시 휴직도 가능하고, 조건을満た하면 6+6 부모육아휴직제 상한이 적용될 수 있습니다. 각자 고용보험 가입 요건을 확인하세요.</p></details></div>
         </div></details>
         <details class="fold fold--group"><summary><span class="fold__t">관련 도구 · 퍼가기</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
           <section class="section">
@@ -166,10 +261,10 @@
           <p class="calc-card__desc">평균임금·근속기간</p>
           <div class="calc-card__foot"><span>계산기 열기</span><span class="arrow" aria-hidden="true">→</span></div>
         </a>
-        <a class="calc-card" href="../average-price/">
+        <a class="calc-card" href="../health-insurance/">
           <div class="calc-card__top"><span class="calc-card__tag">세금·절세</span></div>
-          <p class="calc-card__name">주식 평단가·물타기 계산기</p>
-          <p class="calc-card__desc">추가 매수 후 평단가·필요 금액</p>
+          <p class="calc-card__name">건강보험료 계산기</p>
+          <p class="calc-card__desc">휴직 중 건보료·피부양자 확인</p>
           <div class="calc-card__foot"><span>계산기 열기</span><span class="arrow" aria-hidden="true">→</span></div>
         </a>
             </div>

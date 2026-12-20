@@ -39,24 +39,106 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "ISA 비과세 계산기",
-  "url": "https://vgpymw5zfv-star.github.io/isa/",
-  "description": "ISA 납입액과 수익을 넣으면 일반형 비과세 200만원, 서민형 400만원을 빼고 초과분에 9.9% 분리과세를 적용한 세후 수익을 계산합니다. 일반 계좌 15.4%와 비교까지. 2026년 12월 기준.",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "All",
-  "browserRequirements": "JavaScript 지원 브라우저",
-  "inLanguage": "ko-KR",
-  "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "KRW"
-  },
-  "author": {
-    "@type": "Person",
-    "name": "도토리사원"
-  }
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "ISA 비과세 계산기",
+      "url": "https://vgpymw5zfv-star.github.io/isa/",
+      "description": "ISA 납입액과 수익을 넣으면 일반형 비과세 200만원, 서민형 400만원을 빼고 초과분에 9.9% 분리과세를 적용한 세후 수익을 계산합니다. 일반 계좌 15.4%와 비교까지. 2026년 12월 기준.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "JavaScript 지원 브라우저",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "도토리사원"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "도토리랩",
+          "item": "https://vgpymw5zfv-star.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ISA 비과세 계산기",
+          "item": "https://vgpymw5zfv-star.github.io/isa/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "서민형은 누가 가입하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "총급여 5,000만원 이하 근로자, 종합소득 3,800만원 이하 사업자 등이 대상입니다. 가입 시 소득 확인이 필요합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "손실이 나면 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ISA 안에서는 상품 간 손익이 합산됩니다. 순수익이 없으면 낼 세금도 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "3년 전에 해지하면요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "의무 가입 기간 3년을 채우지 않고 해지하면 비과세 혜택이 적용되지 않을 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "만기를 연장하면 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "만기 연장 시 비과세 한도와 납입 한도가 새로 적용되는지 금융회사 안내로 확인하세요. 연장하면 연금계좌 전환 시점도 함께 늦춰집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "연금계좌 전환 공제 조건은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ISA 만기 자금을 연금저축·IRP로 옮기면 전환금액의 10%, 최대 300만원까지 추가 세액공제 한도가 생길 수 있습니다. 기한 안에 입금해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "중개형과 신탁형 차이는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "중개형은 국내 상장주식 등을 직접 거래할 수 있고, 신탁형은 예금·펀드 등 금융회사가 제시하는 상품에 투자합니다. 세제 혜택 구조는 같습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "납입 한도는 이월되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "연 2,000만원 납입 한도는 쓰지 않은 만큼 다음 해로 이월되어 총 1억원까지 채울 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
@@ -131,12 +213,25 @@
             <p>일반 계좌에서 이자·배당에 붙는 15.4%와 비교하면, 수익이 비과세 한도를 넘을수록 절세 폭이 커집니다. 의무 가입 기간은 3년이며, 만기 자금을 연금계좌로 옮기면 전환금액의 10%, 최대 300만원까지 추가 세액공제 한도가 생길 수 있습니다.</p>
           </section>
           <section class="section">
+            <div class="section-head"><h2>언제 쓰나요</h2></div>
+            <p>ISA 만기 때 세금이 얼마인지, 일반 계좌보다 얼마나 아끼는지 비교할 때 씁니다. 수익이 비과세 한도를 넘을수록 절세 폭이 커집니다. 이자 상품 비교는 <a href="../deposit-interest/">예금·적금 이자 계산기</a>, 해외주식 세금은 <a href="../overseas-stock-tax/">해외주식 양도세 계산기</a>와 함께 보면 계좌 선택이 쉬워집니다.</p>
+          </section>
+          <section class="section">
+            <div class="section-head"><h2>숫자로 보는 예시</h2></div>
+            <div class="table-wrap"><table class="data"><thead><tr><th scope="col">수익 500만원 기준</th><th scope="col">비과세 한도</th><th scope="col">세금</th><th scope="col">세후 수익</th></tr></thead><tbody><tr><td>일반형 ISA</td><td>200만원</td><td>297,000원</td><td>4,703,000원</td></tr><tr><td>서민형 ISA</td><td>400만원</td><td>99,000원</td><td>4,901,000원</td></tr><tr><td>일반 계좌 15.4%</td><td>없음</td><td>770,000원</td><td>4,230,000원</td></tr></tbody></table></div>
+            <p>순수익 500만원, 초과분 9.9% 분리과세 기준 예시입니다.</p>
+          </section>
+          <section class="section">
+            <div class="section-head"><h2>헷갈리기 쉬운 점</h2></div>
+            <p>비과세는 납입액이 아니라 순수익에 적용됩니다. 의무 가입 기간 3년을 채우지 않고 해지하면 혜택이 사라질 수 있고, 만기 자금을 연금계좌로 옮기면 전환금액의 10%, 최대 300만원까지 추가 세액공제 한도가 생길 수 있습니다.</p>
+          </section>
+          <section class="section">
             <div class="section-head"><h2>공식 출처</h2></div>
             <ul class="source-list"><li><a href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener">조세특례제한법 제91조의18(개인종합자산관리계좌)</a> <span>법제처 국가법령정보센터</span></li><li><a href="https://www.fsc.go.kr" target="_blank" rel="noopener">금융위원회 — ISA 제도 안내</a> <span>fsc.go.kr</span></li></ul>
           </section>
         </div></details>
         <details class="fold fold--group"><summary><span class="fold__t">자주 묻는 질문</span></summary><div class="fold__body">
-          <div class="faq"><details><summary>서민형은 누가 가입하나요?</summary><p>총급여 5,000만원 이하 근로자, 종합소득 3,800만원 이하 사업자 등이 대상입니다. 가입 시 소득 확인이 필요합니다.</p></details><details><summary>손실이 나면 어떻게 되나요?</summary><p>ISA 안에서는 상품 간 손익이 합산됩니다. 순수익이 없으면 낼 세금도 없습니다.</p></details><details><summary>3년 전에 해지하면요?</summary><p>의무 가입 기간 3년을 채우지 않고 해지하면 비과세 혜택이 적용되지 않을 수 있습니다.</p></details></div>
+          <div class="faq"><details><summary>서민형은 누가 가입하나요?</summary><p>총급여 5,000만원 이하 근로자, 종합소득 3,800만원 이하 사업자 등이 대상입니다. 가입 시 소득 확인이 필요합니다.</p></details><details><summary>손실이 나면 어떻게 되나요?</summary><p>ISA 안에서는 상품 간 손익이 합산됩니다. 순수익이 없으면 낼 세금도 없습니다.</p></details><details><summary>3년 전에 해지하면요?</summary><p>의무 가입 기간 3년을 채우지 않고 해지하면 비과세 혜택이 적용되지 않을 수 있습니다.</p></details><details><summary>만기를 연장하면 어떻게 되나요?</summary><p>만기 연장 시 비과세 한도와 납입 한도가 새로 적용되는지 금융회사 안내로 확인하세요. 연장하면 연금계좌 전환 시점도 함께 늦춰집니다.</p></details><details><summary>연금계좌 전환 공제 조건은 무엇인가요?</summary><p>ISA 만기 자금을 연금저축·IRP로 옮기면 전환금액의 10%, 최대 300만원까지 추가 세액공제 한도가 생길 수 있습니다. 기한 안에 입금해야 합니다.</p></details><details><summary>중개형과 신탁형 차이는 무엇인가요?</summary><p>중개형은 국내 상장주식 등을 직접 거래할 수 있고, 신탁형은 예금·펀드 등 금융회사가 제시하는 상품에 투자합니다. 세제 혜택 구조는 같습니다.</p></details><details><summary>납입 한도는 이월되나요?</summary><p>연 2,000만원 납입 한도는 쓰지 않은 만큼 다음 해로 이월되어 총 1억원까지 채울 수 있습니다.</p></details></div>
         </div></details>
         <details class="fold fold--group"><summary><span class="fold__t">관련 도구 · 퍼가기</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
           <section class="section">

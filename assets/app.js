@@ -3598,6 +3598,11 @@
       a.href=rel.href;a.textContent="관련 도구: "+(rel.textContent||"").trim().split("\n")[0].slice(0,28);wrap.appendChild(a);}
     if(blog){var b=document.createElement("a");b.className="next-actions__btn";
       b.href=blog.href;b.textContent="블로그 글 보기";wrap.appendChild(b);}
+    var cp=document.createElement("button");cp.type="button";cp.className="next-actions__btn";
+    cp.textContent="결과 복사";cp.addEventListener("click",function(){
+      var t=(card.textContent||"").replace(/\s+/g," ").trim().slice(0,300);
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){cp.textContent="복사됨";});}
+    });wrap.appendChild(cp);
     card.insertAdjacentElement("afterend",wrap);
   }
   function init(){enhanceAll(document);nextActions();
