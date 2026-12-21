@@ -3453,6 +3453,10 @@ table.data.table--text tbody td {
 
 .banner__text {
   min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
   color: var(--sub);
   font-size: 13px;
   line-height: 1.45;
@@ -3461,14 +3465,6 @@ table.data.table--text tbody td {
 .banner__text strong {
   font-weight: 600;
   color: var(--sub);
-}
-
-@media (min-width: 560px) {
-  .banner__text {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
 }
 
 .banner__cta {
