@@ -9040,3 +9040,10 @@ input:disabled, select:disabled, textarea:disabled { opacity: .55; cursor: not-a
 .banner__cta, .ts-cta__go { background: var(--blue-soft); color: var(--blue-dark); }
 @media (hover: hover) { .banner__cta:hover, .ts-cta__go:hover { background: #dbeaff; color: var(--blue-dark); } }
 
+
+/* ===== 51) 모바일 A vs B 표 넘침 수정 (2026-12-22) — 41)의 .ab-table{min-width:540px}가
+   @media (max-width:720px)의 블록형 전환보다 뒤에 있어 모바일에서도 540px가 남던 문제 */
+@media (max-width: 720px) {
+  .ab-table { min-width: 0; table-layout: auto; }
+  .ab-table td, .ab-table thead th { white-space: normal; overflow: visible; text-overflow: clip; }
+}
