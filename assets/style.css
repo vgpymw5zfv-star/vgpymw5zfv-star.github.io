@@ -9048,13 +9048,59 @@ input:disabled, select:disabled, textarea:disabled { opacity: .55; cursor: not-a
   .ab-table td, .ab-table thead th { white-space: normal; overflow: visible; text-overflow: clip; }
 }
 
+
 /* ===== 52) 계산기 아래 전체 폭 보조 계산 카드 (2026-12-30) — /heating/ K-가스캐시백 · /salary/ 이번 달 수당 =====
-   calc-layout(2열 그리드)의 세 번째 자식으로 들어가 grid-column 1/-1 로 두 열을 모두 차지한다.
-   접힘(fold_sections)은 calc-layout 밖의 <section>만 가져가므로 이 카드는 항상 펼쳐진 채로 남는다.
-   모바일(900px 이하)에서는 calc-layout 이 flex-column 이므로 입력 → 결과 → 카드 순으로 쌓인다. */
+   보조 카드가 있는 두 페이지는 calc-layout 안에 .calc-grid 래퍼를 둔다:
+     <div class="calc-layout"><div class="calc-grid"> [calc-col][result-col] </div><div class="subcalc-card">…</div></div>
+   .calc-grid 가 기존 calc-layout 의 2열 배치를 그대로 맡고, calc-layout 은 세로 1열(래퍼 + 카드)이 된다.
+   → 데스크톱에서 .result-col(sticky)의 제한 상자가 .calc-grid 로 좁아져, 결과 카드가 아래 보조 카드 위로
+     겹쳐 떠오르지 않는다(예전 구조에서는 sticky 결과 카드가 두 번째 행 카드의 오른쪽 절반을 가렸다).
+   접힘(fold_sections)은 calc-layout 바깥의 <section>만 가져가므로 카드는 항상 펼쳐진 채로 남는다. */
+.calc-layout:has(> .calc-grid) {
+  display: block;
+}
+.calc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 1000px) {
+  .calc-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    gap: 18px;
+  }
+}
+@media (max-width: 900px) {
+  .calc-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+}
+@media (max-width: 560px) {
+  .calc-grid {
+    gap: 10px;
+  }
+}
+@media (min-width: 901px) {
+  .calc-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  }
+}
+body.embed-mode .calc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+@media print {
+  .calc-grid { display: block !important; }
+}
+
 .subcalc-card {
-  grid-column: 1 / -1;
   min-width: 0;
+  margin-top: 24px;
   padding: 26px 28px 24px;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -9105,7 +9151,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: .55; cursor: not-a
 }
 @media (max-width: 900px) {
   .subcalc-card {
-    order: 1;
+    margin-top: 12px;
   }
 }
 @media (max-width: 720px) {
@@ -9117,4 +9163,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: .55; cursor: not-a
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
+}
+@media print {
+  .subcalc-card { padding: 0; border: 0; box-shadow: none; }
 }
