@@ -48,7 +48,12 @@
       compareHead: document.getElementById("heat-compare-head"),
       compareBody: document.getElementById("heat-compare-table"),
       compareCaption: document.getElementById("heat-compare-caption"),
-      compareTableCaption: document.getElementById("heat-compare-caption-table")
+      compareTableCaption: document.getElementById("heat-compare-caption-table"),
+      /* K-가스캐시백 절감액 계산 */
+      cbCompare: document.getElementById("cb-compare"),
+      cbSaving: document.getElementById("cb-saving"),
+      cbGasSub: document.getElementById("cb-gas-sub"),
+      cbHint: document.getElementById("cb-hint")
     };
     if (!el.mj) return;
 
@@ -189,6 +194,101 @@
     guard(el.kwh, 0, 200000, "열량", "kWh");
     guard(el.areaM2, 0, 500, "면적", "㎡");
     guard(el.areaPyeong, 0, 200, "평수", "평");
+
+    function clampCb(node) {
+      if (!node) return;
+      function fix() {
+        if (node.value === "") return;
+        var v = Number(node.value);
+        if (!isFinite(v)) {
+          node.value = "";
+          return;
+        }
+        if (v < 0) node.value = "0";
+        else if (v > 100000) node.value = "100000";
+      }
+      node.addEventListener("change", fix);
+      node.addEventListener("blur", fix);
+    }
+    clampCb(el.cbCompare);
+    clampCb(el.cbSaving);
+
+    /* ---------------- K-가스캐시백 절감액 계산 ----------------
+       지급단가·구간·상한은 2026~2027 동절기 k-gascashback.or.kr 공지 기준(기온 보정 전).
+       예상 절감 가스요금은 위 계산기에서 고른 지역의 도시가스 주택용 요금표로 계산한다. */
+
+    function cbGasEstimate(compareM3, savingM3) {
+      var cfg = H.gasConfig({ region: region() });
+      var coef = UI.toNumber(el.coef, cfg.coef || 0.9945);
+      var heat = UI.toNumber(el.heat, 42.5);
+      var baseBill = H.gasBill(H.m3ToMj(compareM3, coef, heat), cfg).total;
+      var saveBill = H.gasBill(H.m3ToMj(Math.max(0, savingM3), coef, heat), cfg).total;
+      return { diff: baseBill - saveBill, cfg: cfg, coef: coef, heat: heat };
+    }
+
+    function cashbackRender() {
+      if (!el.cbCompare || !H.gasCashback) return;
+      var c = H.gasCashback(UI.toNumber(el.cbCompare, 0), UI.toNumber(el.cbSaving, 0));
+      if (!c.valid) {
+        UI.setText("cb-saved", "—");
+        UI.setText("cb-rate", "—");
+        UI.setText("cb-tier", "—");
+        UI.setText("cb-amount", "—");
+        UI.setText("cb-gas", "—");
+        if (el.cbGasSub) el.cbGasSub.textContent = "";
+        if (el.cbHint) {
+          el.cbHint.hidden = true;
+          el.cbHint.textContent = "";
+        }
+        return;
+      }
+
+      UI.setText("cb-saved", (c.increased ? "−" : "") + numLabel(c.savedAbs, 1) + "㎥");
+      UI.setText("cb-rate", (c.rateShown < 0 ? "−" : "") + numLabel(Math.abs(c.rateShown), 1) + "%");
+      if (c.eligible) {
+        UI.setText(
+          "cb-tier",
+          Core.comma(c.tierUnit) + "원/㎥ · " + c.tierLabel + (c.capped ? " (상한 적용)" : "")
+        );
+      } else {
+        UI.setText("cb-tier", c.tierLabel);
+      }
+      UI.setText("cb-amount", Core.won(c.amount));
+
+      var gas = cbGasEstimate(c.compare, c.saving);
+      UI.setText("cb-gas", (gas.diff < 0 ? "−" : "") + Core.won(Math.abs(gas.diff)));
+      if (el.cbGasSub) {
+        el.cbGasSub.textContent =
+          gas.cfg.label + " 도시가스 주택용 · 부가세 포함 · 캐시백과 별도로 " +
+          (gas.diff < 0 ? "청구서가 늘어나는 금액" : "청구서에서 줄어드는 금액") +
+          " (1㎥≈" + numLabel(gas.coef * gas.heat, 1) + "MJ)";
+      }
+
+      if (el.cbHint) {
+        var hint = "";
+        if (c.capped) {
+          hint =
+            "절감률이 30%를 넘어 상한(비교기간의 30% = " + numLabel(c.recognized, 1) + "㎥)까지만 인정했습니다. " +
+            "상한을 넘는 " + numLabel(c.overCap, 1) + "㎥는 캐시백에서 빠집니다.";
+        } else if (c.increased) {
+          hint =
+            "절감기간 사용량이 비교기간보다 " + numLabel(c.savedAbs, 1) + "㎥ 많아 절감률이 0% 아래입니다. " +
+            "비교기간보다 줄여야 캐시백이 생깁니다.";
+        } else if (c.next) {
+          if (c.tierUnit === 0) {
+            hint =
+              "절감률 " + c.next.rate + "%까지 " + numLabel(c.next.needM3, 1) + "㎥만 더 줄이면 " +
+              "지급 대상(" + c.next.unit + "원/㎥)입니다.";
+          } else {
+            hint =
+              c.next.rate + "% 경계까지 " + numLabel(c.next.needM3, 1) + "㎥만 더 줄이면 " +
+              "단가가 " + c.next.unit + "원/㎥로 올라 " + Core.won(c.next.amount) + "이 됩니다.";
+          }
+        }
+        el.cbHint.textContent = hint;
+        el.cbHint.hidden = !hint;
+      }
+    }
 
     /* ---------------- 렌더 ---------------- */
 
@@ -391,6 +491,7 @@
 
       renderWhy(r);
       renderCompare(r);
+      cashbackRender();
       if (window.DotoriNotifyResize) window.DotoriNotifyResize();
     }
 
@@ -603,6 +704,12 @@
       node.addEventListener("change", render);
     });
     UI.onInput(inputs, render, 90);
+
+    var cbInputs = [el.cbCompare, el.cbSaving];
+    cbInputs.filter(Boolean).forEach(function (node) {
+      node.addEventListener("change", cashbackRender);
+    });
+    UI.onInput(cbInputs, cashbackRender, 90);
 
     /* 초기 상태 */
     if (el.customWrap) el.customWrap.hidden = true;

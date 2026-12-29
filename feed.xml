@@ -5,7 +5,7 @@
     <link>https://vgpymw5zfv-star.github.io/</link>
     <description>2026년 12월 기준 공식 요율로 계산하는 무료 도구 41종</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 23 Dec 2026 14:41:11 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 07:29:32 +0900</lastBuildDate>
     <item>
       <title>도토리랩 — 연봉·세금·전세·이사·스드메·생활비 무료 도구 41종</title>
       <link>https://vgpymw5zfv-star.github.io/</link>
@@ -37,16 +37,16 @@
       <description>총급여 5,500만원 이하 17%, 8,000만원 이하 15% 월세 세액공제와 월세액 30% 현금영수증 소득공제를 실제 절세액으로 비교하고, 5년 경정청구 환급액까지 계산합니다.</description>
     </item>
     <item>
-      <title>지역난방 요금 계산기 · 사용량별 난방비·관리비 조회 | 도토리랩</title>
+      <title>겨울 난방비 계산기 · K-가스캐시백 절감액 계산 | 도토리랩</title>
       <link>https://vgpymw5zfv-star.github.io/heating/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/heating/</guid>
-      <description>지역난방 요금 계산기 · 사용량별 난방비·관리비 조회. 지역난방(Mcal)·도시가스(MJ) 사용열량을 넣으면 이번 달 난방비와 겨울 4개월 예상액이 나옵니다. 기본요금·부가세, 1℃ 낮출 때의 절감(약 7%), 사용량 변화 시나리오를 2026년 12월 공급사 요금표로 계산합니다.</description>
+      <description>지역난방·도시가스 겨울 난방비 계산기. 사용열량(Mcal·MJ)을 넣으면 이번 달 난방비와 겨울 4개월 예상액이 나오고, 전년 동절기보다 가스를 덜 쓰면 받는 K-가스캐시백(3~10% 미만 50원·10~20% 미만 100원·20~30% 이하 200원/㎥, 30% 상한) 절감액도 함께 계산합니다. 기본요금·부가세, 1℃ 낮출 때의 절감(약 7%)까지 2026년 12월 공급사 요금표 기준.</description>
     </item>
     <item>
       <title>2026 연봉 실수령액 — 비과세 식대 반영·실수령 300만이면 연봉 얼마 | 도토리랩</title>
       <link>https://vgpymw5zfv-star.github.io/salary/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/salary/</guid>
-      <description>2026년 4대보험 근로자 요율(국민연금 4.75%·건강보험 3.595%·장기요양 13.14%·고용보험 0.9%)과 간이세액표로 월 실수령액을 계산합니다. 비과세 식대·차량보조, 부양가족·자녀, 원천징수 비율, 중소기업 90% 감면을 반영하고, 월 실수령액에서 연봉을 역산하는 모드도 있습니다.</description>
+      <description>2026년 4대보험 근로자 요율(국민연금 4.75%·건강보험 3.595%·장기요양 13.14%·고용보험 0.9%)과 간이세액표로 월 실수령액을 계산합니다. 비과세 식대·차량보조, 부양가족·자녀, 원천징수 비율, 중소기업 90% 감면을 반영하고, 이번 달 야근수당·상여 같은 추가 수당을 넣으면 월급에 합산한 세전→세후 실수령을 다시 계산합니다. 월 실수령액에서 연봉을 역산하는 모드도 있습니다.</description>
     </item>
     <item>
       <title>전세 3억 vs 월세 70만 — 2년 총액·손익분기 월세 (2026) | 도토리랩</title>

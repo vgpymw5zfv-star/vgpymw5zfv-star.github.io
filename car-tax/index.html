@@ -180,6 +180,46 @@
             "@type": "Answer",
             "text": "차령 경감, 소유 기간 일할 계산, 지자체 조례 차이로 달라질 수 있습니다. 실제 납부액은 고지서와 위택스 조회 금액이 기준입니다."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "자동차세 연세액은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "비영업용 승용차 자동차세는 배기량(cc)에 cc당 세율을 곱한 금액이 연세액입니다. 1,000cc 이하 80원, 1,600cc 이하 140원, 1,600cc 초과 200원을 적용하고, 여기에 지방교육세 30%가 붙습니다. 예를 들어 2,000cc 1년차는 연세액 400,000원 + 지방교육세 120,000원 = 520,000원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "배기량 1,000cc·1,600cc 경계는 어느 구간인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "구간은 ‘이하’ 기준입니다. 1,000cc까지는 80원, 1,001~1,600cc는 140원, 1,601cc부터는 200원입니다. 예를 들어 1,600cc 1년차는 224,000원, 1,601cc 1년차는 320,200원으로 계산됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "차령 경감은 몇 년차부터 얼마나 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1~2년차는 경감이 없고, 3년차부터 매년 5%씩 올라 12년차 이상은 50%가 상한입니다. 예를 들어 7년차는 (7-2)×5% = 25% 경감되어 2,000cc 연세액 400,000원이 300,000원이 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "차령 경감과 연납 공제는 어떤 순서로 적용되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "차령 경감을 먼저 적용한 연세액에서 연납 공제액을 뺍니다. 예를 들어 2,000cc 7년차를 1월 연납하면 400,000원을 25% 경감한 300,000원에 1월 공제율(약 4.58%)을 적용해 공제액 13,726원이 빠지고, 지방교육세 85,882원을 포함해 372,156원을 냅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "연납하면 지방교육세도 함께 줄어드나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 계산기에서는 지방교육세를 연납 공제를 뺀 자동차세의 30%로 계산하므로, 공제액의 30%만큼 지방교육세도 함께 줄어듭니다. 예를 들어 2,000cc 1년차 1월 연납은 공제액 18,301원에 지방교육세 감소분 5,490원이 더해져, 나눠 낼 때 520,000원보다 총 23,792원 적은 496,208원이 됩니다."
+          }
         }
       ]
     }
@@ -287,7 +327,7 @@
           </section>
         </div></details>
         <details class="fold fold--group"><summary><span class="fold__t">자주 묻는 질문</span></summary><div class="fold__body">
-          <div class="faq"><details><summary>연납 할인 10%는 아닌가요?</summary><p>10%는 법이 정한 상한입니다. 실제 공제 이자율은 5%이고, 남은 기간 세액에만 곱하므로 1월 연납 기준 연세액의 약 4.58%가 빠집니다.</p></details><details><summary>전기차도 같은가요?</summary><p>아니요. 전기차 등 그 밖의 승용자동차는 비영업용 연 10만원 정액입니다. 이 계산기는 배기량 과세 차량 기준입니다.</p></details><details><summary>연납 후 차를 팔면요?</summary><p>남은 기간분은 돌려받을 수 있습니다. 소유권이 바뀌면 일할 계산으로 정산됩니다.</p></details><details><summary>연납 신청 기간은 언제인가요?</summary><p>법정 기간은 1월 16일~1월 31일이고, 2027년은 1월 31일이 일요일이라 지방세기본법 제24조 기한 특례로 2월 1일(월)까지 낼 수 있습니다. 지자체 공고에 따라 달라질 수 있어 위택스 안내를 확인하세요.</p></details><details><summary>2027년에도 공제 이자율이 5%인가요?</summary><p>현행 지방세법 시행령 제125조 제6항이 연 5%로 정하고 있습니다. 2027년 1월분 공제율을 따로 확정한 공고는 아직 없어 시행령이 유지된다는 전제로 계산했고, 실제 금액은 신청 화면에 표시되는 공제액이 기준입니다.</p></details><details><summary>연납하면 자동이체로 빠지나요?</summary><p>아니요. 연납분은 자동이체가 적용되지 않아 위택스·이택스·STAX 등에서 직접 납부해야 합니다. 신청만 하고 기한 안에 내지 않으면 6월·12월 정기분으로 다시 고지됩니다.</p></details><details><summary>서울 차량도 위택스에서 신청할 수 있나요?</summary><p>서울시 등록 차량은 서울시 이택스(etax.seoul.go.kr)나 STAX 앱에서 신청합니다. 그 밖의 지역은 위택스(wetax.go.kr)나 스마트위택스 앱을 쓰면 됩니다.</p></details><details><summary>작년에 연납했으면 다시 신청해야 하나요?</summary><p>같은 차량을 그대로 보유했다면 지자체가 보내는 연납 고지서로 기한 안에 내면 되는 경우가 많습니다. 차량을 바꿨거나 처음 연납한다면 직접 신청해야 합니다.</p></details><details><summary>연세액이 10만원 미만이면 어떻게 되나요?</summary><p>연세액이 10만원 미만인 차량은 1월과 3월에만 연납할 수 있습니다. 6월·9월 연납은 열리지 않습니다.</p></details><details><summary>경차·전기차도 같은가요?</summary><p>경차는 배기량 구간 세율이 낮고, 전기차 등 그 밖의 승용자동차는 비영업용 연 10만원 정액입니다. 이 계산기는 배기량 과세 차량 기준입니다.</p></details><details><summary>6월·9월 연납도 되나요?</summary><p>네. 3월·6월·9월에도 연납할 수 있지만 남은 기간이 짧아 공제율이 약 3.77%·2.5%·1.25%로 줄어듭니다.</p></details><details><summary>고지서 금액과 다르면 어떻게 하나요?</summary><p>차령 경감, 소유 기간 일할 계산, 지자체 조례 차이로 달라질 수 있습니다. 실제 납부액은 고지서와 위택스 조회 금액이 기준입니다.</p></details></div>
+          <div class="faq"><details><summary>연납 할인 10%는 아닌가요?</summary><p>10%는 법이 정한 상한입니다. 실제 공제 이자율은 5%이고, 남은 기간 세액에만 곱하므로 1월 연납 기준 연세액의 약 4.58%가 빠집니다.</p></details><details><summary>전기차도 같은가요?</summary><p>아니요. 전기차 등 그 밖의 승용자동차는 비영업용 연 10만원 정액입니다. 이 계산기는 배기량 과세 차량 기준입니다.</p></details><details><summary>연납 후 차를 팔면요?</summary><p>남은 기간분은 돌려받을 수 있습니다. 소유권이 바뀌면 일할 계산으로 정산됩니다.</p></details><details><summary>연납 신청 기간은 언제인가요?</summary><p>법정 기간은 1월 16일~1월 31일이고, 2027년은 1월 31일이 일요일이라 지방세기본법 제24조 기한 특례로 2월 1일(월)까지 낼 수 있습니다. 지자체 공고에 따라 달라질 수 있어 위택스 안내를 확인하세요.</p></details><details><summary>2027년에도 공제 이자율이 5%인가요?</summary><p>현행 지방세법 시행령 제125조 제6항이 연 5%로 정하고 있습니다. 2027년 1월분 공제율을 따로 확정한 공고는 아직 없어 시행령이 유지된다는 전제로 계산했고, 실제 금액은 신청 화면에 표시되는 공제액이 기준입니다.</p></details><details><summary>연납하면 자동이체로 빠지나요?</summary><p>아니요. 연납분은 자동이체가 적용되지 않아 위택스·이택스·STAX 등에서 직접 납부해야 합니다. 신청만 하고 기한 안에 내지 않으면 6월·12월 정기분으로 다시 고지됩니다.</p></details><details><summary>서울 차량도 위택스에서 신청할 수 있나요?</summary><p>서울시 등록 차량은 서울시 이택스(etax.seoul.go.kr)나 STAX 앱에서 신청합니다. 그 밖의 지역은 위택스(wetax.go.kr)나 스마트위택스 앱을 쓰면 됩니다.</p></details><details><summary>작년에 연납했으면 다시 신청해야 하나요?</summary><p>같은 차량을 그대로 보유했다면 지자체가 보내는 연납 고지서로 기한 안에 내면 되는 경우가 많습니다. 차량을 바꿨거나 처음 연납한다면 직접 신청해야 합니다.</p></details><details><summary>연세액이 10만원 미만이면 어떻게 되나요?</summary><p>연세액이 10만원 미만인 차량은 1월과 3월에만 연납할 수 있습니다. 6월·9월 연납은 열리지 않습니다.</p></details><details><summary>경차·전기차도 같은가요?</summary><p>경차는 배기량 구간 세율이 낮고, 전기차 등 그 밖의 승용자동차는 비영업용 연 10만원 정액입니다. 이 계산기는 배기량 과세 차량 기준입니다.</p></details><details><summary>6월·9월 연납도 되나요?</summary><p>네. 3월·6월·9월에도 연납할 수 있지만 남은 기간이 짧아 공제율이 약 3.77%·2.5%·1.25%로 줄어듭니다.</p></details><details><summary>고지서 금액과 다르면 어떻게 하나요?</summary><p>차령 경감, 소유 기간 일할 계산, 지자체 조례 차이로 달라질 수 있습니다. 실제 납부액은 고지서와 위택스 조회 금액이 기준입니다.</p></details><details><summary>자동차세 연세액은 어떻게 계산하나요?</summary><p>비영업용 승용차 자동차세는 배기량(cc)에 cc당 세율을 곱한 금액이 연세액입니다. 1,000cc 이하 80원, 1,600cc 이하 140원, 1,600cc 초과 200원을 적용하고, 여기에 지방교육세 30%가 붙습니다. 예를 들어 2,000cc 1년차는 연세액 400,000원 + 지방교육세 120,000원 = 520,000원입니다.</p></details><details><summary>배기량 1,000cc·1,600cc 경계는 어느 구간인가요?</summary><p>구간은 ‘이하’ 기준입니다. 1,000cc까지는 80원, 1,001~1,600cc는 140원, 1,601cc부터는 200원입니다. 예를 들어 1,600cc 1년차는 224,000원, 1,601cc 1년차는 320,200원으로 계산됩니다.</p></details><details><summary>차령 경감은 몇 년차부터 얼마나 되나요?</summary><p>1~2년차는 경감이 없고, 3년차부터 매년 5%씩 올라 12년차 이상은 50%가 상한입니다. 예를 들어 7년차는 (7-2)×5% = 25% 경감되어 2,000cc 연세액 400,000원이 300,000원이 됩니다.</p></details><details><summary>차령 경감과 연납 공제는 어떤 순서로 적용되나요?</summary><p>차령 경감을 먼저 적용한 연세액에서 연납 공제액을 뺍니다. 예를 들어 2,000cc 7년차를 1월 연납하면 400,000원을 25% 경감한 300,000원에 1월 공제율(약 4.58%)을 적용해 공제액 13,726원이 빠지고, 지방교육세 85,882원을 포함해 372,156원을 냅니다.</p></details><details><summary>연납하면 지방교육세도 함께 줄어드나요?</summary><p>네. 계산기에서는 지방교육세를 연납 공제를 뺀 자동차세의 30%로 계산하므로, 공제액의 30%만큼 지방교육세도 함께 줄어듭니다. 예를 들어 2,000cc 1년차 1월 연납은 공제액 18,301원에 지방교육세 감소분 5,490원이 더해져, 나눠 낼 때 520,000원보다 총 23,792원 적은 496,208원이 됩니다.</p></details></div>
         </div></details>
         <details class="fold fold--group"><summary><span class="fold__t">관련 도구 · 퍼가기</span><span class="fold__meta">관련 계산기</span></summary><div class="fold__body">
           <section class="section">
@@ -321,6 +361,18 @@
           <div class="calc-card__top"><span class="calc-card__tag">세금·절세</span></div>
           <p class="calc-card__name">D-day 계산기</p>
           <p class="calc-card__desc">연납·납부기한까지 남은 날</p>
+          <div class="calc-card__foot"><span>계산기 열기</span><span class="arrow" aria-hidden="true">→</span></div>
+        </a>
+        <a class="calc-card" href="../min-wage/">
+          <div class="calc-card__top"><span class="calc-card__tag">직장·급여</span></div>
+          <p class="calc-card__name">최저임금·주휴수당 계산기</p>
+          <p class="calc-card__desc">시급 10,320·10,700원, 주휴수당·월급 환산</p>
+          <div class="calc-card__foot"><span>계산기 열기</span><span class="arrow" aria-hidden="true">→</span></div>
+        </a>
+        <a class="calc-card" href="../broker-fee/">
+          <div class="calc-card__top"><span class="calc-card__tag">주거·웨딩</span></div>
+          <p class="calc-card__name">부동산 중개보수(복비) 계산기</p>
+          <p class="calc-card__desc">매매·전세·월세 상한요율과 부가세</p>
           <div class="calc-card__foot"><span>계산기 열기</span><span class="arrow" aria-hidden="true">→</span></div>
         </a>
             </div>

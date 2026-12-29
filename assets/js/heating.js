@@ -397,6 +397,119 @@
     };
   }
 
+  /* ---------------- K-가스캐시백 (도시가스 절약 캐시백) ----------------
+     한국가스공사 k-gascashback.or.kr · 2026~2027 동절기(2026.12~2027.3) 기준
+     - 절감률 = (비교기간 사용량 − 절감기간 사용량) ÷ 비교기간 사용량 × 100
+     - 지급단가: 절감량 1㎥당, 구간 단가를 절감량 전체에 일괄 적용
+         3% 이상 10% 미만 → 50원 · 10% 이상 20% 미만 → 100원 · 20% 이상 30% 이하 → 200원
+     - 절감률 30% 상한(인정 절감량 = 비교기간 × 30%), 지급액 10원 미만 절사
+     - 기온 보정계수(평균기온 1℃↑ → 최저 기준 3→8%, 단가 기준 10·20→15·25%)는
+       정산 때 지역별로 반영되므로 이 계산은 보정 전 단순 기준 안내다. */
+  var CASHBACK = {
+    MIN_RATE: 3,
+    MID_RATE: 10,
+    HIGH_RATE: 20,
+    CAP_RATE: 30,
+    UNIT_LOW: 50,
+    UNIT_MID: 100,
+    UNIT_HIGH: 200,
+    MAX_M3: 100000
+  };
+
+  function _cbFloor10(n) {
+    return Math.floor((n + 1e-6) / 10) * 10;
+  }
+
+  function _cbTier(rate) {
+    var r = rate + 1e-9; /* 정확히 3·10·20% 경계도 위 구간으로 */
+    if (r >= CASHBACK.HIGH_RATE) {
+      return { unit: CASHBACK.UNIT_HIGH, label: "20% 이상 30% 이하", min: 20, max: 30 };
+    }
+    if (r >= CASHBACK.MID_RATE) {
+      return { unit: CASHBACK.UNIT_MID, label: "10% 이상 20% 미만", min: 10, max: 20 };
+    }
+    if (r >= CASHBACK.MIN_RATE) {
+      return { unit: CASHBACK.UNIT_LOW, label: "3% 이상 10% 미만", min: 3, max: 10 };
+    }
+    return { unit: 0, label: "3% 미만 · 지급 대상 아님", min: 0, max: 3 };
+  }
+
+  /**
+   * K-가스캐시백 예상 환급액 (기온 보정 전 단순 기준)
+   * @param {number} compareRaw 비교기간 사용량(㎥) — 전년 동절기 12~3월
+   * @param {number} savingRaw  절감기간 사용량(㎥) — 이번 동절기 12~3월
+   */
+  function gasCashback(compareRaw, savingRaw) {
+    var compare = Math.round(Core.num(compareRaw, 0, 0, CASHBACK.MAX_M3) * 100) / 100;
+    var saving = Math.round(Core.num(savingRaw, 0, 0, CASHBACK.MAX_M3) * 100) / 100;
+    var valid = compare > 0;
+    var saved = valid ? Math.round((compare - saving) * 100) / 100 : 0;
+    var rate = valid ? (saved / compare) * 100 : 0;
+    var tier = valid ? _cbTier(rate) : { unit: 0, label: "비교기간 사용량을 입력하세요", min: 0, max: 3 };
+    var capped = valid && rate > CASHBACK.CAP_RATE + 1e-9;
+    var recognized = 0;
+    var overCap = 0;
+    var amount = 0;
+    if (valid && tier.unit > 0 && saved > 0) {
+      recognized = capped ? (compare * CASHBACK.CAP_RATE) / 100 : saved;
+      overCap = capped ? Math.max(0, saved - recognized) : 0;
+      amount = _cbFloor10(recognized * tier.unit);
+    }
+
+    /* 다음 구간 경계까지 남은 절감량 */
+    var next = null;
+    if (valid && !capped) {
+      var boundaryRate = null;
+      var nextUnit = 0;
+      var nextLabel = "";
+      if (tier.unit === 0) {
+        boundaryRate = CASHBACK.MIN_RATE;
+        nextUnit = CASHBACK.UNIT_LOW;
+        nextLabel = "3% 이상 10% 미만";
+      } else if (tier.unit === CASHBACK.UNIT_LOW) {
+        boundaryRate = CASHBACK.MID_RATE;
+        nextUnit = CASHBACK.UNIT_MID;
+        nextLabel = "10% 이상 20% 미만";
+      } else if (tier.unit === CASHBACK.UNIT_MID) {
+        boundaryRate = CASHBACK.HIGH_RATE;
+        nextUnit = CASHBACK.UNIT_HIGH;
+        nextLabel = "20% 이상 30% 이하";
+      }
+      if (boundaryRate !== null) {
+        var boundarySaved = (compare * boundaryRate) / 100;
+        var need = boundarySaved - saved;
+        if (need > 0) {
+          next = {
+            rate: boundaryRate,
+            needM3: Math.round(need * 10) / 10,
+            unit: nextUnit,
+            label: nextLabel,
+            amount: _cbFloor10(boundarySaved * nextUnit)
+          };
+        }
+      }
+    }
+
+    return {
+      valid: valid,
+      compare: compare,
+      saving: saving,
+      saved: saved,
+      savedAbs: Math.abs(saved),
+      increased: saved < 0,
+      rate: rate,
+      rateShown: Math.round(rate * 10) / 10,
+      tierUnit: tier.unit,
+      tierLabel: tier.label,
+      eligible: valid && tier.unit > 0 && saved > 0,
+      capped: capped,
+      recognized: Math.round(recognized * 100) / 100,
+      overCap: Math.round(overCap * 100) / 100,
+      amount: amount,
+      next: next
+    };
+  }
+
   /* ---------------- 통합 계산 ---------------- */
 
   /** 1℃ 낮출 때 절감률 (난방비의 약 7%) */
@@ -571,6 +684,8 @@
     seasonLabel: seasonLabel,
     m2ToPyeong: m2ToPyeong,
     pyeongToM2: pyeongToM2,
+    gasCashback: gasCashback,
+    CASHBACK: CASHBACK,
     REGIONS: REGIONS,
     HABITS: HABITS,
     AREA_PRESETS: AREA_PRESETS,

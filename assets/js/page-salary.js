@@ -25,7 +25,10 @@
       smeBlock: document.getElementById("salary-sme-block"),
       withholdTable: document.getElementById("salary-withhold-table"),
       compareTable: document.getElementById("salary-compare-table"),
-      warnings: document.getElementById("salary-warnings")
+      warnings: document.getElementById("salary-warnings"),
+      allowCard: document.getElementById("salary-allowance-card"),
+      allowInput: document.getElementById("sa-allowance"),
+      allowBar: document.querySelector("[data-allow-bar]")
     };
     if (!el.amount) return;
 
@@ -48,6 +51,27 @@
     }
     clampField(el.amount, 0, 100000);
     clampField(el.nontax, 0, 2000000);
+    clampField(el.allowInput, 0, 50000000);
+
+    /* 이번 달 추가 수당 빠른 선택 칩 */
+    function markAllowChips() {
+      if (!el.allowBar || !el.allowInput) return;
+      var v = String(UI.toNumber(el.allowInput, 0));
+      Array.prototype.forEach.call(el.allowBar.querySelectorAll("button[data-allow]"), function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-allow") === v ? "true" : "false");
+      });
+    }
+    if (el.allowBar && el.allowInput) {
+      el.allowBar.addEventListener("click", function (event) {
+        var btn = event.target.closest("button[data-allow]");
+        if (!btn) return;
+        el.allowInput.value = btn.getAttribute("data-allow");
+        markAllowChips();
+        render();
+      });
+      el.allowInput.addEventListener("input", markAllowChips);
+      el.allowInput.addEventListener("change", markAllowChips);
+    }
 
     function currentMode() {
       return UI.segmentValue(el.mode) || "annual";
@@ -112,7 +136,8 @@
         dependents: Number(el.dependents ? el.dependents.value : 1),
         children: Number(el.children ? el.children.value : 0),
         withholding: currentWithhold(),
-        sme: !!(el.sme && el.sme.checked)
+        sme: !!(el.sme && el.sme.checked),
+        allowanceWon: currentFlow() === "reverse" ? 0 : UI.toNumber(el.allowInput, 0)
       };
       if (mode === "monthly") input.monthlyMan = amount;
       else input.annualMan = amount;
@@ -277,6 +302,42 @@
         }
       }
 
+      /* 이번 달 추가 수당 포함 세전 → 세후 (수당 입력 카드) */
+      if (el.allowCard) {
+        el.allowCard.hidden = flow === "reverse";
+        if (flow !== "reverse") {
+          var aNet = r.smeApplied ? r.allowSmeNet : r.allowNet;
+          var aDed = r.smeApplied ? r.allowSmeTotalDeduction : r.allowDeduction;
+          var aTax = r.smeApplied ? r.allowSmeIncomeTax + r.allowSmeLocalTax : r.allowTaxTotal;
+          var aTaxBase = r.smeApplied ? r.smeIncomeTax + r.smeLocalTax : r.taxTotal;
+          var aTaxDelta = aTax - aTaxBase;
+          var aDelta = r.smeApplied ? r.allowSmeDeltaNet : r.allowDeltaNet;
+          var sign = function (v) {
+            return (v < 0 ? "−" : "+") + won(Math.abs(v));
+          };
+          UI.setText("sa-gross", won(r.allowGrossMonthly));
+          UI.setText("sa-insurance", "−" + won(r.allowInsurance));
+          UI.setText("sa-tax", "−" + won(aTax));
+          UI.setText("sa-deduction", "−" + won(aDed));
+          UI.setText("sa-net", won(aNet));
+          UI.setText("sa-diff", sign(aDelta));
+          var allowNote = document.getElementById("sa-diff-note");
+          if (allowNote) {
+            if (r.allowanceOn) {
+              allowNote.innerHTML =
+                "수당 " + won(r.allowance) + "에서 4대보험 <b>" + sign(r.allowDeltaInsurance) +
+                "</b>, 소득세·지방소득세 <b>" + sign(aTaxDelta) + "</b>이 늘어 실수령은 <b>" + sign(aDelta) +
+                "</b> 늘었습니다. 이번 달 세전 대비 실수령률 <b>" +
+                (r.allowGrossMonthly > 0 ? (Math.round((aNet / r.allowGrossMonthly) * 1000) / 10).toFixed(1) : "0.0") +
+                "%</b>입니다.";
+            } else {
+              allowNote.textContent =
+                "이번 달 추가 수당이 0원이라 평소 월 실수령액 그대로입니다. 수당을 넣으면 이 달의 세전·세후가 다시 계산됩니다.";
+            }
+          }
+        }
+      }
+
       /* 원천징수 비교 */
       if (el.withholdTable) {
         var rows = Salary.withholdingTable(input);
@@ -370,9 +431,10 @@
       if (window.DotoriNotifyResize) window.DotoriNotifyResize();
     }
 
-    UI.onInput([el.amount, el.nontax, el.dependents, el.children, el.sme], render, 0);
+    UI.onInput([el.amount, el.nontax, el.dependents, el.children, el.sme, el.allowInput], render, 0);
     if (el.sme) el.sme.addEventListener("change", render);
     updateFlowUI(currentFlow());
+    markAllowChips();
 
     render();
   }

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>지역난방 요금 계산기 · 사용량별 난방비·관리비 조회 | 도토리랩</title>
-<meta name="description" content="지역난방 요금 계산기 · 사용량별 난방비·관리비 조회. 지역난방(Mcal)·도시가스(MJ) 사용열량을 넣으면 이번 달 난방비와 겨울 4개월 예상액이 나옵니다. 기본요금·부가세, 1℃ 낮출 때의 절감(약 7%), 사용량 변화 시나리오를 2026년 12월 공급사 요금표로 계산합니다.">
+<title>겨울 난방비 계산기 · K-가스캐시백 절감액 계산 | 도토리랩</title>
+<meta name="description" content="지역난방·도시가스 겨울 난방비 계산기. 사용열량(Mcal·MJ)을 넣으면 이번 달 난방비와 겨울 4개월 예상액이 나오고, 전년 동절기보다 가스를 덜 쓰면 받는 K-가스캐시백(3~10% 미만 50원·10~20% 미만 100원·20~30% 이하 200원/㎥, 30% 상한) 절감액도 함께 계산합니다. 기본요금·부가세, 1℃ 낮출 때의 절감(약 7%)까지 2026년 12월 공급사 요금표 기준.">
 <meta name="author" content="도토리사원">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -21,15 +21,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="도토리랩">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="지역난방 요금 계산기 · 난방비·관리비 조회">
-<meta property="og:description" content="지역난방 요금 계산기 · 사용량별 난방비·관리비 조회. 지역난방(Mcal)·도시가스(MJ) 사용열량을 넣으면 이번 달 난방비와 겨울 4개월 예상액이 나옵니다. 기본요금·부가세, 1℃ 낮출 때의 절감(약 7%), 사용량 변화 시나리오를 2026년 12월 공급사 요금표로 계산합니다.">
+<meta property="og:title" content="K-가스캐시백 절감액 · 겨울 난방비 계산기">
+<meta property="og:description" content="지역난방·도시가스 겨울 난방비 계산기. 사용열량(Mcal·MJ)을 넣으면 이번 달 난방비와 겨울 4개월 예상액이 나오고, 전년 동절기보다 가스를 덜 쓰면 받는 K-가스캐시백(3~10% 미만 50원·10~20% 미만 100원·20~30% 이하 200원/㎥, 30% 상한) 절감액도 함께 계산합니다. 기본요금·부가세, 1℃ 낮출 때의 절감(약 7%)까지 2026년 12월 공급사 요금표 기준.">
 <meta property="og:url" content="https://vgpymw5zfv-star.github.io/heating/">
 <meta property="og:image" content="https://vgpymw5zfv-star.github.io/assets/og/heating.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="지역난방 요금 계산기 · 난방비·관리비 조회">
-<meta name="twitter:description" content="지역난방 요금 계산기 · 사용량별 난방비·관리비 조회. 지역난방(Mcal)·도시가스(MJ) 사용열량을 넣으면 이번 달 난방비와 겨울 4개월 예상액이 나옵니다. 기본요금·부가세, 1℃ 낮출 때의 절감(약 7%), 사용량 변화 시나리오를 2026년 12월 공급사 요금표로 계산합니다.">
+<meta name="twitter:title" content="K-가스캐시백 절감액 · 겨울 난방비 계산기">
+<meta name="twitter:description" content="지역난방·도시가스 겨울 난방비 계산기. 사용열량(Mcal·MJ)을 넣으면 이번 달 난방비와 겨울 4개월 예상액이 나오고, 전년 동절기보다 가스를 덜 쓰면 받는 K-가스캐시백(3~10% 미만 50원·10~20% 미만 100원·20~30% 이하 200원/㎥, 30% 상한) 절감액도 함께 계산합니다. 기본요금·부가세, 1℃ 낮출 때의 절감(약 7%)까지 2026년 12월 공급사 요금표 기준.">
 <meta name="twitter:image" content="https://vgpymw5zfv-star.github.io/assets/og/heating.png">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -42,9 +42,9 @@
   "@graph": [
     {
       "@type": "WebApplication",
-      "name": "겨울 난방비 계산기 (도시가스·지역난방)",
+      "name": "겨울 난방비 · K-가스캐시백 계산기 (도시가스·지역난방)",
       "url": "https://vgpymw5zfv-star.github.io/heating/",
-      "description": "지역난방 요금 계산기 · 사용량별 난방비·관리비 조회. 지역난방(Mcal)·도시가스(MJ) 사용열량을 넣으면 이번 달 난방비와 겨울 4개월 예상액이 나옵니다. 기본요금·부가세, 1℃ 낮출 때의 절감(약 7%), 사용량 변화 시나리오를 2026년 12월 공급사 요금표로 계산합니다.",
+      "description": "지역난방·도시가스 겨울 난방비 계산기. 사용열량(Mcal·MJ)을 넣으면 이번 달 난방비와 겨울 4개월 예상액이 나오고, 전년 동절기보다 가스를 덜 쓰면 받는 K-가스캐시백(3~10% 미만 50원·10~20% 미만 100원·20~30% 이하 200원/㎥, 30% 상한) 절감액도 함께 계산합니다. 기본요금·부가세, 1℃ 낮출 때의 절감(약 7%)까지 2026년 12월 공급사 요금표 기준.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "browserRequirements": "JavaScript 지원 브라우저",
@@ -148,6 +148,22 @@
             "@type": "Answer",
             "text": "공개된 주택용 단가·기본요금과 부가세·10원 미만 절사까지 반영하지만, 계량기 교체비, 복지·자동이체 할인, 연체료, 요금 변경 월의 일수 안분은 빠져 있습니다. 지역난방은 공용 배분과 배관 열손실이 더해져 고지서가 조금 더 나올 수 있습니다. 청구서와 1,000~3,000원 차이는 정상 범위입니다."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "K-가스캐시백은 얼마나 돌려받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전년 동절기(12~3월)보다 도시가스 사용량을 3% 이상 줄이면 절감률 구간에 따라 절감량 1㎥당 50원(3% 이상 10% 미만)·100원(10% 이상 20% 미만)·200원(20% 이상 30% 이하)을 지급합니다. 예를 들어 비교기간 400㎥, 절감기간 340㎥로 60㎥(15%)를 아끼면 60㎥ × 100원 = 6,000원입니다. 구간 단가는 절감량 전체에 일괄 적용되고 절감률은 30%까지 인정하며 10원 미만은 버립니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "기온이 지난겨울보다 높으면 캐시백 기준이 달라지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 기온이 오르면 난방을 덜 쓰게 되는 자연 감소분을 빼기 위해 온도 보정계수를 반영합니다. 평균기온이 1℃ 높으면 보정계수 5%p가 붙어 최저 지급 기준이 3%에서 8%로, 단가 기준은 10%·20%에서 15%·25%로 올라갑니다. 2026~2027 동절기 지역별 보정값은 2027년 3월 이후 확정되므로 계산기의 금액은 기온 보정 전 단순 기준 안내이고, 실제 지급액은 정산 결과를 따라야 합니다."
+          }
         }
       ]
     }
@@ -176,7 +192,7 @@
         <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">홈</a><span aria-hidden="true">/</span><span aria-current="page">난방비</span></nav>
         <h1>겨울 난방비, 이번 달과 4개월 예상액은?</h1>
         <div class="page-badges"><span class="page-badge page-badge--date"><span class="page-badge__k">기준일</span>2026년 12월</span><span class="page-badge page-badge--safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>입력값 서버 전송 없음</span></div>
-        <p class="lead">이번 달 사용열량(MJ·Mcal)만 넣으면 난방비가 바로 나옵니다 — 계량기 지침(㎥), 열량(kWh), 평수·면적으로도 계산합니다.</p>
+        <p class="lead">이번 달 사용열량(MJ·Mcal)만 넣으면 난방비가 바로 나오고, 아래에서 K-가스캐시백 절감액까지 계산합니다. 계량기 지침(㎥), 열량(kWh), 평수·면적으로도 계산합니다.</p>
       </section>
 
       <div class="calc-layout">
@@ -427,6 +443,62 @@
 
           <div id="heat-warnings" class="stack"></div>
         </div>
+
+        <div class="subcalc-card" id="heat-cashback" aria-labelledby="heat-cashback-title">
+          <div class="subcalc-card__head">
+            <h2 id="heat-cashback-title">K-가스캐시백 절감액 계산</h2>
+            <span class="pill pill--blue">2026~2027 동절기 · 신청 2027.3.31까지</span>
+          </div>
+          <p class="field-help subcalc-card__lead">전년 동절기(2025.12~2026.3)보다 도시가스 사용량을 3% 이상 줄이면 절감률 구간에 따라 ㎥당 50·100·200원을 현금으로 돌려받습니다. 두 기간 사용량(㎥)을 넣으면 예상 캐시백과 함께 청구서에서 줄어드는 가스요금을 보여 드립니다.</p>
+          <div class="subcalc-card__grid">
+            <div>
+              <div class="field-row">
+                <label class="field" for="cb-compare">
+                  <span class="field-label">비교기간 사용량 <small>2025.12~2026.3</small></span>
+                  <span class="field-control">
+                    <input id="cb-compare" type="number" inputmode="decimal" min="0" max="100000" step="1" value="400">
+                    <span class="field-unit">㎥</span>
+                  </span>
+                </label>
+                <label class="field" for="cb-saving">
+                  <span class="field-label">절감기간 사용량 <small>2026.12~2027.3</small></span>
+                  <span class="field-control">
+                    <input id="cb-saving" type="number" inputmode="decimal" min="0" max="100000" step="1" value="340">
+                    <span class="field-unit">㎥</span>
+                  </span>
+                </label>
+              </div>
+              <span class="field-help">1~4월 고지서에 찍힌 12~3월 사용량을 각각 더해 넣으세요. 두 기간 중 한 달이라도 사용량이 0이거나 조회되지 않으면 지급 대상에서 빠집니다.</span>
+            </div>
+            <div>
+              <dl class="kv-rows">
+                <div class="kv-row">
+                  <dt>절감량</dt>
+                  <dd id="cb-saved">—</dd>
+                </div>
+                <div class="kv-row">
+                  <dt>절감률</dt>
+                  <dd id="cb-rate">—</dd>
+                </div>
+                <div class="kv-row">
+                  <dt>적용 단가</dt>
+                  <dd id="cb-tier">—</dd>
+                </div>
+                <div class="kv-row kv-row--strong">
+                  <dt>예상 캐시백</dt>
+                  <dd id="cb-amount" style="color:var(--blue-dark)">—</dd>
+                </div>
+                <div class="kv-row">
+                  <dt>예상 절감 가스요금</dt>
+                  <dd id="cb-gas">—</dd>
+                </div>
+              </dl>
+              <p class="field-help" id="cb-gas-sub"></p>
+              <p class="field-help" id="cb-hint" hidden></p>
+            </div>
+          </div>
+          <p class="result-note" id="cb-note">기온 보정 전 단순 기준 안내 · 실제 정산은 기온 보정계수 반영 — 평균기온이 1℃ 오르면 최저 기준이 3%에서 8%로, 단가 기준은 10%·20%에서 15%·25%로 올라갑니다(지역별 보정값은 2027년 3월 이후 확정). 절감률 30% 상한, 10원 미만 절사.</p>
+        </div>
       </div>
       <section class="more-card" aria-label="더 알아보기">
         <details class="fold fold--group"><summary><span class="fold__t">계산 근거 · 주의할 점</span></summary><div class="fold__body">
@@ -482,6 +554,7 @@
           <li><a href="https://www.samchully.co.kr" target="_blank" rel="noopener">삼천리 — 도시가스 요금 안내</a> <span>경기·인천 지역 공급사 요금표</span></li>
           <li>한국지역난방공사 — 열요금표(2024.7.1부, 2026년 7월 동결) <span>www.kdhc.co.kr · 기본요금 52.40원/㎡ · 단일 112.32원/Mcal</span></li>
           <li><a href="https://www.motie.go.kr" target="_blank" rel="noopener">산업통상자원부 — 지역냉난방 열요금 산정기준 및 상한</a> <span>지역난방 요금체계 근거</span></li>
+          <li><a href="https://k-gascashback.or.kr" target="_blank" rel="noopener">한국가스공사 K-가스캐시백 — 2026~2027 동절기 지급단가·일정</a> <span>k-gascashback.or.kr · 3~10% 미만 50원 · 10~20% 미만 100원 · 20~30% 이하 200원/㎥ · 절감률 30% 상한 · 10원 미만 절사</span></li>
         </ul>
       </section>
 </div></details>
@@ -560,8 +633,21 @@
           </ul>
         </div>
       </section>
+<section class="section" id="heating-cashback-guide">
+        <div class="section-head">
+          <h2>K-가스캐시백 — 신청 기간과 지급 일정</h2>
+          <p>한국가스공사가 주택난방용 도시가스 사용자가 전년 동절기보다 가스를 덜 쓰면 절감량만큼 현금으로 돌려주는 제도입니다.</p>
+        </div>
+        <div class="prose">
+          <p><strong>대상</strong> — 개별난방·중앙난방 주택난방용 도시가스 요금제를 쓰는 가구입니다. 취사용만 쓰거나 산업용·업무난방용 요금제는 제외되고, 중앙난방 아파트는 세대별 신청 대신 관리사무소·입주자대표회의가 단체회원으로 가입합니다.</p>
+          <p><strong>기간</strong> — 2026~2027 동절기 절감기간은 2026년 12월 1일~2027년 3월 31일이고, 비교기간은 2025년 12월 1일~2026년 3월 31일입니다. 고지서로는 비교기간이 2026년 1~4월, 절감기간이 2027년 1~4월 발행분입니다. 회원가입이 곧 신청이라 2027년 3월 31일까지 가입하면 되고, 이미 가입한 사람은 별도 재신청 없이 자동으로 참여합니다.</p>
+          <p><strong>계산</strong> — 절감률 = (비교기간 사용량 − 절감기간 사용량) ÷ 비교기간 사용량 × 100입니다. 3% 이상 10% 미만은 절감량 1㎥당 50원, 10% 이상 20% 미만은 100원, 20% 이상 30% 이하는 200원을 절감량 전체에 일괄 적용합니다. 절감률은 30%까지 인정하고 지급액은 10원 미만을 버립니다. 예를 들어 400㎥에서 340㎥로 60㎥(15%)를 아끼면 60 × 100원 = 6,000원입니다.</p>
+          <p><strong>기온 보정계수</strong> — 겨울이 따뜻하면 난방을 덜 하게 되는 자연 감소분을 빼기 위해 지역별 평균기온 차이를 보정합니다. 평균기온이 1℃ 높으면 보정계수 5%p가 붙어 최저 지급 기준이 3%에서 8%로, 단가 기준은 10%·20%에서 15%·25%로 올라갑니다. 2026~2027 동절기 지역별 보정값은 2027년 3월 이후 사용량 조회 때 확정되므로, 위 계산기의 금액은 기온 보정 전 단순 기준 안내입니다.</p>
+          <p><strong>지급 일정</strong> — 절감량 산정은 2027년 5~6월, 장려금 지급은 2027년 7~8월 예정입니다. 비교기간·절감기간에 사용량이 0이거나 조회되지 않는 달이 있으면 지급 대상에서 빠지고, 이사·명의변경으로 도시가스사나 고객식별번호가 바뀐 경우도 확인이 필요합니다.</p>
+        </div>
+      </section>
 </div></details>
-        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">8개</span></summary><div class="fold__body">
+        <details class="fold fold--group" data-dup="1"><summary><span class="fold__t">자주 묻는 질문</span><span class="fold__meta">10개</span></summary><div class="fold__body">
 <section class="section">
         <div class="section-head">
           <h2>자주 묻는 질문</h2>
@@ -598,6 +684,14 @@
       <details>
         <summary>계산 결과가 실제 고지서와 똑같이 나오나요?</summary>
         <p>공개된 주택용 단가·기본요금과 부가세·10원 미만 절사까지 반영하지만, 계량기 교체비, 복지·자동이체 할인, 연체료, 요금 변경 월의 일수 안분은 빠져 있습니다. 지역난방은 공용 배분과 배관 열손실이 더해져 고지서가 조금 더 나올 수 있습니다. 청구서와 1,000~3,000원 차이는 정상 범위입니다.</p>
+      </details>
+      <details>
+        <summary>K-가스캐시백은 얼마나 돌려받나요?</summary>
+        <p>전년 동절기(12~3월)보다 도시가스 사용량을 3% 이상 줄이면 절감률 구간에 따라 절감량 1㎥당 50원(3% 이상 10% 미만)·100원(10% 이상 20% 미만)·200원(20% 이상 30% 이하)을 지급합니다. 예를 들어 비교기간 400㎥, 절감기간 340㎥로 60㎥(15%)를 아끼면 60㎥ × 100원 = 6,000원입니다. 구간 단가는 절감량 전체에 일괄 적용되고 절감률은 30%까지 인정하며 10원 미만은 버립니다.</p>
+      </details>
+      <details>
+        <summary>기온이 지난겨울보다 높으면 캐시백 기준이 달라지나요?</summary>
+        <p>네. 기온이 오르면 난방을 덜 쓰게 되는 자연 감소분을 빼기 위해 온도 보정계수를 반영합니다. 평균기온이 1℃ 높으면 보정계수 5%p가 붙어 최저 지급 기준이 3%에서 8%로, 단가 기준은 10%·20%에서 15%·25%로 올라갑니다. 2026~2027 동절기 지역별 보정값은 2027년 3월 이후 확정되므로 계산기의 금액은 기온 보정 전 단순 기준 안내이고, 실제 지급액은 정산 결과를 따라야 합니다.</p>
       </details>
     </div>
       </section>

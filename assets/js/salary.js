@@ -184,6 +184,7 @@
    *  children       8~20세 자녀 수 (0~10)
    *  withholding    80 | 100 | 120
    *  sme            중소기업 취업자 90% 감면 적용 여부
+   *  allowanceWon   이번 달만 따로 받는 과세 수당(원) — 월급에 합산해 4대보험·간이세액을 다시 계산
    */
   function compute(input) {
     var opts = input || {};
@@ -228,6 +229,30 @@
 
     var capped = smeReduction >= floorWon(C.SME_CAP_MONTH) - 0.5 && smeOn;
 
+    /* 이번 달 추가 수당(과세) — 지급월 합산 과세 기준
+       월급에 합산한 과세급여로 4대보험과 간이세액표를 그 달 기준으로 다시 계산한다.
+       (기본 월 실수령·연 실수령·연봉 비교표는 수당을 뺀 평소 월급 기준 그대로 둔다.) */
+    var allow = Math.max(0, Math.round(Core.num(opts.allowanceWon, 0, 0, 50000000)));
+    var allowOn = allow > 0;
+    var allowGross = grossMonthly + (allowOn ? allow : 0);
+    var allowTaxable = taxableMonthly + (allowOn ? allow : 0);
+    var insA = allowOn ? insurances(allowTaxable) : ins;
+    var taxA = allowOn ? incomeTaxes(allowTaxable, dependents, children, insA.total, withholding) : tax;
+    var deductionA = insA.total + taxA.total;
+    var netA = Math.max(0, allowGross - deductionA);
+    var smeIncomeTaxA = 0;
+    var smeLocalTaxA = 0;
+    var smeReductionA = 0;
+    var smeTotalDeductionA = deductionA;
+    var smeNetA = netA;
+    if (smeOn && taxA.incomeTax > 0) {
+      smeReductionA = floorWon(Math.min(taxA.incomeTax * C.SME_RATE, C.SME_CAP_MONTH));
+      smeIncomeTaxA = Math.max(0, taxA.incomeTax - smeReductionA);
+      smeLocalTaxA = floorWon(smeIncomeTaxA * C.LOCAL_RATE);
+      smeTotalDeductionA = insA.total + smeIncomeTaxA + smeLocalTaxA;
+      smeNetA = Math.max(0, allowGross - smeTotalDeductionA);
+    }
+
     return {
       mode: mode,
       severance: severance,
@@ -269,6 +294,43 @@
       smeNetAnnual: Math.round(smeNet * 12),
       smeSaving: smeSaving,
       smeSavingAnnual: Math.round(smeSaving * 12),
+      /* 이번 달 추가 수당 포함 (지급월 합산 과세 기준) */
+      allowance: allow,
+      allowanceOn: allowOn,
+      allowGrossMonthly: allowGross,
+      allowTaxableMonthly: allowTaxable,
+      allowPension: insA.pension,
+      allowHealth: insA.health,
+      allowLtc: insA.ltc,
+      allowEmployment: insA.employment,
+      allowInsurance: insA.total,
+      allowIncomeTax: taxA.incomeTax,
+      allowLocalTax: taxA.localTax,
+      allowTaxTotal: taxA.total,
+      allowDeduction: deductionA,
+      allowNet: netA,
+      allowDeltaInsurance: insA.total - ins.total,
+      allowDeltaTax: taxA.total - tax.total,
+      allowDeltaNet: netA - net,
+      allowSmeReduction: smeReductionA,
+      allowSmeIncomeTax: smeIncomeTaxA,
+      allowSmeLocalTax: smeLocalTaxA,
+      allowSmeTotalDeduction: smeTotalDeductionA,
+      allowSmeNet: smeNetA,
+      allowSmeDeltaNet: smeNetA - smeNet,
+      allowIncomeTaxDetail: {
+        annualTaxableMan: taxA.annualTaxableMan,
+        earnedDeduction: taxA.earnedDeduction,
+        earnedIncomeMan: taxA.earnedIncomeMan,
+        personalMan: taxA.personalMan,
+        insuranceMan: taxA.insuranceMan,
+        baseMan: taxA.baseMan,
+        computedMan: taxA.computedMan,
+        earnedCreditMan: taxA.earnedCreditMan,
+        childMan: taxA.childMan,
+        determinedMan: taxA.determinedMan,
+        monthlyBase: taxA.monthlyBase
+      },
       /* 소득세 계산 상세 (설명용) */
       taxDetail: {
         annualTaxableMan: tax.annualTaxableMan,
@@ -296,6 +358,7 @@
         copy[k] = opts[k];
       });
       copy.withholding = ratio;
+      delete copy.allowanceWon; /* 원천징수 비율 비교는 수당을 뺀 평소 월급 기준 */
       var r = compute(copy);
       return {
         ratio: ratio,
@@ -322,6 +385,7 @@
       });
       copy.mode = "annual";
       copy.annualMan = man;
+      delete copy.allowanceWon; /* 연봉별 비교는 수당을 뺀 연봉 기준 */
       if (copy.severance === "included" && man > 0) {
         /* 연봉에 퇴직금이 포함된 경우 그대로 유지 */
         copy.severance = "included";

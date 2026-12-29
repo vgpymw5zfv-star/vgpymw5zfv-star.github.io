@@ -9047,3 +9047,74 @@ input:disabled, select:disabled, textarea:disabled { opacity: .55; cursor: not-a
   .ab-table { min-width: 0; table-layout: auto; }
   .ab-table td, .ab-table thead th { white-space: normal; overflow: visible; text-overflow: clip; }
 }
+
+/* ===== 52) 계산기 아래 전체 폭 보조 계산 카드 (2026-12-30) — /heating/ K-가스캐시백 · /salary/ 이번 달 수당 =====
+   calc-layout(2열 그리드)의 세 번째 자식으로 들어가 grid-column 1/-1 로 두 열을 모두 차지한다.
+   접힘(fold_sections)은 calc-layout 밖의 <section>만 가져가므로 이 카드는 항상 펼쳐진 채로 남는다.
+   모바일(900px 이하)에서는 calc-layout 이 flex-column 이므로 입력 → 결과 → 카드 순으로 쌓인다. */
+.subcalc-card {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: 26px 28px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 1px 2px rgba(25, 31, 40, 0.03), 0 12px 30px rgba(25, 31, 40, 0.035);
+}
+.subcalc-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.subcalc-card__head h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.subcalc-card__lead {
+  margin-top: 8px;
+  max-width: 760px;
+}
+.subcalc-card__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  margin-top: 20px;
+  align-items: start;
+}
+.subcalc-card__grid .kv-rows {
+  margin: 0;
+}
+/* calc-col 밖이라 .field + .field 의 margin-top 이 두 번째 입력칸에 붙는 것을 막는다 */
+.subcalc-card .field-row > .field,
+.subcalc-card .field-row > .field + .field {
+  margin-top: 0;
+}
+.subcalc-card__grid .field-help {
+  margin-top: 8px;
+}
+.subcalc-card .result-note {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 900px) {
+  .subcalc-card {
+    order: 1;
+  }
+}
+@media (max-width: 720px) {
+  .subcalc-card {
+    padding: 22px 18px 22px;
+    border-radius: var(--radius-lg);
+  }
+  .subcalc-card__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
