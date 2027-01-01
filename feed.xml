@@ -5,7 +5,7 @@
     <link>https://vgpymw5zfv-star.github.io/</link>
     <description>2026년 12월 기준 공식 요율로 계산하는 무료 도구 41종</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 07:35:20 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 10:11:49 +0900</lastBuildDate>
     <item>
       <title>도토리랩 — 연봉·세금·전세·이사·스드메·생활비 무료 도구 41종</title>
       <link>https://vgpymw5zfv-star.github.io/</link>
@@ -275,6 +275,12 @@
       <link>https://vgpymw5zfv-star.github.io/average-price/</link>
       <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/average-price/</guid>
       <description>보유 수량과 평균단가, 추가 매수 가격과 수량(또는 금액)을 넣으면 새 평균단가와 총 투자금, 평단가 인하폭을 바로 계산합니다. 목표 평단가에 도달하기 위해 필요한 추가 수량·금액과 금액별 시나리오 표, 현재가 평가손익까지. 2026년 12월 기준.</description>
+    </item>
+    <item>
+      <title>스드메 견적서 추가금 탐지기 · 실제 예상 총액 계산 | 도토리랩</title>
+      <link>https://vgpymw5zfv-star.github.io/sdm-check/</link>
+      <guid isPermaLink="true">https://vgpymw5zfv-star.github.io/sdm-check/</guid>
+      <description>스드메 견적서에서 본식 헬퍼비·드레스 피팅비·원본 구매비처럼 빠진 추가금 항목을 찾아 2026년 시세로 실제 예상 총액을 계산합니다. 카톡·문자 견적을 붙여넣거나 10개 항목만 눌러 점검하세요. 입력값은 서버로 전송되지 않고 브라우저 안에서만 계산됩니다.</description>
     </item>
   </channel>
 </rss>
